@@ -1579,9 +1579,51 @@
                             </svg>
                         </a>
 
+                        <!-- 4. Image Upload Button -->
+                        <a href="{{ route('admin.settings.images') }}"
+                            class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.settings.images') ? 'bg-emerald-600/20 text-emerald-300 font-bold border border-emerald-500/30' : 'text-slate-200 hover:text-white hover:bg-white/5' }}">
+                            <div
+                                class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="block font-medium">Image Upload</span>
+                                <span class="block text-[10px] text-slate-400">Upload drivers & sizes</span>
+                            </div>
+                            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
+                        <!-- 5. Social Media Button -->
+                        <a href="{{ route('admin.settings.social') }}"
+                            class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.settings.social') ? 'bg-amber-600/20 text-amber-300 font-bold border border-amber-500/30' : 'text-slate-200 hover:text-white hover:bg-white/5' }}">
+                            <div
+                                class="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="block font-medium">Social Media</span>
+                                <span class="block text-[10px] text-slate-400">Social links & integrations</span>
+                            </div>
+                            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
                         <div class="my-1.5 border-t border-white/10"></div>
 
-                        <!-- 4. Logout Button -->
+                        <!-- 6. Logout Button -->
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
                             <button type="submit"
