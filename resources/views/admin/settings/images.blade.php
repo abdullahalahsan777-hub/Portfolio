@@ -30,8 +30,11 @@
                             @php
                                 $softwareLogo = $settings['software_logo'] ?? 'images/defaults/software_logo.svg';
                             @endphp
-                            <img id="software_logo_preview" src="{{ asset($softwareLogo) }}" alt="Software Logo"
-                                class="max-h-24 max-w-full object-contain filter drop-shadow transition-transform group-hover:scale-105">
+                            <a id="software_logo_preview_link" href="{{ asset($softwareLogo) }}" data-lightbox="brand-assets" data-title="Software Logo"
+                                class="flex items-center justify-center w-full h-full">
+                                <img id="software_logo_preview" src="{{ asset($softwareLogo) }}" alt="Software Logo"
+                                    class="max-h-24 max-w-full object-contain filter drop-shadow transition-transform group-hover:scale-105">
+                            </a>
                         </div>
                     </div>
 
@@ -63,8 +66,11 @@
                             @php
                                 $faviconImg = $settings['site_favicon'] ?? 'images/defaults/favicon.svg';
                             @endphp
-                            <img id="site_favicon_preview" src="{{ asset($faviconImg) }}" alt="Favicon"
-                                class="h-20 w-20 object-contain rounded-2xl filter drop-shadow transition-transform group-hover:scale-105">
+                            <a id="site_favicon_preview_link" href="{{ asset($faviconImg) }}" data-lightbox="brand-assets" data-title="Favicon"
+                                class="flex items-center justify-center w-full h-full">
+                                <img id="site_favicon_preview" src="{{ asset($faviconImg) }}" alt="Favicon"
+                                    class="h-20 w-20 object-contain rounded-2xl filter drop-shadow transition-transform group-hover:scale-105">
+                            </a>
                         </div>
                     </div>
 
@@ -96,8 +102,11 @@
                             @php
                                 $miniLogo = $settings['mini_logo'] ?? 'images/defaults/mini_logo.svg';
                             @endphp
-                            <img id="mini_logo_preview" src="{{ asset($miniLogo) }}" alt="Mini Logo"
-                                class="h-20 w-20 object-contain filter drop-shadow transition-transform group-hover:scale-105">
+                            <a id="mini_logo_preview_link" href="{{ asset($miniLogo) }}" data-lightbox="brand-assets" data-title="Mini Logo"
+                                class="flex items-center justify-center w-full h-full">
+                                <img id="mini_logo_preview" src="{{ asset($miniLogo) }}" alt="Mini Logo"
+                                    class="h-20 w-20 object-contain filter drop-shadow transition-transform group-hover:scale-105">
+                            </a>
                         </div>
                     </div>
 
@@ -129,8 +138,11 @@
                             @php
                                 $placeholderImg = $settings['site_placeholder'] ?? 'images/defaults/placeholder.jpg';
                             @endphp
-                            <img id="site_placeholder_preview" src="{{ asset($placeholderImg) }}" alt="Placeholder Avatar"
-                                class="h-32 w-32 object-cover rounded-xl border border-white/20 filter drop-shadow transition-transform group-hover:scale-105">
+                            <a id="site_placeholder_preview_link" href="{{ asset($placeholderImg) }}" data-lightbox="brand-assets" data-title="Placeholder Avatar"
+                                class="flex items-center justify-center w-full h-full">
+                                <img id="site_placeholder_preview" src="{{ asset($placeholderImg) }}" alt="Placeholder Avatar"
+                                    class="h-32 w-32 object-cover rounded-xl border border-white/20 filter drop-shadow transition-transform group-hover:scale-105">
+                            </a>
                         </div>
                     </div>
 
@@ -267,8 +279,12 @@
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     const imgElement = document.getElementById(previewId);
+                    const linkElement = document.getElementById(previewId + '_link');
                     if (imgElement) {
                         imgElement.src = e.target.result;
+                    }
+                    if (linkElement) {
+                        linkElement.href = e.target.result;
                     }
                 };
                 reader.readAsDataURL(input.files[0]);

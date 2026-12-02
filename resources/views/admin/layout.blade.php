@@ -26,8 +26,8 @@
     <!-- DataTables & Buttons CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
-    <!-- Pictureflect Photo Viewer Plugin -->
-    <link rel="stylesheet" href="{{ asset('assets/plugins/pictureflect/pictureflect.css') }}?v=1.2.4">
+    <!-- Lightbox3 Image Preview Plugin -->
+    <link rel="stylesheet" href="{{ asset('assets/plugins/lightbox3/lightbox3.css') }}?v=1.3.0">
     <!-- Alpine.js Core for Declarative Reactive Components & Modals -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 
@@ -2343,8 +2343,8 @@
     <!-- Live Real-Time Toast Container -->
     <div id="liveNotificationToastContainer"
         class="fixed top-20 right-8 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-full"></div>
-    <!-- Pictureflect Photo Viewer Plugin -->
-    <script src="{{ asset('assets/plugins/pictureflect/pictureflect.js') }}?v=1.2.4"></script>
+    <!-- Lightbox3 Image Preview Plugin -->
+    @include('partials.lightbox3')
 </body>
 
 </html>

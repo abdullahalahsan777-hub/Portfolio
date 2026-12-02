@@ -1514,7 +1514,7 @@
         </section>
 
         <!-- =========================================================================
-                     8.5. ARCHITECTURE & SYSTEM GALLERY (PHOTO SHOWCASE WITH PICTUREFLECT)
+                     8.5. ARCHITECTURE & SYSTEM GALLERY (PHOTO SHOWCASE WITH LIGHTBOX3)
                      ========================================================================= -->
         <section id="gallery" class="py-20 border-b border-slate-200 dark:border-white/5 relative overflow-hidden bg-slate-50/50 dark:bg-[#070b14]/50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1541,12 +1541,11 @@
                 <!-- Photos Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     @foreach($recentGalleries->take(8) as $item)
-                        <div class="gallery-item-card rounded-2xl bg-white dark:bg-[#0b101e] border border-slate-200 dark:border-white/10 overflow-hidden shadow-md hover:border-cyan-500/50 hover:shadow-cyan-500/10 transition-all duration-300 group cursor-pointer flex flex-col justify-between"
-                            data-pictureflect
-                            data-gallery="home-gallery"
-                            data-src="{{ $item->image_url }}"
+                        <a href="{{ $item->image_url }}"
+                            class="gallery-item-card rounded-2xl bg-white dark:bg-[#0b101e] border border-slate-200 dark:border-white/10 overflow-hidden shadow-md hover:border-cyan-500/50 hover:shadow-cyan-500/10 transition-all duration-300 group cursor-pointer flex flex-col justify-between"
+                            data-lightbox="home-gallery"
                             data-title="{{ $item->title }}"
-                            data-category="{{ $item->category }}">
+                            data-alt="{{ $item->title }}">
                             
                             <div>
                                 <div class="relative h-48 w-full overflow-hidden bg-slate-900">
@@ -1561,7 +1560,7 @@
                                         </span>
                                     </div>
 
-                                    <!-- Pictureflect Quick-View Hover Badge -->
+                                    <!-- Lightbox3 Quick-View Hover Badge -->
                                     <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
                                         <span class="px-3 py-1.5 rounded-full bg-cyan-400 text-black text-xs font-bold font-mono tracking-wider uppercase shadow-lg shadow-cyan-500/30 flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
                                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1570,7 +1569,7 @@
                                                 <line x1="11" y1="8" x2="11" y2="14"></line>
                                                 <line x1="8" y1="11" x2="14" y2="11"></line>
                                             </svg>
-                                            <span>Pictureflect</span>
+                                            <span>Lightbox3</span>
                                         </span>
                                     </div>
                                 </div>
@@ -1586,7 +1585,7 @@
                                 <span class="text-[var(--theme-primary)]">#{{ $item->sort_order }}</span>
                                 <span class="group-hover:text-[var(--theme-primary)] transition-colors">View Photo &rarr;</span>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                 </div>
             </div>

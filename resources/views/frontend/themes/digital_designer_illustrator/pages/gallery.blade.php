@@ -15,7 +15,7 @@
                 ART &amp; <span class="text-[#e26d9b]">GALLERY</span>
             </h1>
             <p class="text-[#596070] dark:text-[#a0a6b2] text-xs sm:text-sm mt-3 max-w-2xl leading-relaxed">
-                Cyberpunk concepts, isometric game asset studies, digital brush experimentation, and illustration workstation equipment. Inspect in high-definition with <span class="text-[#e26d9b] font-mono">Pictureflect Photo Viewer</span>.
+                Cyberpunk concepts, isometric game asset studies, digital brush experimentation, and illustration workstation equipment. Inspect in high-definition with <span class="text-[#e26d9b] font-mono">Lightbox3</span>.
             </p>
 
             <!-- Category Filter Pills -->
@@ -42,13 +42,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="digiGalleryGrid">
                 @forelse($galleries as $item)
-                    <div data-category="{{ $item->category }}"
+                    <a href="{{ $item->image_url }}" data-category="{{ $item->category }}"
                         class="gallery-item-card digi-gallery-card rounded-2xl bg-white dark:bg-[#15161c] border border-slate-200 dark:border-white/10 overflow-hidden hover:border-[#e26d9b]/40 transition-all group flex flex-col justify-between cursor-pointer"
-                        data-pictureflect
-                        data-gallery="digi-gallery"
-                        data-src="{{ $item->image_url }}"
+                        data-lightbox="digi-gallery"
                         data-title="{{ $item->title }}"
-                        data-category="{{ $item->category }}">
+                        data-alt="{{ $item->title }}">
 
                         <div>
                             <!-- Photo Container -->
@@ -65,7 +63,7 @@
                                     </span>
                                 </div>
 
-                                <!-- Hover Pictureflect Pill -->
+                                <!-- Hover Lightbox3 Pill -->
                                 <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
                                     <span class="px-3.5 py-1.5 rounded-full bg-[#e26d9b] text-white text-xs font-bold font-mono tracking-wider uppercase shadow-xl flex items-center gap-1.5">
                                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -74,7 +72,7 @@
                                             <line x1="11" y1="8" x2="11" y2="14"></line>
                                             <line x1="8" y1="11" x2="14" y2="11"></line>
                                         </svg>
-                                        <span>Pictureflect View</span>
+                                        <span>Lightbox3 View</span>
                                     </span>
                                 </div>
                             </div>
@@ -91,7 +89,7 @@
                             <span class="text-[#e26d9b]">#{{ $item->sort_order }}</span>
                             <span class="group-hover:text-[#e26d9b] transition-colors">Inspect &rarr;</span>
                         </div>
-                    </div>
+                    </a>
                 @empty
                     <div class="col-span-full py-16 text-center text-neutral-400 font-mono text-sm">
                         No artworks available in gallery.

@@ -57,8 +57,10 @@
                         class="rounded-3xl bg-[#09101d] border border-white/10 overflow-hidden flex flex-col justify-between shadow-xl group hover:border-indigo-500/40 transition-all duration-300">
                         <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
                             @if (!empty($post->image))
-                                <img src="{{ $post->image }}" alt="{{ $post->title }}"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <a href="{{ $post->image }}" data-lightbox="admin-blog-global" data-title="{{ $post->title }}" data-alt="{{ $post->title }}" class="block w-full h-full group/img">
+                                    <img src="{{ $post->image }}" alt="{{ $post->title }}"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </a>
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-slate-600 font-mono text-xs">No Cover Image</div>
                             @endif
@@ -177,8 +179,10 @@
                         class="rounded-3xl bg-[#09101d] border border-white/10 overflow-hidden flex flex-col justify-between shadow-xl group hover:border-indigo-500/40 transition-all duration-300">
                         <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
                             @if (!empty($post->image))
-                                <img src="{{ $post->image }}" alt="{{ $post->title }}"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <a href="{{ $post->image }}" data-lightbox="admin-blog-global" data-title="{{ $post->title }}" data-alt="{{ $post->title }}" class="block w-full h-full group/img">
+                                    <img src="{{ $post->image }}" alt="{{ $post->title }}"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </a>
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-slate-600 font-mono text-xs">No Cover Image</div>
                             @endif

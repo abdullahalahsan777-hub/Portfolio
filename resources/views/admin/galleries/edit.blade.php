@@ -114,15 +114,17 @@
                         <label class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">Current Photo
                             &amp; Replace Asset</label>
                     </div>
-                    <span class="text-[10px] font-mono text-slate-500">Click photo to launch in Pictureflect Viewer</span>
+                    <span class="text-[10px] font-mono text-slate-500">Click photo to launch in Lightbox3</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-                    <!-- Image Preview Area with Pictureflect Trigger -->
+                    <!-- Image Preview Area with Lightbox3 Trigger -->
                     <div class="md:col-span-4">
-                        <div class="relative w-full h-48 rounded-xl bg-[#09101d] border border-white/10 flex items-center justify-center overflow-hidden group shadow-inner cursor-pointer"
-                            data-pictureflect data-gallery="edit-preview" data-src="{{ $gallery->image_url }}"
-                            data-title="{{ $gallery->title }}" data-category="{{ $gallery->category }}">
+                        <a id="gallery_preview_link" href="{{ $gallery->image_url }}"
+                            class="relative w-full h-48 rounded-xl bg-[#09101d] border border-white/10 flex items-center justify-center overflow-hidden group shadow-inner cursor-pointer"
+                            data-lightbox="edit-preview"
+                            data-title="{{ $gallery->title }}"
+                            data-alt="{{ $gallery->title }}">
 
                             <span id="preview_badge"
                                 class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/70 text-cyan-300 backdrop-blur border border-cyan-500/30">
@@ -132,9 +134,9 @@
                             <img id="gallery_image_preview" src="{{ $gallery->image_url }}" alt="{{ $gallery->title }}"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
 
-                            <!-- Hover Pictureflect Preview Pill -->
+                            <!-- Hover Lightbox3 Preview Pill -->
                             <div
-                                class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 z-10">
+                                class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 z-10 pointer-events-none">
                                 <span
                                     class="px-3 py-1.5 rounded-full bg-cyan-500 text-black text-xs font-bold tracking-wider uppercase font-mono shadow-lg flex items-center gap-1.5">
                                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -144,10 +146,10 @@
                                         <line x1="11" y1="8" x2="11" y2="14"></line>
                                         <line x1="8" y1="11" x2="14" y2="11"></line>
                                     </svg>
-                                    <span>Preview with Pictureflect</span>
+                                    <span>Preview with Lightbox3</span>
                                 </span>
                             </div>
-                        </div>
+                        </a>
                     </div>
 
                     <!-- Replace Controls -->
@@ -436,12 +438,16 @@
 
         function handleGalleryImagePreview(input) {
             const preview = document.getElementById('gallery_image_preview');
+            const previewLink = document.getElementById('gallery_preview_link');
             const badge = document.getElementById('preview_badge');
 
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     preview.src = e.target.result;
+                    if (previewLink) {
+                        previewLink.href = e.target.result;
+                    }
                     badge.textContent = 'Selected Replacement';
                     badge.classList.remove('text-cyan-300');
                     badge.classList.add('text-amber-300', 'border-amber-500/40');
@@ -452,10 +458,14 @@
 
         function handleGalleryUrlPreview(url) {
             const preview = document.getElementById('gallery_image_preview');
+            const previewLink = document.getElementById('gallery_preview_link');
             const badge = document.getElementById('preview_badge');
 
             if (url && url.trim().length > 5) {
                 preview.src = url;
+                if (previewLink) {
+                    previewLink.href = url.trim();
+                }
                 badge.textContent = 'Replacement URL';
                 badge.classList.remove('text-cyan-300');
                 badge.classList.add('text-amber-300', 'border-amber-500/40');

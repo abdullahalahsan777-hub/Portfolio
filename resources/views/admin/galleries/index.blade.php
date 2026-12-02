@@ -24,7 +24,7 @@
                 </h1>
                 <p class="text-xs text-slate-400 mt-1">
                     Manage visual showcase items across all themes with categories, home featured status, and high-res
-                    Pictureflect Viewer preview.
+                    Lightbox3 preview.
                 </p>
             </div>
             <!-- Header Action Buttons in One Single Line -->
@@ -107,12 +107,12 @@
                     <div data-id="{{ $item->id }}" data-theme="{{ $item->theme }}" data-category="{{ $item->category }}"
                         class="gallery-admin-card rounded-2xl bg-[#09101d] border border-white/10 overflow-hidden shadow-xl flex flex-col justify-between hover:border-cyan-500/40 transition-all duration-300 group">
 
-                        <!-- Image Showcase Area with Pictureflect Trigger -->
-                        <div class="relative w-full h-52 sm:h-56 bg-slate-900 overflow-hidden cursor-pointer group/img shrink-0"
-                            data-pictureflect data-gallery="theme-{{ $item->theme }}" data-src="{{ $item->image_url }}"
-                            data-title="{{ $item->title }}" data-category="{{ $item->category }}"
-                            data-pf-theme="{{ $themeMeta['name'] ?? $item->theme }}"
-                            data-pf-theme-key="{{ $item->theme }}">
+                        <!-- Image Showcase Area with Lightbox3 Trigger -->
+                        <a href="{{ $item->image_url }}"
+                            class="relative block w-full h-52 sm:h-56 bg-slate-900 overflow-hidden cursor-pointer group/img shrink-0"
+                            data-lightbox="theme-{{ $item->theme }}"
+                            data-title="{{ $item->title }} — {{ $item->category }}"
+                            data-alt="{{ $item->title }}">
 
                             <img src="{{ $item->image_url }}" alt="{{ $item->title }}"
                                 class="absolute inset-0 w-full h-full object-cover block transition-transform duration-500 group-hover/img:scale-110 z-0"
@@ -142,7 +142,7 @@
                                 </span>
                             </div>
 
-                            <!-- Hover Pictureflect Preview Pill -->
+                            <!-- Hover Lightbox3 Preview Pill -->
                             <div
                                 class="absolute inset-0 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity z-10 pointer-events-none bg-black/30">
                                 <span
@@ -154,7 +154,7 @@
                                         <line x1="11" y1="8" x2="11" y2="14"></line>
                                         <line x1="8" y1="11" x2="14" y2="11"></line>
                                     </svg>
-                                    <span>Pictureflect View</span>
+                                    <span>Lightbox3 View</span>
                                 </span>
                             </div>
 
@@ -172,7 +172,7 @@
                                     {{ $item->title }}
                                 </h3>
                             </div>
-                        </div>
+                        </a>
 
                         <!-- Footer Action Controls -->
                         <div class="p-3 bg-[#09101d] border-t border-white/5 flex items-center justify-between text-xs">
@@ -271,11 +271,11 @@
                     <div data-id="{{ $item->id }}" data-theme="all" data-category="{{ $item->category }}"
                         class="gallery-admin-card rounded-2xl bg-[#09101d] border border-white/10 overflow-hidden shadow-xl flex flex-col justify-between hover:border-cyan-500/40 transition-all duration-300 group">
 
-                        <div class="relative w-full h-52 sm:h-56 bg-slate-900 overflow-hidden cursor-pointer group/img shrink-0"
-                            data-pictureflect data-gallery="theme-all" data-src="{{ $item->image_url }}"
-                            data-title="{{ $item->title }}" data-category="{{ $item->category }}"
-                            data-pf-theme="{{ $themeMeta['name'] ?? 'All Themes' }}"
-                            data-pf-theme-key="all">
+                        <a href="{{ $item->image_url }}"
+                            class="relative block w-full h-52 sm:h-56 bg-slate-900 overflow-hidden cursor-pointer group/img shrink-0"
+                            data-lightbox="theme-all"
+                            data-title="{{ $item->title }} — {{ $item->category }}"
+                            data-alt="{{ $item->title }}">
 
                             <img src="{{ $item->image_url }}" alt="{{ $item->title }}"
                                 class="absolute inset-0 w-full h-full object-cover block transition-transform duration-500 group-hover/img:scale-110 z-0"
@@ -314,7 +314,7 @@
                                         <line x1="11" y1="8" x2="11" y2="14"></line>
                                         <line x1="8" y1="11" x2="14" y2="11"></line>
                                     </svg>
-                                    <span>Pictureflect View</span>
+                                    <span>Lightbox3 View</span>
                                 </span>
                             </div>
 
@@ -331,7 +331,7 @@
                                     {{ $item->title }}
                                 </h3>
                             </div>
-                        </div>
+                        </a>
 
                         <div class="p-3 bg-[#09101d] border-t border-white/5 flex items-center justify-between text-xs">
                             <div class="flex items-center gap-1.5">

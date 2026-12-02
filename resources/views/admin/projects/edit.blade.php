@@ -141,7 +141,10 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
                     <!-- Live Image Preview Box -->
                     <div class="md:col-span-4 lg:col-span-3">
-                        <div
+                        <a id="project_image_preview_link"
+                            href="{{ $project->image_url ?? '#' }}"
+                            @if (!empty($project->image_url)) data-lightbox="project-edit" @endif
+                            data-title="{{ $project->title }}"
                             class="relative w-full aspect-video sm:aspect-square md:aspect-video rounded-xl bg-[#09101d] border border-white/10 flex items-center justify-center overflow-hidden group shadow-inner">
                             <span id="preview_badge"
                                 class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/70 text-slate-300 backdrop-blur border border-white/10">
@@ -161,7 +164,7 @@
                                 </svg>
                                 <span class="text-[11px] font-mono text-slate-500 block">No Image Preview</span>
                             </div>
-                        </div>
+                        </a>
                     </div>
 
                     <!-- Input Controls: File Upload & URL -->
@@ -226,6 +229,18 @@
     <script>
         const defaultImage = "{{ $project->image_url ?? '' }}";
 
+        function setProjectPreviewLightbox(src) {
+            const link = document.getElementById('project_image_preview_link');
+            if (!link) return;
+            if (src) {
+                link.href = src;
+                link.setAttribute('data-lightbox', 'project-edit');
+            } else {
+                link.href = '#';
+                link.removeAttribute('data-lightbox');
+            }
+        }
+
         function handleProjectImageFile(input) {
             const previewImg = document.getElementById('project_image_preview');
             const placeholder = document.getElementById('preview_placeholder');
@@ -237,6 +252,7 @@
                     previewImg.src = e.target.result;
                     previewImg.classList.remove('hidden');
                     placeholder.classList.add('hidden');
+                    setProjectPreviewLightbox(e.target.result);
                     badge.textContent = 'New File to Upload';
                     badge.className =
                         'absolute top-2 left-2 z-10 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/80 text-white backdrop-blur shadow border border-emerald-400/30';
@@ -257,6 +273,7 @@
                     previewImg.src = trimmed;
                     previewImg.classList.remove('hidden');
                     placeholder.classList.add('hidden');
+                    setProjectPreviewLightbox(trimmed);
                     badge.textContent = 'URL Preview';
                     badge.className =
                         'absolute top-2 left-2 z-10 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/80 text-white backdrop-blur shadow border border-indigo-400/30';
@@ -264,12 +281,14 @@
                     previewImg.src = defaultImage;
                     previewImg.classList.remove('hidden');
                     placeholder.classList.add('hidden');
+                    setProjectPreviewLightbox(defaultImage);
                     badge.textContent = 'Current Image';
                     badge.className =
                         'absolute top-2 left-2 z-10 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/70 text-slate-300 backdrop-blur border border-white/10';
                 } else {
                     previewImg.classList.add('hidden');
                     placeholder.classList.remove('hidden');
+                    setProjectPreviewLightbox('');
                     badge.textContent = 'No Image';
                     badge.className =
                         'absolute top-2 left-2 z-10 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/70 text-slate-500 backdrop-blur border border-white/10';
@@ -289,6 +308,7 @@
             previewImg.src = '';
             previewImg.classList.add('hidden');
             placeholder.classList.remove('hidden');
+            setProjectPreviewLightbox('');
             badge.textContent = 'No Image';
             badge.className =
                 'absolute top-2 left-2 z-10 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/70 text-slate-500 backdrop-blur border border-white/10';

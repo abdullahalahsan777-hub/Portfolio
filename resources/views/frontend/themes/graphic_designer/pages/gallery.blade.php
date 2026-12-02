@@ -15,7 +15,7 @@
                 VISUAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#a855f7] via-[#c084fc] to-[#f472b6]">GALLERY</span>
             </h1>
             <p class="text-slate-400 text-xs sm:text-sm mt-3 max-w-2xl leading-relaxed">
-                Brand identity suites, kinetic typographic posters, package mockups, and tactile studio craft. Inspect every detail with <span class="text-[#c084fc] font-mono">Pictureflect Photo Viewer</span>.
+                Brand identity suites, kinetic typographic posters, package mockups, and tactile studio craft. Inspect every detail with <span class="text-[#c084fc] font-mono">Lightbox3</span>.
             </p>
 
             <!-- Category Filter Pills -->
@@ -42,13 +42,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="gdGalleryGrid">
                 @forelse($galleries as $item)
-                    <div data-category="{{ $item->category }}"
+                    <a href="{{ $item->image_url }}" data-category="{{ $item->category }}"
                         class="gallery-item-card gd-gallery-card rounded-2xl bg-[#181329] border border-white/10 overflow-hidden hover:border-[#a855f7]/40 transition-all group flex flex-col justify-between cursor-pointer"
-                        data-pictureflect
-                        data-gallery="gd-gallery"
-                        data-src="{{ $item->image_url }}"
+                        data-lightbox="gd-gallery"
                         data-title="{{ $item->title }}"
-                        data-category="{{ $item->category }}">
+                        data-alt="{{ $item->title }}">
 
                         <div>
                             <!-- Photo Container -->
@@ -65,7 +63,7 @@
                                     </span>
                                 </div>
 
-                                <!-- Hover Pictureflect Pill -->
+                                <!-- Hover Lightbox3 Pill -->
                                 <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
                                     <span class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#c084fc] text-white text-xs font-bold font-mono tracking-wider uppercase shadow-xl flex items-center gap-1.5">
                                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -74,7 +72,7 @@
                                             <line x1="11" y1="8" x2="11" y2="14"></line>
                                             <line x1="8" y1="11" x2="14" y2="11"></line>
                                         </svg>
-                                        <span>Pictureflect View</span>
+                                        <span>Lightbox3 View</span>
                                     </span>
                                 </div>
                             </div>
@@ -91,7 +89,7 @@
                             <span class="text-[#c084fc]">#{{ $item->sort_order }}</span>
                             <span class="text-slate-400 group-hover:text-[#c084fc] transition-colors">Inspect &rarr;</span>
                         </div>
-                    </div>
+                    </a>
                 @empty
                     <div class="col-span-full py-16 text-center text-slate-400 font-mono text-sm">
                         No photos available in gallery.

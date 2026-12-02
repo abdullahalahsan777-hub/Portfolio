@@ -216,8 +216,8 @@
 
     // Smooth wheel listener for main window
     window.addEventListener('wheel', function(e) {
-        // Return early on pinch-zoom / Ctrl+wheel before interception or preventDefault
-        if (e.ctrlKey) return;
+        // Return early on pinch-zoom / Ctrl+wheel or active Lightbox3 overlay
+        if (e.ctrlKey || e.defaultPrevented || document.querySelector('.lightbox3-overlay')) return;
 
         // If active element is an input or editable, do not hijack
         const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';

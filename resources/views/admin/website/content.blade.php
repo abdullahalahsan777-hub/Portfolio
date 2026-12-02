@@ -133,12 +133,13 @@
 
                         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
                             <!-- Current Preview Box -->
-                            <div
+                            <div id="heroImagePreviewBox"
+                                @if (!empty($contents['hero_image'])) data-lightbox="website-media" data-title="Hero Cutout / Portrait Image" @endif
                                 class="relative w-28 h-28 rounded-2xl bg-black/60 border border-white/15 overflow-hidden shrink-0 flex items-center justify-center group shadow-inner">
                                 @if (!empty($contents['hero_image']))
                                     <img id="heroImagePreview"
                                         src="{{ str_starts_with($contents['hero_image'], 'http') ? $contents['hero_image'] : asset($contents['hero_image']) }}"
-                                        alt="Hero Preview" class="w-full h-full object-cover">
+                                        alt="Hero Preview" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                                 @else
                                     <div id="heroImagePlaceholder"
                                         class="text-center p-2 text-slate-500 text-[10px] font-mono">No Image</div>
@@ -267,12 +268,13 @@
                             <label class="block text-xs font-mono text-indigo-400 font-bold uppercase">About Primary Image
                                 / Video Poster</label>
                             <div class="flex items-center gap-4">
-                                <div
-                                    class="w-16 h-16 rounded-xl bg-black/60 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                                <div id="aboutImagePreviewBox"
+                                    @if (!empty($contents['about_image'])) data-lightbox="website-media" data-title="About Primary Image" @endif
+                                    class="w-16 h-16 rounded-xl bg-black/60 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center group">
                                     @if (!empty($contents['about_image']))
                                         <img id="aboutImagePreview"
                                             src="{{ str_starts_with($contents['about_image'], 'http') ? $contents['about_image'] : asset($contents['about_image']) }}"
-                                            class="w-full h-full object-cover">
+                                            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                                     @else
                                         <span id="aboutImagePlaceholder" class="text-[9px] text-slate-500 font-mono">No
                                             Image</span>
@@ -649,11 +651,21 @@
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    const img = document.getElementById(previewImgId);
+                    let img = document.getElementById(previewImgId);
                     const placeholder = document.getElementById(placeholderId);
+                    const box = document.getElementById(previewImgId + 'Box');
+                    if (!img && box) {
+                        img = document.createElement('img');
+                        img.id = previewImgId;
+                        img.className = 'w-full h-full object-cover transition-transform duration-300 group-hover:scale-105';
+                        box.appendChild(img);
+                    }
                     if (img) {
                         img.src = e.target.result;
                         img.classList.remove('hidden');
+                    }
+                    if (box) {
+                        box.setAttribute('data-lightbox', 'website-media');
                     }
                     if (placeholder) {
                         placeholder.classList.add('hidden');

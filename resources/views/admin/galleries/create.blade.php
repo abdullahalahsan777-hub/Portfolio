@@ -103,7 +103,7 @@
             </div>
 
 
-            <!-- Photo Upload & Live Pictureflect Preview Box -->
+            <!-- Photo Upload & Live Lightbox3 Preview Box -->
             <div class="p-5 rounded-2xl bg-[#060b13] border border-white/10 space-y-4">
                 <div class="flex items-center justify-between pb-2 border-b border-white/5">
                     <div class="flex items-center gap-2">
@@ -111,13 +111,13 @@
                         <label class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">Photo Asset
                             (High-Resolution)</label>
                     </div>
-                    <span class="text-[10px] font-mono text-slate-500">Max size: 10MB • High resolution supported</span>
+                    <span class="text-[10px] font-mono text-slate-500">Max size: 10MB • Click preview for Lightbox3</span>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
                     <!-- Image Preview Area -->
                     <div class="md:col-span-4">
-                        <div
+                        <a id="gallery_preview_link" href="#" data-title="New Gallery Photo Preview"
                             class="relative w-full h-48 rounded-xl bg-[#09101d] border border-white/10 flex items-center justify-center overflow-hidden group shadow-inner">
                             <span id="preview_badge"
                                 class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/70 text-slate-400 backdrop-blur border border-white/10">
@@ -135,7 +135,7 @@
                                 </svg>
                                 <span class="text-[11px] font-mono text-slate-500 block">Preview will appear here</span>
                             </div>
-                        </div>
+                        </a>
                     </div>
 
                     <!-- Input Controls -->
@@ -406,6 +406,7 @@
 
         function handleGalleryImagePreview(input) {
             const preview = document.getElementById('gallery_image_preview');
+            const previewLink = document.getElementById('gallery_preview_link');
             const placeholder = document.getElementById('preview_placeholder');
             const badge = document.getElementById('preview_badge');
 
@@ -415,6 +416,10 @@
                     preview.src = e.target.result;
                     preview.classList.remove('hidden');
                     placeholder.classList.add('hidden');
+                    if (previewLink) {
+                        previewLink.href = e.target.result;
+                        previewLink.setAttribute('data-lightbox', 'gallery-create');
+                    }
                     badge.textContent = 'Selected File';
                     badge.classList.remove('text-slate-400');
                     badge.classList.add('text-cyan-300', 'border-cyan-500/40');
@@ -425,6 +430,7 @@
 
         function handleGalleryUrlPreview(url) {
             const preview = document.getElementById('gallery_image_preview');
+            const previewLink = document.getElementById('gallery_preview_link');
             const placeholder = document.getElementById('preview_placeholder');
             const badge = document.getElementById('preview_badge');
 
@@ -432,6 +438,10 @@
                 preview.src = url;
                 preview.classList.remove('hidden');
                 placeholder.classList.add('hidden');
+                if (previewLink) {
+                    previewLink.href = url.trim();
+                    previewLink.setAttribute('data-lightbox', 'gallery-create');
+                }
                 badge.textContent = 'Remote URL';
                 badge.classList.remove('text-slate-400');
                 badge.classList.add('text-cyan-300', 'border-cyan-500/40');

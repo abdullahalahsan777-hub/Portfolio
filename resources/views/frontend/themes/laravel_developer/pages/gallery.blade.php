@@ -30,7 +30,7 @@
                 PHOTO &amp; SYSTEM <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500">GALLERY</span>
             </h1>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
-                Explore visual documentation of backend architectures, high-concurrency database models, command workstations, and certifications. Click any photo to launch the interactive <span class="text-[var(--theme-primary)] font-mono font-bold">Pictureflect Photo Viewer</span> with fluid zoom, pan, and technical inspector.
+                Explore visual documentation of backend architectures, high-concurrency database models, command workstations, and certifications. Click any photo to launch the interactive <span class="text-[var(--theme-primary)] font-mono font-bold">Lightbox3</span> preview with spring-physics zoom, pinch, and swipe gestures.
             </p>
 
             <!-- Category Filter Pills -->
@@ -57,13 +57,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="galleryCardsGrid">
                 @forelse($galleries as $item)
-                    <div data-category="{{ $item->category }}"
+                    <a href="{{ $item->image_url }}" data-category="{{ $item->category }}"
                         class="gallery-item-card rounded-2xl bg-white dark:bg-[#0c1222] border border-slate-200 dark:border-white/10 overflow-hidden shadow-lg hover:shadow-cyan-500/10 hover:border-cyan-500/40 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
-                        data-pictureflect
-                        data-gallery="laravel-gallery"
-                        data-src="{{ $item->image_url }}"
+                        data-lightbox="laravel-gallery"
                         data-title="{{ $item->title }}"
-                        data-category="{{ $item->category }}">
+                        data-alt="{{ $item->title }}">
 
                         <div>
                             <!-- Photo Container with Guaranteed Height -->
@@ -89,7 +87,7 @@
                                     </div>
                                 @endif
 
-                                <!-- Pictureflect Quick-View Hover Badge -->
+                                <!-- Lightbox3 Quick-View Hover Badge -->
                                 <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
                                     <span class="px-3.5 py-1.5 rounded-full bg-cyan-400 text-black text-xs font-bold font-mono tracking-wider uppercase shadow-xl shadow-cyan-500/40 flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
                                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -98,7 +96,7 @@
                                             <line x1="11" y1="8" x2="11" y2="14"></line>
                                             <line x1="8" y1="11" x2="14" y2="11"></line>
                                         </svg>
-                                        <span>Pictureflect View</span>
+                                        <span>Lightbox3 View</span>
                                     </span>
                                 </div>
                             </div>
@@ -118,7 +116,7 @@
                                 <span>Inspect</span> &rarr;
                             </span>
                         </div>
-                    </div>
+                    </a>
                 @empty
                     <div class="col-span-full py-20 text-center space-y-4">
                         <div class="w-16 h-16 rounded-3xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto text-2xl">

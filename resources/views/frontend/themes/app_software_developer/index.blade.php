@@ -593,7 +593,7 @@
         </section>
 
         <!-- =========================================================================
-             6.5. APPLICATION & SOFTWARE PHOTO GALLERY (PICTUREFLECT VIEWER)
+             6.5. APPLICATION & SOFTWARE PHOTO GALLERY (LIGHTBOX3)
              ========================================================================= -->
         <section id="gallery" class="py-20 lg:py-28 relative bg-[#080808] border-t border-white/5 overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -619,12 +619,11 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     @foreach($recentGalleries->take(8) as $item)
-                        <div class="gallery-item-card rounded-2xl bg-[#121826] border border-white/10 overflow-hidden hover:border-[#ff6b00]/40 transition-all group flex flex-col justify-between cursor-pointer"
-                            data-pictureflect
-                            data-gallery="home-gallery"
-                            data-src="{{ $item->image_url }}"
+                        <a href="{{ $item->image_url }}"
+                            class="gallery-item-card rounded-2xl bg-[#121826] border border-white/10 overflow-hidden hover:border-[#ff6b00]/40 transition-all group flex flex-col justify-between cursor-pointer"
+                            data-lightbox="home-gallery"
                             data-title="{{ $item->title }}"
-                            data-category="{{ $item->category }}">
+                            data-alt="{{ $item->title }}">
                             <div>
                                 <div class="relative h-48 w-full overflow-hidden bg-slate-900">
                                     <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy"
@@ -638,7 +637,7 @@
                                         </span>
                                     </div>
 
-                                    <!-- Hover Pictureflect Pill -->
+                                    <!-- Hover Lightbox3 Pill -->
                                     <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
                                         <span class="px-3.5 py-1.5 rounded-full bg-[#ff6b00] text-white text-xs font-bold font-mono tracking-wider uppercase shadow-xl flex items-center gap-1.5">
                                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -647,7 +646,7 @@
                                                 <line x1="11" y1="8" x2="11" y2="14"></line>
                                                 <line x1="8" y1="11" x2="14" y2="11"></line>
                                             </svg>
-                                            <span>Pictureflect</span>
+                                            <span>Lightbox3</span>
                                         </span>
                                     </div>
                                 </div>
@@ -663,7 +662,7 @@
                                 <span class="text-[#ff6b00]">#{{ $item->sort_order }}</span>
                                 <span class="group-hover:text-[#ff6b00] transition-colors">Inspect &rarr;</span>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                 </div>
             </div>

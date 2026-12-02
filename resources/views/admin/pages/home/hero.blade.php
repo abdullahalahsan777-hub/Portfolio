@@ -129,10 +129,11 @@
                     <div
                         class="flex flex-col items-center justify-center p-4 rounded-xl bg-[#060b13] border border-white/5">
                         <div
-                            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white/5 border-2 border-indigo-500/40 relative shadow-lg mb-2">
+                            data-lightbox="home-hero-assets" data-title="Hero Avatar"
+                            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-white/5 border-2 border-indigo-500/40 relative shadow-lg mb-2 group">
                             <img id="home-hero-preview"
                                 src="{{ !empty($contents['hero_image']) ? (str_starts_with($contents['hero_image'], 'http') ? $contents['hero_image'] : asset($contents['hero_image'])) : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80' }}"
-                                alt="Hero Avatar" class="w-full h-full object-cover">
+                                alt="Hero Avatar" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                         </div>
                         <span class="text-[10px] font-mono text-slate-500">Avatar Preview</span>
                     </div>
@@ -160,10 +161,11 @@
                     <div
                         class="flex flex-col items-center justify-center p-4 rounded-xl bg-[#060b13] border border-white/5">
                         <div
-                            class="w-20 h-20 rounded-2xl overflow-hidden bg-white/5 border border-purple-500/30 relative shadow-lg mb-2 flex items-center justify-center">
+                            data-lightbox="home-hero-assets" data-title="Hero Accent Graphic"
+                            class="w-20 h-20 rounded-2xl overflow-hidden bg-white/5 border border-purple-500/30 relative shadow-lg mb-2 flex items-center justify-center group">
                             <img id="home-accent-preview"
                                 src="{{ !empty($contents['hero_accent_image']) ? (str_starts_with($contents['hero_accent_image'], 'http') ? $contents['hero_accent_image'] : asset($contents['hero_accent_image'])) : 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80' }}"
-                                alt="Hero Accent Graphic" class="w-full h-full object-cover">
+                                alt="Hero Accent Graphic" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                         </div>
                         <span class="text-[10px] font-mono text-purple-400">Accent Graphic Preview</span>
                     </div>

@@ -110,10 +110,11 @@
                     <div
                         class="flex flex-col items-center justify-center p-4 rounded-xl bg-[#060b13] border border-white/5">
                         <div
-                            class="w-28 h-36 rounded-2xl overflow-hidden bg-white/5 border border-indigo-500/30 relative shadow-lg mb-2">
+                            data-lightbox="home-about-assets" data-title="About Primary Image"
+                            class="w-28 h-36 rounded-2xl overflow-hidden bg-white/5 border border-indigo-500/30 relative shadow-lg mb-2 group">
                             <img id="home-about-preview"
                                 src="{{ !empty($contents['about_image']) ? (str_starts_with($contents['about_image'], 'http') ? $contents['about_image'] : asset($contents['about_image'])) : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80' }}"
-                                alt="About Image" class="w-full h-full object-cover">
+                                alt="About Image" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                         </div>
                         <span class="text-[10px] font-mono text-slate-400">About Photo Preview</span>
                     </div>

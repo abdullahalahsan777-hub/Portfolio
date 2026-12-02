@@ -56,22 +56,29 @@
                     <div data-id="{{ $project->id }}" data-theme="{{ $project->theme }}"
                         class="rounded-3xl bg-[#09101d] border border-white/10 overflow-hidden shadow-xl flex flex-col justify-between hover:border-indigo-500/40 transition-all duration-300 group">
                         <div>
-                            <div class="aspect-video w-full bg-slate-900 overflow-hidden relative">
-                                <img src="{{ $project->image_url }}" alt="" class="w-full h-full object-cover">
-                                <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                            <a href="{{ $project->image_url }}"
+                                data-lightbox="admin-projects-theme"
+                                data-title="{{ $project->title }} — {{ $project->category }}"
+                                data-alt="{{ $project->title }}"
+                                class="aspect-video w-full bg-slate-900 overflow-hidden relative block group/img">
+                                <img src="{{ $project->image_url }}" alt="{{ $project->title }}" class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105">
+                                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity bg-black/35 pointer-events-none z-10">
+                                    <span class="px-3 py-1 rounded-full bg-indigo-500 text-white text-[10px] font-bold font-mono uppercase tracking-wider shadow-lg">Lightbox3</span>
+                                </div>
+                                <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10 pointer-events-none">
                                     <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-black/70 text-white backdrop-blur">
                                         {{ $project->category }}
                                     </span>
                                 </div>
 
                                 <!-- Top Left Theme Badge -->
-                                <div class="absolute top-3 left-3">
+                                <div class="absolute top-3 left-3 z-10 pointer-events-none">
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-black/80 backdrop-blur border {{ $themeMeta['badge'] }}">
                                         <span class="w-1.5 h-1.5 rounded-full" style="background-color: {{ $themeMeta['color'] }}"></span>
                                         <span>{{ $themeMeta['short'] }}</span>
                                     </span>
                                 </div>
-                            </div>
+                            </a>
 
                             <div class="p-6 space-y-2">
                                 <h3 class="text-base font-bold text-white">{{ $project->title }}</h3>
@@ -146,21 +153,28 @@
                     <div data-id="{{ $project->id }}" data-theme="all"
                         class="rounded-3xl bg-[#09101d] border border-white/10 overflow-hidden shadow-xl flex flex-col justify-between hover:border-indigo-500/40 transition-all duration-300 group">
                         <div>
-                            <div class="aspect-video w-full bg-slate-900 overflow-hidden relative">
-                                <img src="{{ $project->image_url }}" alt="" class="w-full h-full object-cover">
-                                <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                            <a href="{{ $project->image_url }}"
+                                data-lightbox="admin-projects-global"
+                                data-title="{{ $project->title }} — {{ $project->category }}"
+                                data-alt="{{ $project->title }}"
+                                class="aspect-video w-full bg-slate-900 overflow-hidden relative block group/img">
+                                <img src="{{ $project->image_url }}" alt="{{ $project->title }}" class="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105">
+                                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity bg-black/35 pointer-events-none z-10">
+                                    <span class="px-3 py-1 rounded-full bg-indigo-500 text-white text-[10px] font-bold font-mono uppercase tracking-wider shadow-lg">Lightbox3</span>
+                                </div>
+                                <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10 pointer-events-none">
                                     <span class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-black/70 text-white backdrop-blur">
                                         {{ $project->category }}
                                     </span>
                                 </div>
 
-                                <div class="absolute top-3 left-3">
+                                <div class="absolute top-3 left-3 z-10 pointer-events-none">
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-black/80 backdrop-blur border {{ $themeMeta['badge'] }}">
                                         <span class="w-1.5 h-1.5 rounded-full" style="background-color: {{ $themeMeta['color'] }}"></span>
                                         <span>{{ $themeMeta['short'] }}</span>
                                     </span>
                                 </div>
-                            </div>
+                            </a>
 
                             <div class="p-6 space-y-2">
                                 <h3 class="text-base font-bold text-white">{{ $project->title }}</h3>
