@@ -124,8 +124,9 @@
             <svg id="preloaderD3Canvas" viewBox="0 0 220 220" class="w-full h-full overflow-visible" aria-hidden="true"></svg>
 
             <!-- Center Theme-Specific Duotone Icon Hub -->
-            <div class="relative z-10 w-[86px] h-[86px] rounded-[22px] border backdrop-blur-2xl shadow-2xl flex items-center justify-center overflow-hidden {{ $cfg['cardBg'] }}"
-                style="box-shadow: 0 0 36px var(--theme-primary-glow, rgba(0, 229, 255, 0.28)), inset 0 1px 0 rgba(255,255,255,0.14);">
+            <div class="relative z-10 w-[78px] h-[78px] rounded-[20px] border backdrop-blur-2xl shadow-2xl flex items-center justify-center overflow-hidden {{ $cfg['cardBg'] }}"
+                style="box-shadow: 0 0 38px var(--theme-primary-glow, rgba(0, 229, 255, 0.28)), inset 0 1px 0 rgba(255,255,255,0.16);">
+                <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
                 <div class="pointer-events-none absolute inset-0 opacity-20"
                     style="background: radial-gradient(circle at 30% 25%, var(--theme-primary, {{ $cfg['accent'] }}) 0%, transparent 72%);"></div>
                 @switch($themeKey)
