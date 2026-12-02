@@ -670,7 +670,7 @@
                                 class="block text-xs font-bold text-white truncate transition-colors">{{ auth()->user()->name }}</span>
                             <div class="flex items-center gap-1.5 mt-0.5">
                                 <span
-                                    class="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 font-semibold">Admin</span>
+                                    class="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.2 rounded {{ auth()->user()?->isSuperAdmin() ? 'bg-rose-500/20 text-rose-300' : 'bg-indigo-500/20 text-indigo-300' }} font-semibold">{{ auth()->user()?->isSuperAdmin() ? 'Super Admin' : (auth()->user()?->isAdmin() ? 'Admin' : ucfirst(auth()->user()?->role ?? 'User')) }}</span>
                                 <span class="text-[10px] text-slate-400 truncate">Online</span>
                                 <a href="{{ route('admin.versions.index') }}"
                                     class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#0090e7]/15 hover:bg-[#0090e7]/25 text-[#0090e7] font-semibold transition-colors"
@@ -1115,7 +1115,7 @@
                                         d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z"
                                         clip-rule="evenodd" />
                                 </svg>
-                                {{ auth()->user()->isAdmin() ? 'Super Admin' : auth()->user()->role ?? 'User' }}
+                                {{ auth()->user()?->isSuperAdmin() ? 'Super Admin' : (auth()->user()?->isAdmin() ? 'Admin' : ucfirst(auth()->user()?->role ?? 'User')) }}
                             </span>
                         </div>
                         <span
@@ -1469,7 +1469,7 @@
                             <span
                                 class="block text-xs font-bold text-white leading-tight">{{ auth()->user()->name ?? 'Admin' }}</span>
                             <span
-                                class="block text-[9px] font-mono text-indigo-400 uppercase tracking-wider leading-none">{{ auth()->user()->role ?? 'Admin' }}</span>
+                                class="block text-[9px] font-mono {{ auth()->user()?->isSuperAdmin() ? 'text-rose-400' : 'text-indigo-400' }} uppercase tracking-wider leading-none mt-0.5">{{ auth()->user()?->isSuperAdmin() ? 'Super Admin' : (auth()->user()?->isAdmin() ? 'Admin' : ucfirst(auth()->user()?->role ?? 'User')) }}</span>
                         </div>
                         <svg id="topbarProfileChevron"
                             class="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition-transform duration-200"
@@ -1495,15 +1495,22 @@
                                     {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
                                 </div>
                             @endif
-                            <div class="overflow-hidden">
+                            <div class="overflow-hidden flex-1 min-w-0">
                                 <span
-                                    class="block text-xs font-bold text-white truncate">{{ auth()->user()->name ?? 'Admin' }}</span>
+                                    class="block text-xs font-extrabold text-white truncate leading-tight">{{ auth()->user()->name ?? 'Admin' }}</span>
+                                <div class="mt-1 flex items-center gap-1.5">
+                                    <span
+                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold {{ auth()->user()?->isSuperAdmin() ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' }} border leading-none">
+                                        <svg class="w-2.5 h-2.5 {{ auth()->user()?->isSuperAdmin() ? 'text-rose-400' : 'text-indigo-400' }}" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        {{ auth()->user()?->isSuperAdmin() ? 'Super Admin' : (auth()->user()?->isAdmin() ? 'Admin' : ucfirst(auth()->user()?->role ?? 'User')) }}
+                                    </span>
+                                </div>
                                 <span
-                                    class="block text-[11px] text-slate-400 truncate font-mono">{{ auth()->user()->email ?? '' }}</span>
-                                <span
-                                    class="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                                    {{ auth()->user()->role ?? 'Admin' }}
-                                </span>
+                                    class="block text-[11px] text-slate-400 truncate font-mono mt-1">{{ auth()->user()->email ?? '' }}</span>
                             </div>
                         </div>
 
@@ -1551,9 +1558,30 @@
                             </svg>
                         </a>
 
+                        <!-- 3. General Settings Button -->
+                        <a href="{{ route('admin.settings.general') }}"
+                            class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.settings.general') ? 'bg-blue-600/20 text-blue-300 font-bold border border-blue-500/30' : 'text-slate-200 hover:text-white hover:bg-white/5' }}">
+                            <div
+                                class="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <span class="block font-medium">General Settings</span>
+                                <span class="block text-[10px] text-slate-400">App title, logos & metadata</span>
+                            </div>
+                            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
                         <div class="my-1.5 border-t border-white/10"></div>
 
-                        <!-- 3. Logout Button -->
+                        <!-- 4. Logout Button -->
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
                             <button type="submit"
@@ -1580,6 +1608,7 @@
         <main class="p-4 sm:p-6 lg:p-8 2xl:p-10 flex-1 w-full max-w-[1920px] mx-auto">
             @yield('content')
         </main>
+        @include('admin.components.datalist-preloader')
 
         <!-- Admin Studio Footer -->
         <footer

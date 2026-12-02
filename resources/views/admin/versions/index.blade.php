@@ -260,7 +260,7 @@
                 </span>
             </div>
 
-            <div class="space-y-5">
+            <div id="versionsReleaseList" data-datalist-preloader="Loading software releases..." class="space-y-5 rounded-3xl">
                 @foreach ($versions as $release)
                     <div
                         class="rounded-3xl bg-[#09101d] border {{ $release['is_current'] ? 'border-indigo-500/60 shadow-2xl shadow-indigo-500/10' : 'border-white/10' }} p-6 space-y-5 transition-all group">

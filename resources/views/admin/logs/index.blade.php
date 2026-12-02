@@ -384,7 +384,7 @@
             </div>
 
             <!-- Log Entries List Container -->
-            <div class="space-y-3">
+            <div id="logsListContainer" data-datalist-preloader="Loading diagnostic logs..." class="space-y-3 rounded-2xl">
                 @forelse($logs as $index => $item)
                     @php
                         $lvl = $item['level'];
@@ -591,10 +591,15 @@
 
     <!-- Micro Scripts for Filter & Per Page Interactions -->
     <script>
+        function showLogsPreloader() {
+            window.AdminDatalistPreloader?.show('#logsListContainer', 'Loading diagnostic logs...');
+        }
+
         function clearLogSearch() {
             const input = document.getElementById('logSearchInput');
             if (input) {
                 input.value = '';
+                showLogsPreloader();
                 document.getElementById('filterLogsForm').submit();
             }
         }
@@ -604,9 +609,19 @@
             const perPageInput = document.getElementById('formPerPage');
             if (perPageInput && form) {
                 perPageInput.value = value;
+                showLogsPreloader();
                 form.submit();
             }
         }
+
+        // Show datalist preloader on filter submit or pagination clicks
+        const filterLogsForm = document.getElementById('filterLogsForm');
+        if (filterLogsForm) {
+            filterLogsForm.addEventListener('submit', showLogsPreloader);
+        }
+        document.querySelectorAll('#paginationContainer a').forEach(link => {
+            link.addEventListener('click', showLogsPreloader);
+        });
 
         // Search submit on Enter
         const searchInput = document.getElementById('logSearchInput');
@@ -614,6 +629,7 @@
             searchInput.addEventListener('keydown', function(e) {
                 if (e.key === 'Enter') {
                     e.preventDefault();
+                    showLogsPreloader();
                     document.getElementById('filterLogsForm').submit();
                 }
             });

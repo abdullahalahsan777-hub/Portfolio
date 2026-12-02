@@ -45,7 +45,7 @@
         @endphp
 
         <!-- Main 2-Column Grid (Education on Left, Experience on Right) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div id="resumeDatalistSection" data-datalist-preloader="Loading resume timeline..." class="grid grid-cols-1 lg:grid-cols-2 gap-8 rounded-3xl">
 
             <!-- Column 1: Education Section -->
             <div class="space-y-6">

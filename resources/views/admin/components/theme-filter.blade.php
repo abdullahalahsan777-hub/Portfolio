@@ -585,6 +585,19 @@
                 }
             }
 
+            // Trigger Scoped Datalist Preloader on interactive theme switches
+            if (window.AdminDatalistPreloader && window.AdminDatalistPreloader.booted) {
+                document.querySelectorAll('[data-datalist-preloader]').forEach(sec => {
+                    if (!sec.classList.contains('hidden') && sec.style.display !== 'none') {
+                        window.AdminDatalistPreloader.pulse(
+                            sec,
+                            'Filtering ' + (meta.short || meta.name) + ' data...',
+                            200
+                        );
+                    }
+                });
+            }
+
             // 6. Update Counter Label (On bottom row, full details)
             const countLabel = document.getElementById('tfCountLabel');
             if (countLabel) {

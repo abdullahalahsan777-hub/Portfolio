@@ -560,7 +560,7 @@
                     </div>
 
                     <!-- Gmail-Style Message Row List Container -->
-                    <div id="messages_list_container"
+                    <div id="messages_list_container" data-datalist-preloader="Loading messages..."
                         class="divide-y divide-white/[0.06] border border-white/10 rounded-2xl overflow-hidden bg-[#070d18]/60 backdrop-blur-sm">
                         @forelse($messages as $msg)
                             @php
@@ -1973,6 +1973,7 @@
 
                             const data = await res.json();
                             if (data.success) {
+                                window.AdminDatalistPreloader?.show('#messages_list_container', 'Updating mailbox...');
                                 if (typeof toastr !== 'undefined') {
                                     toastr.success(data.message);
                                 }

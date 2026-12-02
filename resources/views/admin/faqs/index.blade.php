@@ -32,7 +32,7 @@
         @endphp
 
         <!-- 1. Active Theme Specific FAQs Section -->
-        <div id="activeThemeSection" class="space-y-4">
+        <div id="activeThemeSection" data-datalist-preloader="Loading FAQs..." class="space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-white/5">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
@@ -115,7 +115,7 @@
         </div>
 
         <!-- 2. Global FAQs Section (All Themes) -->
-        <div id="globalThemeSection" class="space-y-4 pt-6">
+        <div id="globalThemeSection" data-datalist-preloader="Loading global FAQs..." class="space-y-4 pt-6">
             <div class="flex items-center justify-between pb-2 border-b border-white/5">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>

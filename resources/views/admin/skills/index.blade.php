@@ -35,7 +35,7 @@
         @endphp
 
         <!-- 1. Active Theme Specific Skills Section -->
-        <div id="activeThemeSection" class="space-y-4">
+        <div id="activeThemeSection" data-datalist-preloader="Loading skills..." class="space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-white/5">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
@@ -127,7 +127,7 @@
         </div>
 
         <!-- 2. Global Skills Section (All Themes) -->
-        <div id="globalThemeSection" class="space-y-4 pt-6">
+        <div id="globalThemeSection" data-datalist-preloader="Loading global skills..." class="space-y-4 pt-6">
             <div class="flex items-center justify-between pb-2 border-b border-white/5">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>

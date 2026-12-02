@@ -258,7 +258,7 @@
             </div>
 
             <!-- Card-Row List Container -->
-            <div id="subscribersListContainer" class="space-y-3 transition-opacity duration-200">
+            <div id="subscribersListContainer" data-datalist-preloader="Loading subscribers..." class="space-y-3 rounded-2xl transition-opacity duration-200">
                 @forelse($subscribers as $subscriber)
                     <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.04] border border-white/5 hover:border-white/10 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 group relative">
                         <!-- Left: Avatar + Details -->
@@ -507,10 +507,14 @@
                 }
             }
 
-            // Subtle loading indicator
+            // Scoped datalist preloader
             const listContainer = document.getElementById('subscribersListContainer');
             if (listContainer) {
-                listContainer.style.opacity = '0.5';
+                if (window.AdminDatalistPreloader) {
+                    window.AdminDatalistPreloader.show(listContainer, 'Loading subscribers...');
+                } else {
+                    listContainer.style.opacity = '0.5';
+                }
             }
 
             fetch(newUrl, {
@@ -523,11 +527,17 @@
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(html, 'text/html');
 
-                // Swap list container
+                // Swap list container while keeping preloader smooth
                 const newList = doc.getElementById('subscribersListContainer');
                 if (newList && listContainer) {
-                    listContainer.innerHTML = newList.innerHTML;
-                    listContainer.style.opacity = '1';
+                    if (window.AdminDatalistPreloader) {
+                        window.AdminDatalistPreloader.swapHtml(listContainer, newList.innerHTML, 180);
+                    } else {
+                        listContainer.innerHTML = newList.innerHTML;
+                        listContainer.style.opacity = '1';
+                    }
+                } else if (listContainer && window.AdminDatalistPreloader) {
+                    window.AdminDatalistPreloader.hide(listContainer, 120);
                 }
 
                 // Swap datalist count badge
@@ -562,7 +572,10 @@
             })
             .catch(err => {
                 console.error('Subscriber filter error:', err);
-                if (listContainer) listContainer.style.opacity = '1';
+                if (listContainer) {
+                    listContainer.style.opacity = '1';
+                    window.AdminDatalistPreloader?.hide(listContainer, 0);
+                }
             });
         }
 
