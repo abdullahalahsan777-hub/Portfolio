@@ -82,6 +82,28 @@
 @endphp
 
 <!-- Theme-Wise Tailwind + D3.js Modern Preloader -->
+<style>
+    @keyframes themePreloaderFloat {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-3px) scale(1.03); }
+    }
+    @keyframes themePreloaderBlink {
+        0%, 49%, 100% { opacity: 1; }
+        50%, 95% { opacity: 0.25; }
+    }
+    .theme-preloader-float {
+        animation: themePreloaderFloat 2.6s ease-in-out infinite;
+    }
+    .theme-preloader-blink {
+        animation: themePreloaderBlink 1.2s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .theme-preloader-float,
+        .theme-preloader-blink {
+            animation: none !important;
+        }
+    }
+</style>
 <div id="themePreloader"
     data-theme="{{ $themeKey }}"
     data-default-accent="{{ $cfg['accent'] }}"
@@ -101,80 +123,105 @@
             <!-- D3.js Driven SVG Orbital Gauge -->
             <svg id="preloaderD3Canvas" viewBox="0 0 220 220" class="w-full h-full overflow-visible" aria-hidden="true"></svg>
 
-            <!-- Center Theme-Specific Icon Hub -->
-            <div class="relative z-10 w-20 h-20 rounded-2xl border backdrop-blur-xl shadow-2xl flex items-center justify-center {{ $cfg['cardBg'] }}"
-                style="box-shadow: 0 0 32px var(--theme-primary-glow, rgba(0, 229, 255, 0.25));">
+            <!-- Center Theme-Specific Duotone Icon Hub -->
+            <div class="relative z-10 w-[86px] h-[86px] rounded-[22px] border backdrop-blur-2xl shadow-2xl flex items-center justify-center overflow-hidden {{ $cfg['cardBg'] }}"
+                style="box-shadow: 0 0 36px var(--theme-primary-glow, rgba(0, 229, 255, 0.28)), inset 0 1px 0 rgba(255,255,255,0.14);">
+                <div class="pointer-events-none absolute inset-0 opacity-20"
+                    style="background: radial-gradient(circle at 30% 25%, var(--theme-primary, {{ $cfg['accent'] }}) 0%, transparent 72%);"></div>
                 @switch($themeKey)
                     @case('developer')
-                        <!-- Developer Icon: Code Terminal Brackets </> -->
-                        <svg class="w-10 h-10 animate-pulse" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3m-5 2l2-10" />
+                        <!-- Developer Icon: Duotone Terminal Window & Glowing Code Brackets + Blinking Cursor -->
+                        <svg class="relative z-10 w-11 h-11 theme-preloader-float" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
+                            fill="none" viewBox="0 0 32 32">
+                            <rect x="3.5" y="5.5" width="25" height="21" rx="4" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.75" />
+                            <path d="M3.5 11.5h25" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4" />
+                            <circle cx="7.5" cy="8.5" r="1" fill="currentColor" />
+                            <circle cx="10.8" cy="8.5" r="1" fill="currentColor" fill-opacity="0.65" />
+                            <path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+                                d="M10.5 16l-3 3 3 3M17.5 16l3 3-3 3M14.8 15.2l-1.6 7.6" />
+                            <rect x="21.5" y="20.5" width="4" height="2" rx="1" fill="currentColor" class="theme-preloader-blink" />
                         </svg>
                     @break
 
                     @case('uiux_designer')
-                        <!-- UI/UX Designer Icon: Stacked Design System Layers -->
-                        <svg class="w-10 h-10 animate-pulse" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M12 3l9 4.5-9 4.5-9-4.5L12 3zm0 9l9-4.5M12 12l-9-4.5M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" />
+                        <!-- UI/UX Designer Icon: Vector Artboard Frame with Anchor Handles & Duotone Layers -->
+                        <svg class="relative z-10 w-11 h-11 theme-preloader-float" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
+                            fill="none" viewBox="0 0 32 32">
+                            <rect x="6" y="6" width="20" height="20" rx="2.5" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="2.5 2.5" />
+                            <rect x="4.5" y="4.5" width="3.2" height="3.2" rx="0.8" fill="currentColor" />
+                            <rect x="24.3" y="4.5" width="3.2" height="3.2" rx="0.8" fill="currentColor" />
+                            <rect x="4.5" y="24.3" width="3.2" height="3.2" rx="0.8" fill="currentColor" />
+                            <rect x="24.3" y="24.3" width="3.2" height="3.2" rx="0.8" fill="currentColor" />
+                            <path d="M16 9.5l7.5 4.2L16 17.9l-7.5-4.2L16 9.5z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                            <path d="M8.5 17.8L16 22l7.5-4.2" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     @break
 
                     @case('graphic_designer')
-                        <!-- Graphic Designer Icon: Vector Pen Nib & Bezier Point -->
-                        <svg class="w-10 h-10 animate-pulse" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586" />
-                            <circle cx="11" cy="11" r="1.5" fill="currentColor" />
+                        <!-- Graphic Designer Icon: Precision Bezier Curves & Duotone Fountain Nib -->
+                        <svg class="relative z-10 w-11 h-11 theme-preloader-float" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
+                            fill="none" viewBox="0 0 32 32">
+                            <path d="M5 24c4-9 18-9 22 0" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="2 2" />
+                            <circle cx="5" cy="24" r="1.8" fill="currentColor" fill-opacity="0.7" />
+                            <circle cx="27" cy="24" r="1.8" fill="currentColor" fill-opacity="0.7" />
+                            <path d="M16 4.5l6.5 10.5-3.3 7.5h-6.4L9.5 15 16 4.5z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                            <path d="M16 4.5v8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            <circle cx="16" cy="14.5" r="1.8" fill="currentColor" />
+                            <rect x="11.5" y="22.5" width="9" height="3.5" rx="1.2" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5" />
                         </svg>
                     @break
 
                     @case('app_developer')
-                        <!-- App Developer Icon: Mobile Device & Interactive Signal -->
-                        <svg class="w-10 h-10 animate-pulse" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6h4M11 18h2" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 11.5l1.8 1.8 3.2-3.6" />
+                        <!-- App Developer Icon: Sleek Device Frame with Dynamic Pill & Active Kinetic Waves -->
+                        <svg class="relative z-10 w-11 h-11 theme-preloader-float" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
+                            fill="none" viewBox="0 0 32 32">
+                            <rect x="8.5" y="3.5" width="15" height="25" rx="3.5" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.8" />
+                            <rect x="13.2" y="6" width="5.6" height="1.6" rx="0.8" fill="currentColor" fill-opacity="0.8" />
+                            <rect x="11.2" y="10.2" width="9.6" height="6.2" rx="1.4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.3" />
+                            <path d="M12.2 20.5h7.6M13.8 24.5h4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                            <path d="M4.5 11.5a5 5 0 000 9M27.5 11.5a5 5 0 010 9" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" class="theme-preloader-blink" />
                         </svg>
                     @break
 
                     @case('app_software_developer')
-                        <!-- Software Developer Icon: System CPU / Architecture Core -->
-                        <svg class="w-10 h-10 animate-pulse" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <rect x="6" y="6" width="12" height="12" rx="2" />
-                            <rect x="9.5" y="9.5" width="5" height="5" rx="0.75" />
-                            <path stroke-linecap="round"
-                                d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+                        <!-- Software Developer Icon: High-Density Quantum Core CPU & Symmetric Pins -->
+                        <svg class="relative z-10 w-11 h-11 theme-preloader-float" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
+                            fill="none" viewBox="0 0 32 32">
+                            <rect x="8" y="8" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" />
+                            <path d="M16 11.2l4.8 4.8-4.8 4.8-4.8-4.8 4.8-4.8z" fill="currentColor" fill-opacity="0.32" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                            <circle cx="16" cy="16" r="1.5" fill="currentColor" class="theme-preloader-blink" />
+                            <path stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                                d="M12 4v4M16 3v5M20 4v4M12 24v4M16 24v5M20 24v4M4 12h4M3 16h5M4 20h4M24 12h4M24 16h5M24 20h4" />
                         </svg>
                     @break
 
                     @case('laravel_developer')
-                        <!-- Laravel Developer Icon: Command Terminal & Artisan Cube -->
-                        <svg class="w-10 h-10 animate-pulse" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <rect x="3" y="4" width="18" height="16" rx="3" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 9.5L10.5 12l-3 2.5M12.5 14.5h4" />
+                        <!-- Laravel Developer Icon: Duotone Isometric Artisan Prism & Command Chevron -->
+                        <svg class="relative z-10 w-11 h-11 theme-preloader-float" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
+                            fill="none" viewBox="0 0 32 32">
+                            <path d="M16 4l10.5 5.8v12.4L16 28 5.5 22.2V9.8L16 4z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                            <path d="M5.5 9.8L16 15.6l10.5-5.8M16 15.6V28" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.4" stroke-linejoin="round" />
+                            <path d="M11.5 17.5l2.8 2.2-2.8 2.2M15.8 21.9h3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     @break
 
                     @case('digital_designer_illustrator')
-                        <!-- Digital Designer & Illustrator Icon: Creative Brush & Canvas -->
-                        <svg class="w-10 h-10 animate-pulse" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+                        <!-- Digital Designer & Illustrator Icon: Creative Brush Stylus & Guiding Sparkle -->
+                        <svg class="relative z-10 w-11 h-11 theme-preloader-float" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
+                            fill="none" viewBox="0 0 32 32">
+                            <path d="M23.5 5.5l3 3-11.2 11.2-3.5.5.5-3.5L23.5 5.5z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                            <path d="M19.8 9.2l3 3" stroke="currentColor" stroke-width="1.5" />
+                            <path d="M11.8 20.2a3.8 3.8 0 00-5 2.4c-.3 1-1.3 2-2.3 2.4a4.8 4.8 0 007.9-1.5 3.4 3.4 0 00-.6-3.3z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                            <path d="M9.5 6.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="currentColor" class="theme-preloader-blink" />
                         </svg>
                     @break
 
                     @default
-                        <svg class="w-10 h-10 animate-pulse" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
-                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        <!-- Default Modern Faceted Hexagon Spark -->
+                        <svg class="relative z-10 w-11 h-11 theme-preloader-float" style="color: var(--theme-primary, {{ $cfg['accent'] }});"
+                            fill="none" viewBox="0 0 32 32">
+                            <path d="M16 4l10 5.8v12.4L16 28 6 22.2V9.8L16 4z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                            <path d="M17.2 10.5L12 17h4.2l-1.4 4.5 5.2-6.5h-4.2l1.4-4.5z" fill="currentColor" />
                         </svg>
                 @endswitch
             </div>

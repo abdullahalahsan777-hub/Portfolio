@@ -66,7 +66,7 @@
 
         function buildD3OrbitalSpinner(svgHost) {
             if (!svgHost) return;
-            const size = 56;
+            const size = 64;
             const cx = size / 2;
             const cy = size / 2;
 
@@ -78,62 +78,89 @@
                     .attr('viewBox', `0 0 ${size} ${size}`)
                     .attr('class', 'overflow-visible');
 
+                const uid = Math.random().toString(36).slice(2, 8);
                 const defs = svg.append('defs');
                 const grad = defs.append('linearGradient')
-                    .attr('id', 'datalistPreloaderGrad_' + Math.random().toString(36).slice(2, 8))
+                    .attr('id', 'datalistPreloaderGrad_' + uid)
                     .attr('x1', '0%').attr('y1', '0%')
                     .attr('x2', '100%').attr('y2', '100%');
-                grad.append('stop').attr('offset', '0%').attr('stop-color', '#06b6d4');
+                grad.append('stop').attr('offset', '0%').attr('stop-color', '#22d3ee');
                 grad.append('stop').attr('offset', '100%').attr('stop-color', '#6366f1');
                 const gradUrl = `url(#${grad.attr('id')})`;
 
-                // Subtle outer track
+                // Subtle dashed outer telemetry track
                 svg.append('circle')
                     .attr('cx', cx)
                     .attr('cy', cy)
-                    .attr('r', 23)
+                    .attr('r', 27)
                     .attr('fill', 'none')
-                    .attr('stroke', 'rgba(255, 255, 255, 0.08)')
-                    .attr('stroke-width', 2.5);
+                    .attr('stroke', 'rgba(148, 163, 184, 0.16)')
+                    .attr('stroke-width', 1.25)
+                    .attr('stroke-dasharray', '2.5 4');
 
-                // Outer rotating arc (D3 arc generator)
+                // Outer rotating dual-arc gradient halo (D3 arc generator)
                 const outerArcGen = window.d3.arc()
-                    .innerRadius(21.5)
-                    .outerRadius(24.5)
-                    .startAngle(0)
-                    .endAngle(Math.PI * 1.25)
-                    .cornerRadius(2);
+                    .innerRadius(25.5)
+                    .outerRadius(28.5)
+                    .cornerRadius(3);
 
-                svg.append('g')
+                const outerOrbit = svg.append('g')
                     .attr('transform', `translate(${cx}, ${cy})`)
-                    .append('path')
-                    .attr('d', outerArcGen())
-                    .attr('fill', gradUrl)
+                    .append('g')
                     .attr('class', 'datalist-d3-orbit-cw');
 
-                // Inner counter-rotating arc
+                outerOrbit.append('path')
+                    .attr('d', outerArcGen({ startAngle: 0, endAngle: Math.PI * 0.95 }))
+                    .attr('fill', gradUrl);
+
+                outerOrbit.append('path')
+                    .attr('d', outerArcGen({ startAngle: Math.PI * 1.15, endAngle: Math.PI * 1.65 }))
+                    .attr('fill', '#22d3ee')
+                    .attr('opacity', 0.45);
+
+                // Inner counter-rotating kinetic arc + orbital node
                 const innerArcGen = window.d3.arc()
-                    .innerRadius(13.5)
-                    .outerRadius(16)
-                    .startAngle(Math.PI * 0.25)
-                    .endAngle(Math.PI * 1.15)
+                    .innerRadius(18)
+                    .outerRadius(20.2)
+                    .startAngle(Math.PI * 0.15)
+                    .endAngle(Math.PI * 1.2)
                     .cornerRadius(2);
 
-                svg.append('g')
+                const innerOrbit = svg.append('g')
                     .attr('transform', `translate(${cx}, ${cy})`)
-                    .append('path')
-                    .attr('d', innerArcGen())
-                    .attr('fill', '#22d3ee')
-                    .attr('opacity', 0.85)
+                    .append('g')
                     .attr('class', 'datalist-d3-orbit-ccw');
 
-                // Center pulsing core node
-                svg.append('circle')
-                    .attr('cx', cx)
-                    .attr('cy', cy)
-                    .attr('r', 4)
-                    .attr('fill', '#6366f1')
-                    .attr('class', 'animate-pulse');
+                innerOrbit.append('path')
+                    .attr('d', innerArcGen())
+                    .attr('fill', '#818cf8')
+                    .attr('opacity', 0.85);
+
+                innerOrbit.append('circle')
+                    .attr('cx', 0)
+                    .attr('cy', -19.1)
+                    .attr('r', 2)
+                    .attr('fill', '#22d3ee');
+
+                // Center modern duotone stacked-data icon
+                const centerIcon = svg.append('g')
+                    .attr('transform', `translate(${cx - 9}, ${cy - 9})`);
+
+                centerIcon.append('path')
+                    .attr('d', 'M9 2.25l7 3.5-7 3.5-7-3.5 7-3.5z')
+                    .attr('fill', '#22d3ee')
+                    .attr('fill-opacity', 0.25)
+                    .attr('stroke', '#22d3ee')
+                    .attr('stroke-width', 1.4)
+                    .attr('stroke-linejoin', 'round');
+
+                centerIcon.append('path')
+                    .attr('d', 'M2 9.25l7 3.5 7-3.5M2 12.75l7 3.5 7-3.5')
+                    .attr('fill', 'none')
+                    .attr('stroke', '#818cf8')
+                    .attr('stroke-width', 1.4)
+                    .attr('stroke-linecap', 'round')
+                    .attr('stroke-linejoin', 'round');
             } else {
                 svgHost.innerHTML =
                     `<svg class="w-12 h-12 animate-spin text-cyan-400" viewBox="0 0 24 24" fill="none">
