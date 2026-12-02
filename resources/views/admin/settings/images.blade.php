@@ -180,9 +180,10 @@
                             @php
                                 $wordOne = $settings['logo_word_one'] ?? 'Abdullah';
                                 $wordTwo = $settings['logo_word_two'] ?? 'Ahsan';
+                                $twoWordLogoImage = $settings['two_word_logo_image'] ?? null;
                                 $hasTwoWordImg =
-                                    !empty($settings['two_word_logo_image']) &&
-                                    file_exists(public_path($settings['two_word_logo_image']));
+                                    !empty($twoWordLogoImage) &&
+                                    file_exists(public_path($twoWordLogoImage));
                                 $b1 = strtoupper(substr($wordOne ?: 'A', 0, 1));
                                 $b2 = strtoupper(substr($wordTwo ?: 'A', 0, 1));
                             @endphp
@@ -208,7 +209,7 @@
 
                             <!-- Optional Uploaded Graphic Image Logo Preview -->
                             <img id="two_word_logo_img_preview"
-                                src="{{ $hasTwoWordImg ? asset($settings['two_word_logo_image']) : '' }}"
+                                src="{{ $hasTwoWordImg ? asset($twoWordLogoImage) : '' }}"
                                 alt="Two Word Logo"
                                 class="max-h-24 max-w-full object-contain filter drop-shadow transition-transform group-hover:scale-105 {{ $hasTwoWordImg ? '' : 'hidden' }}">
                         </div>

@@ -53,9 +53,12 @@
                     </svg>
                 </div>
                 <div>
+                    @php
+                        $twoWordLogoImage = $settings['two_word_logo_image'] ?? null;
+                    @endphp
                     <span class="font-extrabold text-xl tracking-tight text-white block leading-none font-['Outfit']">
-                        @if(!empty($settings['two_word_logo_image']) && file_exists(public_path($settings['two_word_logo_image'])))
-                            <img src="{{ asset($settings['two_word_logo_image']) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-6 max-w-[140px] object-contain">
+                        @if(!empty($twoWordLogoImage) && file_exists(public_path($twoWordLogoImage)))
+                            <img src="{{ asset($twoWordLogoImage) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-6 max-w-[140px] object-contain">
                         @elseif(!empty($settings['logo_word_one']) || !empty($settings['logo_word_two']))
                             {{ $settings['logo_word_one'] ?? '' }} <span class="text-[#a855f7]">{{ $settings['logo_word_two'] ?? '' }}</span>
                         @else

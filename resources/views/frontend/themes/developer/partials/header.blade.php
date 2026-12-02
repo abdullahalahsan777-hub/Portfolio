@@ -49,9 +49,12 @@
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#00ff88] to-[#00df76] text-[#070707] flex items-center justify-center font-black text-base shadow-lg shadow-emerald-500/30 group-hover:scale-105 transition-transform">
                         {{ strtoupper(substr($settings['logo_word_one'] ?? 'G', 0, 1)) }}
                     </div>
+                    @php
+                        $twoWordLogoImage = $settings['two_word_logo_image'] ?? null;
+                    @endphp
                     <span class="font-extrabold text-2xl tracking-widest text-white font-['Outfit'] uppercase">
-                        @if(!empty($settings['two_word_logo_image']) && file_exists(public_path($settings['two_word_logo_image'])))
-                            <img src="{{ asset($settings['two_word_logo_image']) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-8 max-w-[160px] object-contain">
+                        @if(!empty($twoWordLogoImage) && file_exists(public_path($twoWordLogoImage)))
+                            <img src="{{ asset($twoWordLogoImage) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-8 max-w-[160px] object-contain">
                         @elseif(!empty($settings['logo_word_one']) || !empty($settings['logo_word_two']))
                             {{ $settings['logo_word_one'] ?? '' }}<span class="text-[#00ff88] ml-1">{{ $settings['logo_word_two'] ?? '' }}.</span>
                         @else

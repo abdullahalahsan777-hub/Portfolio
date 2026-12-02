@@ -48,9 +48,12 @@
             <!-- Brand Logo: Portfo with Lime Star -->
             <a href="{{ route('home') }}" class="flex items-center gap-2 group shrink-0">
                 <span class="text-[#ccff00] text-xl font-bold font-mono group-hover:rotate-45 transition-transform">✦</span>
+                @php
+                    $twoWordLogoImage = $settings['two_word_logo_image'] ?? null;
+                @endphp
                 <span class="font-extrabold text-2xl tracking-tight text-white font-['Outfit']">
-                    @if(!empty($settings['two_word_logo_image']) && file_exists(public_path($settings['two_word_logo_image'])))
-                        <img src="{{ asset($settings['two_word_logo_image']) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-8 max-w-[160px] object-contain">
+                    @if(!empty($twoWordLogoImage) && file_exists(public_path($twoWordLogoImage)))
+                        <img src="{{ asset($twoWordLogoImage) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-8 max-w-[160px] object-contain">
                     @elseif(!empty($settings['logo_word_one']) || !empty($settings['logo_word_two']))
                         {{ $settings['logo_word_one'] ?? 'Portfo' }}<span class="text-[#ccff00] ml-1">{{ $settings['logo_word_two'] ?? 'lio' }}.</span>
                     @else
