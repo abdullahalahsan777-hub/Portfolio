@@ -23,7 +23,15 @@
                 <span>•</span>
                 <a href="{{ $settings['social_twitter'] ?? 'https://twitter.com' }}" target="_blank" class="hover:text-[#00ff88] transition-colors">Twitter</a>
             </div>
-            <a href="{{ route('cv.download') }}" download class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00ff88] text-[#070707] font-bold text-[11px] uppercase tracking-wider hover:bg-[#00df76] transition-all">
+            @auth
+                @if(auth()->user()->isAdmin())
+                    <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#00ff88]"></span>
+                        <span>Admin Panel</span>
+                    </a>
+                @endif
+            @endauth
+            <a href="{{ route('cv.download') }}" download class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00ff88] text-[#070707] font-bold text-[11px] uppercase tracking-wider hover:bg-[#00df76] transition-all whitespace-nowrap">
                 <span>DOWNLOAD CV</span>
                 <span>↓</span>
             </a>
@@ -37,7 +45,7 @@
             <div class="flex items-center justify-between">
                 
                 <!-- Brand: GLINT with Emerald Hexagon Cube -->
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#00ff88] to-[#00df76] text-[#070707] flex items-center justify-center font-black text-base shadow-lg shadow-emerald-500/30 group-hover:scale-105 transition-transform">
                         {{ strtoupper(substr($settings['logo_word_one'] ?? 'G', 0, 1)) }}
                     </div>
@@ -65,17 +73,8 @@
                 </nav>
 
                 <!-- Header Actions -->
-                <div class="flex items-center gap-3">
-                    @auth
-                        @if(auth()->user()->isAdmin())
-                            <a href="{{ route('admin.dashboard') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all">
-                                <span class="w-2 h-2 rounded-full bg-[#00ff88]"></span>
-                                <span>Admin Panel</span>
-                            </a>
-                        @endif
-                    @endauth
-
-                    <a href="{{ route('contact') }}" class="dev-btn-primary py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs">
+                <div class="flex items-center gap-3 shrink-0">
+                    <a href="{{ route('contact') }}" class="dev-btn-primary py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
                         <span>Get In Touch</span>
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>

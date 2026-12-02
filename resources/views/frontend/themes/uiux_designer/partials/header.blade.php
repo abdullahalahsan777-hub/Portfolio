@@ -1,14 +1,52 @@
 <!-- =========================================================================
-     STICKY MAIN HEADER (UI/UX Designer Theme - Portfo.)
-     Sticky navigation bar with neon lime accents, active route detection,
-     and mobile drawer.
+     TOP INFO BAR & STICKY MAIN HEADER (UI/UX Designer Theme - Portfo.)
+     Desktop Top Info Bar with Admin Panel shortcut & Download CV, Sticky
+     navigation bar with neon lime accents, active route detection, and mobile drawer.
      ========================================================================= -->
+<!-- Top Info Bar (Desktop) -->
+<div class="bg-[#0a0a0a] border-b border-white/5 py-2 text-xs text-neutral-400 hidden lg:block font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div class="flex items-center gap-6">
+            <a href="mailto:{{ $settings['contact_email'] ?? 'hello@portfolio.me' }}" class="flex items-center gap-2 hover:text-[#ccff00] transition-colors">
+                <span class="text-[#ccff00]">✉</span>
+                <span>{{ $settings['contact_email'] ?? 'hello@portfolio.me' }}</span>
+            </a>
+            <a href="tel:{{ $settings['contact_phone'] ?? '+15553829012' }}" class="flex items-center gap-2 hover:text-[#ccff00] transition-colors font-mono">
+                <span class="text-[#ccff00]">☎</span>
+                <span>{{ $settings['contact_phone'] ?? '+1 (555) 382-9012' }}</span>
+            </a>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="flex items-center gap-3 pr-4 border-r border-white/10 text-neutral-400">
+                <a href="{{ $settings['social_github'] ?? 'https://github.com' }}" target="_blank" class="hover:text-[#ccff00] transition-colors">GitHub</a>
+                <span>•</span>
+                <a href="{{ $settings['social_linkedin'] ?? 'https://linkedin.com' }}" target="_blank" class="hover:text-[#ccff00] transition-colors">LinkedIn</a>
+                <span>•</span>
+                <a href="{{ $settings['social_twitter'] ?? 'https://twitter.com' }}" target="_blank" class="hover:text-[#ccff00] transition-colors">Twitter</a>
+            </div>
+            @auth
+                @if(auth()->user()->isAdmin())
+                    <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#ccff00]"></span>
+                        <span>Admin Panel</span>
+                    </a>
+                @endif
+            @endauth
+            <a href="{{ route('cv.download') }}" download class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#ccff00] text-[#080808] font-bold text-[11px] uppercase tracking-wider hover:bg-[#b8e600] shadow-md shadow-[#ccff00]/20 transition-all whitespace-nowrap">
+                <span>DOWNLOAD CV</span>
+                <span>↓</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Sticky Navigation Bar -->
 <header id="mainHeader" class="sticky top-0 z-50 w-full transition-all duration-300 py-4 bg-[#080808]/95 backdrop-blur-xl border-b border-white/5 shadow-2xl shadow-black/80 font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between">
             
             <!-- Brand Logo: Portfo with Lime Star -->
-            <a href="{{ route('home') }}" class="flex items-center gap-2 group">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 group shrink-0">
                 <span class="text-[#ccff00] text-xl font-bold font-mono group-hover:rotate-45 transition-transform">✦</span>
                 <span class="font-extrabold text-2xl tracking-tight text-white font-['Outfit']">
                     @if(!empty($settings['two_word_logo_image']) && file_exists(public_path($settings['two_word_logo_image'])))
@@ -35,18 +73,9 @@
                 <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'text-[#ccff00] font-bold' : 'text-neutral-400 hover:text-[#ccff00]' }} transition-colors">Contact</a>
             </nav>
 
-            <!-- Header Actions (CTA + Admin Access) -->
-            <div class="flex items-center gap-3">
-                @auth
-                    @if(auth()->user()->isAdmin())
-                        <a href="{{ route('admin.dashboard') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all">
-                            <span class="w-2 h-2 rounded-full bg-[#ccff00]"></span>
-                            <span>Admin Panel</span>
-                        </a>
-                    @endif
-                @endauth
-
-                <a href="{{ route('contact') }}" class="uiux-btn-primary py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs">
+            <!-- Header Actions (CTA) -->
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="{{ route('contact') }}" class="uiux-btn-primary py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
                     <span>Let's Talk</span>
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>

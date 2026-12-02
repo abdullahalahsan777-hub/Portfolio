@@ -45,13 +45,18 @@
             </span>
         </div>
 
-        <!-- Right: Location, Certifications & Resume Download -->
-        <div class="flex items-center gap-4 text-xs">
+        <!-- Right: Location, Certifications, Admin Panel & Resume Download -->
+        <div class="flex items-center gap-3 text-xs">
             <span class="text-[11px] font-mono text-[var(--theme-primary)] font-semibold">
                 NSDA Level-3 Certified
             </span>
+            <a href="{{ route('admin.dashboard') }}" title="Open Admin Panel"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-[var(--theme-primary)] text-[11px] font-mono font-bold transition-all whitespace-nowrap">
+                <span>ADMIN PANEL</span>
+                <span>⚙</span>
+            </a>
             <a href="{{ route('cv.download') }}" download
-                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-[10px] tracking-wider uppercase shadow-md shadow-cyan-500/20 active:scale-95 transition-all">
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-[10px] tracking-wider uppercase shadow-md shadow-cyan-500/20 active:scale-95 transition-all whitespace-nowrap">
                 <span>DOWNLOAD CV</span>
                 <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -149,15 +154,8 @@
                 </a>
             </nav>
 
-            <!-- Actions Header Group: Admin Shortcut Button & Mobile Menu Toggle (Theme mode & Palette removed per specification) -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Admin Dashboard Shortcut -->
-                <a href="{{ route('admin.dashboard') }}" title="Open Admin Panel"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-[var(--theme-primary)] text-xs font-mono font-bold transition-all">
-                    <span>ADMIN</span>
-                    <span>⚙</span>
-                </a>
-
+            <!-- Actions Header Group: Mobile Menu Toggle (Admin shortcut moved to topbar) -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <!-- Mobile Menu Hamburger Button -->
                 <button type="button" onclick="toggleMobileDrawer()"
                     class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white hover:text-[var(--theme-primary)] focus:outline-none cursor-pointer">
