@@ -114,6 +114,9 @@
 <body
     class="theme-{{ $activeTheme }} antialiased selection:bg-[var(--theme-primary,#00e5ff)] selection:text-[var(--theme-on-primary,#000000)] min-h-screen relative overflow-x-clip">
 
+    <!-- Theme-Wise Tailwind & D3.js Preloader -->
+    @include('frontend.partials.preloader')
+
     <!-- Frontend Content (Theme is selected solely in the Admin Panel) -->
     <div id="mainContent">
         @yield('content')
