@@ -671,7 +671,7 @@
                     <div class="pt-3 border-t border-white/5 flex items-center justify-between text-xs">
                         <a href="{{ route('admin.services.index') }}"
                             class="font-mono text-slate-400 hover:text-white">View All &rarr;</a>
-                        <a href="{{ route('admin.services.create') }}"
+                        <a href="{{ route('admin.services.index', ['modal' => 'create']) }}"
                             class="font-bold text-emerald-400 hover:text-emerald-300">+ New</a>
                     </div>
                 </div>

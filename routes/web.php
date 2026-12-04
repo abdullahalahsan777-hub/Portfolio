@@ -121,7 +121,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     });
 
     // Content Resource Managers (Under Website Group in navigation)
-    Route::resource('services', AdminServiceController::class);
+    Route::resource('services', AdminServiceController::class)->except(['create', 'edit', 'show']);
     Route::resource('projects', AdminProjectController::class);
     Route::post('/galleries/{gallery}/toggle-active', [AdminGalleryController::class, 'toggleActive'])->name('galleries.toggleActive');
     Route::post('/galleries/{gallery}/toggle-featured', [AdminGalleryController::class, 'toggleFeatured'])->name('galleries.toggleFeatured');

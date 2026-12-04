@@ -23,19 +23,9 @@ class ServiceController extends Controller
         $this->data['services'] = $services;
         $this->data['activeTheme'] = $activeTheme;
         $this->data['selectedTheme'] = $selectedTheme;
+        $this->data['categories'] = Service::getCategories();
 
         return view('admin.services.index', $this->data);
-    }
-
-    public function create(Request $request): View
-    {
-        $activeTheme = SiteSetting::getActiveTheme();
-        $selectedTheme = $request->query('theme', $activeTheme);
-        $this->data['selectedTheme'] = $selectedTheme;
-        $this->data['categories'] = Service::getCategories();
-        $this->data['quickCategories'] = Service::getQuickCategories();
-
-        return view('admin.services.create', $this->data);
     }
 
     public function store(Request $request): RedirectResponse
@@ -56,23 +46,14 @@ class ServiceController extends Controller
             'type' => 'service',
             'title' => "Service Created: {$service->title}",
             'message' => "Service '{$service->title}' ({$service->category}) was created.",
-            'action_url' => route('admin.services.edit', $service->id),
+            'action_url' => route('admin.services.index', ['edit' => $service->id, 'theme' => $service->theme]),
             'icon' => 'folder',
             'color' => 'indigo',
         ]);
 
         flash()->success('Service created successfully.');
 
-        return redirect()->route('admin.services.index');
-    }
-
-    public function edit(Service $service): View
-    {
-        $this->data['service'] = $service;
-        $this->data['categories'] = Service::getCategories();
-        $this->data['quickCategories'] = Service::getQuickCategories();
-
-        return view('admin.services.edit', $this->data);
+        return redirect()->route('admin.services.index', ['theme' => $service->theme]);
     }
 
     public function update(Request $request, Service $service): RedirectResponse
@@ -93,19 +74,20 @@ class ServiceController extends Controller
             'type' => 'service',
             'title' => "Service Updated: {$service->title}",
             'message' => "Service '{$service->title}' ({$service->category}) was updated.",
-            'action_url' => route('admin.services.edit', $service->id),
+            'action_url' => route('admin.services.index', ['edit' => $service->id, 'theme' => $service->theme]),
             'icon' => 'folder',
             'color' => 'indigo',
         ]);
 
         flash()->success('Service updated successfully.');
 
-        return redirect()->route('admin.services.index');
+        return redirect()->route('admin.services.index', ['theme' => $service->theme]);
     }
 
     public function destroy(Service $service): RedirectResponse
     {
         $title = $service->title;
+        $theme = $service->theme;
         $service->delete();
 
         Notification::record([
@@ -120,6 +102,6 @@ class ServiceController extends Controller
 
         flash()->delete('Service deleted successfully.');
 
-        return redirect()->route('admin.services.index');
+        return redirect()->route('admin.services.index', ['theme' => $theme]);
     }
 }
