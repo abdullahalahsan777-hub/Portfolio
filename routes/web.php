@@ -131,7 +131,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::delete('/resume/delete-pdf', [AdminResumeController::class, 'deletePdf'])->name('resume.deletePdf');
     Route::resource('resume', AdminResumeController::class)->except(['create', 'edit', 'show']);
     Route::resource('blog', AdminBlogController::class);
-    Route::resource('faqs', AdminFaqController::class);
+    Route::resource('faqs', AdminFaqController::class)->except(['create', 'edit', 'show']);
     Route::resource('pricing', AdminPricingController::class);
     Route::resource('testimonials', AdminTestimonialController::class);
     Route::post('/reorder', [AdminReorderController::class, 'reorder'])->name('reorder');

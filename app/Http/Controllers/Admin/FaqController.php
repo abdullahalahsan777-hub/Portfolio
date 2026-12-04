@@ -25,19 +25,9 @@ class FaqController extends Controller
         $this->data['activeTheme'] = $activeTheme;
         $this->data['selectedTheme'] = $selectedTheme;
         $this->data['themeFilter'] = $selectedTheme;
+        $this->data['categories'] = Faq::getCategories();
 
         return view('admin.faqs.index', $this->data);
-    }
-
-    public function create(Request $request): View
-    {
-        $activeTheme = SiteSetting::getActiveTheme();
-        $selectedTheme = $request->get('theme', $activeTheme);
-        $this->data['selectedTheme'] = $selectedTheme;
-        $this->data['categories'] = Faq::getCategories();
-        $this->data['quickCategories'] = Faq::getQuickCategories();
-
-        return view('admin.faqs.create', $this->data);
     }
 
     public function store(Request $request): RedirectResponse
@@ -64,23 +54,14 @@ class FaqController extends Controller
             'type' => 'faq',
             'title' => "FAQ Created: {$qSnippet}",
             'message' => "FAQ question: '{$qSnippet}' ({$faq->category}) was published.",
-            'action_url' => route('admin.faqs.edit', $faq->id),
+            'action_url' => route('admin.faqs.index', ['edit' => $faq->id, 'theme' => $faq->theme]),
             'icon' => 'book',
             'color' => 'indigo',
         ]);
 
         flash()->success('FAQ question created successfully.');
 
-        return redirect()->route('admin.faqs.index');
-    }
-
-    public function edit(Faq $faq): View
-    {
-        $this->data['faq'] = $faq;
-        $this->data['categories'] = Faq::getCategories();
-        $this->data['quickCategories'] = Faq::getQuickCategories();
-
-        return view('admin.faqs.edit', $this->data);
+        return redirect()->route('admin.faqs.index', ['theme' => $faq->theme]);
     }
 
     public function update(Request $request, Faq $faq): RedirectResponse
@@ -107,19 +88,20 @@ class FaqController extends Controller
             'type' => 'faq',
             'title' => "FAQ Updated: {$qSnippet}",
             'message' => "FAQ question: '{$qSnippet}' was modified.",
-            'action_url' => route('admin.faqs.edit', $faq->id),
+            'action_url' => route('admin.faqs.index', ['edit' => $faq->id, 'theme' => $faq->theme]),
             'icon' => 'book',
             'color' => 'indigo',
         ]);
 
         flash()->success('FAQ updated successfully.');
 
-        return redirect()->route('admin.faqs.index');
+        return redirect()->route('admin.faqs.index', ['theme' => $faq->theme]);
     }
 
     public function destroy(Faq $faq): RedirectResponse
     {
         $qSnippet = Str::limit($faq->question, 60);
+        $theme = $faq->theme;
         $faq->delete();
 
         Notification::record([
@@ -134,6 +116,6 @@ class FaqController extends Controller
 
         flash()->delete('FAQ deleted successfully.');
 
-        return redirect()->route('admin.faqs.index');
+        return redirect()->route('admin.faqs.index', ['theme' => $theme]);
     }
 }
