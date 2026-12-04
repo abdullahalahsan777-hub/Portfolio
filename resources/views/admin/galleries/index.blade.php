@@ -50,9 +50,9 @@
         <!-- TOP THEME FILTER COMPONENT -->
         @include('admin.components.theme-filter')
 
-        <!-- Theme-Specific Categories Bar (Clean single-line pill design, no broken layout) -->
+        <!-- Theme-Specific Categories Bar (Full multi-row wrap, all categories visible without clipping) -->
         <div id="categoryFilterContainer" class="p-3.5 rounded-2xl bg-[#09101d] border border-white/10 shadow-lg">
-            <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs flex-nowrap sm:flex-wrap"
+            <div class="flex flex-wrap items-center gap-2 text-xs"
                 id="categoryFilterBar">
                 <span
                     class="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-semibold mr-1 shrink-0 inline-flex items-center gap-1.5">
@@ -64,13 +64,13 @@
                 </span>
 
                 <button type="button" onclick="filterGalleryCategory('all')" id="catBtn_all"
-                    class="cat-filter-btn active whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-all">
+                    class="cat-filter-btn active whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-all cursor-pointer">
                     <span>All</span>
                     <span id="catCount_all"
                         class="px-1.5 py-0.2 rounded-full text-[10px] bg-cyan-500/30 text-white font-mono">0</span>
                 </button>
 
-                <div id="dynamicThemeCategories" class="inline-flex items-center gap-2 shrink-0 flex-nowrap sm:flex-wrap">
+                <div id="dynamicThemeCategories" class="contents">
                     <!-- Populated dynamically for selected theme -->
                 </div>
             </div>
@@ -473,7 +473,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className =
-                    'cat-filter-btn whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-medium bg-[#060b13] text-slate-300 border border-white/10 hover:border-cyan-500/40 hover:text-white transition-all';
+                    'cat-filter-btn whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-medium bg-[#060b13] text-slate-300 border border-white/10 hover:border-cyan-500/40 hover:text-white transition-all cursor-pointer';
                 btn.setAttribute('data-category', cat);
                 btn.onclick = function() {
                     filterGalleryCategory(cat);
