@@ -245,24 +245,40 @@
             ->unique()
             ->sort()
             ->values();
-        $modalQuickPills = collect($quickCategories ?? \App\Models\Skill::getQuickCategories());
         $modalFallbackCategory = $modalCategoryOptions->first() ?? 'General';
         $modalThemesList = [
-            'all' => 'All Themes (Shared Globally)',
-            'developer' => 'Developer (GLINT)',
-            'graphic_designer' => 'Graphic Designer',
-            'uiux_designer' => 'UI/UX Designer',
-            'app_developer' => 'App Developer',
-            'app_software_developer' => 'App & Software Developer',
-            'digital_designer_illustrator' => 'Digital Designer & Illustrator',
-            'laravel_developer' => 'Full-Stack Laravel Developer',
+            'all' => ['label' => 'All Themes (Shared Globally)', 'color' => '#6366f1'],
+            'developer' => ['label' => 'Developer (GLINT)', 'color' => '#00ff88'],
+            'graphic_designer' => ['label' => 'Graphic Designer', 'color' => '#7c3aed'],
+            'uiux_designer' => ['label' => 'UI/UX Designer', 'color' => '#ccff00'],
+            'app_developer' => ['label' => 'App Developer', 'color' => '#ff0033'],
+            'app_software_developer' => ['label' => 'App & Software Developer', 'color' => '#ff6b00'],
+            'digital_designer_illustrator' => ['label' => 'Digital Designer & Illustrator', 'color' => '#e26d9b'],
+            'laravel_developer' => ['label' => 'Full-Stack Laravel Developer', 'color' => '#00e5ff'],
         ];
     @endphp
 
-    <!-- Unified Create / Edit Skill Popup Modal -->
-    <div id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle"
-        class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
-        <div id="skillModalDialog"
+    <!-- Unified Alpine.js + Select2 Create / Edit Skill Popup Modal -->
+    <div id="skillModal" x-data="skillModalController()" x-cloak x-show="open"
+        @open-skill-create.window="openCreate($event.detail || {})"
+        @open-skill-edit.window="openEdit($event.detail || {})"
+        @keydown.escape.window="if (open) closeModal()"
+        @click.self="closeModal()"
+        role="dialog" aria-modal="true" aria-labelledby="skillModalTitle"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+        <div id="skillModalDialog" x-show="open"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+            x-transition:leave-end="opacity-0 scale-95 translate-y-2"
             class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#09101d] border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.85)]">
 
             <!-- Modal Top Highlight Rim -->
@@ -271,23 +287,23 @@
             <!-- Modal Header -->
             <div class="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-4 bg-[#09101d]/95 backdrop-blur-xl border-b border-white/10">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div id="skillModalIconBox"
+                    <div
                         class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0">
-                        <svg id="skillModalIconPlus" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg x-show="mode === 'create'" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
-                        <svg id="skillModalIconEdit" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg x-show="mode === 'edit'" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <h2 id="skillModalTitle" class="text-base sm:text-lg font-extrabold text-white truncate">Create Skill Badge</h2>
-                        <p id="skillModalSubtitle" class="text-[11px] font-mono text-slate-400 truncate">Add a tool or framework proficiency bar</p>
+                        <h2 id="skillModalTitle" x-text="modalTitle" class="text-base sm:text-lg font-extrabold text-white truncate"></h2>
+                        <p id="skillModalSubtitle" x-text="modalSubtitle" class="text-[11px] font-mono text-slate-400 truncate"></p>
                     </div>
                 </div>
 
-                <button type="button" onclick="closeSkillModal()" title="Close Modal"
+                <button type="button" @click="closeModal()" title="Close Modal"
                     class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -296,11 +312,11 @@
             </div>
 
             <!-- Modal Body & Form -->
-            <form id="skillModalForm" action="{{ route('admin.skills.store') }}" method="POST" class="p-6 space-y-5">
+            <form id="skillModalForm" :action="formAction" method="POST" class="p-6 space-y-5">
                 @csrf
-                <input type="hidden" name="_method" id="skillModalMethod" value="POST">
-                <input type="hidden" name="_skill_modal_mode" id="skillModalModeInput" value="create">
-                <input type="hidden" name="_skill_edit_id" id="skillModalEditIdInput" value="">
+                <input type="hidden" name="_method" :value="formMethod">
+                <input type="hidden" name="_skill_modal_mode" :value="mode">
+                <input type="hidden" name="_skill_edit_id" :value="editId">
 
                 @if ($errors->any())
                     <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 space-y-1">
@@ -321,8 +337,7 @@
                         <label for="skillModalName" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
                             Skill / Technology Name *
                         </label>
-                        <input type="text" id="skillModalName" name="name" required maxlength="100"
-                            value="{{ old('name') }}"
+                        <input type="text" id="skillModalName" name="name" x-model="name" x-ref="nameInput" required maxlength="100"
                             placeholder="e.g. Laravel 12 / PHP 8.3"
                             class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
                         @error('name')
@@ -330,7 +345,7 @@
                         @enderror
                     </div>
 
-                    <!-- Proficiency Percentage + Interactive Slider -->
+                    <!-- Proficiency Percentage + Interactive Alpine Slider -->
                     <div class="md:col-span-2 p-4 rounded-2xl bg-[#0c1424]/80 border border-white/10 space-y-3">
                         <div class="flex items-center justify-between gap-3">
                             <label for="skillModalPercentage" class="text-xs font-mono text-slate-300 font-semibold">
@@ -338,45 +353,53 @@
                             </label>
                             <div class="flex items-center gap-2">
                                 <input type="number" id="skillModalPercentage" name="percentage" min="1" max="100" required
-                                    value="{{ old('percentage', 90) }}"
-                                    oninput="syncSkillPercentage(this.value, 'number')"
+                                    x-model.number="percentage"
+                                    @input="normalizePercentage()"
                                     class="w-20 px-2.5 py-1 rounded-lg bg-[#09101d] border border-white/15 text-cyan-300 font-mono text-xs font-bold text-center focus:outline-none focus:border-cyan-500">
                                 <span class="text-xs font-mono text-slate-400">%</span>
                             </div>
                         </div>
 
                         <input type="range" id="skillModalRange" min="1" max="100"
-                            value="{{ old('percentage', 90) }}"
-                            oninput="syncSkillPercentage(this.value, 'range')"
+                            x-model.number="percentage"
                             class="w-full accent-cyan-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
 
                         <div class="w-full bg-slate-800/90 h-2 rounded-full overflow-hidden">
                             <div id="skillModalPreviewBar"
-                                class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 transition-all duration-150"
-                                style="width: {{ old('percentage', 90) }}%;"></div>
+                                class="h-full rounded-full transition-all duration-150"
+                                :style="'width: ' + clampedPercentage + '%; background: linear-gradient(90deg, ' + activeThemeColor + ', #6366f1);'"></div>
                         </div>
                         @error('percentage')
                             <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <!-- Display Theme -->
+                    <!-- Display Theme (Select2 + Alpine Sync) -->
                     <div>
-                        <label for="skillModalTheme" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
-                            Display Theme *
-                        </label>
-                        <select id="skillModalTheme" name="theme" required
-                            class="no-select2 w-full px-3.5 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-xs font-medium focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 cursor-pointer">
-                            @foreach ($modalThemesList as $tKey => $tLabel)
-                                <option value="{{ $tKey }}" class="bg-[#0c1424] text-slate-200">{{ $tLabel }}</option>
-                            @endforeach
-                        </select>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="skillModalTheme" class="block text-xs font-mono text-slate-300 font-semibold">
+                                Display Theme *
+                            </label>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
+                                <span class="w-2 h-2 rounded-full" :style="'background-color: ' + activeThemeColor"></span>
+                                <span x-text="theme"></span>
+                            </span>
+                        </div>
+                        <div class="relative custom-category-wrapper">
+                            <select id="skillModalTheme" name="theme" required
+                                class="no-select2 w-full px-4 py-2.5 rounded-xl bg-[#0d1627] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"
+                                data-placeholder="Select display theme...">
+                                @foreach ($modalThemesList as $tKey => $tData)
+                                    <option value="{{ $tKey }}" data-color="{{ $tData['color'] }}">{{ $tData['label'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                         @error('theme')
                             <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <!-- Category Select2 + Quick Pills -->
+                    <!-- Category Select2 (Select or Type New) -->
                     <div>
                         <label for="skillModalCategorySelect" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
                             Category * (Select or Type New)
@@ -394,31 +417,16 @@
                             <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
                         @enderror
                     </div>
-
-                    @if ($modalQuickPills->isNotEmpty())
-                        <div class="md:col-span-2 flex items-center gap-1.5 flex-wrap pt-0.5">
-                            <span class="text-[10px] font-mono text-slate-500 uppercase tracking-wider shrink-0 mr-1">Quick Categories:</span>
-                            @foreach ($modalQuickPills as $pill)
-                                <button type="button"
-                                    onclick="setSelectCategory('skillModalCategorySelect', '{{ addslashes($pill) }}')"
-                                    title="{{ $pill }}"
-                                    class="whitespace-nowrap shrink-0 px-2.5 py-1 rounded-full text-[10px] font-mono bg-white/5 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 border border-white/10 hover:border-cyan-500/30 transition-all cursor-pointer">
-                                    {{ $pill }}
-                                </button>
-                            @endforeach
-                        </div>
-                    @endif
                 </div>
 
                 <!-- Modal Footer Actions -->
                 <div class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-white/10">
-                    <button type="button" onclick="closeSkillModal()"
+                    <button type="button" @click="closeModal()"
                         class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer">
                         Cancel
                     </button>
-                    <button type="submit" id="skillModalSubmitBtn"
+                    <button type="submit" x-text="submitLabel"
                         class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
-                        Save Skill
                     </button>
                 </div>
             </form>
@@ -450,154 +458,199 @@
             const defaultActiveTheme = "{{ $activeDefaultThemeValue }}";
             const fallbackCategory = @json($modalFallbackCategory);
             const skillsById = @json($skillsByIdMap);
-
-            function initSkillCategorySelect2() {
-                if (typeof jQuery === 'undefined' || !jQuery.fn.select2) return;
-                const $el = jQuery('#skillModalCategorySelect');
-                if ($el.hasClass('select2-hidden-accessible')) return;
-                $el.select2({
-                    tags: true,
-                    width: '100%',
-                    dropdownParent: jQuery('#skillModal'),
-                    placeholder: 'Select or type a category...',
-                    allowClear: false
-                });
-                $el.on('select2:open', function() {
-                    const dropdownEl = document.querySelector('#skillModal .select2-dropdown');
-                    if (dropdownEl) dropdownEl.style.zIndex = '9999';
-                });
-            }
+            const themeColorsMap = @json(collect($modalThemesList)->mapWithKeys(fn($item, $k) => [$k => $item['color']]));
 
             function getCurrentFilterTheme() {
                 const urlParams = new URLSearchParams(window.location.search);
                 const t = urlParams.get('theme');
-                if (t && t !== 'everything') return t;
+                if (t && t !== 'everything' && themeColorsMap[t]) return t;
                 return defaultActiveTheme;
             }
 
-            window.syncSkillPercentage = function(val, source) {
-                let num = parseInt(val, 10);
-                if (isNaN(num)) num = 1;
-                if (num < 1) num = 1;
-                if (num > 100) num = 100;
+            window.skillModalController = function() {
+                return {
+                    open: false,
+                    mode: 'create',
+                    editId: '',
+                    name: '',
+                    percentage: 90,
+                    theme: defaultActiveTheme,
+                    category: fallbackCategory,
+                    select2Ready: false,
 
-                const numInput = document.getElementById('skillModalPercentage');
-                const rangeInput = document.getElementById('skillModalRange');
-                const previewBar = document.getElementById('skillModalPreviewBar');
+                    get clampedPercentage() {
+                        const n = parseInt(this.percentage, 10);
+                        if (isNaN(n)) return 1;
+                        return Math.min(100, Math.max(1, n));
+                    },
+                    get activeThemeColor() {
+                        return themeColorsMap[this.theme] || '#06b6d4';
+                    },
+                    get modalTitle() {
+                        return this.mode === 'edit' ? ('Edit Skill: ' + (this.name || '')) : 'Create New Skill';
+                    },
+                    get modalSubtitle() {
+                        return this.mode === 'edit'
+                            ? 'Update proficiency, display theme, and category'
+                            : 'Add a tool or framework proficiency bar';
+                    },
+                    get submitLabel() {
+                        return this.mode === 'edit' ? 'Update Skill' : 'Save Skill';
+                    },
+                    get formAction() {
+                        return (this.mode === 'edit' && this.editId)
+                            ? updateUrlTemplate.replace('__ID__', this.editId)
+                            : storeUrl;
+                    },
+                    get formMethod() {
+                        return this.mode === 'edit' ? 'PUT' : 'POST';
+                    },
 
-                if (source !== 'number' && numInput) numInput.value = num;
-                if (source !== 'range' && rangeInput) rangeInput.value = num;
-                if (previewBar) previewBar.style.width = num + '%';
-            };
+                    normalizePercentage() {
+                        if (this.percentage === '' || this.percentage === null) return;
+                        this.percentage = this.clampedPercentage;
+                    },
 
-            function showModalElement() {
-                initSkillCategorySelect2();
-                const modal = document.getElementById('skillModal');
-                if (!modal) return;
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.body.classList.add('overflow-hidden');
-            }
+                    initSelect2Fields() {
+                        if (typeof jQuery === 'undefined' || !jQuery.fn.select2) return;
 
-            window.closeSkillModal = function() {
-                const modal = document.getElementById('skillModal');
-                if (!modal) return;
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                document.body.classList.remove('overflow-hidden');
-                if (typeof jQuery !== 'undefined' && jQuery('#skillModalCategorySelect').hasClass('select2-hidden-accessible')) {
-                    jQuery('#skillModalCategorySelect').select2('close');
-                }
+                        const self = this;
+                        const $modal = jQuery('#skillModal');
+                        const $themeEl = jQuery('#skillModalTheme');
+                        const $catEl = jQuery('#skillModalCategorySelect');
+
+                        if (!$themeEl.hasClass('select2-hidden-accessible')) {
+                            const formatThemeOption = function(state) {
+                                if (!state.id) return state.text;
+                                const color = themeColorsMap[state.id] || '#06b6d4';
+                                return jQuery(
+                                    '<span class="inline-flex items-center gap-2">' +
+                                    '<span style="width:8px;height:8px;border-radius:9999px;display:inline-block;background-color:' + color + ';flex-shrink:0;"></span>' +
+                                    '<span>' + jQuery('<div>').text(state.text).html() + '</span>' +
+                                    '</span>'
+                                );
+                            };
+
+                            $themeEl.select2({
+                                width: '100%',
+                                dropdownParent: $modal,
+                                minimumResultsForSearch: 4,
+                                placeholder: 'Select display theme...',
+                                templateResult: formatThemeOption,
+                                templateSelection: formatThemeOption
+                            });
+
+                            $themeEl.on('change', function() {
+                                self.theme = jQuery(this).val() || defaultActiveTheme;
+                            });
+                            $themeEl.on('select2:open', function() {
+                                const dropdownEl = document.querySelector('#skillModal .select2-dropdown');
+                                if (dropdownEl) dropdownEl.style.zIndex = '9999';
+                            });
+                        }
+
+                        if (!$catEl.hasClass('select2-hidden-accessible')) {
+                            $catEl.select2({
+                                tags: true,
+                                width: '100%',
+                                dropdownParent: $modal,
+                                placeholder: 'Select or type a category...',
+                                allowClear: false
+                            });
+
+                            $catEl.on('change', function() {
+                                self.category = jQuery(this).val() || fallbackCategory;
+                            });
+                            $catEl.on('select2:open', function() {
+                                const dropdownEl = document.querySelector('#skillModal .select2-dropdown');
+                                if (dropdownEl) dropdownEl.style.zIndex = '9999';
+                            });
+                        }
+
+                        this.select2Ready = true;
+                    },
+
+                    syncSelect2Values() {
+                        if (typeof jQuery === 'undefined' || !jQuery.fn.select2) return;
+
+                        const $themeEl = jQuery('#skillModalTheme');
+                        if ($themeEl.length) {
+                            $themeEl.val(this.theme).trigger('change.select2');
+                        }
+
+                        const $catEl = jQuery('#skillModalCategorySelect');
+                        if ($catEl.length) {
+                            const catVal = this.category || fallbackCategory;
+                            if ($catEl.find('option').filter((_, o) => o.value === catVal).length === 0) {
+                                $catEl.append(new Option(catVal, catVal, true, true));
+                            }
+                            $catEl.val(catVal).trigger('change.select2');
+                        }
+                    },
+
+                    openCreate(prefill) {
+                        this.mode = 'create';
+                        this.editId = '';
+                        this.name = (prefill && prefill.name) || '';
+                        this.percentage = parseInt((prefill && prefill.percentage) || 90, 10) || 90;
+                        this.theme = (prefill && prefill.theme) || getCurrentFilterTheme();
+                        this.category = (prefill && prefill.category) || fallbackCategory;
+                        this.open = true;
+                        document.body.classList.add('overflow-hidden');
+
+                        this.$nextTick(() => {
+                            this.initSelect2Fields();
+                            this.syncSelect2Values();
+                            setTimeout(() => this.$refs.nameInput?.focus(), 60);
+                        });
+                    },
+
+                    openEdit(skill) {
+                        if (!skill || !skill.id) return;
+                        this.mode = 'edit';
+                        this.editId = String(skill.id);
+                        this.name = skill.name || '';
+                        this.percentage = parseInt(skill.percentage || 90, 10) || 90;
+                        this.theme = skill.theme || defaultActiveTheme;
+                        this.category = skill.category || fallbackCategory;
+                        this.open = true;
+                        document.body.classList.add('overflow-hidden');
+
+                        this.$nextTick(() => {
+                            this.initSelect2Fields();
+                            this.syncSelect2Values();
+                            setTimeout(() => this.$refs.nameInput?.focus(), 60);
+                        });
+                    },
+
+                    closeModal() {
+                        this.open = false;
+                        document.body.classList.remove('overflow-hidden');
+                        if (typeof jQuery !== 'undefined') {
+                            if (jQuery('#skillModalTheme').hasClass('select2-hidden-accessible')) {
+                                jQuery('#skillModalTheme').select2('close');
+                            }
+                            if (jQuery('#skillModalCategorySelect').hasClass('select2-hidden-accessible')) {
+                                jQuery('#skillModalCategorySelect').select2('close');
+                            }
+                        }
+                    },
+
+                    init() {
+                        this.$nextTick(() => this.initSelect2Fields());
+                    }
+                };
             };
 
             window.openSkillCreateModal = function(prefill) {
-                const form = document.getElementById('skillModalForm');
-                const methodInput = document.getElementById('skillModalMethod');
-                const modeInput = document.getElementById('skillModalModeInput');
-                const editIdInput = document.getElementById('skillModalEditIdInput');
-                const titleEl = document.getElementById('skillModalTitle');
-                const subtitleEl = document.getElementById('skillModalSubtitle');
-                const submitBtn = document.getElementById('skillModalSubmitBtn');
-                const iconPlus = document.getElementById('skillModalIconPlus');
-                const iconEdit = document.getElementById('skillModalIconEdit');
-
-                if (form) form.action = storeUrl;
-                if (methodInput) methodInput.value = 'POST';
-                if (modeInput) modeInput.value = 'create';
-                if (editIdInput) editIdInput.value = '';
-                if (titleEl) titleEl.textContent = 'Create New Skill';
-                if (subtitleEl) subtitleEl.textContent = 'Add a tool or framework proficiency bar';
-                if (submitBtn) submitBtn.textContent = 'Save Skill';
-                if (iconPlus) iconPlus.classList.remove('hidden');
-                if (iconEdit) iconEdit.classList.add('hidden');
-
-                const nameInput = document.getElementById('skillModalName');
-                const themeSelect = document.getElementById('skillModalTheme');
-
-                if (nameInput) nameInput.value = (prefill && prefill.name) || '';
-                syncSkillPercentage((prefill && prefill.percentage) || 90, 'init');
-
-                if (themeSelect) {
-                    const targetTheme = (prefill && prefill.theme) || getCurrentFilterTheme();
-                    themeSelect.value = targetTheme;
-                }
-
-                showModalElement();
-                setSelectCategory('skillModalCategorySelect', (prefill && prefill.category) || fallbackCategory);
-                setTimeout(() => nameInput?.focus(), 60);
+                window.dispatchEvent(new CustomEvent('open-skill-create', { detail: prefill || {} }));
             };
 
             window.openSkillEditModal = function(skill) {
-                if (!skill || !skill.id) return;
-
-                const form = document.getElementById('skillModalForm');
-                const methodInput = document.getElementById('skillModalMethod');
-                const modeInput = document.getElementById('skillModalModeInput');
-                const editIdInput = document.getElementById('skillModalEditIdInput');
-                const titleEl = document.getElementById('skillModalTitle');
-                const subtitleEl = document.getElementById('skillModalSubtitle');
-                const submitBtn = document.getElementById('skillModalSubmitBtn');
-                const iconPlus = document.getElementById('skillModalIconPlus');
-                const iconEdit = document.getElementById('skillModalIconEdit');
-
-                if (form) form.action = updateUrlTemplate.replace('__ID__', skill.id);
-                if (methodInput) methodInput.value = 'PUT';
-                if (modeInput) modeInput.value = 'edit';
-                if (editIdInput) editIdInput.value = skill.id;
-                if (titleEl) titleEl.textContent = 'Edit Skill: ' + (skill.name || '');
-                if (subtitleEl) subtitleEl.textContent = 'Update proficiency, theme scope, and category';
-                if (submitBtn) submitBtn.textContent = 'Update Skill';
-                if (iconPlus) iconPlus.classList.add('hidden');
-                if (iconEdit) iconEdit.classList.remove('hidden');
-
-                const nameInput = document.getElementById('skillModalName');
-                const themeSelect = document.getElementById('skillModalTheme');
-
-                if (nameInput) nameInput.value = skill.name || '';
-                syncSkillPercentage(skill.percentage || 90, 'init');
-                if (themeSelect) themeSelect.value = skill.theme || defaultActiveTheme;
-
-                showModalElement();
-                setSelectCategory('skillModalCategorySelect', skill.category || fallbackCategory);
-                setTimeout(() => nameInput?.focus(), 60);
+                window.dispatchEvent(new CustomEvent('open-skill-edit', { detail: skill || {} }));
             };
 
-            // Backdrop click & Escape key close
-            const skillModal = document.getElementById('skillModal');
-            if (skillModal) {
-                skillModal.addEventListener('click', function(e) {
-                    if (e.target === skillModal) closeSkillModal();
-                });
-            }
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && skillModal && !skillModal.classList.contains('hidden')) {
-                    closeSkillModal();
-                }
-            });
-
             document.addEventListener('DOMContentLoaded', function() {
-                initSkillCategorySelect2();
-
                 @if ($errors->any())
                     const oldMode = @json($oldModalModeVal);
                     const oldEditId = @json($oldEditIdVal);
@@ -608,19 +661,21 @@
                         theme: @json($oldThemeFallback),
                         category: @json($oldCategoryFallback),
                     };
-                    if (oldMode === 'edit' && oldEditId) {
-                        openSkillEditModal(oldPayload);
-                    } else {
-                        openSkillCreateModal(oldPayload);
-                    }
+                    setTimeout(() => {
+                        if (oldMode === 'edit' && oldEditId) {
+                            window.openSkillEditModal(oldPayload);
+                        } else {
+                            window.openSkillCreateModal(oldPayload);
+                        }
+                    }, 50);
                 @else
                     const urlParams = new URLSearchParams(window.location.search);
                     const modalParam = urlParams.get('modal');
                     const editParam = urlParams.get('edit');
                     if (modalParam === 'create') {
-                        openSkillCreateModal();
+                        setTimeout(() => window.openSkillCreateModal(), 50);
                     } else if (editParam && skillsById[editParam]) {
-                        openSkillEditModal(skillsById[editParam]);
+                        setTimeout(() => window.openSkillEditModal(skillsById[editParam]), 50);
                     }
                 @endif
             });

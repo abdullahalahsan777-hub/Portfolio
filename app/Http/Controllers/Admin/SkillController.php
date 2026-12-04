@@ -24,7 +24,6 @@ class SkillController extends Controller
         $this->data['activeTheme'] = $activeTheme;
         $this->data['selectedTheme'] = $selectedTheme;
         $this->data['categories'] = Skill::getCategories();
-        $this->data['quickCategories'] = Skill::getQuickCategories();
 
         return view('admin.skills.index', $this->data);
     }
