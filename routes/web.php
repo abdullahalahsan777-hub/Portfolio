@@ -125,7 +125,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::resource('projects', AdminProjectController::class);
     Route::post('/galleries/{gallery}/toggle-active', [AdminGalleryController::class, 'toggleActive'])->name('galleries.toggleActive');
     Route::post('/galleries/{gallery}/toggle-featured', [AdminGalleryController::class, 'toggleFeatured'])->name('galleries.toggleFeatured');
-    Route::resource('galleries', AdminGalleryController::class);
+    Route::resource('galleries', AdminGalleryController::class)->except(['create', 'edit', 'show']);
     Route::resource('skills', AdminSkillController::class)->except(['create', 'edit', 'show']);
     Route::post('/resume/upload-pdf', [AdminResumeController::class, 'uploadPdf'])->name('resume.uploadPdf');
     Route::delete('/resume/delete-pdf', [AdminResumeController::class, 'deletePdf'])->name('resume.deletePdf');

@@ -37,13 +37,13 @@
                     </svg>
                     <span class="whitespace-nowrap">Frontend View</span>
                 </a>
-                <a href="{{ route('admin.galleries.create') }}"
-                    class="theme-aware-create-btn whitespace-nowrap shrink-0 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/20 transition-all inline-flex items-center gap-2">
+                <button type="button" onclick="openGalleryCreateModal()"
+                    class="whitespace-nowrap shrink-0 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/20 transition-all inline-flex items-center gap-2 cursor-pointer">
                     <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
                     <span class="whitespace-nowrap">Add New Photo</span>
-                </a>
+                </button>
             </div>
         </div>
 
@@ -103,6 +103,16 @@
                 @forelse($themeGalleries as $item)
                     @php
                         $themeMeta = \App\Models\SiteSetting::getThemeDetails($item->theme);
+                        $galleryPayload = [
+                            'id' => $item->id,
+                            'title' => $item->title,
+                            'category' => $item->category,
+                            'theme' => $item->theme,
+                            'image_url' => $item->image_url,
+                            'raw_image_url' => $item->getRawOriginal('image_url'),
+                            'is_featured' => (bool) $item->is_featured,
+                            'is_active' => (bool) $item->is_active,
+                        ];
                     @endphp
                     <div data-id="{{ $item->id }}" data-theme="{{ $item->theme }}" data-category="{{ $item->category }}"
                         class="gallery-admin-card rounded-2xl bg-[#09101d] border border-white/10 overflow-hidden shadow-xl flex flex-col justify-between hover:border-cyan-500/40 transition-all duration-300 group">
@@ -215,13 +225,13 @@
                                 </form>
 
                                 <!-- Edit -->
-                                <a href="{{ route('admin.galleries.edit', $item) }}" title="Edit Photo"
-                                    class="p-1.5 rounded-lg text-cyan-400 hover:text-white hover:bg-cyan-600/30 transition-all">
+                                <button type="button" onclick='openGalleryEditModal(@json($galleryPayload))' title="Edit Photo"
+                                    class="p-1.5 rounded-lg text-cyan-400 hover:text-white hover:bg-cyan-600/30 transition-all cursor-pointer">
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                     </svg>
-                                </a>
+                                </button>
 
                                 <!-- Delete -->
                                 <form action="{{ route('admin.galleries.destroy', $item) }}" method="POST"
@@ -267,6 +277,16 @@
                 @forelse($globalGalleries as $item)
                     @php
                         $themeMeta = \App\Models\SiteSetting::getThemeDetails('all');
+                        $galleryPayload = [
+                            'id' => $item->id,
+                            'title' => $item->title,
+                            'category' => $item->category,
+                            'theme' => $item->theme,
+                            'image_url' => $item->image_url,
+                            'raw_image_url' => $item->getRawOriginal('image_url'),
+                            'is_featured' => (bool) $item->is_featured,
+                            'is_active' => (bool) $item->is_active,
+                        ];
                     @endphp
                     <div data-id="{{ $item->id }}" data-theme="all" data-category="{{ $item->category }}"
                         class="gallery-admin-card rounded-2xl bg-[#09101d] border border-white/10 overflow-hidden shadow-xl flex flex-col justify-between hover:border-cyan-500/40 transition-all duration-300 group">
@@ -370,13 +390,13 @@
                                     </button>
                                 </form>
 
-                                <a href="{{ route('admin.galleries.edit', $item) }}" title="Edit Photo"
-                                    class="p-1.5 rounded-lg text-cyan-400 hover:text-white hover:bg-cyan-600/30 transition-all">
+                                <button type="button" onclick='openGalleryEditModal(@json($galleryPayload))' title="Edit Photo"
+                                    class="p-1.5 rounded-lg text-cyan-400 hover:text-white hover:bg-cyan-600/30 transition-all cursor-pointer">
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                     </svg>
-                                </a>
+                                </button>
 
                                 <form action="{{ route('admin.galleries.destroy', $item) }}" method="POST"
                                     onsubmit="return confirm('Are you sure you want to permanently delete this photo?')"
@@ -531,4 +551,561 @@
             }
         });
     </script>
+
+    @php
+        $modalCategoryOptions = collect($categories ?? \App\Models\Gallery::getCategories())
+            ->merge($galleries->pluck('category'))
+            ->map(fn($c) => trim((string) $c))
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values();
+        $modalFallbackCategory = $modalCategoryOptions->first() ?? 'Architecture & Systems';
+        $modalThemesList = [
+            'all' => ['label' => 'All Themes (Shared Globally)', 'color' => '#6366f1'],
+            'developer' => ['label' => 'Developer (GLINT)', 'color' => '#00ff88'],
+            'graphic_designer' => ['label' => 'Graphic Designer', 'color' => '#7c3aed'],
+            'uiux_designer' => ['label' => 'UI/UX Designer', 'color' => '#ccff00'],
+            'app_developer' => ['label' => 'App Developer', 'color' => '#ff0033'],
+            'app_software_developer' => ['label' => 'App & Software Developer', 'color' => '#ff6b00'],
+            'digital_designer_illustrator' => ['label' => 'Digital Designer & Illustrator', 'color' => '#e26d9b'],
+            'laravel_developer' => ['label' => 'Full-Stack Laravel Developer', 'color' => '#00e5ff'],
+        ];
+    @endphp
+
+    <!-- Unified Alpine.js + Select2 Create / Edit Gallery Photo Modal -->
+    <div id="galleryModal" x-data="galleryModalController()" x-cloak x-show="open"
+        @open-gallery-create.window="openCreate($event.detail || {})"
+        @open-gallery-edit.window="openEdit($event.detail || {})"
+        @keydown.escape.window="if (open) closeModal()"
+        @click.self="closeModal()"
+        role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+        <div id="galleryModalDialog" x-show="open"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+            x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+            class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#09101d] border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.85)]">
+
+            <!-- Modal Top Highlight Rim -->
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"></div>
+
+            <!-- Modal Header -->
+            <div class="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-4 bg-[#09101d]/95 backdrop-blur-xl border-b border-white/10">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0">
+                        <svg x-show="mode === 'create'" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <svg x-show="mode === 'edit'" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 id="galleryModalTitle" x-text="modalTitle" class="text-base sm:text-lg font-extrabold text-white truncate"></h2>
+                        <p id="galleryModalSubtitle" x-text="modalSubtitle" class="text-[11px] font-mono text-slate-400 truncate"></p>
+                    </div>
+                </div>
+
+                <button type="button" @click="closeModal()" title="Close Modal"
+                    class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body & Form -->
+            <form id="galleryModalForm" :action="formAction" method="POST" enctype="multipart/form-data" class="p-6 space-y-5">
+                @csrf
+                <input type="hidden" name="_method" :value="formMethod">
+                <input type="hidden" name="_gallery_modal_mode" :value="mode">
+                <input type="hidden" name="_gallery_edit_id" :value="editId">
+
+                @if ($errors->any())
+                    <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 space-y-1">
+                        <div class="font-bold flex items-center gap-1.5">
+                            <span>Validation Error</span>
+                        </div>
+                        <ul class="list-disc list-inside text-[11px] font-mono text-rose-300/90 space-y-0.5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <!-- Title -->
+                <div>
+                    <label for="galleryModalTitleInput" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                        Photo Title *
+                    </label>
+                    <input type="text" id="galleryModalTitleInput" name="title" x-model="title" x-ref="titleInput" required maxlength="180"
+                        placeholder="e.g. High-Concurrency Server Architecture Schema"
+                        class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
+                    @error('title')
+                        <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Category Select2 (Select or Type New) -->
+                    <div>
+                        <label for="galleryModalCategorySelect" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                            Category * (Select or Type New)
+                        </label>
+                        <div class="relative custom-category-wrapper">
+                            <select name="category" id="galleryModalCategorySelect" required
+                                class="no-select2 w-full px-4 py-2.5 rounded-xl bg-[#0d1627] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"
+                                data-placeholder="Select or type a category...">
+                                @foreach ($modalCategoryOptions as $cat)
+                                    <option value="{{ $cat }}">{{ $cat }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        @error('category')
+                            <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <!-- Display Theme (Select2 + Alpine Sync) -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="galleryModalTheme" class="block text-xs font-mono text-slate-300 font-semibold">
+                                Display Theme *
+                            </label>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
+                                <span class="w-2 h-2 rounded-full" :style="'background-color: ' + activeThemeColor"></span>
+                                <span x-text="theme"></span>
+                            </span>
+                        </div>
+                        <div class="relative custom-category-wrapper">
+                            <select id="galleryModalTheme" name="theme" required
+                                class="no-select2 w-full px-4 py-2.5 rounded-xl bg-[#0d1627] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"
+                                data-placeholder="Select display theme...">
+                                @foreach ($modalThemesList as $tKey => $tData)
+                                    <option value="{{ $tKey }}" data-color="{{ $tData['color'] }}">{{ $tData['label'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        @error('theme')
+                            <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
+                <!-- Photo Asset Upload & Live Lightbox3 Preview -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-[#060b13] border border-white/10 space-y-4">
+                    <div class="flex items-center justify-between pb-2 border-b border-white/5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                            <label class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">
+                                Photo Asset (High-Resolution)
+                            </label>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-500">Max size: 10MB &bull; Click preview for Lightbox3</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <!-- Preview Box -->
+                        <div class="md:col-span-4">
+                            <a :href="previewSrc || '#'"
+                                :data-lightbox="previewSrc ? 'gallery-modal-preview' : null"
+                                :data-title="title || 'Gallery Photo Preview'"
+                                @click="if (!previewSrc) $event.preventDefault()"
+                                class="relative w-full h-44 rounded-xl bg-[#09101d] border border-white/10 flex items-center justify-center overflow-hidden group shadow-inner"
+                                :class="previewSrc ? 'cursor-pointer' : 'cursor-default'">
+                                <span x-text="previewBadge"
+                                    class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/75 text-cyan-300 backdrop-blur border border-white/10">
+                                </span>
+
+                                <img x-show="previewSrc" :src="previewSrc" alt="Gallery Preview"
+                                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+
+                                <div x-show="previewSrc"
+                                    class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 z-10 pointer-events-none">
+                                    <span class="px-2.5 py-1 rounded-full bg-cyan-500 text-black text-[10px] font-bold tracking-wider uppercase font-mono shadow-lg">
+                                        Lightbox3
+                                    </span>
+                                </div>
+
+                                <div x-show="!previewSrc" class="text-center p-4 space-y-2">
+                                    <svg class="w-10 h-10 mx-auto text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    <span class="text-[11px] font-mono text-slate-500 block">Preview will appear here</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- File Upload & URL Inputs -->
+                        <div class="md:col-span-8 space-y-3.5">
+                            <div>
+                                <label for="galleryModalFileInput" class="block text-xs font-mono text-slate-300 font-semibold mb-1">
+                                    <span x-text="mode === 'edit' ? 'Replace Image File' : 'Upload File (Recommended)'"></span>
+                                </label>
+                                <input type="file" id="galleryModalFileInput" name="image_file" accept="image/*"
+                                    x-ref="fileInput"
+                                    @change="handleFileChange($event)"
+                                    class="w-full px-3 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-slate-300 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-600/30 file:text-cyan-300 hover:file:bg-cyan-600/50 cursor-pointer">
+                                @error('image_file')
+                                    <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <span class="h-px bg-white/10 flex-1"></span>
+                                <span class="text-[10px] font-mono uppercase text-slate-500">OR Image Path / URL</span>
+                                <span class="h-px bg-white/10 flex-1"></span>
+                            </div>
+
+                            <div>
+                                <label for="galleryModalImageUrl" class="block text-xs font-mono text-slate-300 font-semibold mb-1">
+                                    External Image URL / Asset Path
+                                </label>
+                                <input type="text" id="galleryModalImageUrl" name="image_url"
+                                    x-model="imageUrlInput"
+                                    @input="handleUrlInput()"
+                                    placeholder="https://images.unsplash.com/photo-..."
+                                    class="w-full px-4 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-white text-xs font-mono placeholder:text-slate-500 focus:outline-none focus:border-cyan-500">
+                                @error('image_url')
+                                    <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toggles: Featured & Active -->
+                <div class="flex flex-wrap items-center gap-6 p-4 rounded-2xl bg-[#0c1424]/70 border border-white/10">
+                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" name="is_featured" value="1" x-model="isFeatured"
+                            class="w-4 h-4 rounded text-cyan-600 focus:ring-cyan-500 bg-black/40 border-white/20">
+                        <span class="text-xs font-mono text-slate-300 font-bold flex items-center gap-1.5">
+                            <span class="text-amber-400">★</span> Feature on Home Page Gallery Section
+                        </span>
+                    </label>
+
+                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input type="checkbox" name="is_active" value="1" x-model="isActive"
+                            class="w-4 h-4 rounded text-cyan-600 focus:ring-cyan-500 bg-black/40 border-white/20">
+                        <span class="text-xs font-mono text-slate-300 font-bold">
+                            Publish to Live Gallery
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Modal Footer Actions -->
+                <div class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-white/10">
+                    <button type="button" @click="closeModal()"
+                        class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" x-text="submitLabel"
+                        class="w-full sm:w-auto px-7 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 @endsection
+
+@push('scripts')
+    @php
+        $galleriesByIdMap = $galleries->keyBy('id')->map(fn($g) => [
+            'id' => $g->id,
+            'title' => $g->title,
+            'category' => $g->category,
+            'theme' => $g->theme,
+            'image_url' => $g->image_url,
+            'raw_image_url' => $g->getRawOriginal('image_url'),
+            'is_featured' => (bool) $g->is_featured,
+            'is_active' => (bool) $g->is_active,
+        ]);
+        $activeDefaultThemeValue = $activeTheme ?? \App\Models\SiteSetting::getActiveTheme();
+        $oldThemeFallback = old('theme', $activeDefaultThemeValue);
+        $oldCategoryFallback = old('category', $modalFallbackCategory);
+        $oldTitleVal = old('title', '');
+        $oldImageUrlVal = old('image_url', '');
+        $oldIsFeaturedVal = (bool) old('is_featured', false);
+        $oldIsActiveVal = (bool) old('is_active', true);
+        $oldModalModeVal = old('_gallery_modal_mode', 'create');
+        $oldEditIdVal = old('_gallery_edit_id');
+    @endphp
+    <script>
+        (function() {
+            const storeUrl = "{{ route('admin.galleries.store') }}";
+            const updateUrlTemplate = "{{ route('admin.galleries.update', '__ID__') }}";
+            const defaultActiveTheme = "{{ $activeDefaultThemeValue }}";
+            const fallbackCategory = @json($modalFallbackCategory);
+            const galleriesById = @json($galleriesByIdMap);
+            const themeColorsMap = @json(collect($modalThemesList)->mapWithKeys(fn($item, $k) => [$k => $item['color']]));
+
+            function getSelectedGalleryTheme() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const t = urlParams.get('theme');
+                if (t && t !== 'everything' && themeColorsMap[t]) return t;
+                return defaultActiveTheme;
+            }
+
+            window.galleryModalController = function() {
+                return {
+                    open: false,
+                    mode: 'create',
+                    editId: '',
+                    title: '',
+                    theme: defaultActiveTheme,
+                    category: fallbackCategory,
+                    imageUrlInput: '',
+                    previewSrc: '',
+                    previewBadge: 'No Photo Selected',
+                    isFeatured: false,
+                    isActive: true,
+
+                    get activeThemeColor() {
+                        return themeColorsMap[this.theme] || '#06b6d4';
+                    },
+                    get modalTitle() {
+                        return this.mode === 'edit'
+                            ? ('Edit Photo: ' + (this.title || ''))
+                            : 'Upload Gallery Photo';
+                    },
+                    get modalSubtitle() {
+                        return this.mode === 'edit'
+                            ? 'Update photo asset, category, display theme, and visibility'
+                            : 'Add a high-resolution photo to your gallery showcase';
+                    },
+                    get submitLabel() {
+                        return this.mode === 'edit' ? 'Update Photo' : 'Save Photo';
+                    },
+                    get formAction() {
+                        return (this.mode === 'edit' && this.editId)
+                            ? updateUrlTemplate.replace('__ID__', this.editId)
+                            : storeUrl;
+                    },
+                    get formMethod() {
+                        return this.mode === 'edit' ? 'PUT' : 'POST';
+                    },
+
+                    handleFileChange(event) {
+                        const input = event.target;
+                        if (input && input.files && input.files[0]) {
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                this.previewSrc = e.target.result;
+                                this.previewBadge = this.mode === 'edit' ? 'Selected Replacement' : 'Selected File';
+                            };
+                            reader.readAsDataURL(input.files[0]);
+                        }
+                    },
+
+                    handleUrlInput() {
+                        const val = (this.imageUrlInput || '').trim();
+                        if (val.length > 4) {
+                            if (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('/')) {
+                                this.previewSrc = val;
+                            } else {
+                                this.previewSrc = '/' + val.replace(/^\/+/, '');
+                            }
+                            this.previewBadge = this.mode === 'edit' ? 'Updated Asset URL' : 'Remote URL';
+                        } else if (this.mode === 'create') {
+                            this.previewSrc = '';
+                            this.previewBadge = 'No Photo Selected';
+                        }
+                    },
+
+                    initSelect2Fields() {
+                        if (typeof jQuery === 'undefined' || !jQuery.fn.select2) return;
+
+                        const self = this;
+                        const $modal = jQuery('#galleryModal');
+                        const $themeEl = jQuery('#galleryModalTheme');
+                        const $catEl = jQuery('#galleryModalCategorySelect');
+
+                        if (!$themeEl.hasClass('select2-hidden-accessible')) {
+                            const formatThemeOption = function(state) {
+                                if (!state.id) return state.text;
+                                const color = themeColorsMap[state.id] || '#06b6d4';
+                                return jQuery(
+                                    '<span class="inline-flex items-center gap-2">' +
+                                    '<span style="width:8px;height:8px;border-radius:9999px;display:inline-block;background-color:' + color + ';flex-shrink:0;"></span>' +
+                                    '<span>' + jQuery('<div>').text(state.text).html() + '</span>' +
+                                    '</span>'
+                                );
+                            };
+
+                            $themeEl.select2({
+                                width: '100%',
+                                dropdownParent: $modal,
+                                minimumResultsForSearch: 4,
+                                placeholder: 'Select display theme...',
+                                templateResult: formatThemeOption,
+                                templateSelection: formatThemeOption
+                            });
+
+                            $themeEl.on('change', function() {
+                                self.theme = jQuery(this).val() || defaultActiveTheme;
+                            });
+                            $themeEl.on('select2:open', function() {
+                                const dropdownEl = document.querySelector('#galleryModal .select2-dropdown');
+                                if (dropdownEl) dropdownEl.style.zIndex = '9999';
+                            });
+                        }
+
+                        if (!$catEl.hasClass('select2-hidden-accessible')) {
+                            $catEl.select2({
+                                tags: true,
+                                width: '100%',
+                                dropdownParent: $modal,
+                                placeholder: 'Select or type a category...',
+                                allowClear: false
+                            });
+
+                            $catEl.on('change', function() {
+                                self.category = jQuery(this).val() || fallbackCategory;
+                            });
+                            $catEl.on('select2:open', function() {
+                                const dropdownEl = document.querySelector('#galleryModal .select2-dropdown');
+                                if (dropdownEl) dropdownEl.style.zIndex = '9999';
+                            });
+                        }
+                    },
+
+                    syncSelect2Values() {
+                        if (typeof jQuery === 'undefined' || !jQuery.fn.select2) return;
+
+                        const $themeEl = jQuery('#galleryModalTheme');
+                        if ($themeEl.length) {
+                            $themeEl.val(this.theme).trigger('change.select2');
+                        }
+
+                        const $catEl = jQuery('#galleryModalCategorySelect');
+                        if ($catEl.length) {
+                            const catVal = this.category || fallbackCategory;
+                            if ($catEl.find('option').filter((_, o) => o.value === catVal).length === 0) {
+                                $catEl.append(new Option(catVal, catVal, true, true));
+                            }
+                            $catEl.val(catVal).trigger('change.select2');
+                        }
+                    },
+
+                    openCreate(prefill) {
+                        this.mode = 'create';
+                        this.editId = '';
+                        this.title = (prefill && prefill.title) || '';
+                        this.theme = (prefill && prefill.theme) || getSelectedGalleryTheme();
+                        this.category = (prefill && prefill.category) || fallbackCategory;
+                        this.imageUrlInput = (prefill && prefill.raw_image_url) || '';
+                        this.previewSrc = (prefill && prefill.image_url) || '';
+                        this.previewBadge = this.previewSrc ? 'Selected URL' : 'No Photo Selected';
+                        this.isFeatured = prefill && typeof prefill.is_featured === 'boolean' ? prefill.is_featured : false;
+                        this.isActive = prefill && typeof prefill.is_active === 'boolean' ? prefill.is_active : true;
+                        this.open = true;
+                        document.body.classList.add('overflow-hidden');
+
+                        this.$nextTick(() => {
+                            if (this.$refs.fileInput) this.$refs.fileInput.value = '';
+                            this.initSelect2Fields();
+                            this.syncSelect2Values();
+                            setTimeout(() => this.$refs.titleInput?.focus(), 60);
+                        });
+                    },
+
+                    openEdit(item) {
+                        if (!item || !item.id) return;
+                        this.mode = 'edit';
+                        this.editId = String(item.id);
+                        this.title = item.title || '';
+                        this.theme = item.theme || defaultActiveTheme;
+                        this.category = item.category || fallbackCategory;
+                        this.imageUrlInput = item.raw_image_url || '';
+                        this.previewSrc = item.image_url || '';
+                        this.previewBadge = this.previewSrc ? 'Current Asset' : 'No Photo Selected';
+                        this.isFeatured = Boolean(item.is_featured);
+                        this.isActive = item.is_active !== undefined ? Boolean(item.is_active) : true;
+                        this.open = true;
+                        document.body.classList.add('overflow-hidden');
+
+                        this.$nextTick(() => {
+                            if (this.$refs.fileInput) this.$refs.fileInput.value = '';
+                            this.initSelect2Fields();
+                            this.syncSelect2Values();
+                            setTimeout(() => this.$refs.titleInput?.focus(), 60);
+                        });
+                    },
+
+                    closeModal() {
+                        this.open = false;
+                        document.body.classList.remove('overflow-hidden');
+                        if (typeof jQuery !== 'undefined') {
+                            if (jQuery('#galleryModalTheme').hasClass('select2-hidden-accessible')) {
+                                jQuery('#galleryModalTheme').select2('close');
+                            }
+                            if (jQuery('#galleryModalCategorySelect').hasClass('select2-hidden-accessible')) {
+                                jQuery('#galleryModalCategorySelect').select2('close');
+                            }
+                        }
+                    },
+
+                    init() {
+                        this.$nextTick(() => this.initSelect2Fields());
+                    }
+                };
+            };
+
+            window.openGalleryCreateModal = function(prefill) {
+                window.dispatchEvent(new CustomEvent('open-gallery-create', { detail: prefill || {} }));
+            };
+
+            window.openGalleryEditModal = function(item) {
+                window.dispatchEvent(new CustomEvent('open-gallery-edit', { detail: item || {} }));
+            };
+
+            document.addEventListener('DOMContentLoaded', function() {
+                @if ($errors->any())
+                    const oldMode = @json($oldModalModeVal);
+                    const oldEditId = @json($oldEditIdVal);
+                    const existingItem = oldEditId && galleriesById[oldEditId] ? galleriesById[oldEditId] : null;
+                    const oldPayload = {
+                        id: oldEditId,
+                        title: @json($oldTitleVal),
+                        theme: @json($oldThemeFallback),
+                        category: @json($oldCategoryFallback),
+                        raw_image_url: @json($oldImageUrlVal),
+                        image_url: existingItem ? existingItem.image_url : '',
+                        is_featured: @json($oldIsFeaturedVal),
+                        is_active: @json($oldIsActiveVal),
+                    };
+                    setTimeout(() => {
+                        if (oldMode === 'edit' && oldEditId) {
+                            window.openGalleryEditModal(oldPayload);
+                        } else {
+                            window.openGalleryCreateModal(oldPayload);
+                        }
+                    }, 50);
+                @else
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const modalParam = urlParams.get('modal');
+                    const editParam = urlParams.get('edit');
+                    if (modalParam === 'create') {
+                        setTimeout(() => window.openGalleryCreateModal(), 50);
+                    } else if (editParam && galleriesById[editParam]) {
+                        setTimeout(() => window.openGalleryEditModal(galleriesById[editParam]), 50);
+                    }
+                @endif
+            });
+        })();
+    </script>
+@endpush

@@ -52,27 +52,9 @@ class GalleryController extends Controller
         $this->data['activeTheme'] = $activeTheme;
         $this->data['selectedTheme'] = $selectedTheme;
         $this->data['themes'] = $themes;
+        $this->data['categories'] = Gallery::getCategories();
 
         return view('admin.galleries.index', $this->data);
-    }
-
-    /**
-     * Show the form for creating a new gallery photo.
-     */
-    public function create(Request $request): View
-    {
-        $activeTheme = SiteSetting::getActiveTheme();
-        $selectedTheme = $request->query('theme', $activeTheme);
-
-        $categories = Gallery::getCategories();
-        $quickCategories = Gallery::getQuickCategories();
-
-        $this->data['selectedTheme'] = $selectedTheme;
-        $this->data['activeTheme'] = $activeTheme;
-        $this->data['categories'] = $categories;
-        $this->data['quickCategories'] = $quickCategories;
-
-        return view('admin.galleries.create', $this->data);
     }
 
     /**
@@ -118,31 +100,14 @@ class GalleryController extends Controller
             'type'       => 'gallery',
             'title'      => "Gallery Photo Added: {$gallery->title}",
             'message'    => "New photo '{$gallery->title}' ({$gallery->category}) was added to gallery.",
-            'action_url' => route('admin.galleries.edit', $gallery->id),
+            'action_url' => route('admin.galleries.index', ['edit' => $gallery->id, 'theme' => $gallery->theme]),
             'icon'       => 'camera',
             'color'      => 'cyan',
         ]);
 
         flash()->success('Gallery photo added successfully.');
 
-        return redirect()->route('admin.galleries.index');
-    }
-
-    /**
-     * Show the form for editing the specified gallery photo.
-     */
-    public function edit(Gallery $gallery): View
-    {
-        $activeTheme = SiteSetting::getActiveTheme();
-        $categories = Gallery::getCategories();
-        $quickCategories = Gallery::getQuickCategories();
-
-        $this->data['gallery'] = $gallery;
-        $this->data['activeTheme'] = $activeTheme;
-        $this->data['categories'] = $categories;
-        $this->data['quickCategories'] = $quickCategories;
-
-        return view('admin.galleries.edit', $this->data);
+        return redirect()->route('admin.galleries.index', ['theme' => $gallery->theme]);
     }
 
     /**
@@ -191,14 +156,14 @@ class GalleryController extends Controller
             'type'       => 'gallery',
             'title'      => "Gallery Photo Updated: {$gallery->title}",
             'message'    => "Photo '{$gallery->title}' details were updated.",
-            'action_url' => route('admin.galleries.edit', $gallery->id),
+            'action_url' => route('admin.galleries.index', ['edit' => $gallery->id, 'theme' => $gallery->theme]),
             'icon'       => 'camera',
             'color'      => 'cyan',
         ]);
 
         flash()->success('Gallery photo updated successfully.');
 
-        return redirect()->route('admin.galleries.index');
+        return redirect()->route('admin.galleries.index', ['theme' => $gallery->theme]);
     }
 
     /**
@@ -207,6 +172,7 @@ class GalleryController extends Controller
     public function destroy(Gallery $gallery): RedirectResponse
     {
         $title = $gallery->title;
+        $theme = $gallery->theme;
         $oldRaw = $gallery->getRawOriginal('image_url');
 
         if (!empty($oldRaw) && !str_starts_with($oldRaw, 'http') && file_exists(public_path($oldRaw))) {
@@ -227,7 +193,7 @@ class GalleryController extends Controller
 
         flash()->delete('Gallery photo deleted successfully.');
 
-        return redirect()->route('admin.galleries.index');
+        return redirect()->route('admin.galleries.index', ['theme' => $theme]);
     }
 
     /**
