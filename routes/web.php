@@ -129,7 +129,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::resource('skills', AdminSkillController::class)->except(['create', 'edit', 'show']);
     Route::post('/resume/upload-pdf', [AdminResumeController::class, 'uploadPdf'])->name('resume.uploadPdf');
     Route::delete('/resume/delete-pdf', [AdminResumeController::class, 'deletePdf'])->name('resume.deletePdf');
-    Route::resource('resume', AdminResumeController::class);
+    Route::resource('resume', AdminResumeController::class)->except(['create', 'edit', 'show']);
     Route::resource('blog', AdminBlogController::class);
     Route::resource('faqs', AdminFaqController::class);
     Route::resource('pricing', AdminPricingController::class);

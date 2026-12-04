@@ -733,7 +733,7 @@
                     <div class="pt-3 border-t border-white/5 flex items-center justify-between text-xs">
                         <a href="{{ route('admin.resume.index') }}"
                             class="font-mono text-slate-400 hover:text-white">View All &rarr;</a>
-                        <a href="{{ route('admin.resume.create') }}"
+                        <a href="{{ route('admin.resume.index', ['modal' => 'education']) }}"
                             class="font-bold text-amber-400 hover:text-amber-300">+ New</a>
                     </div>
                 </div>

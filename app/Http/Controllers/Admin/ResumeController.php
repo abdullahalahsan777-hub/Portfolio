@@ -31,18 +31,6 @@ class ResumeController extends Controller
         return view('admin.resume.index', $this->data);
     }
 
-    public function create(Request $request): View
-    {
-        $activeTheme = SiteSetting::getActiveTheme();
-        $defaultType = $request->get('type', 'education');
-        $selectedTheme = $request->get('theme', $activeTheme);
-
-        $this->data['defaultType'] = $defaultType;
-        $this->data['selectedTheme'] = $selectedTheme;
-
-        return view('admin.resume.create', $this->data);
-    }
-
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -78,21 +66,14 @@ class ResumeController extends Controller
             'type' => 'resume',
             'title' => "{$typeLabel} Created: {$resume->title}",
             'message' => "{$typeLabel} '{$resume->title}'{$orgSuffix} was added to resume.",
-            'action_url' => route('admin.resume.edit', $resume->id),
+            'action_url' => route('admin.resume.index', ['edit' => $resume->id, 'theme' => $resume->theme]),
             'icon' => 'folder',
             'color' => 'cyan',
         ]);
 
         flash()->success(ucfirst($validated['type']) . ' item added successfully.');
 
-        return redirect()->route('admin.resume.index');
-    }
-
-    public function edit(ResumeItem $resume): View
-    {
-        $this->data['resume'] = $resume;
-
-        return view('admin.resume.edit', $this->data);
+        return redirect()->route('admin.resume.index', ['theme' => $resume->theme]);
     }
 
     public function update(Request $request, ResumeItem $resume): RedirectResponse
@@ -128,20 +109,21 @@ class ResumeController extends Controller
             'type' => 'resume',
             'title' => "{$typeLabel} Updated: {$resume->title}",
             'message' => "{$typeLabel} '{$resume->title}' was modified.",
-            'action_url' => route('admin.resume.edit', $resume->id),
+            'action_url' => route('admin.resume.index', ['edit' => $resume->id, 'theme' => $resume->theme]),
             'icon' => 'folder',
             'color' => 'cyan',
         ]);
 
         flash()->success(ucfirst($resume->type) . ' item updated successfully.');
 
-        return redirect()->route('admin.resume.index');
+        return redirect()->route('admin.resume.index', ['theme' => $resume->theme]);
     }
 
     public function destroy(ResumeItem $resume): RedirectResponse
     {
         $typeLabel = ucfirst($resume->type ?? 'Experience');
         $title = $resume->title;
+        $theme = $resume->theme;
         $resume->delete();
 
         Notification::record([
@@ -156,7 +138,7 @@ class ResumeController extends Controller
 
         flash()->delete($typeLabel . ' item deleted successfully.');
 
-        return redirect()->route('admin.resume.index');
+        return redirect()->route('admin.resume.index', ['theme' => $theme]);
     }
 
     /**
