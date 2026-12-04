@@ -865,7 +865,7 @@
                         </div>
                     </div>
 
-                    <!-- Password (Required on Create / Optional Reset on Edit) -->
+                    <!-- Password & Confirm Password (Required on Create / Optional Reset on Edit) -->
                     <div>
                         <label for="userModalPassword" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
                             <span x-text="mode === 'create' ? 'Password *' : 'New Password (Optional)'"></span>
@@ -876,13 +876,13 @@
                             class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
                     </div>
 
-                    <div x-show="mode === 'edit'">
+                    <div>
                         <label for="userModalPasswordConfirmation" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
-                            Confirm New Password
+                            <span x-text="mode === 'create' ? 'Confirm Password *' : 'Confirm New Password'"></span>
                         </label>
                         <input type="password" id="userModalPasswordConfirmation" name="password_confirmation"
-                            x-model="passwordConfirmation" :disabled="mode !== 'edit'" autocomplete="new-password"
-                            placeholder="Re-enter new password"
+                            x-model="passwordConfirmation" :required="mode === 'create'" minlength="6" autocomplete="new-password"
+                            :placeholder="mode === 'create' ? 'Re-enter password' : 'Re-enter new password'"
                             class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
                     </div>
 

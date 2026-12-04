@@ -94,7 +94,7 @@ class UserController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:120',
             'email' => 'required|email|unique:users,email|max:150',
-            'password' => 'required|string|min:6',
+            'password' => 'required|string|min:6|confirmed',
             'role' => ['required', 'string', \Illuminate\Validation\Rule::in($allowedRoles)],
             'phone' => 'nullable|string|max:30',
             'location' => 'nullable|string|max:150',
