@@ -586,7 +586,7 @@
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+        class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md">
         <div id="galleryModalDialog" x-show="open"
             x-transition:enter="transition ease-out duration-200"
             x-transition:enter-start="opacity-0 scale-95 translate-y-2"
@@ -594,26 +594,26 @@
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
             x-transition:leave-end="opacity-0 scale-95 translate-y-2"
-            class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#09101d] border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.85)]">
+            class="relative w-full max-w-3xl max-h-[96vh] overflow-y-auto rounded-3xl bg-[#09101d] border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.85)]">
 
             <!-- Modal Top Highlight Rim -->
             <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"></div>
 
             <!-- Modal Header -->
-            <div class="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-4 bg-[#09101d]/95 backdrop-blur-xl border-b border-white/10">
+            <div class="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 py-3 bg-[#09101d]/95 backdrop-blur-xl border-b border-white/10">
                 <div class="flex items-center gap-3 min-w-0">
                     <div
-                        class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0">
-                        <svg x-show="mode === 'create'" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0">
+                        <svg x-show="mode === 'create'" class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
-                        <svg x-show="mode === 'edit'" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg x-show="mode === 'edit'" class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <h2 id="galleryModalTitle" x-text="modalTitle" class="text-base sm:text-lg font-extrabold text-white truncate"></h2>
+                        <h2 id="galleryModalTitle" x-text="modalTitle" class="text-sm sm:text-base font-extrabold text-white truncate"></h2>
                         <p id="galleryModalSubtitle" x-text="modalSubtitle" class="text-[11px] font-mono text-slate-400 truncate"></p>
                     </div>
                 </div>
@@ -626,15 +626,15 @@
                 </button>
             </div>
 
-            <!-- Modal Body & Form -->
-            <form id="galleryModalForm" :action="formAction" method="POST" enctype="multipart/form-data" class="p-6 space-y-5">
+            <!-- Modal Body & Form (Ordered: Image Upload -> Title -> Category & Display Theme -> Options) -->
+            <form id="galleryModalForm" :action="formAction" method="POST" enctype="multipart/form-data" class="p-4 sm:p-5 space-y-3.5">
                 @csrf
                 <input type="hidden" name="_method" :value="formMethod">
                 <input type="hidden" name="_gallery_modal_mode" :value="mode">
                 <input type="hidden" name="_gallery_edit_id" :value="editId">
 
                 @if ($errors->any())
-                    <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 space-y-1">
+                    <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 space-y-1">
                         <div class="font-bold flex items-center gap-1.5">
                             <span>Validation Error</span>
                         </div>
@@ -646,28 +646,112 @@
                     </div>
                 @endif
 
-                <!-- Title -->
+                <!-- 1. Photo Asset Upload & Live Lightbox3 Preview (First) -->
+                <div class="p-3.5 rounded-2xl bg-[#060b13] border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between pb-1.5 border-b border-white/5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                            <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300">
+                                Photo Asset (High-Resolution)
+                            </label>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-500">Max 10MB &bull; Click preview for Lightbox3</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+                        <!-- Preview Box -->
+                        <div class="md:col-span-4">
+                            <a :href="previewSrc || '#'"
+                                :data-lightbox="previewSrc ? 'gallery-modal-preview' : null"
+                                :data-title="title || 'Gallery Photo Preview'"
+                                @click="if (!previewSrc) $event.preventDefault()"
+                                class="relative w-full h-32 sm:h-36 rounded-xl bg-[#09101d] border border-white/10 flex items-center justify-center overflow-hidden group shadow-inner"
+                                :class="previewSrc ? 'cursor-pointer' : 'cursor-default'">
+                                <span x-text="previewBadge"
+                                    class="absolute top-1.5 left-1.5 z-10 px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-black/75 text-cyan-300 backdrop-blur border border-white/10">
+                                </span>
+
+                                <img x-show="previewSrc" :src="previewSrc" alt="Gallery Preview"
+                                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+
+                                <div x-show="previewSrc"
+                                    class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 z-10 pointer-events-none">
+                                    <span class="px-2.5 py-1 rounded-full bg-cyan-500 text-black text-[10px] font-bold tracking-wider uppercase font-mono shadow-lg">
+                                        Lightbox3
+                                    </span>
+                                </div>
+
+                                <div x-show="!previewSrc" class="text-center p-3 space-y-1.5">
+                                    <svg class="w-8 h-8 mx-auto text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    <span class="text-[10px] font-mono text-slate-500 block">Preview appears here</span>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- File Upload & URL Inputs -->
+                        <div class="md:col-span-8 space-y-2">
+                            <div>
+                                <label for="galleryModalFileInput" class="block text-[11px] font-mono text-slate-300 font-semibold mb-1">
+                                    <span x-text="mode === 'edit' ? 'Replace Image File' : 'Upload File (Recommended)'"></span>
+                                </label>
+                                <input type="file" id="galleryModalFileInput" name="image_file" accept="image/*"
+                                    x-ref="fileInput"
+                                    @change="handleFileChange($event)"
+                                    class="w-full px-3 py-1.5 rounded-xl bg-[#0c1424] border border-white/10 text-slate-300 text-xs file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-600/30 file:text-cyan-300 hover:file:bg-cyan-600/50 cursor-pointer">
+                                @error('image_file')
+                                    <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <span class="h-px bg-white/10 flex-1"></span>
+                                <span class="text-[9px] font-mono uppercase text-slate-500">OR Image Path / URL</span>
+                                <span class="h-px bg-white/10 flex-1"></span>
+                            </div>
+
+                            <div>
+                                <label for="galleryModalImageUrl" class="block text-[11px] font-mono text-slate-300 font-semibold mb-1">
+                                    External Image URL / Asset Path
+                                </label>
+                                <input type="text" id="galleryModalImageUrl" name="image_url"
+                                    x-model="imageUrlInput"
+                                    @input="handleUrlInput()"
+                                    placeholder="https://images.unsplash.com/photo-..."
+                                    class="w-full px-3.5 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-white text-xs font-mono placeholder:text-slate-500 focus:outline-none focus:border-cyan-500">
+                                @error('image_url')
+                                    <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Title -->
                 <div>
-                    <label for="galleryModalTitleInput" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                    <label for="galleryModalTitleInput" class="block text-xs font-mono text-slate-300 font-semibold mb-1">
                         Photo Title *
                     </label>
                     <input type="text" id="galleryModalTitleInput" name="title" x-model="title" x-ref="titleInput" required maxlength="180"
                         placeholder="e.g. High-Concurrency Server Architecture Schema"
-                        class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
+                        class="w-full px-4 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
                     @error('title')
                         <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 3. Category & Display Theme (Selected) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     <!-- Category Select2 (Select or Type New) -->
                     <div>
-                        <label for="galleryModalCategorySelect" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                        <label for="galleryModalCategorySelect" class="block text-xs font-mono text-slate-300 font-semibold mb-1">
                             Category * (Select or Type New)
                         </label>
                         <div class="relative custom-category-wrapper">
                             <select name="category" id="galleryModalCategorySelect" required
-                                class="no-select2 w-full px-4 py-2.5 rounded-xl bg-[#0d1627] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"
+                                class="no-select2 w-full px-4 py-2 rounded-xl bg-[#0d1627] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"
                                 data-placeholder="Select or type a category...">
                                 @foreach ($modalCategoryOptions as $cat)
                                     <option value="{{ $cat }}">{{ $cat }}</option>
@@ -681,7 +765,7 @@
 
                     <!-- Display Theme (Select2 + Alpine Sync) -->
                     <div>
-                        <div class="flex items-center justify-between mb-1.5">
+                        <div class="flex items-center justify-between mb-1">
                             <label for="galleryModalTheme" class="block text-xs font-mono text-slate-300 font-semibold">
                                 Display Theme *
                             </label>
@@ -692,10 +776,13 @@
                         </div>
                         <div class="relative custom-category-wrapper">
                             <select id="galleryModalTheme" name="theme" required
-                                class="no-select2 w-full px-4 py-2.5 rounded-xl bg-[#0d1627] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"
+                                class="no-select2 w-full px-4 py-2 rounded-xl bg-[#0d1627] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"
                                 data-placeholder="Select display theme...">
                                 @foreach ($modalThemesList as $tKey => $tData)
-                                    <option value="{{ $tKey }}" data-color="{{ $tData['color'] }}">{{ $tData['label'] }}</option>
+                                    <option value="{{ $tKey }}" data-color="{{ $tData['color'] }}"
+                                        {{ ($selectedTheme ?? $activeTheme) === $tKey ? 'selected' : '' }}>
+                                        {{ $tData['label'] }}
+                                    </option>
                                 @endforeach
                             </select>
                         </div>
@@ -705,92 +792,9 @@
                     </div>
                 </div>
 
-                <!-- Photo Asset Upload & Live Lightbox3 Preview -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-[#060b13] border border-white/10 space-y-4">
-                    <div class="flex items-center justify-between pb-2 border-b border-white/5">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                            <label class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">
-                                Photo Asset (High-Resolution)
-                            </label>
-                        </div>
-                        <span class="text-[10px] font-mono text-slate-500">Max size: 10MB &bull; Click preview for Lightbox3</span>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                        <!-- Preview Box -->
-                        <div class="md:col-span-4">
-                            <a :href="previewSrc || '#'"
-                                :data-lightbox="previewSrc ? 'gallery-modal-preview' : null"
-                                :data-title="title || 'Gallery Photo Preview'"
-                                @click="if (!previewSrc) $event.preventDefault()"
-                                class="relative w-full h-44 rounded-xl bg-[#09101d] border border-white/10 flex items-center justify-center overflow-hidden group shadow-inner"
-                                :class="previewSrc ? 'cursor-pointer' : 'cursor-default'">
-                                <span x-text="previewBadge"
-                                    class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-black/75 text-cyan-300 backdrop-blur border border-white/10">
-                                </span>
-
-                                <img x-show="previewSrc" :src="previewSrc" alt="Gallery Preview"
-                                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
-
-                                <div x-show="previewSrc"
-                                    class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 z-10 pointer-events-none">
-                                    <span class="px-2.5 py-1 rounded-full bg-cyan-500 text-black text-[10px] font-bold tracking-wider uppercase font-mono shadow-lg">
-                                        Lightbox3
-                                    </span>
-                                </div>
-
-                                <div x-show="!previewSrc" class="text-center p-4 space-y-2">
-                                    <svg class="w-10 h-10 mx-auto text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
-                                    <span class="text-[11px] font-mono text-slate-500 block">Preview will appear here</span>
-                                </div>
-                            </a>
-                        </div>
-
-                        <!-- File Upload & URL Inputs -->
-                        <div class="md:col-span-8 space-y-3.5">
-                            <div>
-                                <label for="galleryModalFileInput" class="block text-xs font-mono text-slate-300 font-semibold mb-1">
-                                    <span x-text="mode === 'edit' ? 'Replace Image File' : 'Upload File (Recommended)'"></span>
-                                </label>
-                                <input type="file" id="galleryModalFileInput" name="image_file" accept="image/*"
-                                    x-ref="fileInput"
-                                    @change="handleFileChange($event)"
-                                    class="w-full px-3 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-slate-300 text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-cyan-600/30 file:text-cyan-300 hover:file:bg-cyan-600/50 cursor-pointer">
-                                @error('image_file')
-                                    <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
-                                @enderror
-                            </div>
-
-                            <div class="flex items-center gap-2">
-                                <span class="h-px bg-white/10 flex-1"></span>
-                                <span class="text-[10px] font-mono uppercase text-slate-500">OR Image Path / URL</span>
-                                <span class="h-px bg-white/10 flex-1"></span>
-                            </div>
-
-                            <div>
-                                <label for="galleryModalImageUrl" class="block text-xs font-mono text-slate-300 font-semibold mb-1">
-                                    External Image URL / Asset Path
-                                </label>
-                                <input type="text" id="galleryModalImageUrl" name="image_url"
-                                    x-model="imageUrlInput"
-                                    @input="handleUrlInput()"
-                                    placeholder="https://images.unsplash.com/photo-..."
-                                    class="w-full px-4 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-white text-xs font-mono placeholder:text-slate-500 focus:outline-none focus:border-cyan-500">
-                                @error('image_url')
-                                    <p class="text-[11px] text-rose-400 mt-1 font-mono">{{ $message }}</p>
-                                @enderror
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Toggles: Featured & Active -->
-                <div class="flex flex-wrap items-center gap-6 p-4 rounded-2xl bg-[#0c1424]/70 border border-white/10">
-                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                <!-- 4. Others: Toggles (Featured & Active) -->
+                <div class="flex flex-wrap items-center gap-5 px-4 py-2.5 rounded-xl bg-[#0c1424]/70 border border-white/10">
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
                         <input type="checkbox" name="is_featured" value="1" x-model="isFeatured"
                             class="w-4 h-4 rounded text-cyan-600 focus:ring-cyan-500 bg-black/40 border-white/20">
                         <span class="text-xs font-mono text-slate-300 font-bold flex items-center gap-1.5">
@@ -798,7 +802,7 @@
                         </span>
                     </label>
 
-                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
                         <input type="checkbox" name="is_active" value="1" x-model="isActive"
                             class="w-4 h-4 rounded text-cyan-600 focus:ring-cyan-500 bg-black/40 border-white/20">
                         <span class="text-xs font-mono text-slate-300 font-bold">
@@ -808,13 +812,13 @@
                 </div>
 
                 <!-- Modal Footer Actions -->
-                <div class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-white/10">
+                <div class="pt-3 flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 border-t border-white/10">
                     <button type="button" @click="closeModal()"
-                        class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer">
+                        class="w-full sm:w-auto px-5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer">
                         Cancel
                     </button>
                     <button type="submit" x-text="submitLabel"
-                        class="w-full sm:w-auto px-7 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
+                        class="w-full sm:w-auto px-7 py-2 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/20 transition-all cursor-pointer">
                     </button>
                 </div>
             </form>
@@ -843,6 +847,7 @@
         $oldIsActiveVal = (bool) old('is_active', true);
         $oldModalModeVal = old('_gallery_modal_mode', 'create');
         $oldEditIdVal = old('_gallery_edit_id');
+        $modalThemeColorsMap = collect($modalThemesList)->mapWithKeys(fn($item, $k) => [$k => $item['color']]);
     @endphp
     <script>
         (function() {
@@ -851,12 +856,11 @@
             const defaultActiveTheme = "{{ $activeDefaultThemeValue }}";
             const fallbackCategory = @json($modalFallbackCategory);
             const galleriesById = @json($galleriesByIdMap);
-            const themeColorsMap = @json(collect($modalThemesList)->mapWithKeys(fn($item, $k) => [$k => $item['color']]));
+            const themeColorsMap = @json($modalThemeColorsMap);
 
             function getSelectedGalleryTheme() {
-                const urlParams = new URLSearchParams(window.location.search);
-                const t = urlParams.get('theme');
-                if (t && t !== 'everything' && themeColorsMap[t]) return t;
+                const candidate = window.currentActiveTheme || new URLSearchParams(window.location.search).get('theme');
+                if (candidate && candidate !== 'everything' && themeColorsMap[candidate]) return candidate;
                 return defaultActiveTheme;
             }
 
