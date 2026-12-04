@@ -23,19 +23,10 @@ class SkillController extends Controller
         $this->data['skills'] = $skills;
         $this->data['activeTheme'] = $activeTheme;
         $this->data['selectedTheme'] = $selectedTheme;
-
-        return view('admin.skills.index', $this->data);
-    }
-
-    public function create(Request $request): View
-    {
-        $activeTheme = SiteSetting::getActiveTheme();
-        $selectedTheme = $request->query('theme', $activeTheme);
-        $this->data['selectedTheme'] = $selectedTheme;
         $this->data['categories'] = Skill::getCategories();
         $this->data['quickCategories'] = Skill::getQuickCategories();
 
-        return view('admin.skills.create', $this->data);
+        return view('admin.skills.index', $this->data);
     }
 
     public function store(Request $request): RedirectResponse
@@ -56,23 +47,14 @@ class SkillController extends Controller
             'type' => 'skill',
             'title' => "Skill Created: {$skill->name}",
             'message' => "Skill '{$skill->name}' ({$skill->percentage}%) was added.",
-            'action_url' => route('admin.skills.edit', $skill->id),
+            'action_url' => route('admin.skills.index', ['edit' => $skill->id, 'theme' => $skill->theme]),
             'icon' => 'check',
             'color' => 'cyan',
         ]);
 
         flash()->success('Skill created successfully.');
 
-        return redirect()->route('admin.skills.index');
-    }
-
-    public function edit(Skill $skill): View
-    {
-        $this->data['skill'] = $skill;
-        $this->data['categories'] = Skill::getCategories();
-        $this->data['quickCategories'] = Skill::getQuickCategories();
-
-        return view('admin.skills.edit', $this->data);
+        return redirect()->route('admin.skills.index', ['theme' => $skill->theme]);
     }
 
     public function update(Request $request, Skill $skill): RedirectResponse
@@ -93,19 +75,20 @@ class SkillController extends Controller
             'type' => 'skill',
             'title' => "Skill Updated: {$skill->name}",
             'message' => "Skill '{$skill->name}' ({$skill->percentage}%) was modified.",
-            'action_url' => route('admin.skills.edit', $skill->id),
+            'action_url' => route('admin.skills.index', ['edit' => $skill->id, 'theme' => $skill->theme]),
             'icon' => 'check',
             'color' => 'cyan',
         ]);
 
         flash()->success('Skill updated successfully.');
 
-        return redirect()->route('admin.skills.index');
+        return redirect()->route('admin.skills.index', ['theme' => $skill->theme]);
     }
 
     public function destroy(Skill $skill): RedirectResponse
     {
         $name = $skill->name;
+        $theme = $skill->theme;
         $skill->delete();
 
         Notification::record([
@@ -120,6 +103,6 @@ class SkillController extends Controller
 
         flash()->delete('Skill deleted successfully.');
 
-        return redirect()->route('admin.skills.index');
+        return redirect()->route('admin.skills.index', ['theme' => $theme]);
     }
 }

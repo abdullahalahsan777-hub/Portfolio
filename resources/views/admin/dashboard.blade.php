@@ -702,7 +702,7 @@
                     <div class="pt-3 border-t border-white/5 flex items-center justify-between text-xs">
                         <a href="{{ route('admin.skills.index') }}"
                             class="font-mono text-slate-400 hover:text-white">View All &rarr;</a>
-                        <a href="{{ route('admin.skills.create') }}"
+                        <a href="{{ route('admin.skills.index', ['modal' => 'create']) }}"
                             class="font-bold text-cyan-400 hover:text-cyan-300">+ New</a>
                     </div>
                 </div>
