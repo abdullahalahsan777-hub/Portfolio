@@ -140,13 +140,13 @@
                     </div>
                 </div>
 
-                <a href="{{ route('admin.users.create') }}"
-                    class="theme-aware-create-btn w-full sm:w-auto justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
+                <button type="button" onclick="openUserCreateModal()"
+                    class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
                     <span>Add New User</span>
-                </a>
+                </button>
             </div>
         </div>
 
@@ -383,6 +383,20 @@
             <!-- Card-Row List Container -->
             <div id="usersListContainer" data-datalist-preloader="Loading users..." class="space-y-3 rounded-2xl transition-opacity duration-200">
                 @forelse ($users as $user)
+                    @php
+                        $userPayload = [
+                            'id' => $user->id,
+                            'name' => $user->name,
+                            'email' => $user->email,
+                            'role' => $user->role ?: 'user',
+                            'phone' => $user->phone ?? '',
+                            'location' => $user->location ?? '',
+                            'bio' => $user->bio ?? '',
+                            'avatar_url' => !empty($user->avatar)
+                                ? (str_starts_with($user->avatar, 'http') ? $user->avatar : asset($user->avatar))
+                                : 'https://ui-avatars.com/api/?name=' . urlencode($user->name) . '&background=6366f1&color=fff&size=128',
+                        ];
+                    @endphp
                     <div id="user-card-{{ $user->id }}"
                         class="p-4 sm:p-5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.04] border border-white/5 hover:border-white/10 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 group relative">
                         <!-- Left: Avatar + User Details -->
@@ -504,15 +518,15 @@
                                     </a>
 
                                     <!-- Edit User -->
-                                    <a href="{{ route('admin.users.edit', $user) }}"
-                                        class="group flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-xl mx-1 transition-colors">
+                                    <button type="button" onclick='openUserEditModal(@json($userPayload))'
+                                        class="w-[calc(100%-8px)] group flex items-center gap-2.5 px-3.5 py-2 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-xl mx-1 transition-colors text-left cursor-pointer">
                                         <svg class="w-4 h-4 text-slate-400 group-hover:text-indigo-400 transition-colors shrink-0"
                                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                         </svg>
                                         <span>Edit User</span>
-                                    </a>
+                                    </button>
 
                                     <!-- Toggle Role -->
                                     @if ($user->id !== auth()->id())
@@ -674,6 +688,226 @@
                     </tbody>
                 </table>
             </div>
+        </div>
+    </div>
+
+    @php
+        $actorIsSuperAdmin = auth()->check() && auth()->user()->isSuperAdmin();
+        $modalRoleOptions = [
+            'user' => ['label' => 'Client User (Frontend Portal Access)', 'color' => '#06b6d4'],
+            'admin' => ['label' => 'Administrator (Full Admin Access)', 'color' => '#6366f1'],
+        ];
+        if ($actorIsSuperAdmin) {
+            $modalRoleOptions['superadmin'] = ['label' => 'Super Administrator (Highest Privilege)', 'color' => '#f43f5e'];
+        }
+        $modalRoleColorsMap = collect($modalRoleOptions)->mapWithKeys(fn($item, $k) => [$k => $item['color']]);
+    @endphp
+
+    <!-- Unified Alpine.js + Select2 Create / Edit User Popup Modal -->
+    <div id="userModal" x-data="userModalController()" x-cloak x-show="open"
+        @open-user-create.window="openCreate($event.detail || {})"
+        @open-user-edit.window="openEdit($event.detail || {})"
+        @keydown.escape.window="if (open) closeModal()"
+        @click.self="closeModal()"
+        role="dialog" aria-modal="true" aria-labelledby="userModalTitle"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+        <div id="userModalDialog" x-show="open"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+            x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+            class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#09101d] border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.85)]">
+
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent"></div>
+
+            <!-- Modal Header -->
+            <div class="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-4 bg-[#09101d]/95 backdrop-blur-xl border-b border-white/10">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0">
+                        <svg x-show="mode === 'create'" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                        </svg>
+                        <svg x-show="mode === 'edit'" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 id="userModalTitle" x-text="modalTitle" class="text-base sm:text-lg font-extrabold text-white truncate"></h2>
+                        <p id="userModalSubtitle" x-text="modalSubtitle" class="text-[11px] font-mono text-slate-400 truncate"></p>
+                    </div>
+                </div>
+
+                <button type="button" @click="closeModal()" title="Close Modal"
+                    class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body & Form -->
+            <form id="userModalForm" :action="formAction" method="POST" enctype="multipart/form-data" class="p-6 space-y-4">
+                @csrf
+                <input type="hidden" name="_method" :value="formMethod">
+                <input type="hidden" name="_user_modal_mode" :value="mode">
+                <input type="hidden" name="_user_edit_id" :value="editId">
+
+                @if ($errors->any())
+                    <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 space-y-1">
+                        <div class="font-bold">Validation Error</div>
+                        <ul class="list-disc list-inside text-[11px] font-mono text-rose-300/90 space-y-0.5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <!-- Avatar Uploader & Preview -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-2xl bg-[#060b13] border border-white/10">
+                    <img :src="avatarPreviewUrl" :alt="name || 'User Avatar'"
+                        class="w-16 h-16 rounded-2xl object-cover border-2 border-indigo-500/30 shadow-lg bg-slate-900 shrink-0">
+                    <div class="flex-1 w-full space-y-1.5">
+                        <label for="userModalAvatarInput" class="block text-xs font-mono text-slate-300 font-bold">
+                            Profile Photo / Avatar (Optional)
+                        </label>
+                        <input type="file" id="userModalAvatarInput" name="avatar" accept="image/*"
+                            x-ref="avatarInput" @change="handleAvatarChange($event)"
+                            class="w-full px-3 py-1.5 rounded-xl bg-[#0c1424] border border-white/10 text-slate-300 text-xs file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600/25 file:text-indigo-300 hover:file:bg-indigo-600/40 cursor-pointer">
+                        <p class="text-[10px] text-slate-500 font-mono">JPG, PNG, WEBP, or SVG under 2MB.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Full Name -->
+                    <div>
+                        <label for="userModalName" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                            Full Name *
+                        </label>
+                        <input type="text" id="userModalName" name="name" x-model="name" x-ref="nameInput" required maxlength="120"
+                            placeholder="John Doe"
+                            class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
+                    </div>
+
+                    <!-- Email Address -->
+                    <div>
+                        <label for="userModalEmail" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                            Email Address *
+                        </label>
+                        <input type="email" id="userModalEmail" name="email" x-model="email" required maxlength="150"
+                            placeholder="john@domain.com"
+                            class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm font-mono placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div>
+                        <label for="userModalPhone" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                            Phone Number
+                        </label>
+                        <input type="text" id="userModalPhone" name="phone" x-model="phone" maxlength="30"
+                            placeholder="+1 (555) 000-0000"
+                            class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm font-mono placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
+                    </div>
+
+                    <!-- Location -->
+                    <div>
+                        <label for="userModalLocation" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                            Location / City
+                        </label>
+                        <input type="text" id="userModalLocation" name="location" x-model="location" maxlength="150"
+                            placeholder="e.g. New York, USA"
+                            class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
+                    </div>
+
+                    <!-- Account Role (Select2 + Alpine Sync, locked on self-edit) -->
+                    <div class="sm:col-span-2">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="userModalRole" class="block text-xs font-mono text-slate-300 font-semibold">
+                                Account Role &amp; Access Privileges *
+                            </label>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-slate-400">
+                                <span class="w-2 h-2 rounded-full" :style="'background-color: ' + activeRoleColor"></span>
+                                <span class="uppercase" x-text="role"></span>
+                            </span>
+                        </div>
+
+                        <template x-if="isSelfEdit">
+                            <div>
+                                <input type="hidden" name="role" :value="role">
+                                <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        <span class="text-xs font-bold text-white uppercase font-mono" x-text="role + ' (Active Session)'"></span>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-indigo-300">Current session cannot be demoted</span>
+                                </div>
+                            </div>
+                        </template>
+
+                        <div x-show="!isSelfEdit" class="relative custom-category-wrapper">
+                            <select id="userModalRole" name="role" :disabled="isSelfEdit"
+                                class="no-select2 w-full px-4 py-2.5 rounded-xl bg-[#0d1627] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"
+                                data-placeholder="Select user role...">
+                                @foreach ($modalRoleOptions as $rKey => $rData)
+                                    <option value="{{ $rKey }}" data-color="{{ $rData['color'] }}">{{ $rData['label'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Password (Required on Create / Optional Reset on Edit) -->
+                    <div>
+                        <label for="userModalPassword" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                            <span x-text="mode === 'create' ? 'Password *' : 'New Password (Optional)'"></span>
+                        </label>
+                        <input type="password" id="userModalPassword" name="password" x-model="password"
+                            :required="mode === 'create'" minlength="6" autocomplete="new-password"
+                            placeholder="Minimum 6 characters"
+                            class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
+                    </div>
+
+                    <div x-show="mode === 'edit'">
+                        <label for="userModalPasswordConfirmation" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                            Confirm New Password
+                        </label>
+                        <input type="password" id="userModalPasswordConfirmation" name="password_confirmation"
+                            x-model="passwordConfirmation" :disabled="mode !== 'edit'" autocomplete="new-password"
+                            placeholder="Re-enter new password"
+                            class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
+                    </div>
+
+                    <!-- Biography / Notes (Fresh Textarea rows=3) -->
+                    <div class="sm:col-span-2">
+                        <label for="userModalBio" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                            Biography / Notes
+                        </label>
+                        <textarea id="userModalBio" name="bio" x-model="bio" rows="3" maxlength="1000"
+                            placeholder="Brief background, specialization, or notes about this user..."
+                            class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all leading-relaxed resize-y"></textarea>
+                    </div>
+                </div>
+
+                <!-- Modal Footer Actions -->
+                <div class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-white/10">
+                    <button type="button" @click="closeModal()"
+                        class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" x-text="submitLabel"
+                        class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 @endsection
@@ -1087,5 +1321,249 @@
         window.addEventListener('popstate', function() {
             window.location.reload();
         });
+
+        // ----------------------------------------------------
+        // Unified Alpine.js + Select2 User Modal Controller
+        // ----------------------------------------------------
+        (function() {
+            const storeUrl = "{{ route('admin.users.store') }}";
+            const updateUrlTemplate = "{{ route('admin.users.update', '__ID__') }}";
+            const authUserId = {{ auth()->id() ?? 0 }};
+            const roleColorsMap = @json($modalRoleColorsMap);
+            @php
+                $usersModalLookup = ($allUsers ?? $users)->keyBy('id')->map(fn($u) => [
+                    'id' => $u->id,
+                    'name' => $u->name,
+                    'email' => $u->email,
+                    'role' => $u->role ?: 'user',
+                    'phone' => $u->phone ?? '',
+                    'location' => $u->location ?? '',
+                    'bio' => $u->bio ?? '',
+                    'avatar_url' => !empty($u->avatar)
+                        ? (str_starts_with($u->avatar, 'http') ? $u->avatar : asset($u->avatar))
+                        : 'https://ui-avatars.com/api/?name=' . urlencode($u->name) . '&background=6366f1&color=fff&size=128',
+                ]);
+                $oldModalMode = old('_user_modal_mode', 'create');
+                $oldEditId = old('_user_edit_id');
+                $oldName = old('name', '');
+                $oldEmail = old('email', '');
+                $oldPhone = old('phone', '');
+                $oldLocation = old('location', '');
+                $oldBio = old('bio', '');
+                $oldRole = old('role', 'user');
+            @endphp
+            const usersById = @json($usersModalLookup);
+
+            function buildDefaultAvatar(nameStr) {
+                const label = encodeURIComponent((nameStr || 'New User').trim());
+                return 'https://ui-avatars.com/api/?name=' + label + '&background=6366f1&color=fff&size=128';
+            }
+
+            window.userModalController = function() {
+                return {
+                    open: false,
+                    mode: 'create',
+                    editId: '',
+                    name: '',
+                    email: '',
+                    phone: '',
+                    location: '',
+                    bio: '',
+                    role: 'user',
+                    password: '',
+                    passwordConfirmation: '',
+                    customAvatarPreview: '',
+
+                    get isSelfEdit() {
+                        return this.mode === 'edit' && Number(this.editId) === Number(authUserId);
+                    },
+                    get activeRoleColor() {
+                        return roleColorsMap[this.role] || '#06b6d4';
+                    },
+                    get avatarPreviewUrl() {
+                        return this.customAvatarPreview || buildDefaultAvatar(this.name);
+                    },
+                    get modalTitle() {
+                        return this.mode === 'edit'
+                            ? ('Edit User: ' + (this.name || ''))
+                            : 'Create New User Account';
+                    },
+                    get modalSubtitle() {
+                        return this.mode === 'edit'
+                            ? 'Update user profile details, access role, and credentials'
+                            : 'Register a new administrator or client portal account';
+                    },
+                    get submitLabel() {
+                        return this.mode === 'edit' ? 'Save Changes' : 'Create User';
+                    },
+                    get formAction() {
+                        return (this.mode === 'edit' && this.editId)
+                            ? updateUrlTemplate.replace('__ID__', this.editId)
+                            : storeUrl;
+                    },
+                    get formMethod() {
+                        return this.mode === 'edit' ? 'PUT' : 'POST';
+                    },
+
+                    handleAvatarChange(event) {
+                        const file = event.target && event.target.files ? event.target.files[0] : null;
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = (e) => {
+                                this.customAvatarPreview = e.target.result;
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    },
+
+                    initSelect2Fields() {
+                        if (typeof jQuery === 'undefined' || !jQuery.fn.select2) return;
+                        const $el = jQuery('#userModalRole');
+                        const $modal = jQuery('#userModal');
+                        if (!$el.length || $el.hasClass('select2-hidden-accessible')) return;
+
+                        const self = this;
+                        const formatRoleOption = function(state) {
+                            if (!state.id) return state.text;
+                            const color = roleColorsMap[state.id] || '#06b6d4';
+                            return jQuery(
+                                '<span class="inline-flex items-center gap-2">' +
+                                '<span style="width:8px;height:8px;border-radius:9999px;display:inline-block;background-color:' + color + ';flex-shrink:0;"></span>' +
+                                '<span>' + jQuery('<div>').text(state.text).html() + '</span>' +
+                                '</span>'
+                            );
+                        };
+
+                        $el.select2({
+                            width: '100%',
+                            dropdownParent: $modal,
+                            minimumResultsForSearch: 6,
+                            placeholder: 'Select user role...',
+                            templateResult: formatRoleOption,
+                            templateSelection: formatRoleOption
+                        });
+
+                        $el.on('change', function() {
+                            self.role = jQuery(this).val() || 'user';
+                        });
+                        $el.on('select2:open', function() {
+                            const dropdownEl = document.querySelector('#userModal .select2-dropdown');
+                            if (dropdownEl) dropdownEl.style.zIndex = '9999';
+                        });
+                    },
+
+                    syncRoleSelect2() {
+                        if (typeof jQuery === 'undefined' || !jQuery.fn.select2) return;
+                        const $el = jQuery('#userModalRole');
+                        if ($el.length) {
+                            $el.val(this.role).trigger('change.select2');
+                        }
+                    },
+
+                    openCreate(prefill) {
+                        if (typeof closeAllUserDropdowns === 'function') closeAllUserDropdowns();
+                        this.mode = 'create';
+                        this.editId = '';
+                        this.name = (prefill && prefill.name) || '';
+                        this.email = (prefill && prefill.email) || '';
+                        this.phone = (prefill && prefill.phone) || '';
+                        this.location = (prefill && prefill.location) || '';
+                        this.bio = (prefill && prefill.bio) || '';
+                        this.role = (prefill && prefill.role) || 'user';
+                        this.password = '';
+                        this.passwordConfirmation = '';
+                        this.customAvatarPreview = '';
+                        this.open = true;
+                        document.body.classList.add('overflow-hidden');
+
+                        this.$nextTick(() => {
+                            if (this.$refs.avatarInput) this.$refs.avatarInput.value = '';
+                            this.initSelect2Fields();
+                            this.syncRoleSelect2();
+                            setTimeout(() => this.$refs.nameInput?.focus(), 60);
+                        });
+                    },
+
+                    openEdit(user) {
+                        if (!user || !user.id) return;
+                        if (typeof closeAllUserDropdowns === 'function') closeAllUserDropdowns();
+                        this.mode = 'edit';
+                        this.editId = String(user.id);
+                        this.name = user.name || '';
+                        this.email = user.email || '';
+                        this.phone = user.phone || '';
+                        this.location = user.location || '';
+                        this.bio = user.bio || '';
+                        this.role = user.role || 'user';
+                        this.password = '';
+                        this.passwordConfirmation = '';
+                        this.customAvatarPreview = user.avatar_url || buildDefaultAvatar(user.name);
+                        this.open = true;
+                        document.body.classList.add('overflow-hidden');
+
+                        this.$nextTick(() => {
+                            if (this.$refs.avatarInput) this.$refs.avatarInput.value = '';
+                            this.initSelect2Fields();
+                            this.syncRoleSelect2();
+                            setTimeout(() => this.$refs.nameInput?.focus(), 60);
+                        });
+                    },
+
+                    closeModal() {
+                        this.open = false;
+                        document.body.classList.remove('overflow-hidden');
+                        if (typeof jQuery !== 'undefined' && jQuery('#userModalRole').hasClass('select2-hidden-accessible')) {
+                            jQuery('#userModalRole').select2('close');
+                        }
+                    },
+
+                    init() {
+                        this.$nextTick(() => this.initSelect2Fields());
+                    }
+                };
+            };
+
+            window.openUserCreateModal = function(prefill) {
+                window.dispatchEvent(new CustomEvent('open-user-create', { detail: prefill || {} }));
+            };
+
+            window.openUserEditModal = function(user) {
+                window.dispatchEvent(new CustomEvent('open-user-edit', { detail: user || {} }));
+            };
+
+            document.addEventListener('DOMContentLoaded', function() {
+                @if ($errors->any())
+                    const oldMode = @json($oldModalMode);
+                    const oldEditId = @json($oldEditId);
+                    const existingUser = oldEditId && usersById[oldEditId] ? usersById[oldEditId] : null;
+                    const oldPayload = {
+                        id: oldEditId,
+                        name: @json($oldName),
+                        email: @json($oldEmail),
+                        phone: @json($oldPhone),
+                        location: @json($oldLocation),
+                        bio: @json($oldBio),
+                        role: @json($oldRole),
+                        avatar_url: existingUser ? existingUser.avatar_url : '',
+                    };
+                    setTimeout(() => {
+                        if (oldMode === 'edit' && oldEditId) {
+                            window.openUserEditModal(oldPayload);
+                        } else {
+                            window.openUserCreateModal(oldPayload);
+                        }
+                    }, 50);
+                @else
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const modalParam = urlParams.get('modal');
+                    const editParam = urlParams.get('edit');
+                    if (modalParam === 'create') {
+                        setTimeout(() => window.openUserCreateModal(), 50);
+                    } else if (editParam && usersById[editParam]) {
+                        setTimeout(() => window.openUserEditModal(usersById[editParam]), 50);
+                    }
+                @endif
+            });
+        })();
     </script>
 @endpush

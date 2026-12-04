@@ -85,11 +85,6 @@ class UserController extends Controller
         return view('admin.users.index', $this->data);
     }
 
-    public function create(): View
-    {
-        return view('admin.users.create');
-    }
-
     public function store(Request $request): RedirectResponse
     {
         $currentUser = Auth::user();
@@ -102,10 +97,22 @@ class UserController extends Controller
             'password' => 'required|string|min:6',
             'role' => ['required', 'string', \Illuminate\Validation\Rule::in($allowedRoles)],
             'phone' => 'nullable|string|max:30',
+            'location' => 'nullable|string|max:150',
+            'bio' => 'nullable|string|max:1000',
+            'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:2048',
         ]);
 
         if (isset($validated['role']) && $validated['role'] === 'superadmin' && ! $isSuperAdmin) {
             abort(403, 'Unauthorized: Only Super Administrators can assign the superadmin role.');
+        }
+
+        if ($request->hasFile('avatar')) {
+            $uploadedAvatar = uploadFile($request->file('avatar'), 'uploads/avatars', 'avatar');
+            if ($uploadedAvatar) {
+                $validated['avatar'] = $uploadedAvatar;
+            }
+        } else {
+            unset($validated['avatar']);
         }
 
         $validated['password'] = Hash::make($validated['password']);
@@ -133,15 +140,6 @@ class UserController extends Controller
     {
         $this->data['user'] = $user;
         return view('admin.users.show', $this->data);
-    }
-
-    /**
-     * Show the form for editing the specified user.
-     */
-    public function edit(User $user): View
-    {
-        $this->data['user'] = $user;
-        return view('admin.users.edit', $this->data);
     }
 
     /**

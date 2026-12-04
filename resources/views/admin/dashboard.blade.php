@@ -1155,7 +1155,7 @@
 
                     @if (auth()->check() && auth()->user()->isAdmin())
                         <div class="pt-2">
-                            <a href="{{ route('admin.users.create') }}"
+                            <a href="{{ route('admin.users.index', ['modal' => 'create']) }}"
                                 class="w-full py-2.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 flex items-center justify-center gap-2 transition-all">
                                 <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24"
                                     stroke="currentColor">
