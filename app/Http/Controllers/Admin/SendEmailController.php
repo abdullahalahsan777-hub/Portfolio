@@ -52,7 +52,7 @@ class SendEmailController extends Controller
             $perPage = 15;
         }
 
-        $dispatches = $query->latest()->paginate($perPage)->withQueryString();
+        $dispatches = $query->latest()->get();
 
         $totalDispatches = EmailDispatch::count();
         $sentCount = EmailDispatch::where('status', EmailDispatch::STATUS_SEND)->count();
