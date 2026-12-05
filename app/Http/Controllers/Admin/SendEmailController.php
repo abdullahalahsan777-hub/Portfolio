@@ -146,14 +146,14 @@ class SendEmailController extends Controller
         Notification::record([
             'user_id'    => $senderId,
             'type'       => 'email',
-            'title'      => "Email Broadcast Queued ({$queuedCount})",
-            'message'    => "Queued '{$validated['subject']}' for {$queuedCount} recipient(s) via background Jobs Queue.",
+            'title'      => "Email Broadcast Dispatched ({$queuedCount})",
+            'message'    => "Dispatched '{$validated['subject']}' for {$queuedCount} recipient(s).",
             'action_url' => route('admin.send-email.index'),
             'icon'       => 'send',
             'color'      => 'cyan',
         ]);
 
-        flash()->success("{$queuedCount} email(s) dispatched to the Jobs Queue for delivery.");
+        flash()->success("{$queuedCount} email(s) dispatched for delivery.");
 
         return redirect()->route('admin.send-email.index');
     }
@@ -175,7 +175,7 @@ class SendEmailController extends Controller
 
         SendCustomEmailJob::dispatch($emailDispatch->id);
 
-        flash()->success("Email {$emailDispatch->email_id} ({$emailDispatch->recipient_email}) re-queued for sending.");
+        flash()->success("Email {$emailDispatch->email_id} ({$emailDispatch->recipient_email}) scheduled for resend.");
 
         return redirect()->back();
     }
@@ -196,7 +196,7 @@ class SendEmailController extends Controller
             SendCustomEmailJob::dispatch($item->id);
         }
 
-        flash()->success("{$unsendItems->count()} Unsend email(s) re-queued into Jobs Queue.");
+        flash()->success("{$unsendItems->count()} Unsend email(s) scheduled for resend.");
 
         return redirect()->back();
     }

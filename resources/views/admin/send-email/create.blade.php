@@ -35,7 +35,7 @@
                     <span class="text-cyan-300 font-bold">Compose Campaign Email</span>
                 </div>
                 <h1 class="text-xl font-black text-white tracking-tight flex items-center gap-2.5 flex-wrap">
-                    <span>Compose &amp; Queue Campaign Email</span>
+                    <span>Compose Campaign Email</span>
                     <span class="px-3 py-0.5 rounded-full text-xs font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"
                         x-text="selectedTokens.length + ' Recipient(s) Selected'">
                     </span>
@@ -194,7 +194,7 @@
 
                     <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10">
                         <p class="text-[11px] font-mono text-slate-400">
-                            Every checked recipient receives a unique ID (<span class="text-cyan-300">SID</span> / <span class="text-indigo-300">UID</span> / <span class="text-amber-300">AID</span>) &amp; dispatches via Laravel Jobs Queue.
+                            Every checked recipient receives a unique Email ID (<span class="text-cyan-300">SID</span> / <span class="text-indigo-300">UID</span> / <span class="text-amber-300">AID</span>).
                         </p>
                         <div class="flex items-center gap-3">
                             <a href="{{ route('admin.send-email.index') }}"
@@ -207,7 +207,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                                 </svg>
-                                <span x-text="submitting ? 'Queueing...' : ('Send Email (' + selectedTokens.length + ')')"></span>
+                                <span x-text="submitting ? 'Sending...' : ('Send Email (' + selectedTokens.length + ')')"></span>
                             </button>
                         </div>
                     </div>

@@ -2,7 +2,7 @@
 
 @section('title', 'Send Email')
 @section('page_title', 'Send Email')
-@section('page_subtitle', 'Email Broadcasts & Queue')
+@section('page_subtitle', 'Email Broadcasts')
 
 @section('content')
     <div class="space-y-6">
@@ -21,39 +21,15 @@
                     <div>
                         <h1 class="text-xl font-black text-white tracking-tight flex items-center gap-2 flex-wrap">
                             <span>Send Email</span>
-                            <span
-                                class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                                Jobs Queue
-                            </span>
                         </h1>
                         <p class="text-xs text-slate-400 font-mono">
-                            Broadcast emails via Jobs Queue to Subscribers, Users, Admins, or All audiences
+                            Broadcast emails to Subscribers, Users, Admins, or All audiences
                         </p>
                     </div>
                 </div>
             </div>
 
             <div class="flex items-center gap-2.5 flex-wrap">
-                <!-- Pending Queue Indicator & Worker Trigger -->
-                <div class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full {{ $pendingQueueCount > 0 ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400' }}"></span>
-                    <span class="text-slate-300">Queue:</span>
-                    <strong class="{{ $pendingQueueCount > 0 ? 'text-amber-300' : 'text-emerald-300' }}">
-                        {{ $pendingQueueCount }} {{ Str::plural('Job', $pendingQueueCount) }}
-                    </strong>
-                </div>
-
-                <form action="{{ route('admin.send-email.processQueue') }}" method="POST" class="inline">
-                    @csrf
-                    <button type="submit"
-                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider {{ $pendingQueueCount > 0 ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/25' : 'bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10' }} transition-all cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
-                        <span>Run Queue Worker</span>
-                    </button>
-                </form>
-
                 <a href="{{ route('admin.send-email.create') }}"
                     class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-600/30 transition-all">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -97,7 +73,7 @@
             <a href="{{ route('admin.send-email.index', ['status' => 'unsend'] + request()->except('status', 'page')) }}"
                 class="p-4 rounded-2xl bg-[#09101d] border {{ $statusFilter === 'unsend' ? 'border-amber-500/60 shadow-lg shadow-amber-500/10' : 'border-white/10 hover:border-white/20' }} transition-all flex items-center justify-between">
                 <div>
-                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Unsend (Server / Queue)</span>
+                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Unsend (Server)</span>
                     <div class="text-2xl font-black font-mono text-amber-400">{{ $unsendCount }}</div>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center border border-amber-500/20">
@@ -127,7 +103,7 @@
             <div class="p-6 border-b border-white/10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-base font-black text-white tracking-tight flex items-center gap-2">
-                        <span>Sent &amp; Queued Email List</span>
+                        <span>Sent Email List</span>
                         <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-white/5 text-slate-300 border border-white/10">
                             {{ $dispatches->total() }} {{ Str::plural('Record', $dispatches->total()) }}
                         </span>
@@ -256,13 +232,13 @@
                                         @endif
                                     @else
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30"
-                                            title="{{ $dispatch->error_message ?: 'Waiting in queue or temporary server issue' }}">
+                                            title="{{ $dispatch->error_message ?: 'Pending delivery or server problem' }}">
                                             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
                                             Unsend
                                         </span>
                                         <div class="text-[10px] font-mono text-amber-300/80 mt-1 max-w-[200px] truncate"
-                                            title="{{ $dispatch->error_message ?: 'Queued for worker processing' }}">
-                                            {{ $dispatch->error_message ?: ($dispatch->attempts === 0 ? 'Waiting in Jobs Queue' : 'Server problem') }}
+                                            title="{{ $dispatch->error_message ?: 'Pending delivery' }}">
+                                            {{ $dispatch->error_message ?: ($dispatch->attempts === 0 ? 'Pending delivery' : 'Server problem') }}
                                         </div>
                                     @endif
                                 </td>
@@ -326,7 +302,7 @@
                                 <td colspan="6" class="py-16 text-center space-y-3">
                                     <div class="text-sm font-bold text-slate-300">No email dispatches recorded yet</div>
                                     <p class="text-xs font-mono text-slate-500">
-                                        Click <strong class="text-cyan-300">Send Email</strong> above to compose and queue your first email campaign.
+                                        Click <strong class="text-cyan-300">Send Email</strong> above to compose and send your first email campaign.
                                     </p>
                                 </td>
                             </tr>
