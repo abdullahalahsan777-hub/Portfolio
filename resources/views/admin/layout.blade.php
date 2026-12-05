@@ -968,15 +968,55 @@
                         SYSTEM
                     </div>
 
-                    <!-- User Management -->
-                    <a href="{{ route('admin.users.index') }}"
-                        class="flex items-center gap-3 px-3 py-2 rounded-xl font-medium {{ request()->routeIs('admin.users.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all">
-                        <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                        <span>User Management</span>
-                    </a>
+                    <!-- User Management with Submenu -->
+                    @php
+                        $isUserManagementActive = request()->routeIs('admin.users.*');
+                        $unsendEmailBadgeCount = \Illuminate\Support\Facades\Schema::hasTable('email_dispatches')
+                            ? \App\Models\EmailDispatch::where('status', 'unsend')->count()
+                            : 0;
+                    @endphp
+                    <div class="space-y-1">
+                        <button type="button" onclick="toggleUserManagementMenu()"
+                            class="w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium {{ $isUserManagementActive ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all group cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                                </svg>
+                                <span>User Management</span>
+                            </div>
+                            <svg id="userManagementChevron"
+                                class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 {{ $isUserManagementActive ? 'rotate-90 text-indigo-300' : '' }}"
+                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+
+                        <div id="userManagementSubmenu"
+                            class="{{ $isUserManagementActive ? 'block' : 'hidden' }} pl-3 pr-1 py-1 space-y-0.5 border-l-2 border-cyan-500/20 ml-4">
+                            <a href="{{ route('admin.users.index') }}"
+                                class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium {{ request()->routeIs('admin.users.index') || request()->routeIs('admin.users.show') ? 'bg-indigo-600/30 text-indigo-200 font-bold border border-indigo-500/30 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all">
+                                <span>All Users</span>
+                                @if (request()->routeIs('admin.users.index') || request()->routeIs('admin.users.show'))
+                                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                                @endif
+                            </a>
+                            <a href="{{ route('admin.users.send-email.index') }}"
+                                class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium {{ request()->routeIs('admin.users.send-email.*') ? 'bg-indigo-600/30 text-indigo-200 font-bold border border-indigo-500/30 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all">
+                                <span>Send Email</span>
+                                <div class="flex items-center gap-1.5">
+                                    @if ($unsendEmailBadgeCount > 0)
+                                        <span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                            {{ $unsendEmailBadgeCount }}
+                                        </span>
+                                    @endif
+                                    @if (request()->routeIs('admin.users.send-email.*'))
+                                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                                    @endif
+                                </div>
+                            </a>
+                        </div>
+                    </div>
 
                     <!-- Notifications -->
                     <a href="{{ route('admin.notifications.index') }}"
@@ -2017,6 +2057,17 @@
         function togglePageElementsMenu() {
             const submenu = document.getElementById('pageElementsSubmenu');
             const chevron = document.getElementById('pageElementsChevron');
+            if (submenu) {
+                submenu.classList.toggle('hidden');
+            }
+            if (chevron) {
+                chevron.classList.toggle('rotate-90');
+            }
+        }
+
+        function toggleUserManagementMenu() {
+            const submenu = document.getElementById('userManagementSubmenu');
+            const chevron = document.getElementById('userManagementChevron');
             if (submenu) {
                 submenu.classList.toggle('hidden');
             }

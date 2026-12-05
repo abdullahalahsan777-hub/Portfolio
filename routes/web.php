@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\PricingPlanController as AdminPricingController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\Admin\ReorderController as AdminReorderController;
 use App\Http\Controllers\Admin\ResumeController as AdminResumeController;
+use App\Http\Controllers\Admin\SendEmailController as AdminSendEmailController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\SkillController as AdminSkillController;
@@ -137,21 +138,23 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::post('/reorder', [AdminReorderController::class, 'reorder'])->name('reorder');
 
     // Inquiries / Messages Module
-    Route::get('/messages', [AdminMessageController::class, 'index'])->name('messages.index');
-    Route::post('/messages/batch', [AdminMessageController::class, 'batchAction'])->name('messages.batch');
-    Route::post('/messages/upload-attachment', [AdminMessageController::class, 'uploadAttachment'])->name('messages.uploadAttachment');
-    Route::post('/messages/delete-attachment', [AdminMessageController::class, 'deleteAttachment'])->name('messages.deleteAttachment');
-    Route::post('/messages/autosave-draft', [AdminMessageController::class, 'autosaveDraft'])->name('messages.autosaveDraft');
-    Route::post('/messages/send-compose', [AdminMessageController::class, 'sendCompose'])->name('messages.sendCompose');
-    Route::post('/messages/empty-trash', [AdminMessageController::class, 'emptyTrash'])->name('messages.emptyTrash');
-    Route::post('/messages/{id}/restore', [AdminMessageController::class, 'restore'])->name('messages.restore');
-    Route::delete('/messages/{id}/force-delete', [AdminMessageController::class, 'forceDelete'])->name('messages.forceDelete');
-    Route::get('/messages/{message}', [AdminMessageController::class, 'show'])->name('messages.show');
-    Route::post('/messages/{message}/toggle-read', [AdminMessageController::class, 'toggleRead'])->name('messages.toggleRead');
-    Route::post('/messages/{message}/toggle-important', [AdminMessageController::class, 'toggleImportant'])->name('messages.toggleImportant');
-    Route::post('/messages/{message}/reply', [AdminMessageController::class, 'reply'])->name('messages.reply');
-    Route::get('/messages/{message}/preview-reply', [AdminMessageController::class, 'previewReply'])->name('messages.previewReply');
-    Route::delete('/messages/{message}', [AdminMessageController::class, 'destroy'])->name('messages.destroy');
+    Route::prefix('messages')->name('messages.')->group(function() {
+        Route::get('/', [AdminMessageController::class, 'index'])->name('index');
+        Route::post('/batch', [AdminMessageController::class, 'batchAction'])->name('batch');
+        Route::post('/upload-attachment', [AdminMessageController::class, 'uploadAttachment'])->name('uploadAttachment');
+        Route::post('/delete-attachment', [AdminMessageController::class, 'deleteAttachment'])->name('deleteAttachment');
+        Route::post('/autosave-draft', [AdminMessageController::class, 'autosaveDraft'])->name('autosaveDraft');
+        Route::post('/send-compose', [AdminMessageController::class, 'sendCompose'])->name('sendCompose');
+        Route::post('/empty-trash', [AdminMessageController::class, 'emptyTrash'])->name('emptyTrash');
+        Route::post('/{id}/restore', [AdminMessageController::class, 'restore'])->name('restore');
+        Route::delete('/{id}/force-delete', [AdminMessageController::class, 'forceDelete'])->name('forceDelete');
+        Route::get('/{message}', [AdminMessageController::class, 'show'])->name('show');
+        Route::post('/{message}/toggle-read', [AdminMessageController::class, 'toggleRead'])->name('toggleRead');
+        Route::post('/{message}/toggle-important', [AdminMessageController::class, 'toggleImportant'])->name('toggleImportant');
+        Route::post('/{message}/reply', [AdminMessageController::class, 'reply'])->name('reply');
+        Route::get('/{message}/preview-reply', [AdminMessageController::class, 'previewReply'])->name('previewReply');
+        Route::delete('/{message}', [AdminMessageController::class, 'destroy'])->name('destroy');
+    });
 
     // Newsletter Subscribers Module
     Route::prefix('subscribers')->name('subscribers.')->group(function () {
@@ -206,25 +209,43 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
     // ONLY ADMIN CAN ACCESS: System Maintenance & User Management
     Route::middleware(['admin'])->group(function () {
+
         // Maintenance & System Management Module
-        Route::get('/maintenance', [AdminMaintenanceController::class, 'index'])->name('maintenance.index');
-        Route::post('/maintenance/cache', [AdminMaintenanceController::class, 'clearCache'])->name('maintenance.clearCache');
-        Route::post('/maintenance/toggle', [AdminMaintenanceController::class, 'toggleMaintenance'])->name('maintenance.toggle');
-        Route::post('/maintenance/upgrade-status', [AdminMaintenanceController::class, 'upgradeStatus'])->name('maintenance.upgradeStatus');
-        Route::get('/maintenance/preview-email', [AdminMaintenanceController::class, 'previewEmail'])->name('maintenance.previewEmail');
-        Route::post('/maintenance/send-test-email', [AdminMaintenanceController::class, 'sendTestEmail'])->name('maintenance.sendTestEmail');
-        Route::post('/maintenance/queue/work', [AdminMaintenanceController::class, 'runQueueWorker'])->name('maintenance.queueWork');
-        Route::post('/maintenance/queue/retry', [AdminMaintenanceController::class, 'retryFailedJobs'])->name('maintenance.queueRetry');
-        Route::post('/maintenance/queue/flush', [AdminMaintenanceController::class, 'flushFailedJobs'])->name('maintenance.queueFlush');
-        Route::post('/maintenance/queue/clear', [AdminMaintenanceController::class, 'clearQueue'])->name('maintenance.queueClear');
+        Route::prefix('maintenance')->name('maintenance.')->group(function() {
+            Route::get('/', [AdminMaintenanceController::class, 'index'])->name('index');
+            Route::post('/cache', [AdminMaintenanceController::class, 'clearCache'])->name('clearCache');
+            Route::post('/toggle', [AdminMaintenanceController::class, 'toggleMaintenance'])->name('toggle');
+            Route::post('/upgrade-status', [AdminMaintenanceController::class, 'upgradeStatus'])->name('upgradeStatus');
+            Route::get('/preview-email', [AdminMaintenanceController::class, 'previewEmail'])->name('previewEmail');
+            Route::post('/send-test-email', [AdminMaintenanceController::class, 'sendTestEmail'])->name('sendTestEmail');
+            Route::post('/queue/work', [AdminMaintenanceController::class, 'runQueueWorker'])->name('queueWork');
+            Route::post('/queue/retry', [AdminMaintenanceController::class, 'retryFailedJobs'])->name('queueRetry');
+            Route::post('/queue/flush', [AdminMaintenanceController::class, 'flushFailedJobs'])->name('queueFlush');
+            Route::post('/queue/clear', [AdminMaintenanceController::class, 'clearQueue'])->name('queueClear');
+        });
 
         // User Management Module
-        Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
-        Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
-        Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');
-        Route::put('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
-        Route::post('/users/{user}/role', [AdminUserController::class, 'toggleRole'])->name('users.toggleRole');
-        Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+        Route::prefix('users')->name('users.')->group(function() {
+            // Send Email Module (registered before /{user} wildcard)
+            Route::prefix('send-email')->name('send-email.')->group(function() {
+                Route::get('/', [AdminSendEmailController::class, 'index'])->name('index');
+                Route::get('/recipients', [AdminSendEmailController::class, 'recipients'])->name('recipients');
+                Route::post('/send', [AdminSendEmailController::class, 'send'])->name('send');
+                Route::post('/resend-all', [AdminSendEmailController::class, 'resendAll'])->name('resendAll');
+                Route::post('/process-queue', [AdminSendEmailController::class, 'processQueue'])->name('processQueue');
+                Route::get('/{emailDispatch}', [AdminSendEmailController::class, 'show'])->name('show');
+                Route::get('/{emailDispatch}/render', [AdminSendEmailController::class, 'render'])->name('render');
+                Route::post('/{emailDispatch}/resend', [AdminSendEmailController::class, 'resend'])->name('resend');
+                Route::delete('/{emailDispatch}', [AdminSendEmailController::class, 'destroy'])->name('destroy');
+            });
+
+            Route::get('/', [AdminUserController::class, 'index'])->name('index');
+            Route::post('/', [AdminUserController::class, 'store'])->name('store');
+            Route::get('/{user}', [AdminUserController::class, 'show'])->name('show');
+            Route::put('/{user}', [AdminUserController::class, 'update'])->name('update');
+            Route::post('/{user}/role', [AdminUserController::class, 'toggleRole'])->name('toggleRole');
+            Route::delete('/{user}', [AdminUserController::class, 'destroy'])->name('destroy');
+        });
 
         // Unified Error & System Logs Module (Only Admin Can Access)
         Route::get('/logs', [AdminLogController::class, 'index'])->name('logs.index');
