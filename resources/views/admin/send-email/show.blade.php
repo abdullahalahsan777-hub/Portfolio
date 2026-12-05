@@ -10,9 +10,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl">
             <div class="space-y-1">
                 <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
-                    <a href="{{ route('admin.users.index') }}" class="hover:text-cyan-400 transition-colors">Users</a>
-                    <span>/</span>
-                    <a href="{{ route('admin.users.send-email.index') }}" class="hover:text-cyan-400 transition-colors">Send Email</a>
+                    <a href="{{ route('admin.send-email.index') }}" class="hover:text-cyan-400 transition-colors">Send Email</a>
                     <span>/</span>
                     <span class="text-cyan-300 font-bold">{{ $dispatch->email_id }}</span>
                 </div>
@@ -26,7 +24,7 @@
 
             <div class="flex items-center gap-2.5 flex-wrap">
                 @if ($dispatch->status === \App\Models\EmailDispatch::STATUS_UNSEND)
-                    <form action="{{ route('admin.users.send-email.resend', $dispatch) }}" method="POST" class="inline">
+                    <form action="{{ route('admin.send-email.resend', $dispatch) }}" method="POST" class="inline">
                         @csrf
                         <button type="submit"
                             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/25 transition-all cursor-pointer">
@@ -39,7 +37,7 @@
                     </form>
                 @endif
 
-                <a href="{{ route('admin.users.send-email.render', $dispatch) }}" target="_blank"
+                <a href="{{ route('admin.send-email.render', $dispatch) }}" target="_blank"
                     class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/30 transition-all">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -48,9 +46,9 @@
                     <span>Open Full Screen</span>
                 </a>
 
-                <a href="{{ route('admin.users.send-email.index') }}"
+                <a href="{{ route('admin.send-email.index') }}"
                     class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-all">
-                    <span>&larr; Back to Send Email</span>
+                    <span>&larr; Back to Email List</span>
                 </a>
             </div>
         </div>
@@ -142,7 +140,7 @@
                 <div class="transition-all duration-300 w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-[#070c18]"
                     :style="viewport === 'mobile' ? 'max-width: 390px;' : 'max-width: 780px;'">
                     <iframe
-                        src="{{ route('admin.users.send-email.render', $dispatch) }}"
+                        src="{{ route('admin.send-email.render', $dispatch) }}"
                         title="Email Design Preview {{ $dispatch->email_id }}"
                         class="w-full min-h-[760px] border-0 bg-[#070c18]">
                     </iframe>

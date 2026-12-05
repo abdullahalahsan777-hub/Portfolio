@@ -22,12 +22,10 @@ use Illuminate\View\View;
 class SendEmailController extends Controller
 {
     /**
-     * Display the Send Email composer and dispatch history list.
+     * Display the Send Email history list & queue controls.
      */
     public function index(Request $request): View
     {
-        $catalog = $this->buildRecipientCatalog();
-
         $query = EmailDispatch::with('sender');
 
         if ($search = trim((string) $request->get('search', ''))) {
@@ -65,7 +63,6 @@ class SendEmailController extends Controller
             ? DB::table('jobs')->count()
             : 0;
 
-        $this->data['audienceCatalog'] = $catalog;
         $this->data['dispatches'] = $dispatches;
         $this->data['totalDispatches'] = $totalDispatches;
         $this->data['sentCount'] = $sentCount;
@@ -77,7 +74,17 @@ class SendEmailController extends Controller
         $this->data['typeFilter'] = $typeFilter;
         $this->data['perPage'] = $perPage;
 
-        return view('admin.users.send-email.index', $this->data);
+        return view('admin.send-email.index', $this->data);
+    }
+
+    /**
+     * Show the separated Compose Campaign Email page.
+     */
+    public function create(): View
+    {
+        $this->data['audienceCatalog'] = $this->buildRecipientCatalog();
+
+        return view('admin.send-email.create', $this->data);
     }
 
     /**
@@ -141,14 +148,14 @@ class SendEmailController extends Controller
             'type'       => 'email',
             'title'      => "Email Broadcast Queued ({$queuedCount})",
             'message'    => "Queued '{$validated['subject']}' for {$queuedCount} recipient(s) via background Jobs Queue.",
-            'action_url' => route('admin.users.send-email.index'),
+            'action_url' => route('admin.send-email.index'),
             'icon'       => 'send',
             'color'      => 'cyan',
         ]);
 
         flash()->success("{$queuedCount} email(s) dispatched to the Jobs Queue for delivery.");
 
-        return redirect()->route('admin.users.send-email.index');
+        return redirect()->route('admin.send-email.index');
     }
 
     /**
@@ -231,7 +238,7 @@ class SendEmailController extends Controller
 
         $this->data['dispatch'] = $emailDispatch;
 
-        return view('admin.users.send-email.show', $this->data);
+        return view('admin.send-email.show', $this->data);
     }
 
     /**
@@ -254,7 +261,7 @@ class SendEmailController extends Controller
 
         flash()->success("Email record {$emailId} removed from history.");
 
-        return redirect()->route('admin.users.send-email.index');
+        return redirect()->route('admin.send-email.index');
     }
 
     /**

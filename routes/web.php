@@ -226,25 +226,26 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
         // User Management Module
         Route::prefix('users')->name('users.')->group(function() {
-            // Send Email Module (registered before /{user} wildcard)
-            Route::prefix('send-email')->name('send-email.')->group(function() {
-                Route::get('/', [AdminSendEmailController::class, 'index'])->name('index');
-                Route::get('/recipients', [AdminSendEmailController::class, 'recipients'])->name('recipients');
-                Route::post('/send', [AdminSendEmailController::class, 'send'])->name('send');
-                Route::post('/resend-all', [AdminSendEmailController::class, 'resendAll'])->name('resendAll');
-                Route::post('/process-queue', [AdminSendEmailController::class, 'processQueue'])->name('processQueue');
-                Route::get('/{emailDispatch}', [AdminSendEmailController::class, 'show'])->name('show');
-                Route::get('/{emailDispatch}/render', [AdminSendEmailController::class, 'render'])->name('render');
-                Route::post('/{emailDispatch}/resend', [AdminSendEmailController::class, 'resend'])->name('resend');
-                Route::delete('/{emailDispatch}', [AdminSendEmailController::class, 'destroy'])->name('destroy');
-            });
-
             Route::get('/', [AdminUserController::class, 'index'])->name('index');
             Route::post('/', [AdminUserController::class, 'store'])->name('store');
             Route::get('/{user}', [AdminUserController::class, 'show'])->name('show');
             Route::put('/{user}', [AdminUserController::class, 'update'])->name('update');
             Route::post('/{user}/role', [AdminUserController::class, 'toggleRole'])->name('toggleRole');
             Route::delete('/{user}', [AdminUserController::class, 'destroy'])->name('destroy');
+        });
+
+        // Send Email Module
+        Route::prefix('send-email')->name('send-email.')->group(function() {
+            Route::get('/', [AdminSendEmailController::class, 'index'])->name('index');
+            Route::get('/create', [AdminSendEmailController::class, 'create'])->name('create');
+            Route::get('/recipients', [AdminSendEmailController::class, 'recipients'])->name('recipients');
+            Route::post('/send', [AdminSendEmailController::class, 'send'])->name('send');
+            Route::post('/resend-all', [AdminSendEmailController::class, 'resendAll'])->name('resendAll');
+            Route::post('/process-queue', [AdminSendEmailController::class, 'processQueue'])->name('processQueue');
+            Route::get('/{emailDispatch}', [AdminSendEmailController::class, 'show'])->name('show');
+            Route::get('/{emailDispatch}/render', [AdminSendEmailController::class, 'render'])->name('render');
+            Route::post('/{emailDispatch}/resend', [AdminSendEmailController::class, 'resend'])->name('resend');
+            Route::delete('/{emailDispatch}', [AdminSendEmailController::class, 'destroy'])->name('destroy');
         });
 
         // Unified Error & System Logs Module (Only Admin Can Access)

@@ -15,6 +15,20 @@ class SendEmailTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_admin_can_view_send_email_index_and_create_pages(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'email' => 'admin@example.com']);
+        Subscriber::create(['email' => 'sub@example.com', 'name' => 'Sub One', 'status' => 'active']);
+
+        $indexResponse = $this->actingAs($admin, 'admin')->get(route('admin.send-email.index'));
+        $indexResponse->assertOk();
+        $indexResponse->assertSee(route('admin.send-email.create'));
+
+        $createResponse = $this->actingAs($admin, 'admin')->get(route('admin.send-email.create'));
+        $createResponse->assertOk();
+        $createResponse->assertSee('sub@example.com');
+    }
+
     public function test_admin_can_queue_emails_with_unique_type_prefixed_ids(): void
     {
         Queue::fake();
@@ -23,7 +37,7 @@ class SendEmailTest extends TestCase
         $user = User::factory()->create(['role' => 'user', 'email' => 'client@example.com']);
         $sub = Subscriber::create(['email' => 'sub@example.com', 'name' => 'Sub One', 'status' => 'active']);
 
-        $response = $this->actingAs($admin, 'admin')->post(route('admin.users.send-email.send'), [
+        $response = $this->actingAs($admin, 'admin')->post(route('admin.send-email.send'), [
             'audience_group' => 'all',
             'recipients' => [
                 'admin:' . $admin->id,
@@ -34,7 +48,7 @@ class SendEmailTest extends TestCase
             'body' => '<p>Hello <strong>World</strong>!</p>',
         ]);
 
-        $response->assertRedirect(route('admin.users.send-email.index'));
+        $response->assertRedirect(route('admin.send-email.index'));
         $this->assertDatabaseCount('email_dispatches', 3);
 
         $adminLog = EmailDispatch::where('recipient_type', 'admin')->firstOrFail();
@@ -117,7 +131,7 @@ class SendEmailTest extends TestCase
 
         Queue::fake();
         $resendResponse = $this->actingAs($admin, 'admin')
-            ->post(route('admin.users.send-email.resend', $dispatch));
+            ->post(route('admin.send-email.resend', $dispatch));
 
         $resendResponse->assertRedirect();
         Queue::assertPushed(SendCustomEmailJob::class, function (SendCustomEmailJob $job) use ($dispatch) {
@@ -143,13 +157,13 @@ class SendEmailTest extends TestCase
         ]);
 
         $showResponse = $this->actingAs($admin, 'admin')
-            ->get(route('admin.users.send-email.show', $dispatch));
+            ->get(route('admin.send-email.show', $dispatch));
         $showResponse->assertOk();
         $showResponse->assertSee('SID12548');
         $showResponse->assertSee('Special Edition Design');
 
         $renderResponse = $this->actingAs($admin, 'admin')
-            ->get(route('admin.users.send-email.render', $dispatch));
+            ->get(route('admin.send-email.render', $dispatch));
         $renderResponse->assertOk();
         $renderResponse->assertSee('SID12548');
         $renderResponse->assertSee('Custom Summernote Block');
