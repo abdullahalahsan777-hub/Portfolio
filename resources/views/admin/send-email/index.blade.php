@@ -98,9 +98,101 @@
             </a>
         </div>
 
-        <!-- 3. Sent / Dispatch Email History List -->
+        <!-- 3. Separated Filter Card -->
+        <div class="p-5 sm:p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-white/5">
+                <div class="flex items-center gap-2.5">
+                    <div
+                        class="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white tracking-tight">Filter Emails</h3>
+                        <p class="text-[11px] font-mono text-slate-400">
+                            Search and narrow emails by Email ID, recipient, subject, delivery status, or user type
+                        </p>
+                    </div>
+                </div>
+
+                @if ($search !== '' || $statusFilter !== 'all' || $typeFilter !== 'all')
+                    <a href="{{ route('admin.send-email.index') }}"
+                        class="text-[11px] font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 transition-all">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Reset Filters</span>
+                    </a>
+                @endif
+            </div>
+
+            <form id="historyFilterForm" action="{{ route('admin.send-email.index') }}" method="GET">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                    <!-- Search -->
+                    <div class="md:col-span-4 space-y-1.5">
+                        <label for="emailHistorySearch"
+                            class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                            Search
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="emailHistorySearch" name="search" value="{{ $search }}"
+                                placeholder="Search ID, Email, Subject..."
+                                class="w-full bg-[#0c1424] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all">
+                            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5 pointer-events-none" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="md:col-span-3 space-y-1.5">
+                        <label for="emailHistoryStatus"
+                            class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                            Status
+                        </label>
+                        <select id="emailHistoryStatus" name="status" onchange="this.form.submit()"
+                            class="w-full px-3 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-xs text-white">
+                            <option value="all" {{ $statusFilter === 'all' ? 'selected' : '' }}>All Status</option>
+                            <option value="send" {{ $statusFilter === 'send' ? 'selected' : '' }}>Send</option>
+                            <option value="unsend" {{ $statusFilter === 'unsend' ? 'selected' : '' }}>Unsend</option>
+                            <option value="failed" {{ $statusFilter === 'failed' ? 'selected' : '' }}>Failed</option>
+                        </select>
+                    </div>
+
+                    <!-- User Type -->
+                    <div class="md:col-span-3 space-y-1.5">
+                        <label for="emailHistoryType"
+                            class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                            User Type
+                        </label>
+                        <select id="emailHistoryType" name="recipient_type" onchange="this.form.submit()"
+                            class="w-full px-3 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-xs text-white">
+                            <option value="all" {{ $typeFilter === 'all' ? 'selected' : '' }}>All Types</option>
+                            <option value="subscriber" {{ $typeFilter === 'subscriber' ? 'selected' : '' }}>Subscriber</option>
+                            <option value="user" {{ $typeFilter === 'user' ? 'selected' : '' }}>User</option>
+                            <option value="admin" {{ $typeFilter === 'admin' ? 'selected' : '' }}>Admin</option>
+                        </select>
+                    </div>
+
+                    <!-- Apply Button -->
+                    <div class="md:col-span-2">
+                        <button type="submit"
+                            class="w-full py-2.5 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition-all cursor-pointer">
+                            Filter
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- 4. Sent Email History List Card -->
         <div class="rounded-3xl bg-[#09101d] border border-white/10 shadow-xl overflow-hidden">
-            <div class="p-6 border-b border-white/10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+            <div class="p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                     <h2 class="text-base font-black text-white tracking-tight flex items-center gap-2">
                         <span>Sent Email List</span>
@@ -113,53 +205,19 @@
                     </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2.5">
-                    @if ($unsendCount > 0)
-                        <form action="{{ route('admin.send-email.resendAll') }}" method="POST" class="inline">
-                            @csrf
-                            <button type="submit"
-                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 transition-all cursor-pointer">
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                                </svg>
-                                <span>Resend All Unsend ({{ $unsendCount }})</span>
-                            </button>
-                        </form>
-                    @endif
-
-                    <form id="historyFilterForm" action="{{ route('admin.send-email.index') }}" method="GET"
-                        class="flex flex-wrap items-center gap-2">
-                        <input type="text" name="search" value="{{ $search }}"
-                            placeholder="Search ID, Email, Subject..."
-                            class="px-3.5 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500">
-
-                        <div class="w-36">
-                            <select name="status" onchange="this.form.submit()"
-                                class="w-full px-3 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-xs text-white">
-                                <option value="all" {{ $statusFilter === 'all' ? 'selected' : '' }}>All Status</option>
-                                <option value="send" {{ $statusFilter === 'send' ? 'selected' : '' }}>Send</option>
-                                <option value="unsend" {{ $statusFilter === 'unsend' ? 'selected' : '' }}>Unsend</option>
-                                <option value="failed" {{ $statusFilter === 'failed' ? 'selected' : '' }}>Failed</option>
-                            </select>
-                        </div>
-
-                        <div class="w-36">
-                            <select name="recipient_type" onchange="this.form.submit()"
-                                class="w-full px-3 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-xs text-white">
-                                <option value="all" {{ $typeFilter === 'all' ? 'selected' : '' }}>All Types</option>
-                                <option value="subscriber" {{ $typeFilter === 'subscriber' ? 'selected' : '' }}>Subscriber</option>
-                                <option value="user" {{ $typeFilter === 'user' ? 'selected' : '' }}>User</option>
-                                <option value="admin" {{ $typeFilter === 'admin' ? 'selected' : '' }}>Admin</option>
-                            </select>
-                        </div>
-
+                @if ($unsendCount > 0)
+                    <form action="{{ route('admin.send-email.resendAll') }}" method="POST" class="inline">
+                        @csrf
                         <button type="submit"
-                            class="px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-indigo-600/80 hover:bg-indigo-500 text-white transition-all cursor-pointer">
-                            Filter
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 transition-all cursor-pointer">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            <span>Resend All Unsend ({{ $unsendCount }})</span>
                         </button>
                     </form>
-                </div>
+                @endif
             </div>
 
             <div class="overflow-x-auto">
