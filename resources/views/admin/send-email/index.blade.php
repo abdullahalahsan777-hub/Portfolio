@@ -12,12 +12,38 @@
             font-size: 0.75rem;
         }
 
+        #sendEmailDataTableCard .dt-top-bar,
+        #sendEmailDataTableCard .dt-bottom-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        #sendEmailDataTableCard .dt-top-bar {
+            margin-bottom: 1rem;
+        }
+
+        #sendEmailDataTableCard .dt-bottom-bar {
+            padding-top: 0.85rem;
+        }
+
         #sendEmailDataTableCard .dataTables_wrapper .dataTables_length,
         #sendEmailDataTableCard .dataTables_wrapper .dataTables_filter {
-            margin-bottom: 1rem;
+            float: none !important;
+            margin-bottom: 0 !important;
             color: #94a3b8;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.75rem;
+        }
+
+        #sendEmailDataTableCard .dataTables_wrapper .dataTables_filter {
+            text-align: left !important;
+        }
+
+        #sendEmailDataTableCard .dataTables_wrapper .dataTables_length {
+            text-align: right !important;
         }
 
         #sendEmailDataTableCard .dataTables_wrapper .dataTables_length select {
@@ -36,9 +62,9 @@
             border-radius: 0.75rem !important;
             color: #ffffff !important;
             padding: 0.45rem 0.85rem !important;
-            margin-left: 0.5rem !important;
+            margin-left: 0 !important;
             outline: none !important;
-            min-width: 210px;
+            min-width: 230px;
         }
 
         #sendEmailDataTableCard .dataTables_wrapper .dataTables_filter input:focus {
@@ -80,14 +106,16 @@
         }
 
         #sendEmailDataTableCard .dataTables_wrapper .dataTables_info {
+            float: none !important;
             color: #94a3b8 !important;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.72rem !important;
-            padding-top: 1rem !important;
+            padding-top: 0 !important;
         }
 
         #sendEmailDataTableCard .dataTables_wrapper .dataTables_paginate {
-            padding-top: 0.85rem !important;
+            float: none !important;
+            padding-top: 0 !important;
             display: flex;
             flex-wrap: wrap;
             gap: 0.25rem;
@@ -155,6 +183,20 @@
             </div>
 
             <div class="flex items-center gap-2.5 flex-wrap">
+                @if ($unsendCount > 0)
+                    <form action="{{ route('admin.send-email.resendAll') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 transition-all cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            <span>Resend All Unsend ({{ $unsendCount }})</span>
+                        </button>
+                    </form>
+                @endif
+
                 <a href="{{ route('admin.send-email.create') }}"
                     class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-600/30 transition-all">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -325,34 +367,6 @@
 
         <!-- 4. Sent Email History DataTable Card -->
         <div id="sendEmailDataTableCard" class="rounded-3xl bg-[#09101d] border border-white/10 shadow-xl overflow-hidden">
-            <div class="p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-base font-black text-white tracking-tight flex items-center gap-2">
-                        <span>Sent Email List</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-white/5 text-slate-300 border border-white/10">
-                            {{ $dispatches->count() }} {{ Str::plural('Record', $dispatches->count()) }}
-                        </span>
-                    </h2>
-                    <p class="text-xs font-mono text-slate-400 mt-0.5">
-                        Track delivery status (Send, Unsend, Failed), attempt counts, resend unsend items, and inspect email design
-                    </p>
-                </div>
-
-                @if ($unsendCount > 0)
-                    <form action="{{ route('admin.send-email.resendAll') }}" method="POST" class="inline">
-                        @csrf
-                        <button type="submit"
-                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 transition-all cursor-pointer">
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                            </svg>
-                            <span>Resend All Unsend ({{ $unsendCount }})</span>
-                        </button>
-                    </form>
-                @endif
-            </div>
-
             <div class="p-5 sm:p-6 overflow-x-auto">
                 <table id="sendEmailDataTable" class="w-full text-left border-collapse">
                     <thead>
@@ -520,6 +534,7 @@
             }
 
             $('#sendEmailDataTable').DataTable({
+                dom: '<"dt-top-bar"fl>rt<"dt-bottom-bar"ip>',
                 pageLength: {{ $perPage }},
                 lengthMenu: [
                     [10, 15, 25, 50, 100, -1],
