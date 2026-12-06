@@ -62,19 +62,29 @@
 
             <!-- ROW 1 (Full Width): Audience Select2 & Recipient Email List -->
             <div class="rounded-3xl bg-[#09101d] border border-white/10 shadow-xl overflow-hidden">
-                <div class="px-6 py-4 bg-white/[0.02] border-b border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                            <span>1. Select Audience &amp; Recipient Email List</span>
-                        </h2>
-                        <p class="text-[11px] font-mono text-slate-400 mt-0.5">
-                            Choose Subscribers, Users, Admins, or All via Select2 — uncheck any email you want to skip
-                        </p>
-                    </div>
+                <div class="px-6 py-4 bg-white/[0.02] border-b border-white/10">
+                    <h2 class="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                        <span>1. Select Audience &amp; Recipient Email List</span>
+                    </h2>
+                    <p class="text-[11px] font-mono text-slate-400 mt-0.5">
+                        Choose Subscribers, Users, Admins, or All via Select2 — uncheck any email you want to skip
+                    </p>
+                </div>
 
-                    <div class="flex flex-wrap items-center gap-2.5">
-                        <div class="w-72">
+                <div class="p-6 space-y-4">
+                    <!-- Controls Row: Search, Audience Group, Check All, Uncheck All in One Row -->
+                    <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+                        <div class="relative flex-1 min-w-0">
+                            <input type="text" x-model="recipientSearch"
+                                placeholder="Filter recipients by name, email address, or user type..."
+                                class="w-full h-[42px] pl-9 pr-4 rounded-xl bg-[#060b13] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500">
+                            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+
+                        <div class="w-full lg:w-72 shrink-0">
                             <select id="audienceGroupSelect" name="audience_group"
                                 class="no-select2 w-full px-4 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500">
                                 <option value="subscribers">Subscribers ({{ count($audienceCatalog['subscribers']) }})</option>
@@ -84,37 +94,20 @@
                             </select>
                         </div>
 
-                        <button type="button" @click="checkAll()"
-                            class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 border border-indigo-500/30 transition-colors cursor-pointer">
-                            Check All
-                        </button>
-                        <button type="button" @click="uncheckAll()"
-                            class="px-3 py-2 rounded-xl text-xs font-mono font-bold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors cursor-pointer">
-                            Uncheck All
-                        </button>
-                    </div>
-                </div>
-
-                <div class="p-6 space-y-4">
-                    <!-- Quick Filter + Counter -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="relative flex-1 max-w-md">
-                            <input type="text" x-model="recipientSearch"
-                                placeholder="Filter recipients by name, email address, or user type..."
-                                class="w-full pl-9 pr-4 py-2 rounded-xl bg-[#060b13] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500">
-                            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                        </div>
-
-                        <div class="text-xs font-mono text-slate-400">
-                            Showing <strong class="text-white" x-text="filteredRecipients.length"></strong> recipient(s)
-                            &bull; <strong class="text-cyan-300" x-text="selectedTokens.length + ' / ' + currentRecipients.length + ' Checked'"></strong>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" @click="checkAll()"
+                                class="h-[42px] px-4 rounded-xl text-xs font-mono font-bold whitespace-nowrap bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 border border-indigo-500/30 transition-colors cursor-pointer">
+                                Check All
+                            </button>
+                            <button type="button" @click="uncheckAll()"
+                                class="h-[42px] px-4 rounded-xl text-xs font-mono font-bold whitespace-nowrap bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition-colors cursor-pointer">
+                                Uncheck All
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Full-Width Responsive Multi-Column Checklist -->
-                    <div class="max-h-[340px] overflow-y-auto recipient-scroll pr-1">
+                    <!-- Full-Width Responsive Multi-Column Checklist (5-row height with vertical scrolling) -->
+                    <div class="max-h-[350px] overflow-y-auto recipient-scroll pr-1">
                         <template x-if="filteredRecipients.length === 0">
                             <div class="py-10 text-center text-xs font-mono text-slate-500 rounded-2xl bg-[#060b13] border border-white/5">
                                 No recipients matched in this audience group.
@@ -148,6 +141,14 @@
                                     </span>
                                 </label>
                             </template>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Left Status Counter -->
+                    <div class="pt-1 border-t border-white/5 flex items-center justify-start">
+                        <div class="text-xs font-mono text-slate-400 pt-2">
+                            Showing <strong class="text-white" x-text="filteredRecipients.length"></strong> recipient(s)
+                            &bull; <strong class="text-cyan-300" x-text="selectedTokens.length + ' / ' + currentRecipients.length + ' Checked'"></strong>
                         </div>
                     </div>
                 </div>

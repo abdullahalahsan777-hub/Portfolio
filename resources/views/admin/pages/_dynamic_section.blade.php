@@ -38,17 +38,19 @@
     .summernote-wrapper .note-editor.note-frame {
         border: 1px solid rgba(255, 255, 255, 0.12) !important;
         border-radius: 14px !important;
-        overflow: hidden !important;
+        overflow: visible !important;
         background: #060b14 !important;
     }
 
     .summernote-wrapper .note-toolbar {
         background: #09101d !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-top-left-radius: 14px !important;
+        border-top-right-radius: 14px !important;
         padding: 8px 10px !important;
     }
 
-    .summernote-wrapper .note-btn {
+    .summernote-wrapper .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select) {
         background: rgba(255, 255, 255, 0.05) !important;
         border: 1px solid rgba(255, 255, 255, 0.1) !important;
         color: #e2e8f0 !important;
@@ -58,8 +60,8 @@
         transition: all 0.15s ease !important;
     }
 
-    .summernote-wrapper .note-btn:hover,
-    .summernote-wrapper .note-btn.active {
+    .summernote-wrapper .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):hover,
+    .summernote-wrapper .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select).active {
         background: rgba(255, 255, 255, 0.15) !important;
         border-color: rgba(255, 255, 255, 0.25) !important;
         color: #ffffff !important;

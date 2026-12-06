@@ -399,7 +399,7 @@
             border: 1px solid rgba(255, 255, 255, 0.12) !important;
             border-radius: 0.875rem !important;
             background-color: #060b13 !important;
-            overflow: hidden !important;
+            overflow: visible !important;
             transition: all 0.2s ease;
         }
 
@@ -412,6 +412,8 @@
         .note-toolbar {
             background-color: rgba(13, 22, 39, 0.95) !important;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-top-left-radius: 0.875rem !important;
+            border-top-right-radius: 0.875rem !important;
             padding: 6px 8px !important;
             color: #f1f5f9 !important;
         }
@@ -421,7 +423,7 @@
             margin-bottom: 4px !important;
         }
 
-        .note-btn {
+        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select) {
             background-color: rgba(255, 255, 255, 0.05) !important;
             border: 1px solid rgba(255, 255, 255, 0.08) !important;
             color: #cbd5e1 !important;
@@ -432,14 +434,14 @@
             cursor: pointer !important;
         }
 
-        .note-btn:hover,
-        .note-btn:focus {
+        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):hover,
+        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):focus {
             background-color: rgba(255, 255, 255, 0.12) !important;
             color: #ffffff !important;
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
 
-        .note-btn.active {
+        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select).active {
             background-color: rgba(99, 102, 241, 0.25) !important;
             border-color: #6366f1 !important;
             color: #a5b4fc !important;
@@ -520,6 +522,8 @@
         .note-statusbar {
             background-color: rgba(13, 22, 39, 0.95) !important;
             border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-bottom-left-radius: 0.875rem !important;
+            border-bottom-right-radius: 0.875rem !important;
         }
 
         .note-statusbar .note-resizebar {
@@ -556,6 +560,97 @@
         .note-dropdown-menu .note-dropdown-item:hover,
         .note-dropdown-menu a:hover {
             background-color: rgba(255, 255, 255, 0.08) !important;
+            color: #ffffff !important;
+        }
+
+        /* Summernote Color Palette Swatches (Background Color & Text Color) */
+        .note-editor .note-toolbar .note-color-all .note-dropdown-menu,
+        .note-popover .popover-content .note-color-all .note-dropdown-menu {
+            min-width: 360px !important;
+            padding: 10px !important;
+        }
+
+        .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette,
+        .note-popover .popover-content .note-color .note-dropdown-menu .note-palette {
+            display: inline-block !important;
+            vertical-align: top !important;
+            width: 162px !important;
+            margin: 0 4px !important;
+        }
+
+        .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-palette-title,
+        .note-popover .popover-content .note-color .note-dropdown-menu .note-palette .note-palette-title {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+            color: #e2e8f0 !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            margin: 2px 0 6px 0 !important;
+            padding-bottom: 4px !important;
+            text-align: center !important;
+        }
+
+        .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-color-row,
+        .note-popover .popover-content .note-color .note-dropdown-menu .note-palette .note-color-row {
+            height: 20px !important;
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .note-editor .note-toolbar .note-color-palette div .note-color-btn,
+        .note-popover .popover-content .note-color-palette div .note-color-btn {
+            width: 20px !important;
+            height: 20px !important;
+            min-width: 20px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 0 !important;
+            cursor: pointer !important;
+            box-shadow: none !important;
+            transition: transform 0.12s ease, border-color 0.12s ease !important;
+        }
+
+        .note-editor .note-toolbar .note-color-palette div .note-color-btn:hover,
+        .note-editor .note-toolbar .note-color-palette div .note-color-btn:focus,
+        .note-popover .popover-content .note-color-palette div .note-color-btn:hover,
+        .note-popover .popover-content .note-color-palette div .note-color-btn:focus {
+            transform: scale(1.18) !important;
+            border-color: #ffffff !important;
+            position: relative !important;
+            z-index: 5 !important;
+        }
+
+        .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-holder-custom .note-color-btn,
+        .note-popover .popover-content .note-color .note-dropdown-menu .note-palette .note-holder-custom .note-color-btn {
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        }
+
+        .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-color-reset,
+        .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-color-select,
+        .note-popover .popover-content .note-color .note-dropdown-menu .note-palette .note-color-reset,
+        .note-popover .popover-content .note-color .note-dropdown-menu .note-palette .note-color-select {
+            width: 100% !important;
+            margin: 5px 0 3px 0 !important;
+            padding: 4px 8px !important;
+            border-radius: 0.45rem !important;
+            background-color: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            color: #e2e8f0 !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            line-height: 1.4 !important;
+            cursor: pointer !important;
+            transition: all 0.15s ease !important;
+        }
+
+        .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-color-reset:hover,
+        .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-color-select:hover,
+        .note-popover .popover-content .note-color .note-dropdown-menu .note-palette .note-color-reset:hover,
+        .note-popover .popover-content .note-color .note-dropdown-menu .note-palette .note-color-select:hover {
+            background-color: rgba(99, 102, 241, 0.28) !important;
+            border-color: rgba(99, 102, 241, 0.5) !important;
             color: #ffffff !important;
         }
 
