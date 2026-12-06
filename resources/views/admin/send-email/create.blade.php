@@ -9,14 +9,17 @@
         .recipient-scroll::-webkit-scrollbar {
             width: 6px;
         }
+
         .recipient-scroll::-webkit-scrollbar-track {
             background: rgba(15, 23, 42, 0.4);
             border-radius: 9999px;
         }
+
         .recipient-scroll::-webkit-scrollbar-thumb {
             background: rgba(99, 102, 241, 0.35);
             border-radius: 9999px;
         }
+
         .recipient-scroll::-webkit-scrollbar-thumb:hover {
             background: rgba(99, 102, 241, 0.55);
         }
@@ -30,15 +33,13 @@
             class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl">
             <div class="space-y-1">
                 <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
-                    <a href="{{ route('admin.send-email.index') }}" class="hover:text-cyan-400 transition-colors">Send Email</a>
+                    <a href="{{ route('admin.send-email.index') }}" class="hover:text-cyan-400 transition-colors">Send
+                        Email</a>
                     <span>/</span>
                     <span class="text-cyan-300 font-bold">Compose Campaign Email</span>
                 </div>
-                <h1 class="text-xl font-black text-white tracking-tight flex items-center gap-2.5 flex-wrap">
+                <h1 class="text-xl font-black text-white tracking-tight">
                     <span>Compose Campaign Email</span>
-                    <span class="px-3 py-0.5 rounded-full text-xs font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"
-                        x-text="selectedTokens.length + ' Recipient(s) Selected'">
-                    </span>
                 </h1>
             </div>
 
@@ -68,7 +69,7 @@
                         <span>1. Select Audience &amp; Recipient Email List</span>
                     </h2>
                     <p class="text-[11px] font-mono text-slate-400 mt-0.5">
-                        Choose Subscribers, Users, Admins, or All via Select2 — uncheck any email you want to skip
+                        Choose Subscribers, Users, Admins, or All — uncheck any email you want to skip
                     </p>
                 </div>
 
@@ -79,18 +80,28 @@
                             <input type="text" x-model="recipientSearch"
                                 placeholder="Filter recipients by name, email address, or user type..."
                                 class="w-full h-[42px] pl-9 pr-4 rounded-xl bg-[#060b13] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500">
-                            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
                         </div>
 
                         <div class="w-full lg:w-72 shrink-0">
                             <select id="audienceGroupSelect" name="audience_group"
                                 class="no-select2 w-full px-4 py-2 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500">
-                                <option value="subscribers">Subscribers ({{ count($audienceCatalog['subscribers']) }})</option>
-                                <option value="users">Users ({{ count($audienceCatalog['users']) }})</option>
-                                <option value="admins">Admins ({{ count($audienceCatalog['admins']) }})</option>
-                                <option value="all">All — Subscribers, Users &amp; Admins ({{ count($audienceCatalog['all']) }})</option>
+                                <option value="subscribers">
+                                    Subscribers ({{ count($audienceCatalog['subscribers']) }})
+                                </option>
+                                <option value="users">
+                                    Users ({{ count($audienceCatalog['users']) }})
+                                </option>
+                                <option value="admins">
+                                    Admins ({{ count($audienceCatalog['admins']) }})
+                                </option>
+                                <option value="all">
+                                    All — Subscribers, Users &amp; Admins ({{ count($audienceCatalog['all']) }})
+                                </option>
                             </select>
                         </div>
 
@@ -109,7 +120,8 @@
                     <!-- Full-Width Responsive Multi-Column Checklist (5-row height with vertical scrolling) -->
                     <div class="max-h-[350px] overflow-y-auto recipient-scroll pr-1">
                         <template x-if="filteredRecipients.length === 0">
-                            <div class="py-10 text-center text-xs font-mono text-slate-500 rounded-2xl bg-[#060b13] border border-white/5">
+                            <div
+                                class="py-10 text-center text-xs font-mono text-slate-500 rounded-2xl bg-[#060b13] border border-white/5">
                                 No recipients matched in this audience group.
                             </div>
                         </template>
@@ -118,24 +130,28 @@
                             <template x-for="item in filteredRecipients" :key="item.token">
                                 <label
                                     class="flex items-center justify-between gap-2.5 p-3 rounded-2xl border transition-all cursor-pointer select-none"
-                                    :class="isChecked(item.token)
-                                        ? 'bg-indigo-500/10 border-indigo-500/35 hover:border-indigo-400/50'
-                                        : 'bg-[#060b13] border-white/5 opacity-60 hover:opacity-90'">
+                                    :class="isChecked(item.token) ?
+                                        'bg-indigo-500/10 border-indigo-500/35 hover:border-indigo-400/50' :
+                                        'bg-[#060b13] border-white/5 opacity-60 hover:opacity-90'">
                                     <div class="flex items-center gap-2.5 min-w-0">
                                         <input type="checkbox" name="recipients[]" :value="item.token"
-                                            :checked="isChecked(item.token)"
-                                            @change="toggleToken(item.token)"
+                                            :checked="isChecked(item.token)" @change="toggleToken(item.token)"
                                             class="w-4 h-4 rounded border-white/20 bg-[#0c1424] text-indigo-500 focus:ring-indigo-500/40 shrink-0 cursor-pointer">
                                         <div class="min-w-0">
                                             <div class="text-xs font-bold text-white truncate" x-text="item.name"></div>
-                                            <div class="text-[11px] font-mono text-slate-400 truncate" x-text="item.email"></div>
+                                            <div class="text-[11px] font-mono text-slate-400 truncate" x-text="item.email">
+                                            </div>
                                         </div>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border shrink-0"
+                                    <span
+                                        class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border shrink-0"
                                         :class="{
-                                            'bg-cyan-500/15 text-cyan-300 border-cyan-500/30': item.type === 'subscriber',
-                                            'bg-indigo-500/15 text-indigo-300 border-indigo-500/30': item.type === 'user',
-                                            'bg-amber-500/15 text-amber-300 border-amber-500/30': item.type === 'admin'
+                                            'bg-cyan-500/15 text-cyan-300 border-cyan-500/30': item
+                                                .type === 'subscriber',
+                                            'bg-indigo-500/15 text-indigo-300 border-indigo-500/30': item
+                                                .type === 'user',
+                                            'bg-amber-500/15 text-amber-300 border-amber-500/30': item
+                                                .type === 'admin'
                                         }"
                                         x-text="item.type_label">
                                     </span>
@@ -144,12 +160,17 @@
                         </div>
                     </div>
 
-                    <!-- Bottom Left Status Counter -->
-                    <div class="pt-1 border-t border-white/5 flex items-center justify-start">
-                        <div class="text-xs font-mono text-slate-400 pt-2">
+                    <!-- Bottom Status Counter (Left) & Selected Badge (Right) -->
+                    <div class="pt-3 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="text-xs font-mono text-slate-400">
                             Showing <strong class="text-white" x-text="filteredRecipients.length"></strong> recipient(s)
-                            &bull; <strong class="text-cyan-300" x-text="selectedTokens.length + ' / ' + currentRecipients.length + ' Checked'"></strong>
+                            &bull; <strong class="text-cyan-300"
+                                x-text="selectedTokens.length + ' / ' + currentRecipients.length + ' Checked'"></strong>
                         </div>
+                        <span
+                            class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 self-start sm:self-auto"
+                            x-text="selectedTokens.length + ' Recipient(s) Selected'">
+                        </span>
                     </div>
                 </div>
             </div>
@@ -162,7 +183,7 @@
                         <span>2. Email Subject &amp; Message Design</span>
                     </h2>
                     <p class="text-[11px] font-mono text-slate-400 mt-0.5">
-                        Write a detailed subject and design the rich HTML email body with Summernote
+                        Write a detailed subject and message design
                     </p>
                 </div>
 
@@ -193,9 +214,10 @@
                         x-text="clientError">
                     </div>
 
-                    <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10">
+                    <div
+                        class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10">
                         <p class="text-[11px] font-mono text-slate-400">
-                            Every checked recipient receives a unique Email ID (<span class="text-cyan-300">SID</span> / <span class="text-indigo-300">UID</span> / <span class="text-amber-300">AID</span>).
+                            Every checked recipient receives a unique Email ID.
                         </p>
                         <div class="flex items-center gap-3">
                             <a href="{{ route('admin.send-email.index') }}"
@@ -208,7 +230,8 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                                 </svg>
-                                <span x-text="submitting ? 'Sending...' : ('Send Email (' + selectedTokens.length + ')')"></span>
+                                <span
+                                    x-text="submitting ? 'Sending...' : ('Send Email (' + selectedTokens.length + ')')"></span>
                             </button>
                         </div>
                     </div>
@@ -308,7 +331,8 @@
                                 $editor.val(code);
                                 if ($editor.summernote('isEmpty')) {
                                     event.preventDefault();
-                                    this.clientError = 'Please write and design your email message inside the Summernote editor.';
+                                    this.clientError =
+                                        'Please write and design your email message inside the Summernote editor.';
                                     $editor.summernote('focus');
                                     return false;
                                 }
