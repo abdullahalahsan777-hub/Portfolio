@@ -574,7 +574,7 @@
         .note-popover .popover-content .note-color .note-dropdown-menu .note-palette {
             display: inline-block !important;
             vertical-align: top !important;
-            width: 162px !important;
+            width: 160px !important;
             margin: 0 4px !important;
         }
 
@@ -896,10 +896,14 @@
                                     $isActive =
                                         request()->routeIs('admin.pages.' . $pSlug) ||
                                         ($pSlug === 'home' && request()->routeIs('admin.website.content'));
-                                    $targetRoute = !empty($pMeta['route']) && \Illuminate\Support\Facades\Route::has($pMeta['route'])
-                                        ? $pMeta['route']
-                                        : 'admin.pages.home';
-                                    $pageLink = \Illuminate\Support\Facades\URL::route($targetRoute, ['theme' => $currentThemeQuery]);
+                                    $targetRoute =
+                                        !empty($pMeta['route']) &&
+                                        \Illuminate\Support\Facades\Route::has($pMeta['route'])
+                                            ? $pMeta['route']
+                                            : 'admin.pages.home';
+                                    $pageLink = \Illuminate\Support\Facades\URL::route($targetRoute, [
+                                        'theme' => $currentThemeQuery,
+                                    ]);
                                 @endphp
                                 <a href="{{ $pageLink }}"
                                     class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium {{ $isActive ? 'bg-indigo-600/30 text-indigo-200 font-bold border border-indigo-500/30 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all group">
@@ -1082,7 +1086,8 @@
                     <a href="{{ route('admin.send-email.index') }}"
                         class="flex items-center justify-between px-3 py-2 rounded-xl font-medium {{ request()->routeIs('admin.send-email.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all">
                         <div class="flex items-center gap-3">
-                            <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
@@ -1380,11 +1385,13 @@
                             </div>
                             <div>
                                 <span
-                                    class="block text-xs font-bold text-white group-hover:text-cyan-300 transition-colors">AI Intelligence</span>
+                                    class="block text-xs font-bold text-white group-hover:text-cyan-300 transition-colors">AI
+                                    Intelligence</span>
                                 <span class="block text-[10px] text-slate-400">7 Agents &amp; 10 Skills</span>
                             </div>
                         </div>
-                        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/30">SUPER</span>
+                        <span
+                            class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/30">SUPER</span>
                     </a>
                 @endif
 
@@ -1619,7 +1626,8 @@
                                 <div class="mt-1 flex items-center gap-1.5">
                                     <span
                                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold {{ auth()->user()?->isSuperAdmin() ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' }} border leading-none">
-                                        <svg class="w-2.5 h-2.5 {{ auth()->user()?->isSuperAdmin() ? 'text-rose-400' : 'text-indigo-400' }}" fill="currentColor" viewBox="0 0 20 20">
+                                        <svg class="w-2.5 h-2.5 {{ auth()->user()?->isSuperAdmin() ? 'text-rose-400' : 'text-indigo-400' }}"
+                                            fill="currentColor" viewBox="0 0 20 20">
                                             <path fill-rule="evenodd"
                                                 d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z"
                                                 clip-rule="evenodd" />

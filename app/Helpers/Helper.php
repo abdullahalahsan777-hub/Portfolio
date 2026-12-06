@@ -1,8 +1,13 @@
 <?php
 
+// Extra Helpers
 use App\Helpers\FlashNotifier;
+
+// All Models
 use App\Models\SiteSetting;
 use App\Models\User;
+
+// Illuminate Support Facades
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -543,6 +548,6 @@ if (! function_exists('serverPort')) {
             } catch (\Throwable $e) {}
         }
 
-        return $default ?? '8044';
+        return $default ?? '8000';
     }
 }

@@ -196,8 +196,8 @@
         @include('frontend.themes.laravel_developer.partials.header')
 
         <!-- =========================================================================
-                     1. HERO SECTION: ANIMATED SLIDER (ANIMATED PART BY PART VIA ANGULARJS)
-                     ========================================================================= -->
+                                         1. HERO SECTION: ANIMATED SLIDER (ANIMATED PART BY PART VIA ANGULARJS)
+                                         ========================================================================= -->
         <section id="heroSlider"
             class="relative pt-8 sm:pt-12 pb-16 sm:pb-24 overflow-hidden border-b border-slate-200 dark:border-white/5"
             ng-mouseenter="pauseSlider()" ng-mouseleave="resumeSlider()">
@@ -551,8 +551,8 @@
         </section>
 
         <!-- =========================================================================
-                     2. QUICK METRIC STATS RIBBON
-                     ========================================================================= -->
+                                         2. QUICK METRIC STATS RIBBON
+                                         ========================================================================= -->
         <section class="py-10 bg-slate-100 dark:bg-[#060a12] border-b border-slate-200 dark:border-white/5">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -589,8 +589,8 @@
         </section>
 
         <!-- =========================================================================
-                     3. ABOUT THE DEVELOPER (MD. ABDULLAH AL AHSAN - FROM PDF)
-                     ========================================================================= -->
+                                         3. ABOUT THE DEVELOPER (MD. ABDULLAH AL AHSAN - FROM PDF)
+                                         ========================================================================= -->
         <section id="about" class="py-20 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -751,8 +751,8 @@
         </section>
 
         <!-- =========================================================================
-                     4. ENGINEERED SERVICES & CAPABILITIES
-                     ========================================================================= -->
+                                         4. ENGINEERED SERVICES & CAPABILITIES
+                                         ========================================================================= -->
         <section id="services"
             class="py-20 bg-slate-100/70 dark:bg-[#060a12]/80 border-y border-slate-200 dark:border-white/5">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -808,8 +808,8 @@
         </section>
 
         <!-- =========================================================================
-                     5. REAL-WORLD PROJECTS & PORTFOLIO (WITH ANGULARJS CATEGORY FILTER)
-                     ========================================================================= -->
+                                         5. REAL-WORLD PROJECTS & PORTFOLIO (WITH ANGULARJS CATEGORY FILTER)
+                                         ========================================================================= -->
         <section id="portfolio" class="py-20 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -926,8 +926,8 @@
         </section>
 
         <!-- =========================================================================
-                     6. TECHNICAL PROFICIENCIES & SKILLS MATRIX
-                     ========================================================================= -->
+                                         6. TECHNICAL PROFICIENCIES & SKILLS MATRIX
+                                         ========================================================================= -->
         <section id="skills"
             class="py-20 bg-slate-100/70 dark:bg-[#060a12]/80 border-y border-slate-200 dark:border-white/5">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -972,8 +972,8 @@
         </section>
 
         <!-- =========================================================================
-                     7. WORK EXPERIENCE & EDUCATION TIMELINE (CHRONOLOGICAL FROM RESUME)
-                     ========================================================================= -->
+                                         7. WORK EXPERIENCE & EDUCATION TIMELINE (CHRONOLOGICAL FROM RESUME)
+                                         ========================================================================= -->
         <section id="resume" class="py-20 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
@@ -1069,8 +1069,8 @@
         </section>
 
         <!-- =========================================================================
-                     7. CLIENT TESTIMONIALS (AUTO SLIDER: 5s INTERVAL, 1 ITEM PER STEP)
-                     ========================================================================= -->
+                                         7. CLIENT TESTIMONIALS (AUTO SLIDER: 5s INTERVAL, 1 ITEM PER STEP)
+                                         ========================================================================= -->
         <section id="testimonials"
             class="py-20 bg-slate-100/70 dark:bg-[#060a12]/80 border-t border-slate-200 dark:border-white/5 relative overflow-hidden"
             onmouseenter="pauseTestimonialsSlider()" onmouseleave="resumeTestimonialsSlider()">
@@ -1437,8 +1437,8 @@
         </script>
 
         <!-- =========================================================================
-                     8. TECHNICAL ARTICLES & BLOG (INSIGHTS ON SOFTWARE ARCHITECTURE)
-                     ========================================================================= -->
+                                         8. TECHNICAL ARTICLES & BLOG (INSIGHTS ON SOFTWARE ARCHITECTURE)
+                                         ========================================================================= -->
         <section id="blog" class="py-20 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-14">
@@ -1514,20 +1514,24 @@
         </section>
 
         <!-- =========================================================================
-                     8.5. ARCHITECTURE & SYSTEM GALLERY (PHOTO SHOWCASE WITH LIGHTBOX3)
-                     ========================================================================= -->
-        <section id="gallery" class="py-20 border-b border-slate-200 dark:border-white/5 relative overflow-hidden bg-slate-50/50 dark:bg-[#070b14]/50">
+                                         8.5. ARCHITECTURE & SYSTEM GALLERY (PHOTO SHOWCASE WITH LIGHTBOX3)
+                                         ========================================================================= -->
+        <section id="gallery"
+            class="py-20 border-b border-slate-200 dark:border-white/5 relative overflow-hidden bg-slate-50/50 dark:bg-[#070b14]/50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                     <div>
-                        <span class="px-3.5 py-1 rounded-full bg-cyan-500/10 text-[var(--theme-primary)] font-mono text-xs font-bold uppercase tracking-wider inline-block mb-3">
+                        <span
+                            class="px-3.5 py-1 rounded-full bg-cyan-500/10 text-[var(--theme-primary)] font-mono text-xs font-bold uppercase tracking-wider inline-block mb-3">
                             &lt;visual:gallery&gt; // PHOTO &amp; SYSTEM SHOWCASE
                         </span>
-                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white uppercase font-['Outfit']">
+                        <h2
+                            class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white uppercase font-['Outfit']">
                             SYSTEM &amp; WORKSPACE <span class="text-[var(--theme-primary)]">GALLERY</span>
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-xl">
-                            Visual documentation of high-concurrency database schemas, queue worker dashboards, workstation rigs, and certifications.
+                            Visual documentation of high-concurrency database schemas, queue worker dashboards, workstation
+                            rigs, and certifications.
                         </p>
                     </div>
 
@@ -1540,34 +1544,42 @@
 
                 <!-- Photos Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    @foreach($recentGalleries->take(8) as $item)
+                    @foreach ($recentGalleries->take(8) as $item)
                         <a href="{{ $item->image_url }}"
                             class="gallery-item-card rounded-2xl bg-white dark:bg-[#0b101e] border border-slate-200 dark:border-white/10 overflow-hidden shadow-md hover:border-cyan-500/50 hover:shadow-cyan-500/10 transition-all duration-300 group cursor-pointer flex flex-col justify-between"
-                            data-lightbox="home-gallery"
-                            data-title="{{ $item->title }}"
+                            data-lightbox="home-gallery" data-title="{{ $item->title }}"
                             data-alt="{{ $item->title }}">
-                            
+
                             <div>
                                 <div class="relative h-48 w-full overflow-hidden bg-slate-900">
                                     <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy"
                                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                         onerror="this.closest('.gallery-item-card')?.remove();">
-                                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-90 transition-opacity">
+                                    </div>
 
                                     <div class="absolute top-2.5 left-2.5 z-10">
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-black/75 text-cyan-300 border border-cyan-500/30 backdrop-blur">
+                                        <span
+                                            class="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-black/75 text-cyan-300 border border-cyan-500/30 backdrop-blur">
                                             {{ $item->category }}
                                         </span>
                                     </div>
 
                                     <!-- Lightbox3 Quick-View Hover Badge -->
-                                    <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                                        <span class="px-3 py-1.5 rounded-full bg-cyan-400 text-black text-xs font-bold font-mono tracking-wider uppercase shadow-lg shadow-cyan-500/30 flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <div
+                                        class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                                        <span
+                                            class="px-3 py-1.5 rounded-full bg-cyan-400 text-black text-xs font-bold font-mono tracking-wider uppercase shadow-lg shadow-cyan-500/30 flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="2.5">
                                                 <circle cx="11" cy="11" r="8"></circle>
-                                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                                <line x1="8" y1="11" x2="14" y2="11"></line>
+                                                <line x1="21" y1="21" x2="16.65" y2="16.65">
+                                                </line>
+                                                <line x1="11" y1="8" x2="11" y2="14">
+                                                </line>
+                                                <line x1="8" y1="11" x2="14" y2="11">
+                                                </line>
                                             </svg>
                                             <span>Lightbox3</span>
                                         </span>
@@ -1575,15 +1587,18 @@
                                 </div>
 
                                 <div class="p-4 space-y-1">
-                                    <h3 class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[var(--theme-primary)] transition-colors line-clamp-2">
+                                    <h3
+                                        class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[var(--theme-primary)] transition-colors line-clamp-2">
                                         {{ $item->title }}
                                     </h3>
                                 </div>
                             </div>
 
-                            <div class="px-4 pb-3 pt-0 flex items-center justify-between text-[10px] font-mono text-slate-400 border-t border-slate-100 dark:border-white/5 pt-2 mt-1">
+                            <div
+                                class="px-4 pb-3 pt-0 flex items-center justify-between text-[10px] font-mono text-slate-400 border-t border-slate-100 dark:border-white/5 pt-2 mt-1">
                                 <span class="text-[var(--theme-primary)]">#{{ $item->sort_order }}</span>
-                                <span class="group-hover:text-[var(--theme-primary)] transition-colors">View Photo &rarr;</span>
+                                <span class="group-hover:text-[var(--theme-primary)] transition-colors">View Photo
+                                    &rarr;</span>
                             </div>
                         </a>
                     @endforeach
@@ -1592,11 +1607,11 @@
         </section>
 
         <!-- =========================================================================
-                     9. FREQUENTLY ASKED QUESTIONS (ACCORDION POWERED BY ANGULARJS)
-                     ========================================================================= -->
+                                         9. FREQUENTLY ASKED QUESTIONS (ACCORDION POWERED BY ANGULARJS)
+                                         ========================================================================= -->
         <section id="faqs"
             class="py-20 bg-slate-100/70 dark:bg-[#060a12]/80 border-y border-slate-200 dark:border-white/5">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center space-y-3 mb-14">
                     <span
                         class="px-3.5 py-1 rounded-full bg-cyan-500/10 text-[var(--theme-primary)] font-mono text-xs font-bold uppercase tracking-wider">
@@ -1633,8 +1648,8 @@
         </section>
 
         <!-- =========================================================================
-                     9. DIRECT CONTACT & INQUIRY FORM (CONNECTED TO BACKEND)
-                     ========================================================================= -->
+                                         9. DIRECT CONTACT & INQUIRY FORM (CONNECTED TO BACKEND)
+                                         ========================================================================= -->
         <section id="contact" class="py-20 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -1659,8 +1674,10 @@
                                 class="p-4 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 flex items-center gap-4">
                                 <span
                                     class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-[var(--theme-primary)] flex items-center justify-center shrink-0">
-                                    <svg class="w-5 h-5 text-[var(--theme-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    <svg class="w-5 h-5 text-[var(--theme-primary)]" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                                     </svg>
                                 </span>
                                 <div>
@@ -1676,8 +1693,10 @@
                                 class="p-4 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 flex items-center gap-4">
                                 <span
                                     class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-[var(--theme-primary)] flex items-center justify-center shrink-0">
-                                    <svg class="w-5 h-5 text-[var(--theme-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                    <svg class="w-5 h-5 text-[var(--theme-primary)]" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                                     </svg>
                                 </span>
                                 <div>
@@ -1694,9 +1713,12 @@
                                 class="p-4 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 flex items-center gap-4">
                                 <span
                                     class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-[var(--theme-primary)] flex items-center justify-center shrink-0">
-                                    <svg class="w-5 h-5 text-[var(--theme-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <svg class="w-5 h-5 text-[var(--theme-primary)]" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                                     </svg>
                                 </span>
                                 <div>

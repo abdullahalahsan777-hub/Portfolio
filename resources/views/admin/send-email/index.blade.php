@@ -366,7 +366,8 @@
         </div>
 
         <!-- 4. Sent Email History DataTable Card -->
-        <div id="sendEmailDataTableCard" class="rounded-3xl bg-[#09101d] border border-white/10 shadow-xl overflow-hidden">
+        <div id="sendEmailDataTableCard"
+            class="rounded-3xl bg-[#09101d] border border-white/10 shadow-xl overflow-hidden">
             <div class="p-5 sm:p-6 overflow-x-auto">
                 <table id="sendEmailDataTable" class="w-full text-left border-collapse">
                     <thead>
@@ -498,7 +499,6 @@
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                     d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                             </svg>
-                                            <span>Preview</span>
                                         </a>
 
                                         <form action="{{ route('admin.send-email.destroy', $dispatch) }}" method="POST"
@@ -542,9 +542,11 @@
                 ],
                 order: [],
                 autoWidth: false,
-                columnDefs: [
-                    { orderable: false, searchable: false, targets: 5 }
-                ],
+                columnDefs: [{
+                    orderable: false,
+                    searchable: false,
+                    targets: 5
+                }],
                 language: {
                     search: '',
                     searchPlaceholder: 'Quick filter rows...',
