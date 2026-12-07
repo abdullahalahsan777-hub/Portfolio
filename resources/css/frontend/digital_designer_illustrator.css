@@ -114,23 +114,23 @@ html.dark #mainHeader nav a:hover,
     color: #e26d9b !important;
 }
 
-/* Footer in Dark Mode */
-html.dark footer,
-[color-scheme="dark"] footer {
+/* Footer in Dark Mode (Scoped to Digital Designer theme) */
+html.dark .theme-digital_designer_illustrator footer,
+[color-scheme="dark"] .theme-digital_designer_illustrator footer {
     background-color: #050608 !important;
     color: #94a3b8 !important;
     border-top-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-html.dark footer h4,
-[color-scheme="dark"] footer h4,
-html.dark footer a,
-[color-scheme="dark"] footer a {
+html.dark .theme-digital_designer_illustrator footer h4,
+[color-scheme="dark"] .theme-digital_designer_illustrator footer h4,
+html.dark .theme-digital_designer_illustrator footer a:not(.footer-initiate-btn):not([class*="bg-"]):not([class*="btn-"]),
+[color-scheme="dark"] .theme-digital_designer_illustrator footer a:not(.footer-initiate-btn):not([class*="bg-"]):not([class*="btn-"]) {
     color: #e2e8f0;
 }
 
-html.dark footer a:hover,
-[color-scheme="dark"] footer a:hover {
+html.dark .theme-digital_designer_illustrator footer a:not(.footer-initiate-btn):not([class*="bg-"]):not([class*="btn-"]):hover,
+[color-scheme="dark"] .theme-digital_designer_illustrator footer a:not(.footer-initiate-btn):not([class*="bg-"]):not([class*="btn-"]):hover {
     color: #e26d9b;
 }
 

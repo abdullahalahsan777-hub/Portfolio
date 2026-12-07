@@ -61,9 +61,9 @@
                 <!-- Primary Action & Direct Contact -->
                 <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3.5">
                     <a href="{{ route('contact') }}"
-                        class="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[var(--theme-primary,#00e5ff)] text-[var(--theme-on-primary,#000000)] font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-[var(--theme-primary,#00e5ff)]/25">
+                        class="footer-initiate-btn group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[var(--theme-primary,#00e5ff)] text-[var(--theme-on-primary,#000000)] font-bold text-xs uppercase tracking-wider transition-all duration-300">
                         <span>Initiate Project</span>
-                        <svg class="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5"
                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                 d="M14 5l7 7m0 0l-7 7m7-7H3" />

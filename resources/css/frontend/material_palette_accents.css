@@ -530,3 +530,41 @@ button,
     background-color: var(--theme-primary, #00e5ff) !important;
     color: var(--theme-on-primary, #000000) !important;
 }
+
+/* ==========================================================================
+   3. UNIVERSAL FOOTER CTA ("INITIATE PROJECT") KINETIC HOVER DESIGN
+   ========================================================================== */
+.footer-initiate-btn {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--theme-primary, #00e5ff) !important;
+    color: var(--theme-on-primary, #000000) !important;
+    border: 2px solid var(--theme-primary, #00e5ff) !important;
+    box-shadow: 0 10px 26px -6px var(--theme-primary-glow, rgba(0, 229, 255, 0.35)) !important;
+}
+
+.footer-initiate-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+    transform: translateX(-125%);
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.footer-initiate-btn:hover {
+    background-color: #0b1120 !important;
+    color: #ffffff !important;
+    border-color: var(--theme-primary, #00e5ff) !important;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 16px 38px -6px var(--theme-primary-glow, rgba(0, 229, 255, 0.45)), 0 0 0 4px var(--theme-primary-glow, rgba(0, 229, 255, 0.25)) !important;
+}
+
+.footer-initiate-btn:hover svg {
+    color: var(--theme-primary, #00e5ff) !important;
+}
+
+.footer-initiate-btn:hover::before {
+    transform: translateX(125%);
+}
