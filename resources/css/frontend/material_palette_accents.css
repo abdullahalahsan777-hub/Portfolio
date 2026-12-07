@@ -524,8 +524,9 @@ button,
 /* --------------------------------------------------------------------------
    THEME 7: Full-Stack Laravel Developer Theme (.theme-laravel_developer)
    Native Signature: Electric Cyan #00e5ff
-   Already dynamic; standardizes highlights and focus rings
+   Inherits --theme-primary and --theme-on-primary directly from :root without cycles
    -------------------------------------------------------------------------- */
-.theme-laravel_developer {
-    --theme-primary: var(--theme-primary, #00e5ff);
+.theme-laravel_developer .hover\:bg-\[var\(--theme-primary\)\]:hover {
+    background-color: var(--theme-primary, #00e5ff) !important;
+    color: var(--theme-on-primary, #000000) !important;
 }

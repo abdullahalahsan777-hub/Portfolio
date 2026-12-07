@@ -917,9 +917,9 @@
 
                 <div class="text-center mt-12">
                     <a href="{{ route('portfolio') }}"
-                        class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-[var(--theme-primary)] text-[var(--theme-primary)] hover:bg-[var(--theme-primary)] hover:text-slate-950 font-bold text-xs uppercase tracking-wider transition-all">
+                        class="group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border-2 border-[var(--theme-primary,#00e5ff)] text-[var(--theme-primary,#00e5ff)] hover:bg-[var(--theme-primary,#00e5ff)] hover:text-[var(--theme-on-primary,#000000)] hover:shadow-xl hover:shadow-[var(--theme-primary,#00e5ff)]/30 hover:-translate-y-0.5 font-bold text-xs uppercase tracking-wider transition-all duration-300">
                         <span>View All Portfolio Works</span>
-                        <span>➔</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">➔</span>
                     </a>
                 </div>
             </div>
