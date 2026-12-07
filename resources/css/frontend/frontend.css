@@ -690,14 +690,14 @@ html.light .theme-app_developer #mainHeader nav a:hover, [color-scheme="light"] 
 html.light .theme-app_developer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-app_developer #mainHeader nav a.font-bold { color: #ff0033 !important; }
 html.light .theme-app_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-app_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: #ff0033 !important; }
 
-/* 5. App & Software Developer (Warm Orange) */
+/* 5. App & Software Developer (Theme Reactive Accent) */
 html.light .theme-app_software_developer, [color-scheme="light"] .theme-app_software_developer, body.theme-app_software_developer {
-    --theme-accent-hover: #ff6b00;
-    --theme-nav-active: #ff6b00;
+    --theme-accent-hover: var(--theme-primary, #ff6b00);
+    --theme-nav-active: var(--theme-primary, #ff6b00);
 }
-html.light .theme-app_software_developer #mainHeader nav a:hover, [color-scheme="light"] .theme-app_software_developer #mainHeader nav a:hover { color: #ff6b00 !important; }
-html.light .theme-app_software_developer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-app_software_developer #mainHeader nav a.font-bold { color: #ff6b00 !important; }
-html.light .theme-app_software_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-app_software_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: #ff6b00 !important; }
+html.light .theme-app_software_developer #mainHeader nav a:hover, [color-scheme="light"] .theme-app_software_developer #mainHeader nav a:hover { color: var(--theme-primary, #ff6b00) !important; }
+html.light .theme-app_software_developer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-app_software_developer #mainHeader nav a.font-bold { color: var(--theme-primary, #ff6b00) !important; }
+html.light .theme-app_software_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-app_software_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: var(--theme-primary, #ff6b00) !important; }
 
 /* 6. Digital Designer & Illustrator (Electric Magenta / Pink) */
 html.light .theme-digital_designer_illustrator, [color-scheme="light"] .theme-digital_designer_illustrator, body.theme-digital_designer_illustrator {

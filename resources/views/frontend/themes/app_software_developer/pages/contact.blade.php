@@ -99,8 +99,9 @@
                             <textarea name="message" rows="4" required class="w-full px-4 py-3.5 rounded-xl bg-black/60 border border-white/10 text-white text-xs focus:outline-none focus:border-[#ff6b00]" placeholder="Project details..."></textarea>
                         </div>
 
-                        <button type="submit" class="btn-orange-outline w-full py-4 rounded-xl text-xs font-black uppercase tracking-wider font-['Outfit']">
-                            Send Message &rarr;
+                        <button type="submit" class="theme-action-btn group w-full py-4 rounded-xl bg-[var(--theme-primary,#ff6b00)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider font-['Outfit'] inline-flex items-center justify-center gap-2.5 active:scale-95 transition-all duration-300 cursor-pointer">
+                            <span>Send Message</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                         </button>
                     </form>
                 </div>

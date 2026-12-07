@@ -33,23 +33,26 @@
         }
 
         .soft-card:hover {
-            border-color: rgba(255, 107, 0, 0.5);
-            box-shadow: 0 15px 35px -10px rgba(255, 107, 0, 0.25);
+            border-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 50%, transparent);
+            box-shadow: 0 15px 35px -10px var(--theme-primary-glow, rgba(255, 107, 0, 0.25));
             transform: translateY(-4px);
         }
 
-        /* Orange primary pill/rectangle button */
+        /* Theme reactive primary pill/rectangle button */
         .btn-soft-orange {
-            background: linear-gradient(135deg, #ff6b00 0%, #e05600 100%);
-            color: #ffffff;
-            box-shadow: 0 8px 25px -4px rgba(255, 107, 0, 0.45);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--theme-primary, #ff6b00);
+            color: var(--theme-on-primary, #ffffff);
+            border: 2px solid var(--theme-primary, #ff6b00);
+            box-shadow: 0 10px 26px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.45));
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .btn-soft-orange:hover {
-            background: linear-gradient(135deg, #ff7a1a 0%, #ff6b00 100%);
-            box-shadow: 0 12px 30px -4px rgba(255, 107, 0, 0.65);
-            transform: scale(1.02);
+            background: #0b1120;
+            color: #ffffff;
+            border-color: var(--theme-primary, #ff6b00);
+            box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.5)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 107, 0, 0.25));
+            transform: translateY(-2px);
         }
     </style>
 
@@ -89,7 +92,8 @@
 
                         <!-- Small Role Subtitle -->
                         <div
-                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181008] border border-[#ff6b00]/30 text-[#ff6b00] text-xs font-mono font-bold tracking-widest uppercase">
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#ff6b00]/30 text-[#ff6b00] text-xs font-mono font-bold tracking-widest uppercase"
+                            style="background-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 12%, #080808);">
                             <span class="w-2 h-2 rounded-full bg-[#ff6b00] animate-pulse"></span>
                             <span>{{ $settings['hero_tag'] ?? 'EXPERT DEVELOPER' }}</span>
                         </div>
@@ -106,22 +110,24 @@
                         </p>
                         <div class="pt-4 flex flex-wrap items-center gap-5">
                             <a href="{{ $settings['hero_cta_url'] ?? route('contact') }}"
-                                class="btn-orange-outline inline-flex items-center gap-3 px-8 py-4 rounded-xl text-xs font-black uppercase tracking-wider font-display">
+                                class="theme-action-btn group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[var(--theme-primary,#ff6b00)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider font-display active:scale-95 transition-all duration-300">
                                 <span>{{ $settings['hero_cta_text'] ?? 'Contact Me' }}</span>
-                                <span>&rarr;</span>
+                                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                             </a>
                             <a href="{{ $settings['hero_cta2_url'] ?? route('portfolio') }}"
-                                class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider transition-all border border-white/10">
+                                class="theme-outline-btn group inline-flex items-center gap-2 px-6 py-4 rounded-xl text-xs font-bold uppercase tracking-wider font-display transition-all duration-300">
                                 <span>{{ $settings['hero_cta2_text'] ?? 'View Projects' }}</span>
+                                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                             </a>
                         </div>
 
                     </div>
                     <div class="lg:col-span-5 relative flex items-center justify-center">
                         <div class="relative w-full max-w-md">
-                            <!-- Amber Rim Glow Backdrop -->
+                            <!-- Dynamic Accent Rim Glow Backdrop -->
                             <div
-                                class="absolute inset-0 bg-gradient-to-tr from-[#ff6b00]/30 via-orange-600/10 to-transparent rounded-3xl blur-3xl transform scale-105 pointer-events-none">
+                                class="absolute inset-0 rounded-3xl blur-3xl transform scale-105 pointer-events-none"
+                                style="background: radial-gradient(circle at 20% 80%, color-mix(in srgb, var(--theme-primary, #ff6b00) 28%, transparent) 0%, transparent 70%);">
                             </div>
 
                             <!-- Cutout portrait image -->
@@ -138,7 +144,8 @@
 
                             <!-- Bottom Floating Circular Badge (Matches Reference Image) -->
                             <div
-                                class="absolute -bottom-4 -right-4 w-14 h-14 rounded-full bg-[#181008] border-2 border-[#ff6b00] flex items-center justify-center text-[#ff6b00] font-bold text-lg shadow-xl shadow-[#ff6b00]/30">
+                                class="absolute -bottom-4 -right-4 w-14 h-14 rounded-full border-2 border-[#ff6b00] flex items-center justify-center text-[#ff6b00] font-bold text-lg shadow-xl"
+                                style="background-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 14%, #0a0a0a); box-shadow: 0 12px 30px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.35));">
                                 ◈
                             </div>
                         </div>
@@ -476,8 +483,9 @@
                 <!-- Centered View All Project Button -->
                 <div class="mt-14 text-center">
                     <a href="{{ route('portfolio') }}"
-                        class="btn-orange-outline inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider font-display">
-                        <span>View All Project</span> &rarr;
+                        class="theme-outline-btn group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider font-display transition-all duration-300">
+                        <span>View All Project</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>
 
@@ -611,9 +619,9 @@
                     </div>
 
                     <a href="{{ route('gallery') }}"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#ff6b00]/40 bg-[#ff6b00]/10 hover:bg-[#ff6b00]/20 text-[#ff6b00] font-mono font-bold text-xs uppercase tracking-wider transition-all self-start md:self-auto group">
+                        class="theme-outline-btn group inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono font-bold text-xs uppercase tracking-wider transition-all duration-300 self-start md:self-auto">
                         <span>View Full Gallery</span>
-                        <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>
 
@@ -717,8 +725,9 @@
                 <!-- Centered View All Blog Button -->
                 <div class="mt-14 text-center">
                     <a href="{{ route('blog') }}"
-                        class="btn-orange-outline inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider font-display">
-                        <span>View All Blog</span> &rarr;
+                        class="theme-outline-btn group inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider font-display transition-all duration-300">
+                        <span>View All Blog</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>
 
@@ -756,7 +765,8 @@
                             $isFeatured = $plan->is_popular || $loop->iteration === 2;
                         @endphp
                         <div
-                            class="soft-card p-8 rounded-2xl text-center space-y-6 {{ $isFeatured ? 'border-[#ff6b00]/50 shadow-xl shadow-[#ff6b00]/15 relative' : '' }}">
+                            class="soft-card p-8 rounded-2xl text-center space-y-6 {{ $isFeatured ? 'border-[#ff6b00]/50 relative' : '' }}"
+                            @if ($isFeatured) style="box-shadow: 0 20px 35px -12px var(--theme-primary-glow, rgba(255, 107, 0, 0.2));" @endif>
                             @if ($isFeatured)
                                 <span
                                     class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-[#ff6b00] text-white text-[10px] font-mono font-bold uppercase">Popular</span>
@@ -777,7 +787,7 @@
                                 </ul>
                             @endif
                             <a href="{{ $plan->button_url ?? route('contact') }}"
-                                class="{{ $isFeatured ? 'btn-soft-orange' : 'btn-orange-outline' }} block w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider font-display">
+                                class="{{ $isFeatured ? 'theme-action-btn bg-[var(--theme-primary,#ff6b00)] text-[var(--theme-on-primary,#ffffff)]' : 'theme-outline-btn' }} inline-flex items-center justify-center w-full py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider font-display transition-all duration-300">
                                 {{ $plan->button_text ?? 'Choose Plan' }}
                             </a>
                         </div>
@@ -855,8 +865,9 @@
 
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                             <button type="submit"
-                                class="btn-orange-outline px-8 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider font-display">
-                                Send Message &rarr;
+                                class="theme-action-btn group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-[var(--theme-primary,#ff6b00)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider font-display active:scale-95 transition-all duration-300 cursor-pointer">
+                                <span>Send Message</span>
+                                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                             </button>
 
                             <!-- Direct info badges -->

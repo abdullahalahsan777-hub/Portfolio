@@ -81,7 +81,7 @@
     <!-- CTA Section -->
     <section class="py-16 bg-[#080808] border-t border-white/5">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#1c0d02] via-[#111111] to-[#080808] border border-[#ff6b00]/30 shadow-2xl relative overflow-hidden">
+            <div class="p-8 sm:p-12 rounded-3xl border border-[#ff6b00]/30 shadow-2xl relative overflow-hidden" style="background: linear-gradient(135deg, color-mix(in srgb, var(--theme-primary, #ff6b00) 14%, #111111) 0%, #111111 55%, #080808 100%);">
                 <span class="badge-bracket-orange mb-3 inline-block">{{ $settings['faq_cta_tag'] ?? 'Custom Systems' }}</span>
                 <h3 class="text-2xl sm:text-3xl font-black font-['Outfit'] text-white uppercase tracking-tight mb-3">
                     {{ $settings['faq_cta_title'] ?? 'NEED A CUSTOM SOFTWARE SOLUTION?' }}
@@ -89,8 +89,9 @@
                 <p class="text-xs sm:text-sm text-neutral-400 max-w-xl mx-auto mb-6">
                     {{ $settings['faq_cta_subtitle'] ?? 'Our team is ready to evaluate your architectural specs, build roadmap, and tech stack requirements.' }}
                 </p>
-                <a href="{{ $settings['faq_cta_btn_url'] ?? route('contact') }}" class="btn-orange-primary inline-flex items-center gap-2 px-8 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider">
-                    {{ $settings['faq_cta_btn_text'] ?? 'Start Engineering Discussion' }} &rarr;
+                <a href="{{ $settings['faq_cta_btn_url'] ?? route('contact') }}" class="theme-action-btn group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl bg-[var(--theme-primary,#ff6b00)] text-[var(--theme-on-primary,#ffffff)] font-bold text-xs uppercase tracking-wider active:scale-95 transition-all duration-300">
+                    <span>{{ $settings['faq_cta_btn_text'] ?? 'Start Engineering Discussion' }}</span>
+                    <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                 </a>
             </div>
         </div>

@@ -44,12 +44,14 @@
                 </div>
             </div>
 
-            <div class="pt-8 border-t border-white/10 flex items-center justify-between">
-                <a href="{{ route('blog') }}" class="btn-orange-outline inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider font-['Outfit']">
-                    &larr; Back to Articles
+            <div class="pt-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <a href="{{ route('blog') }}" class="theme-outline-btn group inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider font-['Outfit'] transition-all duration-300">
+                    <span class="transition-transform duration-300 group-hover:-translate-x-1">&larr;</span>
+                    <span>Back to Articles</span>
                 </a>
-                <a href="{{ route('contact') }}" class="btn-orange-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider font-['Outfit']">
-                    Discuss A Project &rarr;
+                <a href="{{ route('contact') }}" class="theme-action-btn group inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[var(--theme-primary,#ff6b00)] text-[var(--theme-on-primary,#ffffff)] text-xs font-bold uppercase tracking-wider font-['Outfit'] active:scale-95 transition-all duration-300">
+                    <span>Discuss A Project</span>
+                    <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                 </a>
             </div>
         </div>

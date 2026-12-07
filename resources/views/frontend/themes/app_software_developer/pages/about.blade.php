@@ -58,8 +58,9 @@
                 </div>
 
                 <div class="pt-2">
-                    <a href="{{ route('contact') }}" class="btn-orange-primary inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-xs font-black uppercase tracking-wider font-['Outfit']">
-                        <span>{{ $settings['about_cta_btn_text'] ?? 'Get In Touch' }}</span> &rarr;
+                    <a href="{{ route('contact') }}" class="theme-action-btn group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl bg-[var(--theme-primary,#ff6b00)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider font-['Outfit'] active:scale-95 transition-all duration-300">
+                        <span>{{ $settings['about_cta_btn_text'] ?? 'Get In Touch' }}</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>
             </div>
