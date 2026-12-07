@@ -41,175 +41,131 @@
 
                 @php
                     $currentTheme = $settings['active_theme'] ?? 'developer';
+
+                    $themeCards = [
+                        'graphic_designer' => [
+                            'title' => 'Graphic Designer',
+                            'accent' => '#7c3aed',
+                            'active_bg' => '#140f2b',
+                            'desc_class' => 'text-[#a59cc0]',
+                            'label_class' => 'text-purple-300',
+                            'description' => 'Deep cosmic violet (<code class="text-purple-300">#0c0a18</code>), organic floral badge shape, electric violet &amp; neon fuchsia accents, "Crafting Intuitive Digital Experiences", stats ribbon, resume, skills, &amp; testimonials.',
+                            'swatches' => ['#0c0a18', '#7c3aed', '#ec4899'],
+                            'palette_name' => 'Electric Violet',
+                        ],
+                        'developer' => [
+                            'title' => 'Developer Theme (GLINT)',
+                            'accent' => '#00ff88',
+                            'active_bg' => '#070707',
+                            'desc_class' => 'text-neutral-400',
+                            'label_class' => 'text-[#00ff88]',
+                            'description' => 'Deep tech pitch black (<code class="text-[#00ff88]">#070707</code>), vibrant neon emerald green (<code class="text-[#00ff88]">#00ff88</code>), cube logo (<code class="text-[#00ff88]">&#11042; GLINT</code>), circular skill dials, and clean agency architecture.',
+                            'swatches' => ['#070707', '#00ff88'],
+                            'palette_name' => 'Neon Emerald',
+                        ],
+                        'uiux_designer' => [
+                            'title' => 'UI/UX Designer',
+                            'accent' => '#ccff00',
+                            'active_bg' => '#121212',
+                            'desc_class' => 'text-neutral-400',
+                            'label_class' => 'text-[#ccff00]',
+                            'description' => 'Pitch black &amp; onyx backdrop (<code class="text-[#ccff00]">#080808</code>), electric neon lime (<code class="text-[#ccff00]">#ccff00</code>), half-lime split circle, 01-06 service cards, and modern project showcases.',
+                            'swatches' => ['#080808', '#ccff00'],
+                            'palette_name' => 'Neon Lime',
+                        ],
+                        'app_developer' => [
+                            'title' => 'App Developer',
+                            'accent' => '#ff0033',
+                            'active_bg' => '#140608',
+                            'desc_class' => 'text-neutral-400',
+                            'label_class' => 'text-[#ff0033]',
+                            'description' => 'Pitch black backdrop (<code class="text-[#ff0033]">#070707</code>), vibrant crimson red accents (<code class="text-[#ff0033]">#ff0033</code>), bold condensed typography, 15k+ 3D red bar chart, and modern app architecture cards.',
+                            'swatches' => ['#070707', '#ff0033', '#ffffff'],
+                            'palette_name' => 'Crimson Red',
+                        ],
+                        'app_software_developer' => [
+                            'title' => 'App & Software Developer',
+                            'accent' => '#ff6b00',
+                            'active_bg' => '#140b05',
+                            'desc_class' => 'text-neutral-400',
+                            'label_class' => 'text-[#ff6b00]',
+                            'description' => 'Deep onyx charcoal (<code class="text-[#ff6b00]">#080808</code>), warm amber orange accents (<code class="text-[#ff6b00]">#ff6b00</code>), studio developer portrait with amber backlighting, [Services] brackets, and dark message module.',
+                            'swatches' => ['#080808', '#ff6b00', '#ffffff'],
+                            'palette_name' => 'Amber Orange',
+                        ],
+                        'digital_designer_illustrator' => [
+                            'title' => 'Digital Designer & Illustrator',
+                            'accent' => '#e26d9b',
+                            'active_bg' => '#1a141b',
+                            'desc_class' => 'text-neutral-400',
+                            'label_class' => 'text-[#e26d9b]',
+                            'description' => 'Refined silver-stone backdrop (<code class="text-[#e26d9b]">#cfd3d8</code>), delicate botanical watercolor poppy accents (<code class="text-[#e26d9b]">#e26d9b</code>), 3D floating business cards, and editorial design showcase.',
+                            'swatches' => ['#cfd3d8', '#e26d9b', '#1f2127'],
+                            'palette_name' => 'Rose Poppy & Stone',
+                        ],
+                        'laravel_developer' => [
+                            'title' => 'Full-Stack Laravel Developer',
+                            'accent' => '#00e5ff',
+                            'active_bg' => '#071322',
+                            'desc_class' => 'text-neutral-300',
+                            'label_class' => 'text-[#00e5ff]',
+                            'description' => 'High-tech obsidian cyber canvas (<code class="text-[#00e5ff]">#080c14</code>), vibrant electric cyan (<code class="text-[#00e5ff]">#00e5ff</code>), deep indigo, animated multi-part hero slider, AngularJS reactivity, and full resume integration for <strong class="text-white">Md. Abdullah Al Ahsan</strong>.',
+                            'swatches' => ['#080c14', '#00e5ff', '#3d5afe', '#ff5722'],
+                            'palette_name' => 'Cyber Cyan & Indigo',
+                        ],
+                    ];
+
+                    $keysOrder = array_keys($themeCards);
+                    $orderedThemeCards = collect($themeCards)
+                        ->sortBy(function ($item, $key) use ($currentTheme, $keysOrder) {
+                            return $key === $currentTheme ? -1 : array_search($key, $keysOrder, true);
+                        })
+                        ->all();
                 @endphp
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Option 1: Graphic Designer Theme -->
-                    <label class="relative cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between space-y-4 {{ $currentTheme === 'graphic_designer' ? 'border-[#7c3aed] bg-[#140f2b] shadow-xl shadow-[#7c3aed]/20' : 'border-white/10 bg-black/40 hover:border-white/30' }}">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-3.5 h-3.5 rounded-full bg-[#7c3aed] border-2 border-[#140f2b] inline-block"></span>
-                                <input type="radio" name="active_theme" value="graphic_designer"
-                                    {{ $currentTheme === 'graphic_designer' ? 'checked' : '' }}
-                                    class="text-[#7c3aed] focus:ring-0">
+                <div x-data="{ selectedTheme: @js($currentTheme) }" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach ($orderedThemeCards as $themeKey => $theme)
+                        @php
+                            $isActive = $currentTheme === $themeKey;
+                        @endphp
+                        <label
+                            class="relative cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between space-y-4 border-white/10 bg-black/40 hover:border-white/30"
+                            :style="selectedTheme === '{{ $themeKey }}'
+                                ? 'border-color: {{ $theme['accent'] }}; background-color: {{ $theme['active_bg'] }}; box-shadow: 0 20px 25px -5px {{ $theme['accent'] }}33;'
+                                : ''"
+                            style="{{ $isActive ? "border-color: {$theme['accent']}; background-color: {$theme['active_bg']}; box-shadow: 0 20px 25px -5px {$theme['accent']}33;" : '' }}">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="w-3.5 h-3.5 rounded-full border-2 inline-block"
+                                        style="background-color: {{ $theme['accent'] }}; border-color: {{ $theme['active_bg'] }};"></span>
+                                    <input type="radio" name="active_theme" value="{{ $themeKey }}"
+                                        x-model="selectedTheme"
+                                        {{ $isActive ? 'checked' : '' }}
+                                        style="color: {{ $theme['accent'] }};"
+                                        class="focus:ring-0">
+                                </div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-extrabold text-white text-base">{{ $theme['title'] }}</h3>
+                                    @if ($isActive)
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border"
+                                            style="background-color: {{ $theme['accent'] }}25; border-color: {{ $theme['accent'] }}55; color: {{ $theme['accent'] }};">
+                                            Active
+                                        </span>
+                                    @endif
+                                </div>
+                                <p class="text-[11px] {{ $theme['desc_class'] }} leading-relaxed">
+                                    {!! $theme['description'] !!}
+                                </p>
                             </div>
-                            <div class="flex items-center gap-1.5">
-                                <h3 class="font-extrabold text-white text-base">Graphic Designer</h3>
+                            <div class="flex items-center gap-1.5 pt-2 border-t border-white/10">
+                                @foreach ($theme['swatches'] as $swatch)
+                                    <span class="w-4 h-4 rounded-full border border-white/20"
+                                        style="background-color: {{ $swatch }};"></span>
+                                @endforeach
+                                <span class="text-[10px] font-mono {{ $theme['label_class'] }} ml-auto">{{ $theme['palette_name'] }}</span>
                             </div>
-                            <p class="text-[11px] text-[#a59cc0] leading-relaxed">
-                                Deep cosmic violet (<code class="text-purple-300">#0c0a18</code>), organic floral badge shape, electric violet &amp; neon fuchsia accents, "Crafting Intuitive Digital Experiences", stats ribbon, resume, skills, &amp; testimonials.
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-1.5 pt-2 border-t border-white/10">
-                            <span class="w-4 h-4 rounded-full bg-[#0c0a18] border border-white/20"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#7c3aed]"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#ec4899]"></span>
-                            <span class="text-[10px] font-mono text-purple-300 ml-auto">Electric Violet</span>
-                        </div>
-                    </label>
-
-                    <!-- Option 2: Developer Theme (GLINT) -->
-                    <label class="relative cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between space-y-4 {{ $currentTheme === 'developer' ? 'border-[#00ff88] bg-[#070707] shadow-xl shadow-[#00ff88]/20' : 'border-white/10 bg-black/40 hover:border-white/30' }}">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-3.5 h-3.5 rounded-full bg-[#00ff88] border-2 border-[#070707] inline-block"></span>
-                                <input type="radio" name="active_theme" value="developer"
-                                    {{ $currentTheme === 'developer' ? 'checked' : '' }}
-                                    class="text-[#00ff88] focus:ring-0">
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <h3 class="font-extrabold text-white text-base">Developer Theme (GLINT)</h3>
-                            </div>
-                            <p class="text-[11px] text-neutral-400 leading-relaxed">
-                                Deep tech pitch black (<code class="text-[#00ff88]">#070707</code>), vibrant neon emerald green (<code class="text-[#00ff88]">#00ff88</code>), cube logo (<code class="text-[#00ff88]">⬢ GLINT</code>), circular skill dials, and clean agency architecture.
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-1.5 pt-2 border-t border-white/10">
-                            <span class="w-4 h-4 rounded-full bg-[#070707] border border-white/20"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#00ff88]"></span>
-                            <span class="text-[10px] font-mono text-[#00ff88] ml-auto">Neon Emerald</span>
-                        </div>
-                    </label>
-
-                    <!-- Option 3: UI/UX Designer Theme -->
-                    <label class="relative cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between space-y-4 {{ $currentTheme === 'uiux_designer' ? 'border-[#ccff00] bg-[#121212] shadow-xl shadow-[#ccff00]/20' : 'border-white/10 bg-black/40 hover:border-white/30' }}">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-3.5 h-3.5 rounded-full bg-[#ccff00] border-2 border-[#121212] inline-block"></span>
-                                <input type="radio" name="active_theme" value="uiux_designer"
-                                    {{ $currentTheme === 'uiux_designer' ? 'checked' : '' }}
-                                    class="text-[#ccff00] focus:ring-0">
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <h3 class="font-extrabold text-white text-base">UI/UX Designer</h3>
-                            </div>
-                            <p class="text-[11px] text-neutral-400 leading-relaxed">
-                                Pitch black &amp; onyx backdrop (<code class="text-[#ccff00]">#080808</code>), electric neon lime (<code class="text-[#ccff00]">#ccff00</code>), half-lime split circle, 01-06 service cards, and modern project showcases.
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-1.5 pt-2 border-t border-white/10">
-                            <span class="w-4 h-4 rounded-full bg-[#080808] border border-white/20"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#ccff00]"></span>
-                            <span class="text-[10px] font-mono text-[#ccff00] ml-auto">Neon Lime</span>
-                        </div>
-                    </label>
-
-                    <!-- Option 4: App Developer Theme -->
-                    <label class="relative cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between space-y-4 {{ $currentTheme === 'app_developer' ? 'border-[#ff0033] bg-[#140608] shadow-xl shadow-[#ff0033]/25' : 'border-white/10 bg-black/40 hover:border-white/30' }}">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-3.5 h-3.5 rounded-full bg-[#ff0033] border-2 border-[#140608] inline-block"></span>
-                                <input type="radio" name="active_theme" value="app_developer"
-                                    {{ $currentTheme === 'app_developer' ? 'checked' : '' }}
-                                    class="text-[#ff0033] focus:ring-0">
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <h3 class="font-extrabold text-white text-base">App Developer</h3>
-                            </div>
-                            <p class="text-[11px] text-neutral-400 leading-relaxed">
-                                Pitch black backdrop (<code class="text-[#ff0033]">#070707</code>), vibrant crimson red accents (<code class="text-[#ff0033]">#ff0033</code>), bold condensed typography, 15k+ 3D red bar chart, and modern app architecture cards.
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-1.5 pt-2 border-t border-white/10">
-                            <span class="w-4 h-4 rounded-full bg-[#070707] border border-white/20"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#ff0033]"></span>
-                            <span class="w-4 h-4 rounded-full bg-white"></span>
-                            <span class="text-[10px] font-mono text-[#ff0033] ml-auto">Crimson Red</span>
-                        </div>
-                    </label>
-
-                    <!-- Option 5: App & Software Developer Theme -->
-                    <label class="relative cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between space-y-4 {{ $currentTheme === 'app_software_developer' ? 'border-[#ff6b00] bg-[#140b05] shadow-xl shadow-[#ff6b00]/25' : 'border-white/10 bg-black/40 hover:border-white/30' }}">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-3.5 h-3.5 rounded-full bg-[#ff6b00] border-2 border-[#140b05] inline-block"></span>
-                                <input type="radio" name="active_theme" value="app_software_developer"
-                                    {{ $currentTheme === 'app_software_developer' ? 'checked' : '' }}
-                                    class="text-[#ff6b00] focus:ring-0">
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <h3 class="font-extrabold text-white text-base">App &amp; Software Developer</h3>
-                            </div>
-                            <p class="text-[11px] text-neutral-400 leading-relaxed">
-                                Deep onyx charcoal (<code class="text-[#ff6b00]">#080808</code>), warm amber orange accents (<code class="text-[#ff6b00]">#ff6b00</code>), studio developer portrait with amber backlighting, [Services] brackets, and dark message module.
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-1.5 pt-2 border-t border-white/10">
-                            <span class="w-4 h-4 rounded-full bg-[#080808] border border-white/20"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#ff6b00]"></span>
-                            <span class="w-4 h-4 rounded-full bg-white"></span>
-                            <span class="text-[10px] font-mono text-[#ff6b00] ml-auto">Amber Orange</span>
-                        </div>
-                    </label>
-
-                    <!-- Option 6: Digital Designer & Illustrator Theme -->
-                    <label class="relative cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between space-y-4 {{ $currentTheme === 'digital_designer_illustrator' ? 'border-[#e26d9b] bg-[#1a141b] shadow-xl shadow-[#e26d9b]/25' : 'border-white/10 bg-black/40 hover:border-white/30' }}">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-3.5 h-3.5 rounded-full bg-[#e26d9b] border-2 border-[#1a141b] inline-block"></span>
-                                <input type="radio" name="active_theme" value="digital_designer_illustrator"
-                                    {{ $currentTheme === 'digital_designer_illustrator' ? 'checked' : '' }}
-                                    class="text-[#e26d9b] focus:ring-0">
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <h3 class="font-extrabold text-white text-base">Digital Designer &amp; Illustrator</h3>
-                            </div>
-                            <p class="text-[11px] text-neutral-400 leading-relaxed">
-                                Refined silver-stone backdrop (<code class="text-[#e26d9b]">#cfd3d8</code>), delicate botanical watercolor poppy accents (<code class="text-[#e26d9b]">#e26d9b</code>), 3D floating business cards, and editorial design showcase.
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-1.5 pt-2 border-t border-white/10">
-                            <span class="w-4 h-4 rounded-full bg-[#cfd3d8] border border-white/20"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#e26d9b]"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#1f2127]"></span>
-                            <span class="text-[10px] font-mono text-[#e26d9b] ml-auto">Rose Poppy &amp; Stone</span>
-                        </div>
-                    </label>
-
-                    <!-- Option 7: Full-Stack Laravel Developer Theme -->
-                    <label class="relative cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between space-y-4 {{ $currentTheme === 'laravel_developer' ? 'border-[#00e5ff] bg-[#071322] shadow-xl shadow-[#00e5ff]/25' : 'border-white/10 bg-black/40 hover:border-white/30' }}">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="w-3.5 h-3.5 rounded-full bg-[#00e5ff] border-2 border-[#071322] inline-block shadow-sm shadow-[#00e5ff]"></span>
-                                <input type="radio" name="active_theme" value="laravel_developer"
-                                    {{ $currentTheme === 'laravel_developer' ? 'checked' : '' }}
-                                    class="text-[#00e5ff] focus:ring-0">
-                            </div>
-                            <div class="flex items-center gap-1.5">
-                                <h3 class="font-extrabold text-white text-base">Full-Stack Laravel Developer</h3>
-                            </div>
-                            <p class="text-[11px] text-neutral-300 leading-relaxed">
-                                High-tech obsidian cyber canvas (<code class="text-[#00e5ff]">#080c14</code>), vibrant electric cyan (<code class="text-[#00e5ff]">#00e5ff</code>), deep indigo, animated multi-part hero slider, AngularJS reactivity, and full resume integration for <strong class="text-white">Md. Abdullah Al Ahsan</strong>.
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-1.5 pt-2 border-t border-white/10">
-                            <span class="w-4 h-4 rounded-full bg-[#080c14] border border-white/20"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#00e5ff]"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#3d5afe]"></span>
-                            <span class="w-4 h-4 rounded-full bg-[#ff5722]"></span>
-                            <span class="text-[10px] font-mono text-[#00e5ff] ml-auto">Cyber Cyan &amp; Indigo</span>
-                        </div>
-                    </label>
+                        </label>
+                    @endforeach
                 </div>
             </div>
 
