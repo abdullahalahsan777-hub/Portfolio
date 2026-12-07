@@ -423,7 +423,7 @@
             margin-bottom: 4px !important;
         }
 
-        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select) {
+        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):not(.note-color-select-btn) {
             background-color: rgba(255, 255, 255, 0.05) !important;
             border: 1px solid rgba(255, 255, 255, 0.08) !important;
             color: #cbd5e1 !important;
@@ -434,17 +434,25 @@
             cursor: pointer !important;
         }
 
-        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):hover,
-        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):focus {
+        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):not(.note-color-select-btn):hover,
+        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):not(.note-color-select-btn):focus {
             background-color: rgba(255, 255, 255, 0.12) !important;
             color: #ffffff !important;
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
 
-        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select).active {
+        .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):not(.note-color-select-btn).active {
             background-color: rgba(99, 102, 241, 0.25) !important;
             border-color: #6366f1 !important;
             color: #a5b4fc !important;
+        }
+
+        .note-editor .note-btn-group.open {
+            z-index: 99999 !important;
+        }
+
+        .note-color-select-btn {
+            display: none !important;
         }
 
         .note-editing-area {
@@ -566,8 +574,17 @@
         /* Summernote Color Palette Swatches (Background Color & Text Color) */
         .note-editor .note-toolbar .note-color-all .note-dropdown-menu,
         .note-popover .popover-content .note-color-all .note-dropdown-menu {
-            min-width: 360px !important;
+            min-width: 356px !important;
+            max-width: calc(100vw - 24px) !important;
             padding: 10px !important;
+            white-space: normal !important;
+        }
+
+        @media (max-width: 440px) {
+            .note-editor .note-toolbar .note-color-all .note-dropdown-menu,
+            .note-popover .popover-content .note-color-all .note-dropdown-menu {
+                min-width: 184px !important;
+            }
         }
 
         .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette,
@@ -575,7 +592,7 @@
             display: inline-block !important;
             vertical-align: top !important;
             width: 160px !important;
-            margin: 0 4px !important;
+            margin: 2px 4px !important;
         }
 
         .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-palette-title,
@@ -622,9 +639,15 @@
             z-index: 5 !important;
         }
 
+        .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-holder-custom,
+        .note-popover .popover-content .note-color .note-dropdown-menu .note-palette .note-holder-custom {
+            margin-top: 4px !important;
+        }
+
         .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-holder-custom .note-color-btn,
         .note-popover .popover-content .note-color .note-dropdown-menu .note-palette .note-holder-custom .note-color-btn {
-            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            border: 1px solid rgba(15, 23, 42, 0.45) !important;
+            height: 18px !important;
         }
 
         .note-editor .note-toolbar .note-color .note-dropdown-menu .note-palette .note-color-reset,
@@ -2132,6 +2155,91 @@
                 }
             };
         }]);
+
+        // Global smart dropdown auto-positioner for all Summernote toolbars
+        function alignSummernoteDropdown($group) {
+            if (!$group || !$group.length || !$group.hasClass('open')) return;
+            var $menu = $group.children('.note-dropdown-menu, .note-dropdown');
+            if (!$menu.length) return;
+
+            $('.note-editor.note-frame').css('z-index', '');
+            $group.closest('.note-editor.note-frame').css('z-index', 70);
+
+            $menu.css({
+                'margin-left': '',
+                'left': '0px',
+                'right': 'auto',
+                'top': '100%',
+                'bottom': 'auto',
+                'margin-top': '6px',
+                'margin-bottom': '',
+                'max-width': ''
+            });
+
+            var menuEl = $menu[0];
+            var $boundsContainer = $group.closest('.note-editor.note-frame');
+            if (!$boundsContainer.length) $boundsContainer = $group.closest('.note-toolbar');
+
+            var containerRect = $boundsContainer.length
+                ? $boundsContainer[0].getBoundingClientRect()
+                : { left: 12, right: window.innerWidth - 12 };
+
+            var minLeft = Math.max(containerRect.left + 6, 12);
+            var maxRight = Math.min(containerRect.right - 6, window.innerWidth - 12);
+            var availableWidth = Math.max(200, maxRight - minLeft);
+
+            var menuRect = menuEl.getBoundingClientRect();
+            if (menuRect.width > availableWidth) {
+                $menu.css({
+                    'min-width': '0px',
+                    'max-width': availableWidth + 'px'
+                });
+                menuRect = menuEl.getBoundingClientRect();
+            }
+
+            var groupRect = $group[0].getBoundingClientRect();
+            if (menuRect.right > maxRight) {
+                var desiredLeft = (maxRight - menuRect.width) - groupRect.left;
+                var clampedLeft = Math.max(desiredLeft, minLeft - groupRect.left);
+                $menu.css({
+                    'left': clampedLeft + 'px',
+                    'right': 'auto'
+                });
+            } else if (menuRect.left < minLeft) {
+                $menu.css({
+                    'left': (minLeft - groupRect.left) + 'px',
+                    'right': 'auto'
+                });
+            }
+
+            menuRect = menuEl.getBoundingClientRect();
+            if (menuRect.bottom > window.innerHeight - 12 && groupRect.top > menuRect.height + 16) {
+                $menu.css({
+                    'top': 'auto',
+                    'bottom': '100%',
+                    'margin-top': '0px',
+                    'margin-bottom': '6px'
+                });
+            }
+        }
+
+        $(document)
+            .off('click.summernoteAlign')
+            .on('click.summernoteAlign', '.note-toolbar .dropdown-toggle, .note-popover .dropdown-toggle', function() {
+                var $group = $(this).closest('.note-btn-group');
+                requestAnimationFrame(function() {
+                    alignSummernoteDropdown($group);
+                    setTimeout(function() {
+                        alignSummernoteDropdown($group);
+                    }, 15);
+                });
+            });
+
+        $(window).on('resize.summernoteAlign', function() {
+            $('.note-btn-group.open').each(function() {
+                alignSummernoteDropdown($(this));
+            });
+        });
 
         // Auto-initialize on DOM ready
         $(document).ready(function() {

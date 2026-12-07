@@ -50,7 +50,7 @@
         padding: 8px 10px !important;
     }
 
-    .summernote-wrapper .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select) {
+    .summernote-wrapper .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):not(.note-color-select-btn) {
         background: rgba(255, 255, 255, 0.05) !important;
         border: 1px solid rgba(255, 255, 255, 0.1) !important;
         color: #e2e8f0 !important;
@@ -60,8 +60,8 @@
         transition: all 0.15s ease !important;
     }
 
-    .summernote-wrapper .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):hover,
-    .summernote-wrapper .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select).active {
+    .summernote-wrapper .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):not(.note-color-select-btn):hover,
+    .summernote-wrapper .note-btn:not(.note-color-btn):not(.note-color-reset):not(.note-color-select):not(.note-color-select-btn).active {
         background: rgba(255, 255, 255, 0.15) !important;
         border-color: rgba(255, 255, 255, 0.25) !important;
         color: #ffffff !important;
@@ -110,9 +110,9 @@
      DYNAMIC SECTION: {{ strtoupper($sectionTitle ?? $sectionKey) }}
      ========================================================================= -->
 <div
-    class="rounded-3xl bg-[#09101d] border border-white/10 shadow-2xl overflow-hidden transition-all duration-300 hover:border-white/15">
+    class="rounded-3xl bg-[#09101d] border border-white/10 shadow-2xl overflow-visible transition-all duration-300 hover:border-white/15">
     <!-- Top Accent Gradient Line -->
-    <div class="h-1 w-full" style="background: linear-gradient(90deg, {{ $themeColor }}, #6366f1, #ec4899);"></div>
+    <div class="h-1 w-full rounded-t-3xl" style="background: linear-gradient(90deg, {{ $themeColor }}, #6366f1, #ec4899);"></div>
 
     <!-- Section Card Header -->
     <div
@@ -503,7 +503,7 @@
                         </div>
 
                         <div
-                            class="summernote-wrapper rounded-2xl overflow-hidden border border-white/15 shadow-inner">
+                            class="summernote-wrapper rounded-2xl overflow-visible border border-white/15 shadow-inner">
                             <textarea name="{{ $key }}" rows="5" class="summernote w-full">{{ $val }}</textarea>
                         </div>
                     </div>

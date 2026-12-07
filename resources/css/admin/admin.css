@@ -280,6 +280,19 @@
     min-width: 0 !important;
 }
 
+/* Keep top accent bar corners rounded while allowing Summernote dropdowns to extend cleanly */
+.page-elements-main .section-tab-panel > div,
+.summernote-wrapper,
+.rounded-3xl.overflow-hidden:has(.note-editor),
+.rounded-2xl.overflow-hidden:has(.note-editor) {
+    overflow: visible !important;
+}
+
+.page-elements-main .section-tab-panel > div > div:first-child {
+    border-top-left-radius: 1.5rem;
+    border-top-right-radius: 1.5rem;
+}
+
 .page-elements-sidebar {
     width: 320px !important;
     min-width: 320px !important;
