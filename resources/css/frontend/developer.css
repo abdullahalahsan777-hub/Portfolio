@@ -52,19 +52,22 @@
     font-weight: 700;
 }
 
-/* Emerald Neon Glow Utilities */
+/* Theme Neon Glow Utilities */
 .dev-glow-emerald {
-    box-shadow: 0 0 35px -5px rgba(0, 255, 136, 0.35);
+    box-shadow: 0 0 35px -5px var(--theme-primary-glow, rgba(0, 255, 136, 0.35));
 }
 
 .dev-glow-text {
-    text-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+    text-shadow: 0 0 20px var(--theme-primary-glow, rgba(0, 255, 136, 0.4));
 }
 
-/* Primary Emerald Button */
+/* Primary Theme Button */
 .dev-btn-primary {
-    background: #00ff88;
-    color: #070707;
+    position: relative;
+    overflow: hidden;
+    background: var(--theme-primary, #00ff88);
+    color: var(--theme-on-primary, #070707);
+    border: 2px solid var(--theme-primary, #00ff88);
     font-weight: 800;
     font-size: 0.8125rem;
     padding: 0.8rem 1.75rem;
@@ -72,23 +75,25 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 8px 25px -4px rgba(0, 255, 136, 0.45);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 26px -6px var(--theme-primary-glow, rgba(0, 255, 136, 0.45));
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
 
 .dev-btn-primary:hover {
-    background: #00df76;
+    background: #0b1120;
+    color: #ffffff;
+    border-color: var(--theme-primary, #00ff88);
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px -4px rgba(0, 255, 136, 0.6);
+    box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(0, 255, 136, 0.6)), 0 0 0 4px var(--theme-primary-glow, rgba(0, 255, 136, 0.25));
 }
 
-/* Outline Emerald Button */
+/* Outline Theme Button */
 .dev-btn-outline {
     background: transparent;
-    border: 1px solid rgba(0, 255, 136, 0.4);
-    color: #00ff88;
+    border: 1.5px solid color-mix(in srgb, var(--theme-primary, #00ff88) 45%, transparent);
+    color: var(--theme-primary, #00ff88);
     font-weight: 700;
     font-size: 0.8125rem;
     padding: 0.75rem 1.625rem;
@@ -96,15 +101,16 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    transition: all 0.25s ease;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
 
 .dev-btn-outline:hover {
-    background: rgba(0, 255, 136, 0.12);
-    border-color: #00ff88;
-    color: #ffffff;
+    background: var(--theme-primary, #00ff88);
+    border-color: var(--theme-primary, #00ff88);
+    color: var(--theme-on-primary, #070707);
+    box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(0, 255, 136, 0.45)), 0 0 0 3px var(--theme-primary-glow, rgba(0, 255, 136, 0.2));
     transform: translateY(-2px);
 }
 
@@ -156,7 +162,7 @@
     inset: -3px;
     border-radius: 50%;
     padding: 3px;
-    background: conic-gradient(#00ff88 var(--skill-percent, 80%), transparent 0);
+    background: conic-gradient(var(--theme-primary, #00ff88) var(--skill-percent, 80%), transparent 0);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -164,8 +170,8 @@
 
 .dev-skill-circle:hover {
     transform: scale(1.05);
-    border-color: rgba(0, 255, 136, 0.4);
-    box-shadow: 0 0 25px -5px rgba(0, 255, 136, 0.4);
+    border-color: color-mix(in srgb, var(--theme-primary, #00ff88) 45%, transparent);
+    box-shadow: 0 0 25px -5px var(--theme-primary-glow, rgba(0, 255, 136, 0.4));
 }
 
 /* Service Card Components */
@@ -178,17 +184,17 @@
 }
 
 .dev-service-card:hover {
-    border-color: rgba(0, 255, 136, 0.4);
+    border-color: color-mix(in srgb, var(--theme-primary, #00ff88) 45%, transparent);
     transform: translateY(-4px);
-    box-shadow: 0 15px 35px -10px rgba(0, 255, 136, 0.2);
+    box-shadow: 0 15px 35px -10px var(--theme-primary-glow, rgba(0, 255, 136, 0.2));
 }
 
-/* Highlighted Emerald Service Card (as seen in screenshot center) */
+/* Highlighted Theme Service Card */
 .dev-service-card.highlighted {
-    background: linear-gradient(135deg, #00ff88 0%, #00df76 100%);
-    color: #070707;
+    background: linear-gradient(135deg, var(--theme-primary, #00ff88) 0%, color-mix(in srgb, var(--theme-primary, #00ff88) 82%, #000000) 100%);
+    color: var(--theme-on-primary, #070707);
     border: none;
-    box-shadow: 0 15px 40px -8px rgba(0, 255, 136, 0.5);
+    box-shadow: 0 15px 40px -8px var(--theme-primary-glow, rgba(0, 255, 136, 0.5));
     transform: scale(1.03);
 }
 
@@ -207,16 +213,16 @@
 }
 
 .dev-pricing-card:hover {
-    border-color: rgba(0, 255, 136, 0.35);
+    border-color: color-mix(in srgb, var(--theme-primary, #00ff88) 40%, transparent);
     transform: translateY(-4px);
 }
 
 .dev-pricing-card.featured {
-    background: linear-gradient(135deg, #00ff88 0%, #00df76 100%);
-    color: #070707;
+    background: linear-gradient(135deg, var(--theme-primary, #00ff88) 0%, color-mix(in srgb, var(--theme-primary, #00ff88) 82%, #000000) 100%);
+    color: var(--theme-on-primary, #070707);
     border: none;
     transform: scale(1.04);
-    box-shadow: 0 20px 45px -10px rgba(0, 255, 136, 0.5);
+    box-shadow: 0 20px 45px -10px var(--theme-primary-glow, rgba(0, 255, 136, 0.5));
 }
 
 .dev-pricing-card.featured:hover {
@@ -246,14 +252,14 @@ body.light-mode.theme-developer {
 html.light .dev-service-card:not(.highlighted),
 [color-scheme="light"] .dev-service-card:not(.highlighted) {
     background: #ffffff !important;
-    border: 1px solid rgba(0, 255, 136, 0.28) !important;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 0 15px rgba(0, 255, 136, 0.06) !important;
+    border: 1px solid color-mix(in srgb, var(--theme-primary, #059669) 24%, transparent) !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 0 15px color-mix(in srgb, var(--theme-primary, #059669) 8%, transparent) !important;
     color: #0f172a !important;
 }
 html.light .dev-service-card:not(.highlighted):hover,
 [color-scheme="light"] .dev-service-card:not(.highlighted):hover {
-    border-color: #00ff88 !important;
-    box-shadow: 0 15px 35px -8px rgba(0, 255, 136, 0.25) !important;
+    border-color: var(--theme-primary, #059669) !important;
+    box-shadow: 0 15px 35px -8px var(--theme-primary-glow, rgba(0, 255, 136, 0.25)) !important;
     transform: translateY(-4px);
 }
 html.light .dev-service-card:not(.highlighted) h3,
@@ -279,21 +285,21 @@ html.light #pricing h2,
 
 html.light #pricing span.text-\[\#00ff88\],
 [color-scheme="light"] #pricing span.text-\[\#00ff88\] {
-    color: #059669 !important;
+    color: var(--theme-primary, #059669) !important;
 }
 
 html.light .dev-pricing-card:not(.featured),
 [color-scheme="light"] .dev-pricing-card:not(.featured) {
     background: #ffffff !important;
-    border: 1px solid rgba(5, 150, 105, 0.22) !important;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 0 15px rgba(5, 150, 105, 0.04) !important;
+    border: 1px solid color-mix(in srgb, var(--theme-primary, #059669) 24%, transparent) !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 0 15px color-mix(in srgb, var(--theme-primary, #059669) 6%, transparent) !important;
     color: #0f172a !important;
 }
 
 html.light .dev-pricing-card:not(.featured):hover,
 [color-scheme="light"] .dev-pricing-card:not(.featured):hover {
-    border-color: #059669 !important;
-    box-shadow: 0 20px 40px -10px rgba(5, 150, 105, 0.18), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
+    border-color: var(--theme-primary, #059669) !important;
+    box-shadow: 0 20px 40px -10px var(--theme-primary-glow, rgba(5, 150, 105, 0.18)), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
     transform: translateY(-4px);
 }
 
@@ -306,7 +312,7 @@ html.light .dev-pricing-card:not(.featured) .text-white,
 
 html.light .dev-pricing-card:not(.featured) span.text-\[\#00ff88\],
 [color-scheme="light"] .dev-pricing-card:not(.featured) span.text-\[\#00ff88\] {
-    color: #059669 !important;
+    color: var(--theme-primary, #059669) !important;
 }
 
 html.light .dev-pricing-card:not(.featured) span.text-neutral-400,
@@ -326,23 +332,23 @@ html.light .dev-pricing-card:not(.featured) li,
 
 html.light .dev-pricing-card:not(.featured) .dev-feature-check,
 [color-scheme="light"] .dev-pricing-card:not(.featured) .dev-feature-check {
-    background-color: #ecfdf5 !important;
-    color: #059669 !important;
-    border: 1px solid rgba(5, 150, 105, 0.25) !important;
+    background-color: color-mix(in srgb, var(--theme-primary, #059669) 12%, #ffffff) !important;
+    color: var(--theme-primary, #059669) !important;
+    border: 1px solid color-mix(in srgb, var(--theme-primary, #059669) 25%, transparent) !important;
 }
 
 html.light .dev-pricing-card:not(.featured) .dev-btn-outline,
 [color-scheme="light"] .dev-pricing-card:not(.featured) .dev-btn-outline {
-    border: 1.5px solid #059669 !important;
-    color: #059669 !important;
+    border: 1.5px solid var(--theme-primary, #059669) !important;
+    color: var(--theme-primary, #059669) !important;
     font-weight: 800 !important;
 }
 
 html.light .dev-pricing-card:not(.featured) .dev-btn-outline:hover,
 [color-scheme="light"] .dev-pricing-card:not(.featured) .dev-btn-outline:hover {
-    background: #059669 !important;
-    color: #ffffff !important;
-    border-color: #059669 !important;
+    background: var(--theme-primary, #059669) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    border-color: var(--theme-primary, #059669) !important;
 }
 
 /* Circular skill gauges in light mode */
@@ -374,14 +380,14 @@ html.light .dev-marquee-track span,
 html.light .dev-btn-outline,
 [color-scheme="light"] .dev-btn-outline {
     background: transparent !important;
-    border: 1px solid #059669 !important;
-    color: #059669 !important;
+    border: 1.5px solid var(--theme-primary, #059669) !important;
+    color: var(--theme-primary, #059669) !important;
 }
 html.light .dev-btn-outline:hover,
 [color-scheme="light"] .dev-btn-outline:hover {
-    background: #ecfdf5 !important;
-    border-color: #047857 !important;
-    color: #047857 !important;
+    background: var(--theme-primary, #059669) !important;
+    border-color: var(--theme-primary, #059669) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
 }
 
 /* =========================================================================
@@ -404,13 +410,13 @@ body.light-mode.theme-developer #hero {
 html.light .dev-hero-tag,
 [color-scheme="light"] .dev-hero-tag {
     background-color: #ffffff !important;
-    border: 1px solid rgba(5, 150, 105, 0.3) !important;
-    color: #059669 !important;
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.08) !important;
+    border: 1px solid color-mix(in srgb, var(--theme-primary, #059669) 30%, transparent) !important;
+    color: var(--theme-primary, #059669) !important;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--theme-primary, #059669) 10%, transparent) !important;
 }
 html.light .dev-hero-tag span.bg-\[\#00ff88\],
 [color-scheme="light"] .dev-hero-tag span.bg-\[\#00ff88\] {
-    background-color: #059669 !important;
+    background-color: var(--theme-primary, #059669) !important;
 }
 
 /* Hero Title */
@@ -420,7 +426,7 @@ html.light .dev-hero-title,
 }
 html.light .dev-hero-title span.text-\[\#00ff88\],
 [color-scheme="light"] .dev-hero-title span.text-\[\#00ff88\] {
-    color: #059669 !important;
+    color: var(--theme-primary, #059669) !important;
 }
 
 /* Hero Description */
@@ -432,15 +438,15 @@ html.light .dev-hero-desc,
 /* Dot matrix accent */
 html.light .dev-hero-dots span.bg-\[\#00ff88\],
 [color-scheme="light"] .dev-hero-dots span.bg-\[\#00ff88\] {
-    background-color: #059669 !important;
+    background-color: var(--theme-primary, #059669) !important;
 }
 html.light .dev-hero-dots span.bg-\[\#00ff88\]\/60,
 [color-scheme="light"] .dev-hero-dots span.bg-\[\#00ff88\]\/60 {
-    background-color: rgba(5, 150, 105, 0.6) !important;
+    background-color: color-mix(in srgb, var(--theme-primary, #059669) 60%, transparent) !important;
 }
 html.light .dev-hero-dots span.bg-\[\#00ff88\]\/30,
 [color-scheme="light"] .dev-hero-dots span.bg-\[\#00ff88\]\/30 {
-    background-color: rgba(5, 150, 105, 0.3) !important;
+    background-color: color-mix(in srgb, var(--theme-primary, #059669) 30%, transparent) !important;
 }
 html.light .dev-hero-line,
 [color-scheme="light"] .dev-hero-line {
@@ -459,28 +465,28 @@ html.light .dev-hero-ring-1,
 }
 html.light .dev-hero-ring-2,
 [color-scheme="light"] .dev-hero-ring-2 {
-    border-color: rgba(5, 150, 105, 0.25) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #059669) 25%, transparent) !important;
 }
 html.light .dev-hero-img-box,
 [color-scheme="light"] .dev-hero-img-box {
     background-color: #ffffff !important;
-    border-color: rgba(5, 150, 105, 0.25) !important;
-    box-shadow: 0 25px 60px -15px rgba(5, 150, 105, 0.18), 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #059669) 25%, transparent) !important;
+    box-shadow: 0 25px 60px -15px color-mix(in srgb, var(--theme-primary, #059669) 18%, transparent), 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
 }
 
-/* Floating Experience Badge (Highlighted in User Screenshot) */
+/* Floating Experience Badge */
 html.light .dev-hero-exp-badge,
 [color-scheme="light"] .dev-hero-exp-badge,
 body.light-mode .dev-hero-exp-badge {
     background-color: rgba(255, 255, 255, 0.95) !important;
-    border: 1px solid rgba(5, 150, 105, 0.35) !important;
-    box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(5, 150, 105, 0.15) !important;
+    border: 1px solid color-mix(in srgb, var(--theme-primary, #059669) 35%, transparent) !important;
+    box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px color-mix(in srgb, var(--theme-primary, #059669) 15%, transparent) !important;
     backdrop-filter: blur(12px) !important;
 }
 html.light .dev-badge-icon,
 [color-scheme="light"] .dev-badge-icon,
 body.light-mode .dev-badge-icon {
-    color: #059669 !important;
+    color: var(--theme-primary, #059669) !important;
 }
 html.light .dev-badge-text,
 [color-scheme="light"] .dev-badge-text,

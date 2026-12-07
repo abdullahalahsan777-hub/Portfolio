@@ -32,9 +32,9 @@
                     </a>
                 @endif
             @endauth
-            <a href="{{ route('cv.download') }}" download class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#7c3aed] to-[#a855f7] text-white font-bold text-[11px] uppercase tracking-wider hover:opacity-90 shadow-md shadow-purple-900/40 transition-all whitespace-nowrap">
+            <a href="{{ route('cv.download') }}" download class="theme-action-btn group inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[var(--theme-primary,#7c3aed)] text-[var(--theme-on-primary,#ffffff)] font-bold text-[11px] uppercase tracking-wider transition-all duration-300 whitespace-nowrap">
                 <span>DOWNLOAD CV</span>
-                <span>↓</span>
+                <span class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
             </a>
         </div>
     </div>
@@ -47,7 +47,7 @@
             
             <!-- Brand Logo -->
             <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#7c3aed] to-[#a855f7] text-white flex items-center justify-center font-extrabold text-lg shadow-lg shadow-purple-900/40 group-hover:scale-105 transition-transform">
+                <div class="w-10 h-10 rounded-xl bg-[var(--theme-primary,#7c3aed)] text-[var(--theme-on-primary,#ffffff)] flex items-center justify-center font-extrabold text-lg shadow-lg shadow-[var(--theme-primary-glow,rgba(124,58,237,0.4))] group-hover:scale-105 transition-transform">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2L2 19.7778H22L12 2ZM12 6.44444L17.7778 16.6667H6.22222L12 6.44444Z"/>
                     </svg>
@@ -85,15 +85,15 @@
 
             <!-- Header Actions (CTA) -->
             <div class="flex items-center gap-3 shrink-0">
-                <a href="{{ route('contact') }}" class="gd-btn-primary py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
+                <a href="{{ route('contact') }}" class="gd-btn-primary group py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
                     <span>Let's Talk</span>
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                     </svg>
                 </a>
 
                 <!-- Mobile Menu Hamburger Button -->
-                <button id="gdMobileToggle" type="button" class="md:hidden w-9 h-9 rounded-lg bg-[#191530] border border-white/10 text-[#c084fc] flex items-center justify-center hover:bg-[#7c3aed] hover:text-white transition-colors cursor-pointer" title="Toggle Navigation">
+                <button id="gdMobileToggle" type="button" class="md:hidden w-9 h-9 rounded-lg bg-[#191530] border border-white/10 text-[var(--theme-primary,#c084fc)] flex items-center justify-center hover:bg-[var(--theme-primary,#7c3aed)] hover:text-[var(--theme-on-primary,#ffffff)] transition-colors cursor-pointer" title="Toggle Navigation">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
                         <rect width="6" height="6" rx="1" x="1" y="1"/>
                         <rect width="6" height="6" rx="1" x="9" y="1"/>

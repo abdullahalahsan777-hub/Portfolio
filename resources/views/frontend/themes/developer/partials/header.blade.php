@@ -31,9 +31,9 @@
                     </a>
                 @endif
             @endauth
-            <a href="{{ route('cv.download') }}" download class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00ff88] text-[#070707] font-bold text-[11px] uppercase tracking-wider hover:bg-[#00df76] transition-all whitespace-nowrap">
+            <a href="{{ route('cv.download') }}" download class="theme-action-btn group inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[var(--theme-primary,#00ff88)] text-[var(--theme-on-primary,#070707)] font-bold text-[11px] uppercase tracking-wider transition-all duration-300 whitespace-nowrap">
                 <span>DOWNLOAD CV</span>
-                <span>↓</span>
+                <span class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
             </a>
         </div>
     </div>
@@ -44,9 +44,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between">
                 
-                <!-- Brand: GLINT with Emerald Hexagon Cube -->
+                <!-- Brand: GLINT with Theme Accent Cube -->
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#00ff88] to-[#00df76] text-[#070707] flex items-center justify-center font-black text-base shadow-lg shadow-emerald-500/30 group-hover:scale-105 transition-transform">
+                    <div class="w-9 h-9 rounded-xl bg-[var(--theme-primary,#00ff88)] text-[var(--theme-on-primary,#070707)] flex items-center justify-center font-black text-base shadow-lg shadow-[var(--theme-primary-glow,rgba(0,255,136,0.3))] group-hover:scale-105 transition-transform">
                         {{ strtoupper(substr($settings['logo_word_one'] ?? 'G', 0, 1)) }}
                     </div>
                     @php
@@ -77,15 +77,15 @@
 
                 <!-- Header Actions -->
                 <div class="flex items-center gap-3 shrink-0">
-                    <a href="{{ route('contact') }}" class="dev-btn-primary py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
+                    <a href="{{ route('contact') }}" class="dev-btn-primary group py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
                         <span>Get In Touch</span>
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                         </svg>
                     </a>
 
                     <!-- Mobile Menu Hamburger / Grid Toggle -->
-                    <button id="devMobileToggle" type="button" class="md:hidden w-9 h-9 rounded-lg bg-[#141414] border border-white/10 text-[#00ff88] flex items-center justify-center hover:bg-[#00ff88] hover:text-[#070707] transition-colors cursor-pointer" title="Toggle Navigation">
+                    <button id="devMobileToggle" type="button" class="md:hidden w-9 h-9 rounded-lg bg-[#141414] border border-white/10 text-[var(--theme-primary,#00ff88)] flex items-center justify-center hover:bg-[var(--theme-primary,#00ff88)] hover:text-[var(--theme-on-primary,#070707)] transition-colors cursor-pointer" title="Toggle Navigation">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
                             <rect width="6" height="6" rx="1" x="1" y="1"/>
                             <rect width="6" height="6" rx="1" x="9" y="1"/>

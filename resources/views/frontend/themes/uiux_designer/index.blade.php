@@ -598,9 +598,9 @@
                 </div>
 
                 <a href="{{ route('gallery') }}"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#ccff00]/40 bg-[#ccff00]/10 hover:bg-[#ccff00]/20 text-[#ccff00] font-mono font-bold text-xs uppercase tracking-wider transition-all self-start md:self-auto group">
+                    class="theme-outline-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono font-bold text-xs uppercase tracking-wider transition-all duration-300 self-start md:self-auto group">
                     <span>View All Designs</span>
-                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                    <span class="group-hover:translate-x-1 transition-transform duration-300">&rarr;</span>
                 </a>
             </div>
 

@@ -639,47 +639,47 @@ html.light footer a[title="Back to top"],
 [color-scheme="light"] footer a[title="Back to top"],
 body.light-mode footer a[title="Back to top"] {
     background-color: #ffffff !important;
-    border-color: rgba(124, 58, 237, 0.2) !important;
-    color: #7c3aed !important;
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.1) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 25%, transparent) !important;
+    color: var(--theme-primary, #7c3aed) !important;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--theme-primary, #7c3aed) 14%, transparent) !important;
 }
 html.light footer a[title="Back to top"]:hover,
 [color-scheme="light"] footer a[title="Back to top"]:hover,
 body.light-mode footer a[title="Back to top"]:hover {
-    background-color: #7c3aed !important;
-    color: #ffffff !important;
-    border-color: #7c3aed !important;
+    background-color: var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
 }
 
 /* ==========================================================================
    THEME-WISE LIGHT MODE ACCENTS FOR HEADER AND FOOTER HOVER
    ========================================================================== */
-/* 1. Graphic Designer (Violet / Purple) */
+/* 1. Graphic Designer (Theme Reactive Accent) */
 html.light .theme-graphic_designer, [color-scheme="light"] .theme-graphic_designer, body.theme-graphic_designer {
-    --theme-accent-hover: #7c3aed;
-    --theme-nav-active: #7c3aed;
+    --theme-accent-hover: var(--theme-primary, #7c3aed);
+    --theme-nav-active: var(--theme-primary, #7c3aed);
 }
-html.light .theme-graphic_designer #mainHeader nav a:hover, [color-scheme="light"] .theme-graphic_designer #mainHeader nav a:hover { color: #7c3aed !important; }
-html.light .theme-graphic_designer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-graphic_designer #mainHeader nav a.font-bold { color: #7c3aed !important; }
-html.light .theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: #7c3aed !important; }
+html.light .theme-graphic_designer #mainHeader nav a:hover, [color-scheme="light"] .theme-graphic_designer #mainHeader nav a:hover { color: var(--theme-primary, #7c3aed) !important; }
+html.light .theme-graphic_designer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-graphic_designer #mainHeader nav a.font-bold { color: var(--theme-primary, #7c3aed) !important; }
+html.light .theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: var(--theme-primary, #7c3aed) !important; }
 
-/* 2. Developer (Emerald Green) */
+/* 2. Developer (GLINT - Theme Reactive Accent) */
 html.light .theme-developer, [color-scheme="light"] .theme-developer, body.theme-developer {
-    --theme-accent-hover: #059669;
-    --theme-nav-active: #059669;
+    --theme-accent-hover: var(--theme-primary, #059669);
+    --theme-nav-active: var(--theme-primary, #059669);
 }
-html.light .theme-developer #mainHeader nav a:hover, [color-scheme="light"] .theme-developer #mainHeader nav a:hover { color: #059669 !important; }
-html.light .theme-developer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-developer #mainHeader nav a.font-bold { color: #059669 !important; }
-html.light .theme-developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: #059669 !important; }
+html.light .theme-developer #mainHeader nav a:hover, [color-scheme="light"] .theme-developer #mainHeader nav a:hover { color: var(--theme-primary, #059669) !important; }
+html.light .theme-developer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-developer #mainHeader nav a.font-bold { color: var(--theme-primary, #059669) !important; }
+html.light .theme-developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: var(--theme-primary, #059669) !important; }
 
-/* 3. UI/UX Designer (Lime Green) */
+/* 3. UI/UX Designer (Theme Reactive Accent) */
 html.light .theme-uiux_designer, [color-scheme="light"] .theme-uiux_designer, body.theme-uiux_designer {
-    --theme-accent-hover: #65a30d;
-    --theme-nav-active: #65a30d;
+    --theme-accent-hover: var(--theme-primary, #65a30d);
+    --theme-nav-active: var(--theme-primary, #65a30d);
 }
-html.light .theme-uiux_designer #mainHeader nav a:hover, [color-scheme="light"] .theme-uiux_designer #mainHeader nav a:hover { color: #65a30d !important; }
-html.light .theme-uiux_designer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-uiux_designer #mainHeader nav a.font-bold { color: #65a30d !important; }
-html.light .theme-uiux_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-uiux_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: #65a30d !important; }
+html.light .theme-uiux_designer #mainHeader nav a:hover, [color-scheme="light"] .theme-uiux_designer #mainHeader nav a:hover { color: var(--theme-primary, #65a30d) !important; }
+html.light .theme-uiux_designer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-uiux_designer #mainHeader nav a.font-bold { color: var(--theme-primary, #65a30d) !important; }
+html.light .theme-uiux_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-uiux_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: var(--theme-primary, #65a30d) !important; }
 
 /* 4. App Developer (Theme Reactive Accent) */
 html.light .theme-app_developer, [color-scheme="light"] .theme-app_developer, body.theme-app_developer {

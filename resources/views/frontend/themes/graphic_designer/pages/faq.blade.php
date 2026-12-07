@@ -109,8 +109,7 @@
                 </p>
                 <div class="pt-2">
                     <a href="{{ $settings['faq_cta_btn_url'] ?? ($settings['faq_support_btn_url'] ?? route('contact')) }}"
-                        class="inline-flex items-center gap-2 px-8 py-3 rounded-full text-xs font-bold text-white shadow-lg shadow-purple-600/30 hover:shadow-purple-600/50 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                        style="background: linear-gradient(135deg, #a855f7, #6366f1);">
+                        class="theme-action-btn group inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[var(--theme-primary,#7c3aed)] text-[var(--theme-on-primary,#ffffff)] text-xs font-bold uppercase tracking-wider active:scale-95 transition-all duration-300 cursor-pointer">
                         <span>{{ $settings['faq_cta_btn_text'] ?? ($settings['faq_support_btn_text'] ?? 'Get In Touch ↗') }}</span>
                     </a>
                 </div>

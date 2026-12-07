@@ -32,9 +32,9 @@
                     </a>
                 @endif
             @endauth
-            <a href="{{ route('cv.download') }}" download class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#ccff00] text-[#080808] font-bold text-[11px] uppercase tracking-wider hover:bg-[#b8e600] shadow-md shadow-[#ccff00]/20 transition-all whitespace-nowrap">
+            <a href="{{ route('cv.download') }}" download class="theme-action-btn group inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[var(--theme-primary,#ccff00)] text-[var(--theme-on-primary,#080808)] font-bold text-[11px] uppercase tracking-wider transition-all duration-300 whitespace-nowrap">
                 <span>DOWNLOAD CV</span>
-                <span>↓</span>
+                <span class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
             </a>
         </div>
     </div>
@@ -78,15 +78,15 @@
 
             <!-- Header Actions (CTA) -->
             <div class="flex items-center gap-3 shrink-0">
-                <a href="{{ route('contact') }}" class="uiux-btn-primary py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
+                <a href="{{ route('contact') }}" class="uiux-btn-primary group py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
                     <span>Let's Talk</span>
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                     </svg>
                 </a>
 
                 <!-- Mobile Menu Hamburger Button -->
-                <button id="uiuxMobileToggle" type="button" class="md:hidden w-9 h-9 rounded-lg bg-[#141414] border border-white/10 text-[#ccff00] flex items-center justify-center hover:bg-[#ccff00] hover:text-[#080808] transition-colors cursor-pointer" title="Toggle Navigation">
+                <button id="uiuxMobileToggle" type="button" class="md:hidden w-9 h-9 rounded-lg bg-[#141414] border border-white/10 text-[var(--theme-primary,#ccff00)] flex items-center justify-center hover:bg-[var(--theme-primary,#ccff00)] hover:text-[var(--theme-on-primary,#080808)] transition-colors cursor-pointer" title="Toggle Navigation">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
                         <rect width="6" height="6" rx="1" x="1" y="1"/>
                         <rect width="6" height="6" rx="1" x="9" y="1"/>

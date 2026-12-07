@@ -52,10 +52,13 @@
     text-shadow: 0 0 20px rgba(204, 255, 0, 0.35);
 }
 
-/* Primary Lime Pill Button */
+/* Primary Theme Pill Button */
 .uiux-btn-primary {
-    background: #ccff00;
-    color: #080808;
+    position: relative;
+    overflow: hidden;
+    background: var(--theme-primary, #ccff00);
+    color: var(--theme-on-primary, #080808);
+    border: 2px solid var(--theme-primary, #ccff00);
     font-weight: 800;
     font-size: 0.8125rem;
     padding: 0.75rem 1.625rem;
@@ -63,21 +66,23 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 8px 20px -4px rgba(204, 255, 0, 0.4);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 26px -6px var(--theme-primary-glow, rgba(204, 255, 0, 0.4));
     letter-spacing: -0.01em;
 }
 
 .uiux-btn-primary:hover {
-    background: #b8e600;
+    background: #0b1120;
+    color: #ffffff;
+    border-color: var(--theme-primary, #ccff00);
     transform: translateY(-2px);
-    box-shadow: 0 14px 28px -4px rgba(204, 255, 0, 0.55);
+    box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(204, 255, 0, 0.55)), 0 0 0 4px var(--theme-primary-glow, rgba(204, 255, 0, 0.25));
 }
 
 /* Outline Pill Button */
 .uiux-btn-outline {
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1.5px solid color-mix(in srgb, var(--theme-primary, #ccff00) 40%, rgba(255, 255, 255, 0.2));
     color: #ffffff;
     font-weight: 600;
     font-size: 0.8125rem;
@@ -86,22 +91,23 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    transition: all 0.25s ease;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .uiux-btn-outline:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.4);
-    color: #ccff00;
+    background: var(--theme-primary, #ccff00);
+    border-color: var(--theme-primary, #ccff00);
+    color: var(--theme-on-primary, #080808);
+    box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(204, 255, 0, 0.45)), 0 0 0 3px var(--theme-primary-glow, rgba(204, 255, 0, 0.2));
     transform: translateY(-2px);
 }
 
-/* Split Circle Backdrop (Half Black, Half Lime as seen in the uploaded hero image) */
+/* Split Circle Backdrop (Half Black, Half Theme Accent) */
 .uiux-split-circle {
     width: 380px;
     height: 380px;
     border-radius: 50%;
-    background: linear-gradient(90deg, #181818 50%, #ccff00 50%);
+    background: linear-gradient(90deg, #181818 50%, var(--theme-primary, #ccff00) 50%);
     position: absolute;
     z-index: 1;
     filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.7));
@@ -153,14 +159,14 @@
 
 .uiux-service-card:hover {
     background: #171717;
-    border-color: rgba(204, 255, 0, 0.4);
+    border-color: color-mix(in srgb, var(--theme-primary, #ccff00) 40%, transparent);
     transform: translateY(-4px);
     box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.8);
 }
 
 .uiux-service-card:hover .uiux-arrow-btn {
-    background: #ccff00;
-    color: #080808;
+    background: var(--theme-primary, #ccff00);
+    color: var(--theme-on-primary, #080808);
     transform: rotate(45deg);
 }
 
@@ -174,7 +180,7 @@
 }
 
 .uiux-project-item:hover {
-    border-color: rgba(204, 255, 0, 0.35);
+    border-color: color-mix(in srgb, var(--theme-primary, #ccff00) 35%, transparent);
     box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.9);
 }
 
@@ -202,9 +208,9 @@
 
 .uiux-tool-card:hover {
     background: #1c1c1c;
-    border-color: rgba(204, 255, 0, 0.3);
+    border-color: color-mix(in srgb, var(--theme-primary, #ccff00) 35%, transparent);
     transform: translateY(-4px);
-    box-shadow: 0 10px 25px -5px rgba(204, 255, 0, 0.15);
+    box-shadow: 0 10px 25px -5px var(--theme-primary-glow, rgba(204, 255, 0, 0.15));
 }
 
 /* Pricing Card */
@@ -221,8 +227,8 @@
 
 .uiux-pricing-card.featured {
     background: #141414;
-    border: 2px solid #ccff00;
-    box-shadow: 0 15px 40px -10px rgba(204, 255, 0, 0.25);
+    border: 2px solid var(--theme-primary, #ccff00);
+    box-shadow: 0 15px 40px -10px var(--theme-primary-glow, rgba(204, 255, 0, 0.25));
     transform: scale(1.02);
 }
 
@@ -297,12 +303,12 @@ html.light .uiux-page-wrapper section.bg-\[\#0a0a0a\],
     background-color: #f1f2f6 !important;
 }
 
-/* High-contrast Lime Green Accents for Light Mode */
+/* High-contrast Theme Accents for Light Mode */
 html.light .uiux-page-wrapper span.text-\[\#ccff00\],
 [color-scheme="light"] .uiux-page-wrapper span.text-\[\#ccff00\],
 html.light .theme-uiux_designer span.text-\[\#ccff00\],
 [color-scheme="light"] .theme-uiux_designer span.text-\[\#ccff00\] {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
     font-weight: 800 !important;
 }
 
@@ -338,7 +344,7 @@ html.light .theme-uiux_designer #mainHeader nav a:hover,
 [color-scheme="light"] .theme-uiux_designer #mainHeader nav a:hover,
 html.light .theme-uiux_designer #mainHeader nav a.font-bold,
 [color-scheme="light"] .theme-uiux_designer #mainHeader nav a.font-bold {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
 }
 html.light #uiuxMobileToggle,
 [color-scheme="light"] #uiuxMobileToggle {
@@ -356,14 +362,14 @@ html.light #uiuxMobileMenu a,
 }
 html.light #uiuxMobileMenu a.text-\[\#ccff00\],
 [color-scheme="light"] #uiuxMobileMenu a.text-\[\#ccff00\] {
-    background-color: rgba(101, 163, 13, 0.1) !important;
-    color: #65a30d !important;
+    background-color: color-mix(in srgb, var(--theme-primary, #65a30d) 12%, #ffffff) !important;
+    color: var(--theme-primary, #65a30d) !important;
 }
 
 /* 2. Hero Section */
 html.light .uiux-split-circle,
 [color-scheme="light"] .uiux-split-circle {
-    background: linear-gradient(90deg, #e2e8f0 50%, #ccff00 50%) !important;
+    background: linear-gradient(90deg, #e2e8f0 50%, var(--theme-primary, #ccff00) 50%) !important;
     filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.08)) !important;
 }
 html.light #hero .lg\:border-white\/10,
@@ -460,7 +466,7 @@ html.light .uiux-service-card,
 html.light .uiux-service-card:hover,
 [color-scheme="light"] .uiux-service-card:hover {
     background: #ffffff !important;
-    border-color: #84cc16 !important;
+    border-color: var(--theme-primary, #84cc16) !important;
     box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.08) !important;
     transform: translateY(-4px);
 }
@@ -470,7 +476,7 @@ html.light .uiux-service-card h3,
 }
 html.light .uiux-service-card:hover h3,
 [color-scheme="light"] .uiux-service-card:hover h3 {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
 }
 html.light .uiux-service-card p,
 [color-scheme="light"] .uiux-service-card p {
@@ -478,7 +484,7 @@ html.light .uiux-service-card p,
 }
 html.light .uiux-service-card span.text-\[\#ccff00\],
 [color-scheme="light"] .uiux-service-card span.text-\[\#ccff00\] {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
     font-weight: 800 !important;
 }
 html.light .uiux-service-card .uiux-arrow-btn,
@@ -489,9 +495,9 @@ html.light .uiux-service-card .uiux-arrow-btn,
 }
 html.light .uiux-service-card:hover .uiux-arrow-btn,
 [color-scheme="light"] .uiux-service-card:hover .uiux-arrow-btn {
-    background-color: #ccff00 !important;
-    color: #080808 !important;
-    border-color: #ccff00 !important;
+    background-color: var(--theme-primary, #ccff00) !important;
+    color: var(--theme-on-primary, #080808) !important;
+    border-color: var(--theme-primary, #ccff00) !important;
 }
 
 /* 6. Popular Tools Section */
@@ -504,8 +510,8 @@ html.light .uiux-tool-card,
 html.light .uiux-tool-card:hover,
 [color-scheme="light"] .uiux-tool-card:hover {
     background: #ffffff !important;
-    border-color: #84cc16 !important;
-    box-shadow: 0 10px 25px -5px rgba(132, 204, 22, 0.2) !important;
+    border-color: var(--theme-primary, #84cc16) !important;
+    box-shadow: 0 10px 25px -5px var(--theme-primary-glow, rgba(132, 204, 22, 0.2)) !important;
     transform: translateY(-4px);
 }
 html.light .uiux-tool-card .rounded-2xl.bg-\[\#171717\],
@@ -520,7 +526,7 @@ html.light .uiux-tool-card .text-white,
 }
 html.light .uiux-tool-card .text-\[\#ccff00\],
 [color-scheme="light"] .uiux-tool-card .text-\[\#ccff00\] {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
     font-weight: 800 !important;
 }
 
@@ -533,12 +539,12 @@ html.light .uiux-project-item,
 }
 html.light .uiux-project-item:hover,
 [color-scheme="light"] .uiux-project-item:hover {
-    border-color: #84cc16 !important;
+    border-color: var(--theme-primary, #84cc16) !important;
     box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1) !important;
 }
 html.light .uiux-project-item span.text-\[\#ccff00\],
 [color-scheme="light"] .uiux-project-item span.text-\[\#ccff00\] {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
     font-weight: 800 !important;
 }
 html.light .uiux-project-item h3,
@@ -547,7 +553,7 @@ html.light .uiux-project-item h3,
 }
 html.light .uiux-project-item:hover h3,
 [color-scheme="light"] .uiux-project-item:hover h3 {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
 }
 html.light .uiux-project-item p,
 [color-scheme="light"] .uiux-project-item p {
@@ -564,7 +570,7 @@ html.light .uiux-project-item a.text-white,
 }
 html.light .uiux-project-item a.text-white:hover,
 [color-scheme="light"] .uiux-project-item a.text-white:hover {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
 }
 html.light .uiux-project-item a.text-white span.bg-white\/10,
 [color-scheme="light"] .uiux-project-item a.text-white span.bg-white\/10 {
@@ -611,8 +617,8 @@ html.light .uiux-pricing-card,
 html.light .uiux-pricing-card.featured,
 [color-scheme="light"] .uiux-pricing-card.featured {
     background: #ffffff !important;
-    border: 2px solid #84cc16 !important;
-    box-shadow: 0 20px 45px -10px rgba(132, 204, 22, 0.25) !important;
+    border: 2px solid var(--theme-primary, #84cc16) !important;
+    box-shadow: 0 20px 45px -10px var(--theme-primary-glow, rgba(132, 204, 22, 0.25)) !important;
 }
 html.light .uiux-pricing-card h3.text-white,
 [color-scheme="light"] .uiux-pricing-card h3.text-white {
@@ -620,12 +626,12 @@ html.light .uiux-pricing-card h3.text-white,
 }
 html.light .uiux-pricing-card.featured h3,
 [color-scheme="light"] .uiux-pricing-card.featured h3 {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
     font-weight: 800 !important;
 }
 html.light .uiux-pricing-card .text-\[\#ccff00\],
 [color-scheme="light"] .uiux-pricing-card .text-\[\#ccff00\] {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
     font-weight: 800 !important;
 }
 html.light .uiux-pricing-card .text-neutral-400,
@@ -662,7 +668,7 @@ body.light-mode.theme-uiux_designer .rounded-2xl.bg-\[\#111111\],
 body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] {
     background-color: #ffffff !important;
     border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    border-left: 4px solid #65a30d !important;
+    border-left: 4px solid var(--theme-primary, #65a30d) !important;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
 }
 html.light .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] h4,
@@ -685,7 +691,7 @@ html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:hover,
 [color-scheme="light"] .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:hover,
 body.light-mode.theme-uiux_designer .rounded-2xl.bg-\[\#111111\] a:hover,
 body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:hover {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
 }
 html.light .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] p,
 html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] p,
@@ -701,7 +707,7 @@ html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] span.text-\[\#ccff0
 [color-scheme="light"] .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] span.text-\[\#ccff00\],
 body.light-mode.theme-uiux_designer .rounded-2xl.bg-\[\#111111\] span.text-\[\#ccff00\],
 body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] span.text-\[\#ccff00\] {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
 }
 html.light #contact label,
 [color-scheme="light"] #contact label {
@@ -724,8 +730,8 @@ html.light #contact select:focus,
 [color-scheme="light"] #contact input:focus,
 [color-scheme="light"] #contact textarea:focus,
 [color-scheme="light"] #contact select:focus {
-    border-color: #84cc16 !important;
-    box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.2) !important;
+    border-color: var(--theme-primary, #84cc16) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary, #84cc16) 20%, transparent) !important;
     background-color: #ffffff !important;
 }
 html.light #contact select option,
@@ -743,8 +749,8 @@ html.light #blog article.rounded-3xl.bg-\[\#111111\],
 }
 html.light #blog article.rounded-3xl.bg-\[\#111111\]:hover,
 [color-scheme="light"] #blog article.rounded-3xl.bg-\[\#111111\]:hover {
-    border-color: #84cc16 !important;
-    box-shadow: 0 15px 35px -5px rgba(132, 204, 22, 0.15) !important;
+    border-color: var(--theme-primary, #84cc16) !important;
+    box-shadow: 0 15px 35px -5px var(--theme-primary-glow, rgba(132, 204, 22, 0.15)) !important;
     transform: translateY(-4px);
 }
 html.light #blog article h3,
@@ -753,7 +759,7 @@ html.light #blog article h3,
 }
 html.light #blog article:hover h3,
 [color-scheme="light"] #blog article:hover h3 {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
 }
 html.light #blog article p,
 [color-scheme="light"] #blog article p {
@@ -761,7 +767,7 @@ html.light #blog article p,
 }
 html.light #blog article a.text-\[\#ccff00\],
 [color-scheme="light"] #blog article a.text-\[\#ccff00\] {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
     font-weight: 800 !important;
 }
 
@@ -783,7 +789,7 @@ html.light .theme-uiux_designer footer a.group span.text-white,
 }
 html.light .theme-uiux_designer footer span.text-\[\#ccff00\],
 [color-scheme="light"] .theme-uiux_designer footer span.text-\[\#ccff00\] {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
 }
 html.light .theme-uiux_designer footer p,
 [color-scheme="light"] .theme-uiux_designer footer p {
@@ -796,7 +802,7 @@ html.light .theme-uiux_designer footer ul li a,
 }
 html.light .theme-uiux_designer footer ul li a:hover,
 [color-scheme="light"] .theme-uiux_designer footer ul li a:hover {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
     transform: translateX(3px) !important;
 }
 html.light .theme-uiux_designer footer a[title="Back to top"],
@@ -807,31 +813,37 @@ html.light .theme-uiux_designer footer a[title="Back to top"],
 }
 html.light .theme-uiux_designer footer a[title="Back to top"]:hover,
 [color-scheme="light"] .theme-uiux_designer footer a[title="Back to top"]:hover {
-    background-color: #ccff00 !important;
-    color: #080808 !important;
-    border-color: #ccff00 !important;
+    background-color: var(--theme-primary, #ccff00) !important;
+    color: var(--theme-on-primary, #080808) !important;
+    border-color: var(--theme-primary, #ccff00) !important;
 }
 
 /* 13. Primary and Outline Buttons */
 html.light .uiux-btn-primary,
-html.light .uiux-btn-primary *,
-[color-scheme="light"] .uiux-btn-primary,
-[color-scheme="light"] .uiux-btn-primary * {
-    background: #ccff00 !important;
-    color: #080808 !important;
+[color-scheme="light"] .uiux-btn-primary {
+    background: var(--theme-primary, #ccff00) !important;
+    color: var(--theme-on-primary, #080808) !important;
+    border-color: var(--theme-primary, #ccff00) !important;
+}
+html.light .uiux-btn-primary:hover,
+[color-scheme="light"] .uiux-btn-primary:hover {
+    background: #0b1120 !important;
+    color: #ffffff !important;
+    border-color: var(--theme-primary, #ccff00) !important;
+    box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(204, 255, 0, 0.55)), 0 0 0 4px var(--theme-primary-glow, rgba(204, 255, 0, 0.25)) !important;
 }
 
 html.light .uiux-btn-outline,
 [color-scheme="light"] .uiux-btn-outline {
     background: #ffffff !important;
-    border: 1.5px solid #0f172a !important;
+    border: 1.5px solid color-mix(in srgb, var(--theme-primary, #0f172a) 45%, #0f172a) !important;
     color: #0f172a !important;
 }
 html.light .uiux-btn-outline:hover,
 [color-scheme="light"] .uiux-btn-outline:hover {
-    background: #ccff00 !important;
-    border-color: #ccff00 !important;
-    color: #080808 !important;
+    background: var(--theme-primary, #ccff00) !important;
+    border-color: var(--theme-primary, #ccff00) !important;
+    color: var(--theme-on-primary, #080808) !important;
 }
 
 /* 14. FAQ Page Accordion in Light Mode */
@@ -847,7 +859,7 @@ html.light .theme-uiux_designer #uiuxFaqContainer [data-faq-item] h3,
 }
 html.light .theme-uiux_designer #uiuxFaqContainer [data-faq-item]:hover h3,
 [color-scheme="light"] .theme-uiux_designer #uiuxFaqContainer [data-faq-item]:hover h3 {
-    color: #65a30d !important;
+    color: var(--theme-primary, #65a30d) !important;
 }
 html.light .theme-uiux_designer #uiuxFaqContainer [data-faq-item] .faq-collapse,
 [color-scheme="light"] .theme-uiux_designer #uiuxFaqContainer [data-faq-item] .faq-collapse {

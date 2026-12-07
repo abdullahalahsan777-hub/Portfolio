@@ -36,7 +36,8 @@
                             class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white font-['Outfit'] leading-[1.08]">
                             {!! $settings['hero_title_line1'] ?? 'Crafting' !!}<br>
                             <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-[#a855f7] via-[#c084fc] to-[#f472b6]">{!! $settings['hero_title_line2'] ?? 'Intuitive Digital' !!}</span><br>
+                                class="text-transparent bg-clip-text"
+                                style="background-image: linear-gradient(90deg, var(--theme-primary, #a855f7), color-mix(in srgb, var(--theme-primary, #c084fc) 60%, #ffffff), var(--theme-primary, #f472b6));">{!! $settings['hero_title_line2'] ?? 'Intuitive Digital' !!}</span><br>
                             {!! $settings['hero_title_line3'] ?? 'Experiences' !!}
                         </h1>
 
@@ -99,11 +100,12 @@
                     <!-- Right Column: Visual Portrait with Organic Flower Backdrop -->
                     <div class="lg:col-span-5 relative flex items-center justify-center">
 
-                        <!-- Iconic Multi-Petal Organic Violet Flower Backdrop (Matches user screenshot) -->
+                        <!-- Iconic Multi-Petal Organic Theme Flower Backdrop -->
                         <div
                             class="absolute w-[360px] h-[360px] sm:w-[460px] sm:h-[460px] -z-0 animate-pulse duration-1000 opacity-90">
                             <svg viewBox="0 0 200 200"
-                                class="w-full h-full text-[#7c3aed]/85 filter drop-shadow-[0_20px_50px_rgba(124,58,237,0.5)]">
+                                class="w-full h-full"
+                                style="color: color-mix(in srgb, var(--theme-primary, #7c3aed) 85%, transparent); filter: drop-shadow(0 20px 50px var(--theme-primary-glow, rgba(124, 58, 237, 0.5)));">
                                 <g fill="currentColor" transform="translate(100, 100)">
                                     <!-- 8 Smooth Flower Petals -->
                                     <circle cx="0" cy="-60" r="38" />
@@ -322,9 +324,9 @@
                 <!-- Central Explore More Button -->
                 <div class="mt-14 text-center">
                     <a href="#contact"
-                        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#181233] hover:bg-[#7c3aed] text-white border border-white/10 hover:border-[#7c3aed] text-xs font-bold transition-all hover:scale-105 shadow-xl">
+                        class="theme-outline-btn group inline-flex items-center gap-2 px-7 py-3 rounded-full text-xs font-bold transition-all duration-300 shadow-xl">
                         <span>Explore More Projects</span>
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
                     </a>
@@ -821,7 +823,7 @@
                     <div>
                         <span class="text-xs font-mono font-bold text-[#c084fc] uppercase tracking-widest block mb-2">// CREATIVE ARCHIVE</span>
                         <h2 class="text-3xl sm:text-5xl font-black font-['Outfit'] uppercase text-white">
-                            PHOTO &amp; ART <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#a855f7] to-[#f472b6]">GALLERY</span>
+                            PHOTO &amp; ART <span class="text-transparent bg-clip-text" style="background-image: linear-gradient(90deg, var(--theme-primary, #a855f7), color-mix(in srgb, var(--theme-primary, #f472b6) 65%, #ffffff));">GALLERY</span>
                         </h2>
                         <p class="text-slate-400 text-xs sm:text-sm mt-2 max-w-xl">
                             Visual showcase of brand identity design, packaging mockups, tactile typography, and creative studio setups.
@@ -829,9 +831,9 @@
                     </div>
 
                     <a href="{{ route('gallery') }}"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#a855f7]/40 bg-[#7c3aed]/10 hover:bg-[#7c3aed]/20 text-[#c084fc] font-mono font-bold text-xs uppercase tracking-wider transition-all self-start md:self-auto group">
+                        class="theme-outline-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono font-bold text-xs uppercase tracking-wider transition-all duration-300 self-start md:self-auto group">
                         <span>Explore Full Gallery</span>
-                        <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        <span class="group-hover:translate-x-1 transition-transform duration-300">&rarr;</span>
                     </a>
                 </div>
 

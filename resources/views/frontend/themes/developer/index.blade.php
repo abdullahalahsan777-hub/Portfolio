@@ -21,10 +21,10 @@
                          ========================================================================= -->
         <section id="hero" class="pt-16 pb-20 relative overflow-hidden">
             <!-- Subtle Topographic Wave SVG Backdrop -->
-            <svg class="absolute inset-0 w-full h-full opacity-[0.03] pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="absolute inset-0 w-full h-full opacity-[0.03] pointer-events-none text-[var(--theme-primary,#00ff88)]" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <pattern id="topoGrid" width="60" height="60" patternUnits="userSpaceOnUse">
-                        <circle cx="30" cy="30" r="1.5" fill="#00ff88" />
+                        <circle cx="30" cy="30" r="1.5" fill="currentColor" />
                     </pattern>
                 </defs>
                 <rect width="100%" height="100%" fill="url(#topoGrid)" />
@@ -125,9 +125,9 @@
                             <img src="{{ !empty($settings['about_image']) ? asset($settings['about_image']) : (file_exists(public_path('images/themes/developer/workspace_video.jpg')) ? asset('images/themes/developer/workspace_video.jpg') : 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80') }}"
                                 alt="{{ $settings['about_heading'] ?? 'Developer Workspace' }}"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <!-- Glowing Emerald Play Button (Matches uploaded design) -->
+                            <!-- Glowing Theme Play Button -->
                             <button id="devVideoPlay" type="button"
-                                class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-[#00ff88] text-[#070707] flex items-center justify-center font-bold text-lg shadow-xl shadow-emerald-500/50 hover:scale-110 transition-transform cursor-pointer"
+                                class="theme-action-btn absolute inset-0 m-auto w-16 h-16 rounded-full bg-[var(--theme-primary,#00ff88)] text-[var(--theme-on-primary,#070707)] flex items-center justify-center font-bold text-lg hover:scale-110 transition-all duration-300 cursor-pointer"
                                 title="Watch Workspace Tour">
                                 ▶
                             </button>
@@ -536,7 +536,7 @@
                             </div>
                             <div class="pt-8">
                                 <a href="{{ $plan->button_url ?? route('contact') }}"
-                                    class="{{ $isFeatured ? 'w-full py-3.5 rounded-full bg-[#070707] text-[#00ff88] font-black text-xs uppercase tracking-wider hover:bg-black/85 transition-all inline-flex items-center justify-center gap-1.5 shadow-lg shadow-black/30 hover:scale-[1.02]' : 'dev-btn-outline w-full justify-center py-3' }}">
+                                    class="{{ $isFeatured ? 'w-full py-3.5 rounded-full bg-[#070707] hover:bg-black/85 font-black text-xs uppercase tracking-wider transition-all inline-flex items-center justify-center gap-1.5 shadow-lg shadow-black/30 hover:scale-[1.02] text-[var(--theme-primary,#00ff88)] border border-white/15 hover:border-white/40' : 'dev-btn-outline w-full justify-center py-3' }}">
                                     <span>{{ $plan->button_text ?? 'CHOOSE PLAN' }}</span> ➔
                                 </a>
                             </div>
@@ -569,9 +569,9 @@
                     </div>
 
                     <a href="{{ route('gallery') }}"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#00ff88]/40 bg-[#00ff88]/10 hover:bg-[#00ff88]/20 text-[#00ff88] font-mono font-bold text-xs uppercase tracking-wider transition-all self-start md:self-auto group">
+                        class="theme-outline-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono font-bold text-xs uppercase tracking-wider transition-all duration-300 self-start md:self-auto group">
                         <span>Explore Full Gallery</span>
-                        <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        <span class="group-hover:translate-x-1 transition-transform duration-300">&rarr;</span>
                     </a>
                 </div>
 
