@@ -175,9 +175,9 @@
                             </div>
 
                             <button type="submit" id="contactSubmitBtn"
-                                class="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-cyan-500/25 active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2">
+                                class="theme-action-btn group w-full py-4 rounded-xl bg-[var(--theme-primary,#00e5ff)] text-[var(--theme-on-primary,#000000)] font-bold text-xs uppercase tracking-wider active:scale-95 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2">
                                 <span>Transmit Inquiry</span>
-                                <span>↗</span>
+                                <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                             </button>
                         </form>
                     </div>

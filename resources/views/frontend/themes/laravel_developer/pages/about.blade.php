@@ -102,9 +102,9 @@
 
                     <div class="pt-4 flex flex-wrap items-center gap-4">
                         <a href="{{ route('cv.download') }}" download
-                            class="px-6 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-cyan-500/25 active:scale-95 transition-all flex items-center gap-2">
+                            class="theme-action-btn group px-6 py-3 rounded-full bg-[var(--theme-primary,#00e5ff)] text-[var(--theme-on-primary,#000000)] font-bold text-xs uppercase tracking-wider active:scale-95 transition-all duration-300 flex items-center gap-2">
                             <span>Download Official Resume (PDF)</span>
-                            <span>↓</span>
+                            <span class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
                         </a>
                         <a href="{{ route('contact') }}"
                             class="px-6 py-3 rounded-full bg-slate-200 dark:bg-white/5 hover:bg-slate-300 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white font-bold text-xs uppercase tracking-wider transition-all">
