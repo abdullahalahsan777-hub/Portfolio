@@ -125,9 +125,9 @@
                                       class="w-full px-4 py-3 rounded-xl bg-white/60 border border-black/10 text-xs text-[#151618] placeholder-neutral-400 focus:outline-none focus:border-[#e26d9b] focus:bg-white transition-all resize-none">{{ old('message') }}</textarea>
                         </div>
 
-                        <button type="submit" class="ddi-btn-pill w-full sm:w-auto">
+                        <button type="submit" class="theme-action-btn group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[var(--theme-primary,#e26d9b)] text-[var(--theme-on-primary,#ffffff)] text-xs sm:text-sm font-bold uppercase tracking-wider active:scale-95 transition-all duration-300 w-full sm:w-auto cursor-pointer">
                             <span>Send Message</span>
-                            <span>&rarr;</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                         </button>
                     </form>
                 </div>

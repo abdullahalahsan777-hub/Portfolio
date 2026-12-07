@@ -77,9 +77,9 @@
                 <p class="text-xs sm:text-sm text-[#555a64] dark:text-[#9aa0aa] mb-5 max-w-lg mx-auto">
                     {{ $settings['faq_cta_subtitle'] ?? 'Our studio is always happy to review bespoke visual briefs and answer technical inquiries.' }}
                 </p>
-                <a href="{{ $settings['faq_cta_btn_url'] ?? route('contact') }}" class="btn-illustrator inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#111215] dark:bg-white !text-white dark:!text-[#111215] hover:bg-[#e26d9b] dark:hover:bg-[#e26d9b] dark:hover:!text-white text-xs sm:text-sm font-bold transition-all shadow-md hover:-translate-y-0.5">
-                    <span class="!text-white dark:!text-[#111215]">{{ $settings['faq_cta_btn_text'] ?? 'Contact Directly' }}</span>
-                    <i class="ph ph-arrow-up-right text-base !text-white dark:!text-[#111215]"></i>
+                <a href="{{ $settings['faq_cta_btn_url'] ?? route('contact') }}" class="theme-action-btn group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[var(--theme-primary,#e26d9b)] text-[var(--theme-on-primary,#ffffff)] text-xs sm:text-sm font-bold uppercase tracking-wider active:scale-95 transition-all duration-300">
+                    <span>{{ $settings['faq_cta_btn_text'] ?? 'Contact Directly' }}</span>
+                    <i class="ph ph-arrow-up-right text-base transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
                 </a>
             </div>
         </div>
