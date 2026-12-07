@@ -40,12 +40,12 @@
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     <div class="p-5 rounded-2xl bg-[#111111] border border-white/5 space-y-1">
-                        <span class="text-3xl font-black text-[#00ff88] font-['Outfit']">{{ $settings['about_stat1_value'] ?? ($settings['completed_projects'] ?? '140+') }}</span>
+                        <span class="text-3xl font-black text-[#00ff88] font-['Outfit']" data-counter-target="{{ $settings['about_stat1_value'] ?? ($settings['completed_projects'] ?? '140+') }}">{{ $settings['about_stat1_value'] ?? ($settings['completed_projects'] ?? '140+') }}</span>
                         <h4 class="text-xs font-bold text-white uppercase">{{ $settings['about_stat1_label'] ?? 'Web Applications Built' }}</h4>
                         <p class="text-[11px] text-neutral-400">{{ $settings['about_stat1_desc'] ?? 'Custom Laravel, PHP, Docker & Vue systems.' }}</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-[#111111] border border-white/5 space-y-1">
-                        <span class="text-3xl font-black text-[#00ff88] font-['Outfit']">{{ $settings['about_stat2_value'] ?? ($settings['satisfied_clients'] ?? '99.9%') }}</span>
+                        <span class="text-3xl font-black text-[#00ff88] font-['Outfit']" data-counter-target="{{ $settings['about_stat2_value'] ?? ($settings['satisfied_clients'] ?? '99.9%') }}">{{ $settings['about_stat2_value'] ?? ($settings['satisfied_clients'] ?? '99.9%') }}</span>
                         <h4 class="text-xs font-bold text-white uppercase">{{ $settings['about_stat2_label'] ?? 'Uptime Reliability' }}</h4>
                         <p class="text-[11px] text-neutral-400">{{ $settings['about_stat2_desc'] ?? 'Optimized caching with Redis and AWS CloudFront.' }}</p>
                     </div>

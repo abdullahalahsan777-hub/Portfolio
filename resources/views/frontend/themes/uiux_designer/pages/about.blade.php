@@ -40,12 +40,12 @@
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     <div class="p-4 rounded-2xl bg-[#121212] border border-white/5">
-                        <span class="text-2xl font-black text-[#ccff00] font-['Outfit']">{{ $settings['about_stat1_value'] ?? ($settings['experience_years'] ?? '12+') }}</span>
+                        <span class="text-2xl font-black text-[#ccff00] font-['Outfit']" data-counter-target="{{ $settings['about_stat1_value'] ?? ($settings['experience_years'] ?? '12+') }}">{{ $settings['about_stat1_value'] ?? ($settings['experience_years'] ?? '12+') }}</span>
                         <h4 class="text-xs font-bold text-white mt-1">{{ $settings['about_stat1_label'] ?? 'Years Field Leadership' }}</h4>
                         <p class="text-[11px] text-neutral-400 mt-0.5">{{ $settings['about_stat1_desc'] ?? 'Leading design sprints from seed stage to IPO.' }}</p>
                     </div>
                     <div class="p-4 rounded-2xl bg-[#121212] border border-white/5">
-                        <span class="text-2xl font-black text-[#ccff00] font-['Outfit']">{{ $settings['about_stat2_value'] ?? ($settings['completed_projects'] ?? '150+') }}</span>
+                        <span class="text-2xl font-black text-[#ccff00] font-['Outfit']" data-counter-target="{{ $settings['about_stat2_value'] ?? ($settings['completed_projects'] ?? '150+') }}">{{ $settings['about_stat2_value'] ?? ($settings['completed_projects'] ?? '150+') }}</span>
                         <h4 class="text-xs font-bold text-white mt-1">{{ $settings['about_stat2_label'] ?? 'Shipped Interfaces' }}</h4>
                         <p class="text-[11px] text-neutral-400 mt-0.5">{{ $settings['about_stat2_desc'] ?? 'SaaS platforms, mobile apps, and design tokens.' }}</p>
                     </div>

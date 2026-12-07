@@ -280,12 +280,14 @@
         function dismissPreloader() {
             if (isDismissed) return;
             isDismissed = true;
+            window.__preloaderDismissed = true;
             if (orbitTimer) {
                 orbitTimer.stop();
                 orbitTimer = null;
             }
             updatePercentText(100);
             preloader.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+            window.dispatchEvent(new CustomEvent('preloader:dismissed'));
             setTimeout(function() {
                 if (preloader && preloader.parentNode) {
                     preloader.remove();

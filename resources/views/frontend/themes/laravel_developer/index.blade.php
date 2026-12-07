@@ -558,21 +558,27 @@
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
                     <div
                         class="p-4 rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 shadow-sm">
-                        <div class="text-3xl sm:text-4xl font-black text-[var(--theme-primary)] font-['Outfit']">8+</div>
+                        <div class="text-3xl sm:text-4xl font-black text-[var(--theme-primary)] font-['Outfit']"
+                            data-counter-target="{{ $settings['experience_years'] ?? '8' }}"
+                            data-counter-suffix="+">{{ $settings['experience_years'] ?? '8' }}+</div>
                         <div
                             class="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mt-1">
                             Years Experience</div>
                     </div>
                     <div
                         class="p-4 rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 shadow-sm">
-                        <div class="text-3xl sm:text-4xl font-black text-cyan-400 font-['Outfit']">45+</div>
+                        <div class="text-3xl sm:text-4xl font-black text-cyan-400 font-['Outfit']"
+                            data-counter-target="{{ $settings['completed_projects'] ?? '45' }}"
+                            data-counter-suffix="+">{{ $settings['completed_projects'] ?? '45' }}+</div>
                         <div
                             class="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mt-1">
                             Production Projects</div>
                     </div>
                     <div
                         class="p-4 rounded-2xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 shadow-sm">
-                        <div class="text-3xl sm:text-4xl font-black text-emerald-400 font-['Outfit']">30+</div>
+                        <div class="text-3xl sm:text-4xl font-black text-emerald-400 font-['Outfit']"
+                            data-counter-target="{{ $settings['satisfied_clients'] ?? '30' }}"
+                            data-counter-suffix="+">{{ $settings['satisfied_clients'] ?? '30' }}+</div>
                         <div
                             class="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mt-1">
                             Satisfied Clients</div>

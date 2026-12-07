@@ -83,15 +83,15 @@
                     <!-- Key Metrics Grid -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
                         <div class="p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm text-center">
-                            <span class="text-2xl sm:text-3xl font-black text-[var(--theme-primary)] font-['Outfit'] block">8+</span>
+                            <span class="text-2xl sm:text-3xl font-black text-[var(--theme-primary)] font-['Outfit'] block" data-counter-target="8" data-counter-suffix="+">8+</span>
                             <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase mt-1 block">Years Exp.</span>
                         </div>
                         <div class="p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm text-center">
-                            <span class="text-2xl sm:text-3xl font-black text-cyan-400 font-['Outfit'] block">60+</span>
+                            <span class="text-2xl sm:text-3xl font-black text-cyan-400 font-['Outfit'] block" data-counter-target="60" data-counter-suffix="+">60+</span>
                             <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase mt-1 block">Projects</span>
                         </div>
                         <div class="p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm text-center">
-                            <span class="text-2xl sm:text-3xl font-black text-emerald-400 font-['Outfit'] block">100%</span>
+                            <span class="text-2xl sm:text-3xl font-black text-emerald-400 font-['Outfit'] block" data-counter-target="100" data-counter-suffix="%">100%</span>
                             <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase mt-1 block">NSDA Certified</span>
                         </div>
                         <div class="p-4 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm text-center">

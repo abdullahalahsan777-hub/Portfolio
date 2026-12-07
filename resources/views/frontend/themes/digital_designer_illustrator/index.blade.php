@@ -490,7 +490,8 @@
                             <div
                                 class="p-6 rounded-3xl blayden-card flex flex-col justify-between text-center min-h-[135px]">
                                 <span
-                                    class="text-3xl sm:text-4xl font-extrabold font-editorial text-[#e26d9b] block leading-none mb-2">
+                                    class="text-3xl sm:text-4xl font-extrabold font-editorial text-[#e26d9b] block leading-none mb-2"
+                                    data-counter-target="{{ $stat1['num'] }}">
                                     {{ $stat1['num'] }}
                                 </span>
                                 <span
@@ -501,7 +502,8 @@
                             <div
                                 class="p-6 rounded-3xl blayden-card flex flex-col justify-between text-center min-h-[135px]">
                                 <span
-                                    class="text-3xl sm:text-4xl font-extrabold font-editorial text-[#e26d9b] block leading-none mb-2">
+                                    class="text-3xl sm:text-4xl font-extrabold font-editorial text-[#e26d9b] block leading-none mb-2"
+                                    data-counter-target="{{ $stat2['num'] }}">
                                     {{ $stat2['num'] }}
                                 </span>
                                 <span
@@ -512,7 +514,8 @@
                             <div
                                 class="p-6 rounded-3xl blayden-card flex flex-col justify-between text-center min-h-[135px]">
                                 <span
-                                    class="text-3xl sm:text-4xl font-extrabold font-editorial text-[#e26d9b] block leading-none mb-2">
+                                    class="text-3xl sm:text-4xl font-extrabold font-editorial text-[#e26d9b] block leading-none mb-2"
+                                    data-counter-target="{{ $stat3['num'] }}">
                                     {{ $stat3['num'] }}
                                 </span>
                                 <span
@@ -523,7 +526,8 @@
                             <div
                                 class="p-6 rounded-3xl blayden-card flex flex-col justify-between text-center min-h-[135px]">
                                 <span
-                                    class="text-3xl sm:text-4xl font-extrabold font-editorial text-[#e26d9b] block leading-none mb-2">
+                                    class="text-3xl sm:text-4xl font-extrabold font-editorial text-[#e26d9b] block leading-none mb-2"
+                                    data-counter-target="{{ $stat4['num'] }}">
                                     {{ $stat4['num'] }}
                                 </span>
                                 <span

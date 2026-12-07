@@ -89,12 +89,13 @@
                             <img src="{{ !empty($settings['hero_image']) ? asset($settings['hero_image']) : (file_exists(public_path('images/themes/developer/hero_portrait.jpg')) ? asset('images/themes/developer/hero_portrait.jpg') : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85') }}"
                                 alt="{{ $settings['hero_title_line1'] ?? 'Lead Software Engineer' }}"
                                 class="w-full h-full object-cover object-top filter brightness-105 contrast-105 group-hover:scale-102 transition-transform duration-500">
-                            <!-- Emerald Floating Badge -->
+                            <!-- Floating Stat Badge -->
                             <div
                                 class="dev-hero-exp-badge absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-[#070707]/90 border border-[#00ff88]/40 backdrop-blur-md flex items-center gap-2">
                                 <span class="dev-badge-icon text-[#00ff88] text-sm">⬢</span>
                                 <span class="dev-badge-text text-[10px] font-mono font-bold text-white uppercase">
-                                    {{ $settings['experience_years'] ?? '10' }}+
+                                    <span data-counter-target="{{ $settings['experience_years'] ?? '10' }}"
+                                        data-counter-suffix="+">{{ $settings['experience_years'] ?? '10' }}+</span>
                                     YRS EXP</span>
                             </div>
                         </div>
@@ -227,7 +228,9 @@
                             <div class="dev-skill-circle mb-4" data-skill-val="{{ $skill->percentage }}"
                                 style="--skill-percent: {{ $skill->percentage }}%;">
                                 <span
-                                    class="text-2xl font-black font-['Outfit'] text-white">{{ $skill->percentage }}%</span>
+                                    class="text-2xl font-black font-['Outfit'] text-white"
+                                    data-counter-target="{{ $skill->percentage }}"
+                                    data-counter-suffix="%">{{ $skill->percentage }}%</span>
                             </div>
                             <span
                                 class="text-xs font-bold uppercase tracking-wider text-neutral-200">{{ $skill->name }}</span>

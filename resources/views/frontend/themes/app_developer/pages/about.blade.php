@@ -31,13 +31,13 @@
 
                 <!-- 2. PROJECT COMPLETED Stat Card (Centered 15K & PROJECT COMPLETED) -->
                 <div class="p-6 sm:p-8 rounded-3xl bg-[#0f0f0f] border border-white/10 shadow-xl flex flex-col items-center justify-center text-center space-y-2 hover:border-[#ff0033]/50 transition-colors h-48 sm:h-56">
-                    <span class="text-6xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight">{{ strtoupper($settings['about_stat1_value'] ?? ($settings['completed_projects'] ?? '15K')) }}</span>
+                    <span class="text-6xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight" data-counter-target="{{ strtoupper($settings['about_stat1_value'] ?? ($settings['completed_projects'] ?? '15K')) }}">{{ strtoupper($settings['about_stat1_value'] ?? ($settings['completed_projects'] ?? '15K')) }}</span>
                     <span class="text-xs sm:text-sm font-headline uppercase tracking-wider text-[#ff0033] font-bold block mt-1">{{ $settings['about_stat1_label'] ?? ($settings['completed_projects_label'] ?? ($settings['counter1_title'] ?? 'PROJECT COMPLETED')) }}</span>
                 </div>
 
                 <!-- 3. OUR HAPPY CLIENTS Stat Card (Centered 99 & OUR HAPPY CLIENTS) -->
                 <div class="p-6 sm:p-8 rounded-3xl bg-[#0f0f0f] border border-white/10 shadow-xl flex flex-col items-center justify-center text-center space-y-2 hover:border-[#ff0033]/50 transition-colors h-48 sm:h-56">
-                    <span class="text-6xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight">{{ $settings['about_stat2_value'] ?? ($settings['satisfied_clients'] ?? '99') }}</span>
+                    <span class="text-6xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight" data-counter-target="{{ $settings['about_stat2_value'] ?? ($settings['satisfied_clients'] ?? '99') }}">{{ $settings['about_stat2_value'] ?? ($settings['satisfied_clients'] ?? '99') }}</span>
                     <span class="text-xs sm:text-sm font-headline uppercase tracking-wider text-[#ff0033] font-bold block mt-1">{{ $settings['about_stat2_label'] ?? ($settings['satisfied_clients_label'] ?? ($settings['counter2_title'] ?? 'OUR HAPPY CLIENTS')) }}</span>
                 </div>
 

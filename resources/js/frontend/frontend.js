@@ -1,9 +1,12 @@
 import { initTestimonialsSlider } from './testimonials_slider';
 import { initScrollAnimator } from './scroll_animator';
+import { initStatsCounters } from './stats_counter';
 
 export function initFrontend() {
     // 0. Initialize Global Scroll to Animation Engine (All Themes)
     initScrollAnimator();
+    // 0.5. Initialize Global Statistics Counters (All Themes, Preloader-Aware)
+    initStatsCounters();
     // 1. Contact Form AJAX Submission
     const contactForm = document.getElementById('contactForm');
     const contactFeedback = document.getElementById('contactFeedback');

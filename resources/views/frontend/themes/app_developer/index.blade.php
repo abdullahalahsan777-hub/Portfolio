@@ -245,7 +245,8 @@
                         <div
                             class="p-6 sm:p-8 rounded-3xl bg-[#0f0f0f] border border-white/10 shadow-xl flex flex-col items-center justify-center text-center space-y-2 hover:border-[#ff0033]/50 transition-colors h-48 sm:h-56">
                             <span
-                                class="text-6xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight">{{ strtoupper($settings['completed_projects'] ?? '15K') }}</span>
+                                class="text-6xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight"
+                                data-counter-target="{{ strtoupper($settings['completed_projects'] ?? '15K') }}">{{ strtoupper($settings['completed_projects'] ?? '15K') }}</span>
                             <span
                                 class="text-xs sm:text-sm font-headline uppercase tracking-wider text-[#ff0033] font-bold block mt-1">{{ $settings['completed_projects_label'] ?? ($settings['counter1_title'] ?? 'PROJECT COMPLETED') }}</span>
                         </div>
@@ -254,7 +255,8 @@
                         <div
                             class="p-6 sm:p-8 rounded-3xl bg-[#0f0f0f] border border-white/10 shadow-xl flex flex-col items-center justify-center text-center space-y-2 hover:border-[#ff0033]/50 transition-colors h-48 sm:h-56">
                             <span
-                                class="text-6xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight">{{ $settings['satisfied_clients'] ?? '99' }}</span>
+                                class="text-6xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight"
+                                data-counter-target="{{ $settings['satisfied_clients'] ?? '99' }}">{{ $settings['satisfied_clients'] ?? '99' }}</span>
                             <span
                                 class="text-xs sm:text-sm font-headline uppercase tracking-wider text-[#ff0033] font-bold block mt-1">{{ $settings['satisfied_clients_label'] ?? ($settings['counter2_title'] ?? 'OUR HAPPY CLIENTS') }}</span>
                         </div>
@@ -615,26 +617,26 @@
                     class="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-current/20 text-center">
                     <div class="p-4">
                         <span
-                            class="text-5xl sm:text-6xl font-black font-headline block leading-none">{{ $settings['experience_years'] ?? '8' }}+</span>
+                            class="text-5xl sm:text-6xl font-black font-headline block leading-none" data-counter-target="{{ $settings['experience_years'] ?? '8' }}" data-counter-suffix="+">{{ $settings['experience_years'] ?? '8' }}+</span>
                         <span class="text-xs uppercase tracking-widest font-bold font-mono opacity-90 mt-2 block">Years
                             Experience</span>
                     </div>
                     <div class="p-4">
                         <span
-                            class="text-5xl sm:text-6xl font-black font-headline block leading-none">{{ $settings['completed_projects'] ?? '150' }}+</span>
+                            class="text-5xl sm:text-6xl font-black font-headline block leading-none" data-counter-target="{{ $settings['completed_projects'] ?? '150' }}" data-counter-suffix="+">{{ $settings['completed_projects'] ?? '150' }}+</span>
                         <span
                             class="text-xs uppercase tracking-widest font-bold font-mono opacity-90 mt-2 block">Mobile
                             &amp; Web Apps</span>
                     </div>
                     <div class="p-4">
-                        <span class="text-5xl sm:text-6xl font-black font-headline block leading-none">99%</span>
+                        <span class="text-5xl sm:text-6xl font-black font-headline block leading-none" data-counter-target="99" data-counter-suffix="%">99%</span>
                         <span
                             class="text-xs uppercase tracking-widest font-bold font-mono opacity-90 mt-2 block">Client
                             Satisfaction</span>
                     </div>
                     <div class="p-4">
                         <span
-                            class="text-5xl sm:text-6xl font-black font-headline block leading-none">{{ $settings['awards_count'] ?? '24' }}+</span>
+                            class="text-5xl sm:text-6xl font-black font-headline block leading-none" data-counter-target="{{ $settings['awards_count'] ?? '24' }}" data-counter-suffix="+">{{ $settings['awards_count'] ?? '24' }}+</span>
                         <span
                             class="text-xs uppercase tracking-widest font-bold font-mono opacity-90 mt-2 block">Industry
                             Awards</span>

@@ -43,34 +43,5 @@ export function initGraphicDesignerTheme() {
         });
     }
 
-    // 2. Animated Stats Counters
-    const counters = document.querySelectorAll('[data-counter-target]');
-    if (counters.length > 0 && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseInt(el.getAttribute('data-counter-target'), 10);
-                    const suffix = el.getAttribute('data-counter-suffix') || '+';
-                    let current = 0;
-                    const duration = 1500;
-                    const stepTime = Math.max(Math.floor(duration / (target || 1)), 15);
-
-                    const timer = setInterval(() => {
-                        current += Math.ceil(target / 40);
-                        if (current >= target) {
-                            el.textContent = target + suffix;
-                            clearInterval(timer);
-                        } else {
-                            el.textContent = current + suffix;
-                        }
-                    }, stepTime);
-
-                    obs.unobserve(el);
-                }
-            });
-        }, { threshold: 0.2 });
-
-        counters.forEach(counter => observer.observe(counter));
-    }
+    // 2. Animated Stats Counters are handled globally by stats_counter.js
 }

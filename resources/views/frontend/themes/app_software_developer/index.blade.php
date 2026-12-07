@@ -206,25 +206,33 @@
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
                             <div class="p-4 rounded-2xl bg-[#111111] border border-white/5 text-center">
                                 <span
-                                    class="text-2xl sm:text-3xl font-black font-display text-[#ff6b00] block">{{ sprintf('%02d', $settings['experience_years'] ?? 8) }}+</span>
+                                    class="text-2xl sm:text-3xl font-black font-display text-[#ff6b00] block"
+                                    data-counter-target="{{ sprintf('%02d', intval($settings['experience_years'] ?? 8)) }}"
+                                    data-counter-suffix="+">{{ sprintf('%02d', intval($settings['experience_years'] ?? 8)) }}+</span>
                                 <span
                                     class="text-[11px] font-mono text-neutral-400 mt-1 block">{{ $settings['counter1_title'] ?? 'Years Exp.' }}</span>
                             </div>
                             <div class="p-4 rounded-2xl bg-[#111111] border border-white/5 text-center">
                                 <span
-                                    class="text-2xl sm:text-3xl font-black font-display text-[#ff6b00] block">{{ $settings['completed_projects'] ?? '150' }}+</span>
+                                    class="text-2xl sm:text-3xl font-black font-display text-[#ff6b00] block"
+                                    data-counter-target="{{ $settings['completed_projects'] ?? '150' }}"
+                                    data-counter-suffix="+">{{ $settings['completed_projects'] ?? '150' }}+</span>
                                 <span
                                     class="text-[11px] font-mono text-neutral-400 mt-1 block">{{ $settings['counter2_title'] ?? 'Projects' }}</span>
                             </div>
                             <div class="p-4 rounded-2xl bg-[#111111] border border-white/5 text-center">
                                 <span
-                                    class="text-2xl sm:text-3xl font-black font-display text-[#ff6b00] block">99%</span>
+                                    class="text-2xl sm:text-3xl font-black font-display text-[#ff6b00] block"
+                                    data-counter-target="99"
+                                    data-counter-suffix="%">99%</span>
                                 <span
                                     class="text-[11px] font-mono text-neutral-400 mt-1 block">{{ $settings['counter3_title'] ?? 'Satisfied' }}</span>
                             </div>
                             <div class="p-4 rounded-2xl bg-[#111111] border border-white/5 text-center">
                                 <span
-                                    class="text-2xl sm:text-3xl font-black font-display text-[#ff6b00] block">{{ $settings['awards_count'] ?? '12' }}+</span>
+                                    class="text-2xl sm:text-3xl font-black font-display text-[#ff6b00] block"
+                                    data-counter-target="{{ $settings['awards_count'] ?? '12' }}"
+                                    data-counter-suffix="+">{{ $settings['awards_count'] ?? '12' }}+</span>
                                 <span
                                     class="text-[11px] font-mono text-neutral-400 mt-1 block">{{ $settings['counter4_title'] ?? 'Awards' }}</span>
                             </div>

@@ -46,12 +46,12 @@
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     <div class="p-5 rounded-2xl bg-[#150f2c] border border-white/5">
-                        <span class="text-3xl font-black text-white font-['Outfit']">{{ $settings['about_stat1_value'] ?? '680+' }}</span>
+                        <span class="text-3xl font-black text-white font-['Outfit']" data-counter-target="{{ $settings['about_stat1_value'] ?? '680+' }}">{{ $settings['about_stat1_value'] ?? '680+' }}</span>
                         <h4 class="text-xs font-bold text-white mt-1">{{ $settings['about_stat1_title'] ?? 'Creative Deliverables' }}</h4>
                         <p class="text-[11px] text-slate-400 mt-0.5">{{ $settings['about_stat1_subtext'] ?? 'Identities, packaging, and interactive design.' }}</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-[#150f2c] border border-white/5">
-                        <span class="text-3xl font-black text-white font-['Outfit']">{{ $settings['about_stat2_value'] ?? '18+' }}</span>
+                        <span class="text-3xl font-black text-white font-['Outfit']" data-counter-target="{{ $settings['about_stat2_value'] ?? '18+' }}">{{ $settings['about_stat2_value'] ?? '18+' }}</span>
                         <h4 class="text-xs font-bold text-white mt-1">{{ $settings['about_stat2_title'] ?? 'Design Awards' }}</h4>
                         <p class="text-[11px] text-slate-400 mt-0.5">{{ $settings['about_stat2_subtext'] ?? 'Awwwards, FWA, and Behance Curator Picks.' }}</p>
                     </div>
