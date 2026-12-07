@@ -68,13 +68,14 @@
                     </div>
                 </div>
 
-                <div class="pt-4 flex items-center gap-4">
-                    <a href="{{ route('contact') }}" class="btn-illustrator inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#111215] dark:bg-white !text-white dark:!text-[#111215] font-bold text-xs uppercase tracking-wider hover:bg-[#e26d9b] dark:hover:bg-[#e26d9b] dark:hover:!text-white transition-all shadow-md hover:-translate-y-0.5">
-                        <span class="!text-white dark:!text-[#111215]">Get In Touch</span>
-                        <i class="ph ph-arrow-right !text-white dark:!text-[#111215]"></i>
+                <div class="pt-4 flex flex-wrap items-center gap-4">
+                    <a href="{{ route('contact') }}" class="theme-action-btn group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[var(--theme-primary,#e26d9b)] text-[var(--theme-on-primary,#ffffff)] font-bold text-xs uppercase tracking-wider active:scale-95 transition-all duration-300">
+                        <span>Get In Touch</span>
+                        <i class="ph ph-arrow-right transition-transform duration-300 group-hover:translate-x-1"></i>
                     </a>
-                    <a href="{{ route('portfolio') }}" class="px-6 py-3 rounded-full border border-black/15 dark:border-white/15 text-xs font-bold uppercase tracking-wider text-[#151618] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all">
-                        View Projects
+                    <a href="{{ route('portfolio') }}" class="theme-outline-btn group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border-2 border-[var(--theme-primary,#e26d9b)] text-[var(--theme-primary,#e26d9b)] font-bold text-xs uppercase tracking-wider active:scale-95 transition-all duration-300">
+                        <span>View Projects</span>
+                        <i class="ph ph-arrow-up-right transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
                     </a>
                 </div>
             </div>

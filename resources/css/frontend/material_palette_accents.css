@@ -598,10 +598,50 @@ button,
 }
 
 .theme-action-btn:hover svg,
+.theme-action-btn:hover i,
 .theme-action-btn:hover span:not(:first-child):last-child {
     color: var(--theme-primary, #00e5ff);
 }
 
 .theme-action-btn:hover::before {
+    transform: translateX(125%);
+}
+
+/* Theme & Material-Palette Reactive Outline CTA Button (View Projects) */
+.theme-outline-btn {
+    position: relative;
+    overflow: hidden;
+    background-color: transparent !important;
+    color: var(--theme-primary, #00e5ff) !important;
+    border: 2px solid var(--theme-primary, #00e5ff) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.light .theme-outline-btn,
+[color-scheme="light"] .theme-outline-btn,
+body.light-mode .theme-outline-btn {
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    color: #111215 !important;
+}
+
+.theme-outline-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+    transform: translateX(-125%);
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.theme-outline-btn:hover {
+    background-color: var(--theme-primary, #00e5ff) !important;
+    color: var(--theme-on-primary, #000000) !important;
+    border-color: var(--theme-primary, #00e5ff) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -6px var(--theme-primary-glow, rgba(0, 229, 255, 0.4)), 0 0 0 4px var(--theme-primary-glow, rgba(0, 229, 255, 0.2)) !important;
+}
+
+.theme-outline-btn:hover::before {
     transform: translateX(125%);
 }
