@@ -1,5 +1,12 @@
 @php
     use App\Models\SiteSetting;
+    use App\Models\ThemeContent;
+    use Illuminate\Support\Facades\Route;
+    use Illuminate\Support\Facades\URL;
+    use App\Models\ContactMessage;
+    use App\Models\Subscriber;
+    use Illuminate\Support\Facades\Schema;
+    use App\Models\EmailDispatch;
 @endphp
 
 <!DOCTYPE html>
@@ -16,8 +23,7 @@
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <link rel="icon"
-        href="{{ asset(\App\Models\SiteSetting::get('site_favicon', 'images/defaults/favicon.svg')) }}">
+    <link rel="icon" href="{{ asset(SiteSetting::get('site_favicon', 'images/defaults/favicon.svg')) }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
@@ -581,6 +587,7 @@
         }
 
         @media (max-width: 440px) {
+
             .note-editor .note-toolbar .note-color-all .note-dropdown-menu,
             .note-popover .popover-content .note-color-all .note-dropdown-menu {
                 min-width: 184px !important;
@@ -591,7 +598,7 @@
         .note-popover .popover-content .note-color .note-dropdown-menu .note-palette {
             display: inline-block !important;
             vertical-align: top !important;
-            width: 160px !important;
+            width: 158px !important;
             margin: 2px 4px !important;
         }
 
@@ -847,10 +854,10 @@
                     @php
                         $isPageElementsActive =
                             request()->routeIs('admin.pages.*') || request()->routeIs('admin.website.*');
-                        $currentThemeQuery = request('theme', \App\Models\SiteSetting::getActiveTheme());
+                        $currentThemeQuery = request('theme', SiteSetting::getActiveTheme());
 
                         // Dynamically retrieve distinct pages from theme_contents for this theme
-                        $themePageRecords = \App\Models\ThemeContent::where('theme', $currentThemeQuery)
+                        $themePageRecords = ThemeContent::where('theme', $currentThemeQuery)
                             ->where('page', '!=', 'general')
                             ->select('page')
                             ->selectRaw('count(distinct section) as section_count')
@@ -884,7 +891,7 @@
                             if (!isset($pagesList[$slug])) {
                                 $pagesList[$slug] = [
                                     'title' => ucfirst(str_replace('_', ' ', $slug)) . ' Page',
-                                    'route' => \Illuminate\Support\Facades\Route::has('admin.pages.' . $slug)
+                                    'route' => Route::has('admin.pages.' . $slug)
                                         ? 'admin.pages.' . $slug
                                         : 'admin.pages.home',
                                     'count' => $count,
@@ -920,11 +927,10 @@
                                         request()->routeIs('admin.pages.' . $pSlug) ||
                                         ($pSlug === 'home' && request()->routeIs('admin.website.content'));
                                     $targetRoute =
-                                        !empty($pMeta['route']) &&
-                                        \Illuminate\Support\Facades\Route::has($pMeta['route'])
+                                        !empty($pMeta['route']) && Route::has($pMeta['route'])
                                             ? $pMeta['route']
                                             : 'admin.pages.home';
-                                    $pageLink = \Illuminate\Support\Facades\URL::route($targetRoute, [
+                                    $pageLink = URL::route($targetRoute, [
                                         'theme' => $currentThemeQuery,
                                     ]);
                                 @endphp
@@ -1052,7 +1058,7 @@
                             <span>Inquiries</span>
                         </div>
                         @php
-                            $unread = \App\Models\ContactMessage::where('is_read', false)->count();
+                            $unread = ContactMessage::where('is_read', false)->count();
                         @endphp
                         @if ($unread > 0)
                             <span
@@ -1073,7 +1079,7 @@
                             <span>Subscribers</span>
                         </div>
                         @php
-                            $activeSubscribersCount = \App\Models\Subscriber::where('status', 'active')->count();
+                            $activeSubscribersCount = Subscriber::where('status', 'active')->count();
                         @endphp
                         @if ($activeSubscribersCount > 0)
                             <span
@@ -1102,8 +1108,8 @@
 
                     <!-- Send Email -->
                     @php
-                        $unsendEmailBadgeCount = \Illuminate\Support\Facades\Schema::hasTable('email_dispatches')
-                            ? \App\Models\EmailDispatch::where('status', 'unsend')->count()
+                        $unsendEmailBadgeCount = Schema::hasTable('email_dispatches')
+                            ? EmailDispatch::where('status', 'unsend')->count()
                             : 0;
                     @endphp
                     <a href="{{ route('admin.send-email.index') }}"
@@ -1153,9 +1159,7 @@
                                 </svg>
                                 <span>System Maintenance</span>
                             </div>
-                            @if (
-                                \App\Models\SiteSetting::get('maintenance_mode', '0') === '1' ||
-                                    \App\Models\SiteSetting::get('server_status', 'up') === 'maintenance')
+                            @if (SiteSetting::get('maintenance_mode', '0') === '1' || SiteSetting::get('server_status', 'up') === 'maintenance')
                                 <span
                                     class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-500 text-black animate-pulse">503</span>
                             @endif
@@ -2180,9 +2184,11 @@
             var $boundsContainer = $group.closest('.note-editor.note-frame');
             if (!$boundsContainer.length) $boundsContainer = $group.closest('.note-toolbar');
 
-            var containerRect = $boundsContainer.length
-                ? $boundsContainer[0].getBoundingClientRect()
-                : { left: 12, right: window.innerWidth - 12 };
+            var containerRect = $boundsContainer.length ?
+                $boundsContainer[0].getBoundingClientRect() : {
+                    left: 12,
+                    right: window.innerWidth - 12
+                };
 
             var minLeft = Math.max(containerRect.left + 6, 12);
             var maxRight = Math.min(containerRect.right - 6, window.innerWidth - 12);
