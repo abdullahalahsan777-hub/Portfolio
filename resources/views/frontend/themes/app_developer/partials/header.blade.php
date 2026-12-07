@@ -41,9 +41,9 @@
                 @endif
             @endauth
             <a href="{{ route('cv.download') }}" download
-                class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#ff0033] text-white font-bold text-[11px] uppercase tracking-wider hover:bg-[#e60026] shadow-md shadow-[#ff0033]/25 transition-all whitespace-nowrap">
+                class="theme-action-btn group inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] font-bold text-[11px] uppercase tracking-wider transition-all duration-300 whitespace-nowrap">
                 <span>DOWNLOAD CV</span>
-                <span>↓</span>
+                <span class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
             </a>
         </div>
     </div>
@@ -55,10 +55,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between">
 
-            <!-- Brand Logo: Red Emblem + Bold Title -->
+            <!-- Brand Logo: Theme Reactive Emblem + Bold Title -->
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
                 <div
-                    class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#ff0033] to-[#ff2a4b] text-white flex items-center justify-center font-black text-base shadow-lg shadow-[#ff0033]/30 group-hover:scale-105 transition-transform">
+                    class="w-9 h-9 rounded-xl bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] flex items-center justify-center font-black text-base shadow-lg shadow-[var(--theme-primary-glow,rgba(255,0,51,0.3))] group-hover:scale-105 transition-transform">
                     {{ strtoupper(substr($settings['logo_word_one'] ?? 'A', 0, 1)) }}
                 </div>
                 @php
@@ -102,11 +102,11 @@
 
             <!-- Header Actions -->
             <div class="flex items-center gap-3 shrink-0">
-                <!-- Red CTA Button -->
+                <!-- Theme Reactive CTA Button -->
                 <a href="{{ route('contact') }}"
-                    class="inline-flex items-center gap-2 py-1.5 px-3 sm:py-2 sm:px-5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider bg-gradient-to-r from-[#ff0033] to-[#e60026] hover:from-[#e60026] hover:to-[#cc0022] text-white shadow-lg shadow-[#ff0033]/25 transition-all hover:scale-105 active:scale-95 whitespace-nowrap">
+                    class="theme-action-btn group inline-flex items-center gap-2 py-2 px-4 sm:py-2.5 sm:px-5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] active:scale-95 transition-all duration-300 whitespace-nowrap">
                     <span>Let's Talk</span>
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                             d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -114,7 +114,7 @@
 
                 <!-- Mobile Menu Hamburger Button -->
                 <button id="appDevMobileToggle" type="button"
-                    class="md:hidden w-9 h-9 rounded-lg bg-[#141414] border border-white/10 text-[#ff0033] flex items-center justify-center hover:bg-[#ff0033] hover:text-white transition-colors cursor-pointer"
+                    class="md:hidden w-9 h-9 rounded-lg bg-[#141414] border border-white/10 text-[var(--theme-primary,#ff0033)] flex items-center justify-center hover:bg-[var(--theme-primary,#ff0033)] hover:text-[var(--theme-on-primary,#ffffff)] transition-colors cursor-pointer"
                     title="Toggle Navigation">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
                         <rect width="6" height="6" rx="1" x="1" y="1" />

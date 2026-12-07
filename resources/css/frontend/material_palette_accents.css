@@ -387,20 +387,25 @@ button,
 }
 
 .theme-app_developer .btn-pill-red {
-    background: linear-gradient(135deg, var(--theme-primary, #ff0033) 0%, var(--theme-primary, #e60026) 100%) !important;
+    position: relative;
+    overflow: hidden;
+    background: var(--theme-primary, #ff0033) !important;
     color: var(--theme-on-primary, #ffffff) !important;
-    box-shadow: 0 8px 25px -4px var(--theme-primary-glow, rgba(255, 0, 51, 0.5)) !important;
+    border: 2px solid var(--theme-primary, #ff0033) !important;
+    box-shadow: 0 10px 26px -6px var(--theme-primary-glow, rgba(255, 0, 51, 0.5)) !important;
 }
 
 .theme-app_developer .btn-pill-red:hover {
-    background: linear-gradient(135deg, var(--theme-primary, #ff1a44) 0%, var(--theme-primary, #ff0033) 100%) !important;
-    box-shadow: 0 12px 30px -4px var(--theme-primary-glow, rgba(255, 0, 51, 0.7)) !important;
-    filter: brightness(1.08);
+    background: #0b1120 !important;
+    color: #ffffff !important;
+    border-color: var(--theme-primary, #ff0033) !important;
+    box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 0, 51, 0.6)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 0, 51, 0.25)) !important;
+    transform: translateY(-2px);
 }
 
 .theme-app_developer .app-card:hover {
-    border-color: var(--theme-primary, rgba(255, 0, 51, 0.5)) !important;
-    box-shadow: 0 15px 35px -10px var(--theme-primary-glow, rgba(255, 0, 51, 0.25)), 0 0 15px var(--theme-primary-glow, rgba(255, 0, 51, 0.1)) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #ff0033) 50%, transparent) !important;
+    box-shadow: 0 15px 35px -10px var(--theme-primary-glow, rgba(255, 0, 51, 0.25)), 0 0 15px color-mix(in srgb, var(--theme-primary, #ff0033) 12%, transparent) !important;
 }
 
 .theme-app_developer .metallic-badge:hover {
@@ -414,24 +419,67 @@ button,
     box-shadow: 0 8px 25px -4px var(--theme-primary-glow, rgba(255, 0, 51, 0.4)) !important;
 }
 .theme-app_developer .app-dev-btn-primary:hover {
-    filter: brightness(1.08);
+    background: #0b1120 !important;
+    color: #ffffff !important;
+    box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 0, 51, 0.55)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 0, 51, 0.25)) !important;
 }
 
 .theme-app_developer .text-\[\#ff0033\],
 .theme-app_developer span.text-\[\#ff0033\],
 .theme-app_developer a.text-\[\#ff0033\],
-.theme-app_developer nav a.text-\[\#ff0033\] {
+.theme-app_developer nav a.text-\[\#ff0033\],
+.theme-app_developer .group:hover .group-hover\:text-\[\#ff0033\] {
     color: var(--theme-primary, #ff0033) !important;
 }
 
 .theme-app_developer .bg-\[\#ff0033\],
 .theme-app_developer span.bg-\[\#ff0033\],
-.theme-app_developer a.bg-\[\#ff0033\] {
+.theme-app_developer a.bg-\[\#ff0033\],
+.theme-app_developer .group:hover .group-hover\:bg-\[\#ff0033\] {
     background-color: var(--theme-primary, #ff0033) !important;
     color: var(--theme-on-primary, #ffffff) !important;
 }
 
-.theme-app_developer .border-\[\#ff0033\] {
+.theme-app_developer .bg-\[\#ff0033\]\/5 {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff0033) 5%, transparent) !important;
+}
+.theme-app_developer .bg-\[\#ff0033\]\/10 {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff0033) 10%, transparent) !important;
+}
+.theme-app_developer .bg-\[\#ff0033\]\/15 {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff0033) 15%, transparent) !important;
+}
+.theme-app_developer .bg-\[\#ff0033\]\/25 {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff0033) 25%, transparent) !important;
+}
+.theme-app_developer .hover\:bg-\[\#ff0033\]\/20:hover {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff0033) 20%, transparent) !important;
+}
+
+.theme-app_developer .border-\[\#ff0033\],
+.theme-app_developer .hover\:border-\[\#ff0033\]:hover {
+    border-color: var(--theme-primary, #ff0033) !important;
+}
+.theme-app_developer .border-\[\#ff0033\]\/20 {
+    border-color: color-mix(in srgb, var(--theme-primary, #ff0033) 20%, transparent) !important;
+}
+.theme-app_developer .border-\[\#ff0033\]\/30,
+.theme-app_developer .hover\:border-\[\#ff0033\]\/30:hover {
+    border-color: color-mix(in srgb, var(--theme-primary, #ff0033) 30%, transparent) !important;
+}
+.theme-app_developer .border-\[\#ff0033\]\/40,
+.theme-app_developer .hover\:border-\[\#ff0033\]\/40:hover {
+    border-color: color-mix(in srgb, var(--theme-primary, #ff0033) 40%, transparent) !important;
+}
+.theme-app_developer .border-\[\#ff0033\]\/50,
+.theme-app_developer .hover\:border-\[\#ff0033\]\/50:hover {
+    border-color: color-mix(in srgb, var(--theme-primary, #ff0033) 50%, transparent) !important;
+}
+.theme-app_developer .border-l-\[\#ff0033\] {
+    border-left-color: var(--theme-primary, #ff0033) !important;
+}
+
+.theme-app_developer .focus\:border-\[\#ff0033\]:focus {
     border-color: var(--theme-primary, #ff0033) !important;
 }
 
@@ -443,6 +491,17 @@ button,
 .theme-app_developer .hover\:bg-\[\#ff0033\]:hover {
     background-color: var(--theme-primary, #ff0033) !important;
     color: var(--theme-on-primary, #ffffff) !important;
+}
+
+.theme-app_developer .bg-\[\#180508\],
+.theme-app_developer .bg-\[\#160507\],
+.theme-app_developer .bg-\[\#1c080b\] {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff0033) 12%, #0a0a0a) !important;
+}
+
+.theme-app_developer .group:hover .group-hover\:text-\[\#ff0033\],
+.theme-app_developer .group:hover .group-hover\:bg-\[\#ff0033\] {
+    transition: all 0.25s ease;
 }
 
 /* --------------------------------------------------------------------------

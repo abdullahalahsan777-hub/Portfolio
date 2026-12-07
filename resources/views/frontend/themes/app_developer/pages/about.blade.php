@@ -67,8 +67,9 @@
                 </div>
 
                 <div class="pt-2">
-                    <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-xs font-black uppercase tracking-wider bg-gradient-to-r from-[#ff0033] to-[#e60026] text-white shadow-xl shadow-[#ff0033]/25 hover:scale-105 transition-all">
-                        <span>Get In Touch</span> &rarr;
+                    <a href="{{ route('contact') }}" class="theme-action-btn group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider active:scale-95 transition-all duration-300">
+                        <span>Get In Touch</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>
             </div>

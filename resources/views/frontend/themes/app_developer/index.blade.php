@@ -45,21 +45,26 @@
             transform: translateY(-4px);
         }
 
-        /* Red pill primary CTA button */
+        /* Theme reactive pill primary CTA button */
         .btn-pill-red {
-            background: linear-gradient(135deg, #ff0033 0%, #e60026 100%);
-            color: #ffffff;
-            box-shadow: 0 8px 25px -4px rgba(255, 0, 51, 0.5);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            background: var(--theme-primary, #ff0033);
+            color: var(--theme-on-primary, #ffffff);
+            border: 2px solid var(--theme-primary, #ff0033);
+            box-shadow: 0 10px 26px -6px var(--theme-primary-glow, rgba(255, 0, 51, 0.5));
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             display: inline-flex;
             align-items: center;
             justify-content: center;
         }
 
         .btn-pill-red:hover {
-            background: linear-gradient(135deg, #ff1a44 0%, #ff0033 100%);
-            box-shadow: 0 12px 30px -4px rgba(255, 0, 51, 0.7);
-            transform: scale(1.03);
+            background: #0b1120;
+            color: #ffffff;
+            border-color: var(--theme-primary, #ff0033);
+            box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 0, 51, 0.6)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 0, 51, 0.25));
+            transform: translateY(-2px);
         }
 
         .btn-pill-red:active {
@@ -75,8 +80,8 @@
         }
 
         .metallic-badge:hover {
-            border-color: #ff0033;
-            box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.5), 0 0 25px rgba(255, 0, 51, 0.6), 0 12px 30px rgba(0, 0, 0, 0.9);
+            border-color: var(--theme-primary, #ff0033);
+            box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.5), 0 0 25px var(--theme-primary-glow, rgba(255, 0, 51, 0.6)), 0 12px 30px rgba(0, 0, 0, 0.9);
             transform: translateY(-6px) scale(1.08);
         }
 
@@ -147,12 +152,12 @@
                             <!-- CTA Row with Red Pill Button + Social Icons -->
                             <div class="pt-2 flex flex-wrap items-center gap-5 sm:gap-6">
 
-                                <!-- Red Pill HIRE ME with Circular Arrow Badge -->
+                                <!-- Theme Reactive HIRE ME with Circular Arrow Badge -->
                                 <a href="{{ $settings['hero_cta_url'] ?? route('contact') }}"
-                                    class="btn-pill-red py-3.5 px-8 rounded-full text-xs font-black uppercase tracking-wider font-display gap-3 group">
+                                    class="theme-action-btn inline-flex items-center justify-center py-3.5 px-8 rounded-full bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider font-display gap-3 group transition-all duration-300">
                                     <span>{{ $settings['hero_cta_text'] ?? 'Hire Me' }}</span>
                                     <span
-                                        class="w-6 h-6 rounded-full bg-black/30 group-hover:bg-black/50 flex items-center justify-center text-white text-xs transition-colors">
+                                        class="w-6 h-6 rounded-full bg-black/25 group-hover:bg-white/10 flex items-center justify-center text-current text-xs transition-transform duration-300 group-hover:translate-x-1">
                                         &rarr;
                                     </span>
                                 </a>
@@ -192,16 +197,18 @@
                     </div>
                     <div class="lg:col-span-5 relative flex items-center justify-center">
                         <div class="relative w-full max-w-lg">
-                            <!-- Radiant Crimson Rim Spotlight -->
+                            <!-- Radiant Accent Rim Spotlight -->
                             <div
-                                class="absolute inset-0 bg-gradient-to-tr from-[#ff0033]/45 via-red-600/20 to-transparent rounded-full blur-3xl transform scale-110 pointer-events-none">
+                                class="absolute inset-0 rounded-full blur-3xl transform scale-110 pointer-events-none"
+                                style="background: radial-gradient(circle at 30% 70%, color-mix(in srgb, var(--theme-primary, #ff0033) 38%, transparent) 0%, transparent 72%);">
                             </div>
 
                             <!-- Free-standing developer portrait with subtle rim glow and bottom soft fade -->
                             <div class="relative overflow-hidden group hero-portrait-mask">
                                 <img src="{{ !empty($settings['hero_image']) ? asset($settings['hero_image']) : asset('images/app_developer/hero.jpg') }}"
                                     alt="{{ $settings['hero_title'] ?? 'Alex Rivera Full Stack & App Developer' }}"
-                                    class="w-full h-auto object-cover transform group-hover:scale-102 transition-transform duration-700 drop-shadow-[0_20px_50px_rgba(255,0,51,0.25)]">
+                                    class="w-full h-auto object-cover transform group-hover:scale-102 transition-transform duration-700"
+                                    style="filter: drop-shadow(0 20px 50px color-mix(in srgb, var(--theme-primary, #ff0033) 25%, transparent));">
                             </div>
                         </div>
                     </div>
@@ -333,13 +340,13 @@
                             </div>
                         </div>
 
-                        <!-- Download CV Button with Circular Arrow Badge (Matches Reference Image) -->
+                        <!-- Download CV Button with Circular Arrow Badge -->
                         <div class="pt-2">
                             <a href="{{ route('cv.download') }}" download
-                                class="btn-pill-red py-3.5 px-8 rounded-full text-xs font-black uppercase tracking-wider font-display gap-3 group">
+                                class="theme-action-btn inline-flex items-center justify-center py-3.5 px-8 rounded-full bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider font-display gap-3 group transition-all duration-300">
                                 <span>Download CV</span>
                                 <span
-                                    class="w-6 h-6 rounded-full bg-black/30 group-hover:bg-black/50 flex items-center justify-center text-white text-xs transition-colors">
+                                    class="w-6 h-6 rounded-full bg-black/25 group-hover:bg-white/10 flex items-center justify-center text-current text-xs transition-transform duration-300 group-hover:translate-y-0.5">
                                     &darr;
                                 </span>
                             </a>
@@ -367,10 +374,10 @@
                         </h2>
                     </div>
                     <a href="{{ route('contact') }}"
-                        class="btn-pill-red py-2.5 px-6 rounded-full text-xs font-bold uppercase tracking-wider font-display gap-2 group">
+                        class="theme-action-btn inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] text-xs font-bold uppercase tracking-wider font-display gap-2 group transition-all duration-300">
                         <span>View All Services</span>
                         <span
-                            class="w-5 h-5 rounded-full bg-black/30 flex items-center justify-center text-white text-[10px]">&rarr;</span>
+                            class="w-5 h-5 rounded-full bg-black/25 group-hover:bg-white/10 flex items-center justify-center text-current text-[10px] transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -425,10 +432,10 @@
                         </h2>
                     </div>
                     <a href="{{ route('portfolio') }}"
-                        class="btn-pill-red py-2.5 px-6 rounded-full text-xs font-bold uppercase tracking-wider font-display gap-2 group">
+                        class="theme-action-btn inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] text-xs font-bold uppercase tracking-wider font-display gap-2 group transition-all duration-300">
                         <span>View All Projects</span>
                         <span
-                            class="w-5 h-5 rounded-full bg-black/30 flex items-center justify-center text-white text-[10px]">&rarr;</span>
+                            class="w-5 h-5 rounded-full bg-black/25 group-hover:bg-white/10 flex items-center justify-center text-current text-[10px] transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>
 
@@ -584,8 +591,8 @@
                             </div>
                             <div
                                 class="w-full h-2.5 rounded-full bg-black/80 overflow-hidden border border-white/10 relative">
-                                <div class="h-full bg-gradient-to-r from-[#ff0033] via-red-500 to-[#ff0033] rounded-full transition-all duration-1000 shadow-[0_0_12px_rgba(255,0,51,0.8)]"
-                                    style="width: {{ $skill->percentage }}%;"></div>
+                                <div class="h-full rounded-full transition-all duration-1000"
+                                    style="width: {{ $skill->percentage }}%; background: linear-gradient(90deg, var(--theme-primary, #ff0033), color-mix(in srgb, var(--theme-primary, #ff0033) 72%, #ffffff), var(--theme-primary, #ff0033)); box-shadow: 0 0 12px var(--theme-primary-glow, rgba(255, 0, 51, 0.75));"></div>
                             </div>
                         </div>
                     @empty
@@ -601,10 +608,11 @@
         <!-- =========================================================================
              5 Stat Columns with Crisp Divider Lines
              ========================================================================= -->
-        <div class="w-full bg-[#ff0033] py-12 shadow-2xl shadow-[#ff0033]/30 font-display border-y border-[#ff1a3c]">
+        <div class="w-full bg-[#ff0033] py-12 font-display border-y"
+            style="background-color: var(--theme-primary, #ff0033); color: var(--theme-on-primary, #ffffff); border-color: color-mix(in srgb, var(--theme-primary, #ff0033) 80%, #ffffff); box-shadow: 0 25px 50px -12px var(--theme-primary-glow, rgba(255, 0, 51, 0.35));">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div
-                    class="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/20 text-center text-white">
+                    class="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-current/20 text-center">
                     <div class="p-4">
                         <span
                             class="text-5xl sm:text-6xl font-black font-headline block leading-none">{{ $settings['experience_years'] ?? '8' }}+</span>
@@ -652,9 +660,9 @@
                     </div>
 
                     <a href="{{ route('gallery') }}"
-                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#ff0033]/40 bg-[#ff0033]/10 hover:bg-[#ff0033]/20 text-[#ff0033] font-mono font-bold text-xs uppercase tracking-wider transition-all self-start md:self-auto group">
+                        class="theme-outline-btn group inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono font-bold text-xs uppercase tracking-wider transition-all duration-300 self-start md:self-auto">
                         <span>View Full Gallery</span>
-                        <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        <span class="group-hover:translate-x-1 transition-transform duration-300">&rarr;</span>
                     </a>
                 </div>
 
@@ -765,10 +773,10 @@
                         </h2>
                     </div>
                     <a href="{{ route('blog') }}"
-                        class="btn-pill-red py-2.5 px-6 rounded-full text-xs font-bold uppercase tracking-wider font-display gap-2 group">
+                        class="theme-action-btn inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] text-xs font-bold uppercase tracking-wider font-display gap-2 group transition-all duration-300">
                         <span>View All Articles</span>
                         <span
-                            class="w-5 h-5 rounded-full bg-black/30 flex items-center justify-center text-white text-[10px]">&rarr;</span>
+                            class="w-5 h-5 rounded-full bg-black/25 group-hover:bg-white/10 flex items-center justify-center text-current text-[10px] transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                     </a>
                 </div>
 
@@ -934,10 +942,10 @@
                             </div>
 
                             <button type="submit"
-                                class="btn-pill-red w-full py-4 rounded-xl font-black text-xs uppercase tracking-wider font-display gap-2 group">
+                                class="theme-action-btn inline-flex items-center justify-center w-full py-4 rounded-xl bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] font-black text-xs uppercase tracking-wider font-display gap-2 group transition-all duration-300 cursor-pointer">
                                 <span>Send Message</span>
                                 <span
-                                    class="w-5 h-5 rounded-full bg-black/30 group-hover:bg-black/50 flex items-center justify-center text-white text-xs">&rarr;</span>
+                                    class="w-5 h-5 rounded-full bg-black/25 group-hover:bg-white/10 flex items-center justify-center text-current text-xs transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                             </button>
                         </form>
                     </div>

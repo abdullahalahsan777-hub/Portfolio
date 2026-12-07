@@ -75,7 +75,7 @@
     <!-- CTA Section -->
     <section class="py-16 bg-[#070707] border-t border-white/5">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#120406] via-[#0f0f0f] to-[#070707] border border-[#ff0033]/30 shadow-2xl relative overflow-hidden">
+            <div class="p-8 sm:p-12 rounded-3xl border border-[#ff0033]/30 shadow-2xl relative overflow-hidden" style="background: linear-gradient(135deg, color-mix(in srgb, var(--theme-primary, #ff0033) 14%, #0f0f0f) 0%, #0f0f0f 55%, #070707 100%);">
                 <span class="text-xs font-mono font-bold text-[#ff0033] uppercase tracking-widest block mb-2">{{ $settings['faq_cta_tag'] ?? '// TAILORED ARCHITECTURE' }}</span>
                 <h3 class="text-2xl sm:text-3xl font-black font-['Outfit'] text-white uppercase tracking-tight mb-3">
                     {{ $settings['faq_cta_title'] ?? 'HAVE A CUSTOM APP REQUIREMENT?' }}
@@ -83,8 +83,9 @@
                 <p class="text-xs sm:text-sm text-neutral-400 max-w-xl mx-auto mb-6">
                     {{ $settings['faq_cta_subtitle'] ?? 'Our engineering team is ready to evaluate your architectural specs, build roadmap, and tech stack requirements.' }}
                 </p>
-                <a href="{{ $settings['faq_cta_btn_url'] ?? route('contact') }}" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#ff0033] to-[#cc0029] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#ff0033]/25 hover:scale-105 transition-all">
-                    {{ $settings['faq_cta_btn_text'] ?? 'Schedule An Architecture Call' }} &rarr;
+                <a href="{{ $settings['faq_cta_btn_url'] ?? route('contact') }}" class="theme-action-btn group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-xl bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] font-bold text-xs uppercase tracking-wider active:scale-95 transition-all duration-300">
+                    <span>{{ $settings['faq_cta_btn_text'] ?? 'Schedule An Architecture Call' }}</span>
+                    <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                 </a>
             </div>
         </div>

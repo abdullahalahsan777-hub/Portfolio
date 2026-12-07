@@ -102,8 +102,9 @@
                             <textarea name="message" rows="5" required class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white text-xs focus:outline-none focus:border-[#ff0033]" placeholder="Outline your requirements, target platforms, and target launch window..."></textarea>
                         </div>
 
-                        <button type="submit" class="w-full py-4 rounded-xl font-black text-xs uppercase tracking-wider bg-gradient-to-r from-[#ff0033] to-[#e60026] text-white shadow-xl shadow-[#ff0033]/25 hover:scale-[1.01] transition-all">
-                            Send Message &rarr;
+                        <button type="submit" class="theme-action-btn group w-full py-4 rounded-xl bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] font-black text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2.5 active:scale-95 transition-all duration-300 cursor-pointer">
+                            <span>Send Message</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                         </button>
                     </form>
                 </div>

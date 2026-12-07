@@ -49,9 +49,15 @@
                 </div>
             </div>
 
-            <div class="pt-8 border-t border-white/5 flex items-center justify-between">
-                <a href="{{ route('blog') }}" class="text-xs font-mono text-[#ff0033] font-bold hover:underline">&larr; Back to all articles</a>
-                <a href="{{ route('contact') }}" class="px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#ff0033] text-white">Discuss This Project &rarr;</a>
+            <div class="pt-8 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
+                <a href="{{ route('blog') }}" class="theme-outline-btn group inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300">
+                    <span class="transition-transform duration-300 group-hover:-translate-x-1">&larr;</span>
+                    <span>Back to all articles</span>
+                </a>
+                <a href="{{ route('contact') }}" class="theme-action-btn group inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] text-xs font-bold uppercase tracking-wider active:scale-95 transition-all duration-300">
+                    <span>Discuss This Project</span>
+                    <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                </a>
             </div>
         </div>
     </article>

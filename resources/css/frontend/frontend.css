@@ -681,14 +681,14 @@ html.light .theme-uiux_designer #mainHeader nav a:hover, [color-scheme="light"] 
 html.light .theme-uiux_designer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-uiux_designer #mainHeader nav a.font-bold { color: #65a30d !important; }
 html.light .theme-uiux_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-uiux_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: #65a30d !important; }
 
-/* 4. App Developer (Crimson Red) */
+/* 4. App Developer (Theme Reactive Accent) */
 html.light .theme-app_developer, [color-scheme="light"] .theme-app_developer, body.theme-app_developer {
-    --theme-accent-hover: #ff0033;
-    --theme-nav-active: #ff0033;
+    --theme-accent-hover: var(--theme-primary, #ff0033);
+    --theme-nav-active: var(--theme-primary, #ff0033);
 }
-html.light .theme-app_developer #mainHeader nav a:hover, [color-scheme="light"] .theme-app_developer #mainHeader nav a:hover { color: #ff0033 !important; }
-html.light .theme-app_developer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-app_developer #mainHeader nav a.font-bold { color: #ff0033 !important; }
-html.light .theme-app_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-app_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: #ff0033 !important; }
+html.light .theme-app_developer #mainHeader nav a:hover, [color-scheme="light"] .theme-app_developer #mainHeader nav a:hover { color: var(--theme-primary, #ff0033) !important; }
+html.light .theme-app_developer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-app_developer #mainHeader nav a.font-bold { color: var(--theme-primary, #ff0033) !important; }
+html.light .theme-app_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-app_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: var(--theme-primary, #ff0033) !important; }
 
 /* 5. App & Software Developer (Theme Reactive Accent) */
 html.light .theme-app_software_developer, [color-scheme="light"] .theme-app_software_developer, body.theme-app_software_developer {
