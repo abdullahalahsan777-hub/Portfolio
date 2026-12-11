@@ -96,10 +96,16 @@
         </div>
 
         <!-- Mobile Menu -->
-        <div id="appSoftDevMobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-black/5 dark:border-white/10 mt-3 space-y-1.5 text-xs font-mono font-bold uppercase">
-            <div class="pb-3 mb-1.5 border-b border-black/5 dark:border-white/10 flex flex-wrap items-center gap-2 font-sans sm:hidden">
-                <a href="{{ route('contact') }}" class="theme-action-btn flex-1 text-center px-3 py-2.5 rounded-xl text-[11px] font-bold">{{ $swCtaText }} &rarr;</a>
-                <a href="{{ route('cv.download') }}" download class="flex-1 text-center px-3 py-2.5 rounded-xl border border-[var(--theme-primary,#ff6b00)]/50 text-[var(--theme-primary,#ff6b00)] text-[11px] font-bold">{{ $swCvText }} &#8595;</a>
+        <div id="appSoftDevMobileMenu" class="hidden lg:hidden pt-4 pb-4 border-t border-black/5 dark:border-white/10 mt-3 space-y-1 text-xs font-mono font-bold uppercase">
+            <div class="mobile-menu-actions font-sans sm:hidden">
+                <a href="{{ route('contact') }}" class="mobile-menu-cta rounded-xl">
+                    <span>{{ $swCtaText }}</span>
+                    <span>&rarr;</span>
+                </a>
+                <a href="{{ route('cv.download') }}" download class="mobile-menu-cv rounded-xl">
+                    <span>{{ $swCvText }}</span>
+                    <span>&#8595;</span>
+                </a>
             </div>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#ff6b00)]/15 text-[var(--theme-primary,#ff6b00)]' : 'text-slate-700 dark:text-neutral-300' }}">Home</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#ff6b00)]/15 text-[var(--theme-primary,#ff6b00)]' : 'text-slate-700 dark:text-neutral-300' }}">About</a>
@@ -111,8 +117,12 @@
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#ff6b00)]/15 text-[var(--theme-primary,#ff6b00)]' : 'text-slate-700 dark:text-neutral-300' }}">Contact</a>
             @auth
                 @if(auth()->user()->isAdmin())
-                    <div class="pt-2 border-t border-black/5 dark:border-white/10 mt-2 font-sans">
-                        <a href="{{ route('admin.dashboard') }}" class="block text-center px-3 py-2 rounded-xl text-xs font-semibold bg-black/5 dark:bg-white/10 text-slate-900 dark:text-white">Admin Panel</a>
+                    <div class="pt-3 border-t border-black/5 dark:border-white/10 mt-2 font-sans">
+                        <a href="{{ route('admin.dashboard') }}" class="mobile-menu-admin rounded-xl">
+                            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--theme-primary, #ff6b00);"></span>
+                            <span>Admin Panel</span>
+                            <span class="opacity-75">&rarr;</span>
+                        </a>
                     </div>
                 @endif
             @endauth

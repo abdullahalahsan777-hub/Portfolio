@@ -633,13 +633,13 @@ html.light #mainHeader a span.font-bold,
 }
 
 /* Mobile drawer navigation links in light mode */
-html.light #gdMobileMenu a,
-[color-scheme="light"] #gdMobileMenu a {
+html.light #gdMobileMenu a:not(.mobile-menu-cta):not(.mobile-menu-cv):not(.mobile-menu-admin),
+[color-scheme="light"] #gdMobileMenu a:not(.mobile-menu-cta):not(.mobile-menu-cv):not(.mobile-menu-admin) {
     transition: all 0.2s ease !important;
 }
-html.light #gdMobileMenu a:hover,
-[color-scheme="light"] #gdMobileMenu a:hover {
-    color: var(--theme-accent-hover, #7c3aed) !important;
+html.light #gdMobileMenu a:not(.mobile-menu-cta):not(.mobile-menu-cv):not(.mobile-menu-admin):hover,
+[color-scheme="light"] #gdMobileMenu a:not(.mobile-menu-cta):not(.mobile-menu-cv):not(.mobile-menu-admin):hover {
+    color: var(--theme-primary, var(--theme-accent-hover, #7c3aed)) !important;
 }
 
 /* Footers in light mode */
@@ -826,9 +826,99 @@ html.dark #mainHeader,
 #digiMobileMenu,
 #gdMobileMenu,
 #uiuxMobileMenu {
-    max-height: calc(100vh - 5rem);
+    max-height: calc(100vh - 4.75rem);
     overflow-y: auto;
     overscroll-behavior: contain;
+    padding-bottom: 1rem !important;
+    scrollbar-width: thin;
+}
+
+.mobile-menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 480px) {
+    .mobile-menu-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+html.light .mobile-menu-actions,
+[color-scheme="light"] .mobile-menu-actions {
+    border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.mobile-menu-cta,
+.mobile-menu-cv {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.45rem !important;
+    width: 100%;
+    min-height: 40px !important;
+    padding: 0.55rem 1rem !important;
+    font-size: 0.72rem !important;
+    line-height: 1.15 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: all 0.25s ease !important;
+}
+
+.mobile-menu-cta {
+    background: var(--theme-primary, #7c3aed) !important;
+    border: 1.5px solid var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    box-shadow: 0 8px 20px -8px var(--theme-primary-glow, rgba(124, 58, 237, 0.5)) !important;
+}
+
+.mobile-menu-cta:hover {
+    background: color-mix(in srgb, var(--theme-primary, #7c3aed) 88%, #0f172a) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+}
+
+.mobile-menu-cv {
+    background: color-mix(in srgb, var(--theme-primary, #7c3aed) 8%, transparent) !important;
+    border: 1.5px solid color-mix(in srgb, var(--theme-primary, #7c3aed) 45%, transparent) !important;
+    color: var(--theme-primary, #7c3aed) !important;
+}
+
+.mobile-menu-cv:hover {
+    background: var(--theme-primary, #7c3aed) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+}
+
+.mobile-menu-admin {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    width: 100%;
+    min-height: 40px !important;
+    padding: 0.55rem 1rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+    background: color-mix(in srgb, var(--theme-primary, #7c3aed) 10%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--theme-primary, #7c3aed) 35%, transparent) !important;
+    color: var(--theme-primary, #7c3aed) !important;
+    transition: all 0.25s ease !important;
+}
+
+.mobile-menu-admin:hover {
+    background: var(--theme-primary, #7c3aed) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
 }
 
 html.light #appDevMobileMenu,

@@ -124,13 +124,16 @@
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="gdMobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-white/5 mt-3 space-y-2 font-['Inter']">
-            <div class="flex flex-wrap items-center gap-2 pb-2 mb-1 border-b border-white/5 sm:hidden">
-                <a href="{{ route('contact') }}" class="gd-btn-primary flex-1 justify-center py-2.5 px-3 text-[11px] uppercase tracking-wider">
+        <div id="gdMobileMenu" class="hidden lg:hidden pt-4 pb-4 border-t border-white/5 mt-3 space-y-1 font-['Inter']">
+            <div class="mobile-menu-actions sm:hidden">
+                <a href="{{ route('contact') }}" class="mobile-menu-cta rounded-full">
                     <span>{{ $gdCtaText }}</span>
                     <span>&rarr;</span>
                 </a>
-                <a href="{{ route('cv.download') }}" download class="flex-1 text-center px-3 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider border border-[var(--theme-primary,#7c3aed)]/40 text-[var(--theme-primary,#c084fc)]">{{ $gdCvText }} &#8595;</a>
+                <a href="{{ route('cv.download') }}" download class="mobile-menu-cv rounded-full">
+                    <span>{{ $gdCvText }}</span>
+                    <span>&#8595;</span>
+                </a>
             </div>
             <a href="{{ route('home') }}" class="block px-3.5 py-2 rounded-xl text-xs font-semibold {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#7c3aed)]/20 text-[var(--theme-primary,#c084fc)]' : 'text-slate-300 hover:bg-white/5' }}">Home</a>
             <a href="{{ route('about') }}" class="block px-3.5 py-2 rounded-xl text-xs font-semibold {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#7c3aed)]/20 text-[var(--theme-primary,#c084fc)]' : 'text-slate-300 hover:bg-white/5' }}">About</a>
@@ -144,8 +147,12 @@
             <a href="{{ route('contact') }}" class="block px-3.5 py-2 rounded-xl text-xs font-semibold {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#7c3aed)]/20 text-[var(--theme-primary,#c084fc)]' : 'text-slate-300 hover:bg-white/5' }}">Contact</a>
             @auth
                 @if(auth()->user()->isAdmin())
-                    <div class="pt-2 border-t border-white/5 mt-2">
-                        <a href="{{ route('admin.dashboard') }}" class="block text-center px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white">Admin Panel</a>
+                    <div class="pt-3 border-t border-white/10 mt-2">
+                        <a href="{{ route('admin.dashboard') }}" class="mobile-menu-admin rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--theme-primary, #7c3aed);"></span>
+                            <span>Admin Panel</span>
+                            <span class="opacity-75">&rarr;</span>
+                        </a>
                     </div>
                 @endif
             @endauth

@@ -99,10 +99,16 @@
         </div>
 
         <!-- Mobile Menu inside Floating Dock -->
-        <div id="uiuxMobileMenu" class="hidden lg:hidden pt-3 pb-1 border-t border-white/10 mt-3 space-y-1.5 text-xs font-semibold">
-            <div class="flex flex-wrap items-center gap-2 pb-2.5 mb-1 border-b border-white/10 sm:hidden">
-                <a href="{{ route('contact') }}" class="uiux-btn-primary flex-1 justify-center py-2.5 px-3 text-[11px]">{{ $uiuxCtaText }} &#8599;</a>
-                <a href="{{ route('cv.download') }}" download class="uiux-btn-outline flex-1 justify-center py-2.5 px-3 text-[11px]">{{ $uiuxCvText }} &#8595;</a>
+        <div id="uiuxMobileMenu" class="hidden lg:hidden pt-3 pb-4 border-t border-white/10 mt-3 space-y-1 text-xs font-semibold">
+            <div class="mobile-menu-actions sm:hidden">
+                <a href="{{ route('contact') }}" class="mobile-menu-cta rounded-full">
+                    <span>{{ $uiuxCtaText }}</span>
+                    <span>&#8599;</span>
+                </a>
+                <a href="{{ route('cv.download') }}" download class="mobile-menu-cv rounded-full">
+                    <span>{{ $uiuxCvText }}</span>
+                    <span>&#8595;</span>
+                </a>
             </div>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">Home</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">About</a>
@@ -114,8 +120,12 @@
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">Contact</a>
             @auth
                 @if(auth()->user()->isAdmin())
-                    <div class="pt-2 border-t border-white/10 mt-2">
-                        <a href="{{ route('admin.dashboard') }}" class="block text-center px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white">Admin Panel</a>
+                    <div class="pt-3 border-t border-white/10 mt-2">
+                        <a href="{{ route('admin.dashboard') }}" class="mobile-menu-admin rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--theme-primary, #ccff00);"></span>
+                            <span>Admin Panel</span>
+                            <span class="opacity-75">&rarr;</span>
+                        </a>
                     </div>
                 @endif
             @endauth

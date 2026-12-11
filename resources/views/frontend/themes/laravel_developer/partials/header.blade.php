@@ -122,9 +122,15 @@
                     </svg>
                 </button>
             </div>
-            <div class="pb-3 border-b border-slate-100 dark:border-white/10 flex flex-wrap items-center gap-2">
-                <a href="{{ route('contact') }}" onclick="toggleMobileDrawer()" class="theme-action-btn flex-1 text-center px-3 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider">Hire Me &rarr;</a>
-                <a href="{{ route('cv.download') }}" download class="flex-1 text-center px-3 py-2.5 rounded-xl border border-[var(--theme-primary,#00e5ff)]/40 text-[var(--theme-primary,#00e5ff)] font-bold text-[11px] uppercase tracking-wider">{{ $larCvText }} &#8595;</a>
+            <div class="mobile-menu-actions !mb-0">
+                <a href="{{ route('contact') }}" onclick="toggleMobileDrawer()" class="mobile-menu-cta rounded-xl">
+                    <span>Hire Me</span>
+                    <span>&rarr;</span>
+                </a>
+                <a href="{{ route('cv.download') }}" download class="mobile-menu-cv rounded-xl">
+                    <span>{{ $larCvText }}</span>
+                    <span>&#8595;</span>
+                </a>
             </div>
             <nav class="flex flex-col space-y-2 font-['Outfit'] text-sm font-bold uppercase tracking-wider">
                 <a href="{{ route('home') }}" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Home</a>
@@ -139,8 +145,10 @@
         @auth
             @if(auth()->user()->isAdmin())
                 <div class="pt-4 border-t border-slate-100 dark:border-white/10 text-xs">
-                    <a href="{{ route('admin.dashboard') }}" class="block text-center py-2 rounded-xl border border-[var(--theme-primary,#00e5ff)]/30 bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)] font-mono font-bold">
-                        Admin Panel
+                    <a href="{{ route('admin.dashboard') }}" class="mobile-menu-admin rounded-xl font-mono">
+                        <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--theme-primary, #00e5ff);"></span>
+                        <span>Admin Panel</span>
+                        <span class="opacity-75">&rarr;</span>
                     </a>
                 </div>
             @endif

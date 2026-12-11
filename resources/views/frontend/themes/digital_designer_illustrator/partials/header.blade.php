@@ -106,10 +106,16 @@
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="digiMobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-black/5 dark:border-white/10 mt-3 space-y-1.5 text-xs font-bold uppercase tracking-wider">
-            <div class="pb-3 mb-1.5 border-b border-black/5 dark:border-white/10 flex flex-wrap items-center gap-2 font-sans sm:hidden">
-                <a href="{{ route('contact') }}" class="theme-action-btn flex-1 text-center px-3 py-2.5 rounded-full text-[11px] font-bold">{{ $digiCtaText }} &rarr;</a>
-                <a href="{{ route('cv.download') }}" download class="flex-1 text-center px-3 py-2.5 rounded-full border border-[var(--theme-primary,#e26d9b)]/50 text-[var(--theme-primary,#e26d9b)] text-[11px] font-bold">{{ $digiCvText }} &#8595;</a>
+        <div id="digiMobileMenu" class="hidden lg:hidden pt-4 pb-4 border-t border-black/5 dark:border-white/10 mt-3 space-y-1 text-xs font-bold uppercase tracking-wider">
+            <div class="mobile-menu-actions font-sans sm:hidden">
+                <a href="{{ route('contact') }}" class="mobile-menu-cta rounded-full">
+                    <span>{{ $digiCtaText }}</span>
+                    <span>&rarr;</span>
+                </a>
+                <a href="{{ route('cv.download') }}" download class="mobile-menu-cv rounded-full">
+                    <span>{{ $digiCvText }}</span>
+                    <span>&#8595;</span>
+                </a>
             </div>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">Home</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">About</a>
@@ -121,8 +127,12 @@
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">Contact</a>
             @auth
                 @if(auth()->user()->isAdmin())
-                    <div class="pt-2 border-t border-black/5 dark:border-white/10 mt-2 font-sans">
-                        <a href="{{ route('admin.dashboard') }}" class="block text-center px-3 py-2 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 text-[#111215] dark:text-white">Admin Panel</a>
+                    <div class="pt-3 border-t border-black/5 dark:border-white/10 mt-2 font-sans">
+                        <a href="{{ route('admin.dashboard') }}" class="mobile-menu-admin rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--theme-primary, #e26d9b);"></span>
+                            <span>Admin Panel</span>
+                            <span class="opacity-75">&rarr;</span>
+                        </a>
                     </div>
                 @endif
             @endauth
