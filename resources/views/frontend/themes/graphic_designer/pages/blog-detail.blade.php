@@ -1,7 +1,7 @@
 @extends('frontend.layouts.frontend')
 
 @section('content')
-<div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Plus_Jakarta_Sans']">
+<div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Inter']">
 
     <!-- Header Partial (Sticky Navigation) -->
     @include('frontend.themes.graphic_designer.partials.header')
@@ -22,7 +22,7 @@
                 <span>{{ $post['read_time'] }}</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-black font-['Outfit'] tracking-tight leading-tight">
+            <h1 class="text-3xl sm:text-5xl font-black font-['Poppins'] tracking-tight leading-tight">
                 {{ $post['title'] }}
             </h1>
 
@@ -54,7 +54,7 @@
                     class="w-16 h-16 rounded-2xl object-cover border-2 border-[#7c3aed] shrink-0">
                 <div>
                     <span class="text-[10px] font-mono text-[#a855f7] uppercase font-bold">Author</span>
-                    <h4 class="text-base font-bold text-white font-['Outfit']">{{ $authorName }}</h4>
+                    <h4 class="text-base font-bold text-white font-['Poppins']">{{ $authorName }}</h4>
                     <p class="text-xs text-slate-400 mt-1">Award-winning Visual & Brand Identity Director crafting distinctive creative legacies.</p>
                 </div>
             </div>
@@ -62,12 +62,12 @@
             <!-- Related Articles -->
             @if(!empty($relatedPosts))
                 <div class="mt-20 pt-12 border-t border-white/10">
-                    <h3 class="text-2xl font-bold font-['Outfit'] text-white mb-8">Related Reads</h3>
+                    <h3 class="text-2xl font-bold font-['Poppins'] text-white mb-8">Related Reads</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         @foreach($relatedPosts as $r)
                             <a href="{{ route('blog.detail', $r['slug']) }}" class="p-5 rounded-2xl bg-[#150f2c] border border-white/5 hover:border-[#a855f7]/40 transition-all block group">
                                 <span class="text-[10px] font-mono text-[#a855f7] uppercase">{{ $r['category'] }} &bull; {{ $r['read_time'] }}</span>
-                                <h4 class="text-base font-bold text-white group-hover:text-[#c084fc] transition-colors font-['Outfit'] mt-2">{{ $r['title'] }}</h4>
+                                <h4 class="text-base font-bold text-white group-hover:text-[#c084fc] transition-colors font-['Poppins'] mt-2">{{ $r['title'] }}</h4>
                             </a>
                         @endforeach
                     </div>

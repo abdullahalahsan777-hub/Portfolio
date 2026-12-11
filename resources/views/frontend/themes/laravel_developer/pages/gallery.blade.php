@@ -89,7 +89,7 @@
 
                                 <!-- Lightbox3 Quick-View Hover Badge -->
                                 <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                                    <span class="px-3.5 py-1.5 rounded-full bg-cyan-400 text-black text-xs font-bold font-mono tracking-wider uppercase shadow-xl shadow-cyan-500/40 flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
+                                    <span class="px-3.5 py-1.5 rounded-full bg-cyan-400 text-black text-xs font-bold font-mono tracking-wider uppercase shadow-xl shadow-cyan-500/40 flex items-center gap-1.5 transition-opacity duration-300">
                                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                             <circle cx="11" cy="11" r="8"></circle>
                                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>

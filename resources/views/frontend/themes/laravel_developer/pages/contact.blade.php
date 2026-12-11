@@ -24,13 +24,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[var(--theme-primary)] text-xs font-mono font-bold w-fit mb-4">
                 <span>&lt;connect:channels&gt;</span>
-                <span>// CLIENT INQUIRIES &amp; COMMUNICATIONS</span>
+                <span>{{ $settings['contact_hero_tag'] ?? '// CLIENT INQUIRIES & COMMUNICATIONS' }}</span>
             </div>
             <h1 class="text-4xl sm:text-6xl font-black font-['Outfit'] uppercase tracking-tight text-slate-900 dark:text-white">
-                LET'S BUILD <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500">RESILIENT SYSTEMS</span>
+                {{ $settings['contact_hero_title_line1'] ?? "LET'S BUILD" }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500">{{ $settings['contact_hero_title_highlight'] ?? 'RESILIENT SYSTEMS' }}</span>
             </h1>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
-                Whether you need a ground-up enterprise web platform, legacy Laravel modernization, high-concurrency database optimization, or a dedicated contract architect, I am ready to collaborate.
+                {{ $settings['contact_hero_description'] ?? ($settings['contact_subtitle'] ?? '') }}
             </p>
         </div>
     </section>
@@ -177,7 +177,7 @@
                             <button type="submit" id="contactSubmitBtn"
                                 class="theme-action-btn group w-full py-4 rounded-xl bg-[var(--theme-primary,#00e5ff)] text-[var(--theme-on-primary,#000000)] font-bold text-xs uppercase tracking-wider active:scale-95 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2">
                                 <span>Transmit Inquiry</span>
-                                <span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                                <span class="transition-transform duration-300 group-hover:translate-x-0.5">↗</span>
                             </button>
                         </form>
                     </div>

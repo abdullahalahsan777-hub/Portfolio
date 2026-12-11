@@ -1,7 +1,7 @@
 @extends('frontend.layouts.frontend')
 
 @section('content')
-<div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Plus_Jakarta_Sans']">
+<div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Inter']">
 
     <!-- Header Partial (Sticky Navigation) -->
     @include('frontend.themes.graphic_designer.partials.header')
@@ -13,7 +13,7 @@
             <span class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">
                 {{ $settings['contact_hero_tag'] ?? ($settings['contact_tag'] ?? 'START A PROJECT') }}
             </span>
-            <h1 class="text-4xl sm:text-6xl font-black font-['Outfit'] tracking-tight">
+            <h1 class="text-4xl sm:text-6xl font-black font-['Poppins'] tracking-tight">
                 {{ $settings['contact_hero_title_line1'] ?? "Let's Build Something" }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">{{ $settings['contact_hero_title_highlight'] ?? 'Extraordinary' }}</span>
             </h1>
             <p class="text-slate-300 text-sm mt-3 max-w-2xl leading-relaxed">
@@ -30,7 +30,7 @@
                 <div class="lg:col-span-5 space-y-6">
                     <div class="p-6 rounded-3xl bg-[#150f2c] border border-white/10 space-y-3">
                         <span class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-wider block">Direct Email</span>
-                        <h4 class="text-xl font-bold font-['Outfit'] text-white">
+                        <h4 class="text-xl font-bold font-['Poppins'] text-white">
                             <a href="mailto:{{ $settings['contact_email'] ?? 'contact@william.design' }}" class="hover:text-[#c084fc] transition-colors">
                                 {{ $settings['contact_email'] ?? 'contact@william.design' }}
                             </a>
@@ -40,7 +40,7 @@
 
                     <div class="p-6 rounded-3xl bg-[#150f2c] border border-white/10 space-y-3">
                         <span class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-wider block">Direct Line</span>
-                        <h4 class="text-xl font-bold font-['Outfit'] text-white">
+                        <h4 class="text-xl font-bold font-['Poppins'] text-white">
                             <a href="tel:{{ $settings['contact_phone'] ?? '+1-234-567-8901' }}" class="hover:text-[#c084fc] transition-colors">
                                 {{ $settings['contact_phone'] ?? '+1-234-567-8901' }}
                             </a>
@@ -50,7 +50,7 @@
 
                     <div class="p-6 rounded-3xl bg-[#150f2c] border border-white/10 space-y-3">
                         <span class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-wider block">Studio Headquarters</span>
-                        <h4 class="text-base font-bold font-['Outfit'] text-white">
+                        <h4 class="text-base font-bold font-['Poppins'] text-white">
                             {!! $settings['contact_address'] ?? ($settings['contact_location'] ?? '121 King Street, Melbourne, Australia') !!}
                         </h4>
                         <p class="text-xs text-slate-400">{{ $settings['contact_address_subtext'] ?? 'Available worldwide for remote engagements.' }}</p>

@@ -1,7 +1,7 @@
 @extends('frontend.layouts.frontend')
 
 @section('content')
-<div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Plus_Jakarta_Sans']">
+<div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Inter']">
 
     <!-- Header Partial (Sticky Navigation) -->
     @include('frontend.themes.graphic_designer.partials.header')
@@ -13,7 +13,7 @@
             <span class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">
                 {{ $settings['faq_hero_tag'] ?? ($settings['faq_tag'] ?? 'INQUIRIES & DETAILS') }}
             </span>
-            <h1 class="text-4xl sm:text-6xl font-black font-['Outfit'] tracking-tight">
+            <h1 class="text-4xl sm:text-6xl font-black font-['Poppins'] tracking-tight">
                 {{ $settings['faq_hero_title_line1'] ?? 'Frequently Asked' }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">{{ $settings['faq_hero_title_highlight'] ?? 'Questions' }}</span>
             </h1>
             <p class="text-slate-300 text-sm mt-3 max-w-2xl leading-relaxed">
@@ -37,7 +37,7 @@
                                     <span class="text-[10px] font-mono font-bold text-[#a855f7] uppercase tracking-wider">{{ is_array($faq) ? ($faq['category'] ?? 'General') : ($faq->category ?? 'General') }}</span>
                                     <span class="text-xs font-mono text-slate-500">Q{{ $index + 1 }}</span>
                                 </div>
-                                <h3 class="text-lg font-bold font-['Outfit'] text-white group-hover:text-[#a855f7] transition-colors leading-snug">
+                                <h3 class="text-lg font-bold font-['Poppins'] text-white group-hover:text-[#a855f7] transition-colors leading-snug">
                                     {{ is_array($faq) ? $faq['question'] : $faq->question }}
                                 </h3>
                             </div>
@@ -97,11 +97,11 @@
             </script>
 
             <!-- Still Have Questions CTA -->
-            <div class="mt-16 p-8 sm:p-12 rounded-3xl bg-[#181233] border border-[#a855f7]/30 text-center space-y-4 shadow-xl">
+            <div class="faq-cta-card mt-16 p-8 sm:p-12 rounded-3xl bg-[#181233] border border-[#a855f7]/30 text-center space-y-4 shadow-xl">
                 <span class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-wider block">
                     {{ $settings['faq_cta_tag'] ?? 'CUSTOM REQUIREMENTS' }}
                 </span>
-                <h3 class="text-2xl sm:text-3xl font-bold font-['Outfit'] text-white">
+                <h3 class="text-2xl sm:text-3xl font-bold font-['Poppins'] text-white">
                     {{ $settings['faq_cta_title'] ?? ($settings['faq_support_title'] ?? 'Have a unique branding or motion design requirement?') }}
                 </h3>
                 <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">

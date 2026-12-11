@@ -36,7 +36,7 @@
 .illustrator-card:hover {
     border-color: rgba(226, 109, 155, 0.5);
     box-shadow: 0 18px 40px -12px rgba(226, 109, 155, 0.2);
-    transform: translateY(-4px);
+    transform: none;
 }
 
 /* Primary Button */
@@ -50,7 +50,7 @@
     background: #e26d9b;
     color: #ffffff;
     box-shadow: 0 10px 25px -5px rgba(226, 109, 155, 0.4);
-    transform: translateY(-2px);
+    transform: none;
 }
 
 /* Follow Me continuous marquee */
@@ -97,21 +97,23 @@ html.dark .illustrator-card:hover,
     box-shadow: 0 20px 45px -12px rgba(226, 109, 155, 0.25) !important;
 }
 
-/* Header in Dark Mode */
-html.dark #mainHeader,
-[color-scheme="dark"] #mainHeader {
+/* Header in Dark Mode (Scoped cleanly to Digital Designer theme) */
+html.dark .theme-digital_designer_illustrator #mainHeader,
+[color-scheme="dark"] .theme-digital_designer_illustrator #mainHeader {
     background-color: rgba(9, 10, 13, 0.94) !important;
     border-bottom-color: rgba(255, 255, 255, 0.08) !important;
 }
 
-html.dark #mainHeader nav a,
-[color-scheme="dark"] #mainHeader nav a {
+html.dark .theme-digital_designer_illustrator #mainHeader nav a:not(.nav-link-active),
+[color-scheme="dark"] .theme-digital_designer_illustrator #mainHeader nav a:not(.nav-link-active) {
     color: #cbd5e1 !important;
 }
 
-html.dark #mainHeader nav a:hover,
-[color-scheme="dark"] #mainHeader nav a:hover {
-    color: #e26d9b !important;
+html.dark .theme-digital_designer_illustrator #mainHeader nav a:hover,
+[color-scheme="dark"] .theme-digital_designer_illustrator #mainHeader nav a:hover,
+html.dark .theme-digital_designer_illustrator #mainHeader nav a.nav-link-active,
+[color-scheme="dark"] .theme-digital_designer_illustrator #mainHeader nav a.nav-link-active {
+    color: var(--theme-primary, #e26d9b) !important;
 }
 
 /* Footer in Dark Mode (Scoped to Digital Designer theme) */
@@ -148,7 +150,7 @@ html.dark .theme-digital_designer_illustrator .footer-social-btn:hover,
     border-color: #e26d9b !important;
     color: #ffffff !important;
     box-shadow: 0 0 20px rgba(226, 109, 155, 0.45) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 
 /* Technical Toolkit / Software & Creative Stack in Dark Mode */
@@ -171,7 +173,7 @@ html.dark .software-card:hover,
     border-color: rgba(226, 109, 155, 0.55) !important;
     background-color: #12151d !important;
     box-shadow: 0 15px 35px -5px rgba(226, 109, 155, 0.2) !important;
-    transform: translateY(-4px);
+    transform: none;
 }
 
 html.dark .software-card h4,
@@ -277,29 +279,26 @@ html.light .btn-illustrator:hover *,
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
     border-radius: 9999px;
-    background-color: #111215;
-    color: #ffffff !important;
+    background-color: var(--theme-primary, #e26d9b);
+    color: var(--theme-on-primary, #ffffff) !important;
+    border: 2px solid var(--theme-primary, #e26d9b);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 20px -4px var(--theme-primary-glow, rgba(226, 109, 155, 0.3));
 }
 
-.ddi-btn-pill *,
-html.light .ddi-btn-pill,
-html.light .ddi-btn-pill *,
-[color-scheme="light"] .ddi-btn-pill,
-[color-scheme="light"] .ddi-btn-pill * {
-    color: #ffffff !important;
+.ddi-btn-pill * {
+    color: var(--theme-on-primary, #ffffff) !important;
 }
 
 .ddi-btn-pill:hover {
-    background-color: #e26d9b !important;
-    color: #ffffff !important;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(226, 109, 155, 0.3);
+    background-color: color-mix(in srgb, var(--theme-primary, #e26d9b) 78%, #0f172a) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    transform: none;
+    box-shadow: 0 12px 26px -6px var(--theme-primary-glow, rgba(226, 109, 155, 0.4));
 }
 
 /* Software & Stack Cards in Light Mode */

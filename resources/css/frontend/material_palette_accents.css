@@ -99,7 +99,7 @@ button,
     color: #ffffff !important;
     border-color: var(--theme-primary, #00ff88) !important;
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(0, 255, 136, 0.55)), 0 0 0 4px var(--theme-primary-glow, rgba(0, 255, 136, 0.25)) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .theme-developer .dev-btn-outline {
@@ -111,7 +111,7 @@ button,
     color: var(--theme-on-primary, #070707) !important;
     border-color: var(--theme-primary, #00ff88) !important;
     box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(0, 255, 136, 0.45)), 0 0 0 3px var(--theme-primary-glow, rgba(0, 255, 136, 0.2)) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .theme-developer .dev-glow-emerald {
@@ -263,7 +263,7 @@ button,
     color: #ffffff !important;
     border-color: var(--theme-primary, #ccff00) !important;
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(204, 255, 0, 0.55)), 0 0 0 4px var(--theme-primary-glow, rgba(204, 255, 0, 0.25)) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .theme-uiux_designer .uiux-btn-outline {
@@ -275,7 +275,7 @@ button,
     color: var(--theme-on-primary, #080808) !important;
     border-color: var(--theme-primary, #ccff00) !important;
     box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(204, 255, 0, 0.45)), 0 0 0 3px var(--theme-primary-glow, rgba(204, 255, 0, 0.2)) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .theme-uiux_designer .uiux-glow-lime {
@@ -393,7 +393,7 @@ button,
     color: #ffffff !important;
     border-color: var(--theme-primary, #7c3aed) !important;
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(124, 58, 237, 0.6)), 0 0 0 4px var(--theme-primary-glow, rgba(124, 58, 237, 0.25)) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .theme-graphic_designer .gd-btn-outline {
@@ -405,7 +405,7 @@ button,
     color: var(--theme-on-primary, #ffffff) !important;
     border-color: var(--theme-primary, #7c3aed) !important;
     box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(124, 58, 237, 0.45)), 0 0 0 3px var(--theme-primary-glow, rgba(124, 58, 237, 0.2)) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .theme-graphic_designer .gd-service-row:hover .gd-arrow-icon,
@@ -588,7 +588,7 @@ button,
     color: #ffffff !important;
     border-color: var(--theme-primary, #ff0033) !important;
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 0, 51, 0.6)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 0, 51, 0.25)) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .theme-app_developer .app-card:hover {
@@ -721,7 +721,7 @@ button,
     color: #ffffff !important;
     border-color: var(--theme-primary, #ff6b00) !important;
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.5)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 107, 0, 0.25)) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .theme-app_software_developer .btn-orange-outline {
@@ -734,7 +734,7 @@ button,
     color: var(--theme-on-primary, #ffffff) !important;
     border-color: var(--theme-primary, #ff6b00) !important;
     box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.45)), 0 0 0 3px var(--theme-primary-glow, rgba(255, 107, 0, 0.2)) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .theme-app_software_developer .soft-card:hover {
@@ -845,7 +845,7 @@ button,
     background-color: #0b1120 !important;
     color: #ffffff !important;
     border-color: var(--theme-primary, #00e5ff) !important;
-    transform: translateY(-2px) scale(1.03);
+    transform: none;
     box-shadow: 0 16px 38px -6px var(--theme-primary-glow, rgba(0, 229, 255, 0.45)), 0 0 0 4px var(--theme-primary-glow, rgba(0, 229, 255, 0.25)) !important;
 }
 
@@ -881,7 +881,7 @@ button,
     background-color: #0b1120 !important;
     color: #ffffff !important;
     border-color: var(--theme-primary, #00e5ff) !important;
-    transform: translateY(-2px);
+    transform: none;
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(0, 229, 255, 0.45)), 0 0 0 4px var(--theme-primary-glow, rgba(0, 229, 255, 0.25)) !important;
 }
 
@@ -926,10 +926,985 @@ body.light-mode .theme-outline-btn {
     background-color: var(--theme-primary, #00e5ff) !important;
     color: var(--theme-on-primary, #000000) !important;
     border-color: var(--theme-primary, #00e5ff) !important;
-    transform: translateY(-2px);
+    transform: none;
     box-shadow: 0 14px 34px -6px var(--theme-primary-glow, rgba(0, 229, 255, 0.4)), 0 0 0 4px var(--theme-primary-glow, rgba(0, 229, 255, 0.2)) !important;
 }
 
 .theme-outline-btn:hover::before {
     transform: translateX(125%);
+}
+
+/* ==========================================================================
+   3. GLOBAL STATIONARY SMOOTH HOVERS, BORDER-SLIDE PERIMETER & BOX SHADOW
+   ========================================================================== */
+@property --border-slide-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes themeBorderSlide {
+    to {
+        --border-slide-angle: 360deg;
+    }
+}
+
+.testimonials-prev-btn,
+.testimonials-next-btn {
+    transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.testimonials-prev-btn:hover,
+.testimonials-next-btn:hover {
+    background-color: var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    box-shadow: 0 8px 22px -6px var(--theme-primary-glow, rgba(124, 58, 237, 0.45)) !important;
+    transform: none;
+}
+
+/* Unified Perimeter Border-Slide + Subtle Soft Box Shadow across ALL Theme Cards & Section Boxes */
+:where(
+    .gd-service-row,
+    .gd-project-card,
+    .gd-resume-card,
+    .gd-blog-card,
+    .gd-testimonial-card,
+    .gd-skill-badge,
+    .gallery-item-card,
+    .dev-service-card,
+    .dev-pricing-card,
+    .uiux-service-card,
+    .uiux-tool-card,
+    .uiux-pricing-card,
+    .app-card,
+    .soft-card,
+    .software-card,
+    .service-card,
+    .pricing-card,
+    .testimonial-card,
+    .faq-card,
+    .stat-card,
+    .timeline-card,
+    .feature-card,
+    .blayden-card,
+    .illustrator-card,
+    .ddi-card-frost,
+    .portfolio-card,
+    .theme-card-smooth,
+    .theme-card-interactive,
+    #blog article,
+    .testimonials-slide > div,
+    section .grid > div[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div > div[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div > div[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > a[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]),
+    section .grid > a[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"])
+) {
+    position: relative;
+    transition:
+        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where(
+    .gd-service-row,
+    .gd-project-card,
+    .gd-resume-card,
+    .gd-blog-card,
+    .gd-testimonial-card,
+    .gd-skill-badge,
+    .gallery-item-card,
+    .dev-service-card,
+    .dev-pricing-card,
+    .uiux-service-card,
+    .uiux-tool-card,
+    .uiux-pricing-card,
+    .app-card,
+    .soft-card,
+    .software-card,
+    .service-card,
+    .pricing-card,
+    .testimonial-card,
+    .faq-card,
+    .stat-card,
+    .timeline-card,
+    .feature-card,
+    .blayden-card,
+    .illustrator-card,
+    .ddi-card-frost,
+    .portfolio-card,
+    .theme-card-smooth,
+    .theme-card-interactive,
+    #blog article,
+    .testimonials-slide > div,
+    section .grid > div[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div > div[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div > div[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > a[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]),
+    section .grid > a[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"])
+)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+        from var(--border-slide-angle, 0deg),
+        transparent 0deg,
+        transparent 190deg,
+        color-mix(in srgb, var(--theme-primary, #7c3aed) 35%, transparent) 240deg,
+        var(--theme-primary, #7c3aed) 300deg,
+        color-mix(in srgb, var(--theme-primary, #7c3aed) 65%, #ffffff) 335deg,
+        transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where(
+    .gd-service-row,
+    .gd-project-card,
+    .gd-resume-card,
+    .gd-blog-card,
+    .gd-testimonial-card,
+    .gd-skill-badge,
+    .gallery-item-card,
+    .dev-service-card,
+    .dev-pricing-card,
+    .uiux-service-card,
+    .uiux-tool-card,
+    .uiux-pricing-card,
+    .app-card,
+    .soft-card,
+    .software-card,
+    .service-card,
+    .pricing-card,
+    .testimonial-card,
+    .faq-card,
+    .stat-card,
+    .timeline-card,
+    .feature-card,
+    .blayden-card,
+    .illustrator-card,
+    .ddi-card-frost,
+    .portfolio-card,
+    .theme-card-smooth,
+    .theme-card-interactive,
+    #blog article,
+    .testimonials-slide > div,
+    section .grid > div[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div > div[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div > div[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > a[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]),
+    section .grid > a[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"])
+):hover {
+    transform: none !important;
+    translate: none !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 35%, transparent) !important;
+    box-shadow:
+        0 10px 26px -8px var(--theme-primary-glow, rgba(124, 58, 237, 0.22)),
+        0 4px 14px -4px rgba(0, 0, 0, 0.16) !important;
+}
+
+:where(
+    .gd-service-row,
+    .gd-project-card,
+    .gd-resume-card,
+    .gd-blog-card,
+    .gd-testimonial-card,
+    .gd-skill-badge,
+    .gallery-item-card,
+    .dev-service-card,
+    .dev-pricing-card,
+    .uiux-service-card,
+    .uiux-tool-card,
+    .uiux-pricing-card,
+    .app-card,
+    .soft-card,
+    .software-card,
+    .service-card,
+    .pricing-card,
+    .testimonial-card,
+    .faq-card,
+    .stat-card,
+    .timeline-card,
+    .feature-card,
+    .blayden-card,
+    .illustrator-card,
+    .ddi-card-frost,
+    .portfolio-card,
+    .theme-card-smooth,
+    .theme-card-interactive,
+    #blog article,
+    .testimonials-slide > div,
+    section .grid > div[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div > div[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > div > div[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]):not(.gd-stat-item):not(.dev-skill-circle):not(.badge-bracket-orange),
+    section .grid > a[class*="rounded-2xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"]),
+    section .grid > a[class*="rounded-3xl"][class*="border"]:not([class*="fixed"]):not([class*="absolute"])
+):hover::after {
+    opacity: 1;
+    animation: themeBorderSlide 2.6s linear infinite;
+}
+
+/* Smooth Perimeter Accent Line on Full Page Section Hover */
+main section,
+#mainContent section {
+    position: relative;
+    transition: box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease;
+}
+
+main section::after,
+#mainContent section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: conic-gradient(
+        from var(--border-slide-angle, 0deg),
+        transparent 0deg,
+        transparent 220deg,
+        color-mix(in srgb, var(--theme-primary, #7c3aed) 45%, transparent) 290deg,
+        var(--theme-primary, #7c3aed) 330deg,
+        transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+main section:hover,
+#mainContent section:hover {
+    box-shadow: inset 0 0 36px -22px var(--theme-primary-glow, rgba(124, 58, 237, 0.18));
+}
+
+main section:hover::after,
+#mainContent section:hover::after {
+    opacity: 0.75;
+    animation: themeBorderSlide 4.5s linear infinite;
+}
+
+/* ==========================================================================
+   4. THEME-MATCHED MENU HOVER EFFECTS (ALL 7 THEMES, DARK + LIGHT + PALETTES)
+   ========================================================================== */
+#mainHeader nav a {
+    position: relative;
+    transform: none !important;
+    transition: color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.28s ease;
+}
+
+/* 1. Graphic Designer: Frosted Studio Capsule Dock */
+.theme-graphic_designer #mainHeader nav a:not(.nav-link-active):hover {
+    color: var(--theme-primary, #c084fc) !important;
+    background-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 16%, transparent) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-primary, #7c3aed) 42%, transparent);
+}
+.theme-graphic_designer #mainHeader nav a.nav-link-active,
+.theme-graphic_designer #mainHeader nav a.nav-link-active:hover {
+    background-color: var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    box-shadow: 0 4px 14px -4px var(--theme-primary-glow, rgba(124, 58, 237, 0.45));
+}
+
+/* 2. Developer (GLINT): Architectural Bottom Laser Bar */
+.theme-developer #mainHeader nav a:not(.nav-link-active)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: var(--theme-primary, #00ff88);
+    box-shadow: 0 0 12px var(--theme-primary-glow, rgba(0, 255, 136, 0.55));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+.theme-developer #mainHeader nav a:hover,
+.theme-developer #mainHeader nav a.nav-link-active {
+    color: var(--theme-primary, #00ff88) !important;
+}
+.theme-developer #mainHeader nav a:not(.nav-link-active):hover::after {
+    transform: scaleX(1);
+}
+
+/* 3. UI/UX Designer: Minimal Atelier Pill Aura + Center Dot */
+.theme-uiux_designer #mainHeader nav a {
+    padding: 0.32rem 0.65rem;
+    border-radius: 9999px;
+}
+.theme-uiux_designer #mainHeader nav a:not(.nav-link-active)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background-color: var(--theme-primary, #ccff00);
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    pointer-events: none;
+}
+.theme-uiux_designer #mainHeader nav a:not(.nav-link-active):hover {
+    color: var(--theme-primary, #ccff00) !important;
+    background-color: color-mix(in srgb, var(--theme-primary, #ccff00) 14%, transparent) !important;
+}
+.theme-uiux_designer #mainHeader nav a:not(.nav-link-active):hover::after {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+}
+.theme-uiux_designer #mainHeader nav a.nav-link-active,
+.theme-uiux_designer #mainHeader nav a.nav-link-active:hover {
+    color: var(--theme-primary, #ccff00) !important;
+    background-color: color-mix(in srgb, var(--theme-primary, #ccff00) 10%, transparent);
+}
+
+/* 4. App Developer: Sharp Kinetic Trackbar Sweep */
+.theme-app_developer #mainHeader nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background-color: var(--theme-primary, #ff0033);
+    box-shadow: 0 0 10px var(--theme-primary-glow, rgba(255, 0, 51, 0.45));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+.theme-app_developer #mainHeader nav a:hover,
+.theme-app_developer #mainHeader nav a.nav-link-active {
+    color: var(--theme-primary, #ff0033) !important;
+}
+.theme-app_developer #mainHeader nav a:hover::after,
+.theme-app_developer #mainHeader nav a.nav-link-active::after {
+    transform: scaleX(1);
+}
+
+/* 5. App & Software Developer: Industrial Monospace Terminal Brackets [LABEL] */
+.theme-app_software_developer #mainHeader nav a {
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.375rem;
+}
+.theme-app_software_developer #mainHeader nav a:not(.nav-link-active)::before,
+.theme-app_software_developer #mainHeader nav a:not(.nav-link-active)::after {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--theme-primary, #ff6b00);
+    opacity: 0;
+    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+.theme-app_software_developer #mainHeader nav a:not(.nav-link-active)::before {
+    content: '[';
+    left: 0.05rem;
+}
+.theme-app_software_developer #mainHeader nav a:not(.nav-link-active)::after {
+    content: ']';
+    right: 0.05rem;
+}
+.theme-app_software_developer #mainHeader nav a:hover,
+.theme-app_software_developer #mainHeader nav a.nav-link-active {
+    color: var(--theme-primary, #ff6b00) !important;
+}
+.theme-app_software_developer #mainHeader nav a:not(.nav-link-active):hover {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 12%, transparent) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-primary, #ff6b00) 28%, transparent);
+}
+.theme-app_software_developer #mainHeader nav a:not(.nav-link-active):hover::before,
+.theme-app_software_developer #mainHeader nav a:not(.nav-link-active):hover::after {
+    opacity: 0.8;
+}
+
+/* 6. Digital Designer & Illustrator: Editorial Split Hairline Ribbon */
+.theme-digital_designer_illustrator #mainHeader nav a:not(.nav-link-active)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background-color: var(--theme-primary, #e26d9b);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+.theme-digital_designer_illustrator #mainHeader nav a:hover,
+.theme-digital_designer_illustrator #mainHeader nav a.nav-link-active {
+    color: var(--theme-primary, #e26d9b) !important;
+}
+.theme-digital_designer_illustrator #mainHeader nav a:not(.nav-link-active):hover::after {
+    transform: scaleX(1);
+}
+
+/* 7. Laravel Developer: Cyber Tab Indicator */
+.theme-laravel_developer #mainHeader nav a:not(.nav-link-active)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: var(--theme-primary, #00e5ff);
+    box-shadow: 0 0 10px var(--theme-primary-glow, rgba(0, 229, 255, 0.55));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+.theme-laravel_developer #mainHeader nav a:hover,
+.theme-laravel_developer #mainHeader nav a.nav-link-active {
+    color: var(--theme-primary, #00e5ff) !important;
+}
+.theme-laravel_developer #mainHeader nav a:not(.nav-link-active):hover::after {
+    transform: scaleX(1);
+}
+
+/* Mobile Menu Drawer Link Hovers across ALL 7 Themes */
+#gdMobileMenu a:hover,
+#devMobileMenu a:hover,
+#uiuxMobileMenu a:hover,
+#appDevMobileMenu a:hover,
+#softMobileMenu a:hover,
+#digiMobileMenu a:hover,
+#mobileDrawer nav a:hover {
+    color: var(--theme-primary, #7c3aed) !important;
+    background-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 12%, transparent) !important;
+}
+
+/* ==========================================================================
+   5. UNIFIED LIGHT MODE PERFECTION & THEME-ADAPTIVE CONTRAST
+   ========================================================================== */
+
+/* Hero Badge & Pill helpers for App & Software Developer */
+.appsoft-hero-pill {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 12%, #080808);
+}
+.appsoft-hero-badge {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 14%, #0a0a0a);
+    box-shadow: 0 12px 30px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.35));
+}
+html.light .appsoft-hero-pill,
+[color-scheme="light"] .appsoft-hero-pill {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 10%, #ffffff) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 32%, transparent) !important;
+    color: var(--theme-primary, #ff6b00) !important;
+}
+html.light .appsoft-hero-badge,
+[color-scheme="light"] .appsoft-hero-badge {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 12%, #ffffff) !important;
+    box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.28)) !important;
+}
+
+/* 1. Material Palette Floating Switcher in Light Mode */
+html.light #paletteMenu,
+[color-scheme="light"] #paletteMenu {
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 24px 55px -12px rgba(15, 23, 42, 0.18), 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+html.light #paletteMenu > div:first-child,
+[color-scheme="light"] #paletteMenu > div:first-child {
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+html.light #paletteMenu span.text-neutral-300,
+[color-scheme="light"] #paletteMenu span.text-neutral-300 {
+    color: #0f172a !important;
+}
+html.light #paletteMenu .palette-color-btn:hover,
+[color-scheme="light"] #paletteMenu .palette-color-btn:hover {
+    background-color: rgba(15, 23, 42, 0.05) !important;
+}
+html.light #paletteMenu .palette-color-btn span.text-neutral-400,
+[color-scheme="light"] #paletteMenu .palette-color-btn span.text-neutral-400 {
+    color: #475569 !important;
+}
+html.light #paletteMenu .palette-color-btn:hover span.text-neutral-400,
+[color-scheme="light"] #paletteMenu .palette-color-btn:hover span.text-neutral-400 {
+    color: #0f172a !important;
+}
+html.light #paletteTriggerBtn,
+[color-scheme="light"] #paletteTriggerBtn {
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* 2. Gallery & Portfolio Cards + Overlay Category Pills Contrast */
+html.light .gallery-item-card,
+[color-scheme="light"] .gallery-item-card,
+body.light-mode .gallery-item-card {
+    background-color: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 10px 30px -6px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+}
+html.light .gallery-item-card h3,
+[color-scheme="light"] .gallery-item-card h3 {
+    color: #0f172a !important;
+}
+html.light .gallery-item-card:hover h3,
+[color-scheme="light"] .gallery-item-card:hover h3 {
+    color: var(--theme-primary, #7c3aed) !important;
+}
+html.light .gallery-item-card .border-t,
+[color-scheme="light"] .gallery-item-card .border-t {
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+.gallery-item-card .absolute.top-2\.5 span,
+.gallery-item-card .absolute.top-3 span,
+[data-lightbox] .absolute.top-2\.5 span,
+[data-lightbox] .absolute.top-3 span {
+    background-color: rgba(15, 23, 42, 0.88) !important;
+    color: #ffffff !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 60%, rgba(255, 255, 255, 0.22)) !important;
+}
+
+/* 3. Primary Action & Footer Submit Button Contrast Guarantee (All 7 Themes) */
+.theme-action-btn,
+.theme-action-btn span,
+.footer-initiate-btn,
+.footer-initiate-btn span,
+footer button[type="submit"],
+footer button[type="submit"] span {
+    color: var(--theme-on-primary, #ffffff) !important;
+}
+.theme-action-btn:hover,
+.theme-action-btn:hover span:first-child,
+.footer-initiate-btn:hover,
+.footer-initiate-btn:hover span:first-child {
+    color: #ffffff !important;
+}
+.theme-action-btn:hover span:not(:first-child):last-child,
+.footer-initiate-btn:hover span:not(:first-child):last-child {
+    color: var(--theme-primary, #00e5ff) !important;
+}
+footer button[type="submit"]:hover {
+    opacity: 0.92;
+}
+
+/* 4. FAQ CTA Cards in Both Dark & Light Mode across All 7 Themes */
+.faq-cta-card {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--theme-primary, #7c3aed) 14%, #0f1118) 0%, #0f1118 60%, #08090f 100%);
+    border-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 30%, transparent) !important;
+}
+html.light .faq-cta-card,
+[color-scheme="light"] .faq-cta-card,
+body.light-mode .faq-cta-card {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--theme-primary, #7c3aed) 10%, #ffffff) 0%, #ffffff 60%, #f8fafc 100%) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 28%, rgba(15, 23, 42, 0.08)) !important;
+    box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.03) !important;
+}
+html.light .faq-cta-card h3,
+[color-scheme="light"] .faq-cta-card h3 {
+    color: #0f172a !important;
+}
+html.light .faq-cta-card p,
+[color-scheme="light"] .faq-cta-card p {
+    color: #475569 !important;
+}
+html.light .faq-cta-card > span:first-child,
+[color-scheme="light"] .faq-cta-card > span:first-child {
+    color: var(--theme-primary, #7c3aed) !important;
+}
+
+/* 5. Contact & Feature Dark Icon Squares in Light Mode */
+html.light .bg-\[\#1a0e05\],
+html.light .bg-\[\#1c080b\],
+html.light .bg-\[\#140b05\],
+html.light .bg-\[\#0d1f18\],
+[color-scheme="light"] .bg-\[\#1a0e05\],
+[color-scheme="light"] .bg-\[\#1c080b\],
+[color-scheme="light"] .bg-\[\#140b05\],
+[color-scheme="light"] .bg-\[\#0d1f18\] {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 11%, #ffffff) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 28%, transparent) !important;
+    color: var(--theme-primary, #ff6b00) !important;
+}
+html.light .bg-\[\#1a0e05\] svg,
+html.light .bg-\[\#1c080b\] svg,
+[color-scheme="light"] .bg-\[\#1a0e05\] svg,
+[color-scheme="light"] .bg-\[\#1c080b\] svg {
+    color: var(--theme-primary, #ff6b00) !important;
+}
+html.light .bg-\[\#1a0e05\]\/90,
+[color-scheme="light"] .bg-\[\#1a0e05\]\/90 {
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 35%, transparent) !important;
+    color: var(--theme-primary, #ff6b00) !important;
+}
+
+/* 6. Preserve Syntax-Highlighted Dark Hero Code Terminals in Light Mode (Laravel Theme) */
+html.light .theme-laravel_developer .anim-part-6.bg-slate-900,
+[color-scheme="light"] .theme-laravel_developer .anim-part-6.bg-slate-900 {
+    background-color: #0f172a !important;
+    border-color: rgba(15, 23, 42, 0.18) !important;
+    color: #e2e8f0 !important;
+}
+html.light .theme-laravel_developer .anim-part-6.bg-slate-900 .text-white,
+html.light .theme-laravel_developer .anim-part-6.bg-slate-900 .text-slate-300,
+[color-scheme="light"] .theme-laravel_developer .anim-part-6.bg-slate-900 .text-white,
+[color-scheme="light"] .theme-laravel_developer .anim-part-6.bg-slate-900 .text-slate-300 {
+    color: #f1f5f9 !important;
+}
+html.light .theme-laravel_developer .anim-part-6.bg-slate-900 .text-slate-400,
+[color-scheme="light"] .theme-laravel_developer .anim-part-6.bg-slate-900 .text-slate-400 {
+    color: #94a3b8 !important;
+}
+
+/* 7. Light Mode Button Hover Redesign Across ALL 7 Themes
+   Clean crisp white-surface invert with deep theme-tinted ink + crisp border + soft elevation shadow */
+html.light .theme-action-btn:hover,
+html.light .footer-initiate-btn:hover,
+html.light .gd-btn-primary:hover,
+html.light .dev-btn-primary:hover,
+html.light .uiux-btn-primary:hover,
+html.light .btn-pill-red:hover,
+html.light .btn-orange-primary:hover,
+html.light .btn-soft-orange:hover,
+html.light .software-btn-primary:hover,
+html.light .btn-illustrator:hover,
+html.light .ddi-btn-pill:hover,
+html.light .btn-blayden-primary:hover,
+[color-scheme="light"] .theme-action-btn:hover,
+[color-scheme="light"] .footer-initiate-btn:hover,
+[color-scheme="light"] .gd-btn-primary:hover,
+[color-scheme="light"] .dev-btn-primary:hover,
+[color-scheme="light"] .uiux-btn-primary:hover,
+[color-scheme="light"] .btn-pill-red:hover,
+[color-scheme="light"] .btn-orange-primary:hover,
+[color-scheme="light"] .btn-soft-orange:hover,
+[color-scheme="light"] .software-btn-primary:hover,
+[color-scheme="light"] .btn-illustrator:hover,
+[color-scheme="light"] .ddi-btn-pill:hover,
+[color-scheme="light"] .btn-blayden-primary:hover,
+body.light-mode .theme-action-btn:hover,
+body.light-mode .footer-initiate-btn:hover {
+    background: color-mix(in srgb, var(--theme-primary, #7c3aed) 7%, #ffffff) !important;
+    color: color-mix(in srgb, var(--theme-primary, #7c3aed) 76%, #0f172a) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    transform: none !important;
+    box-shadow:
+        0 10px 24px -6px color-mix(in srgb, var(--theme-primary, #7c3aed) 30%, transparent),
+        0 3px 8px -2px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .theme-action-btn:hover *,
+html.light .footer-initiate-btn:hover *,
+html.light .gd-btn-primary:hover *,
+html.light .dev-btn-primary:hover *,
+html.light .uiux-btn-primary:hover *,
+html.light .btn-pill-red:hover *,
+html.light .btn-orange-primary:hover *,
+html.light .btn-soft-orange:hover *,
+html.light .software-btn-primary:hover *,
+html.light .btn-illustrator:hover *,
+html.light .ddi-btn-pill:hover *,
+html.light .btn-blayden-primary:hover *,
+[color-scheme="light"] .theme-action-btn:hover *,
+[color-scheme="light"] .footer-initiate-btn:hover *,
+[color-scheme="light"] .gd-btn-primary:hover *,
+[color-scheme="light"] .dev-btn-primary:hover *,
+[color-scheme="light"] .uiux-btn-primary:hover *,
+[color-scheme="light"] .btn-pill-red:hover *,
+[color-scheme="light"] .btn-orange-primary:hover *,
+[color-scheme="light"] .btn-soft-orange:hover *,
+[color-scheme="light"] .software-btn-primary:hover *,
+[color-scheme="light"] .btn-illustrator:hover *,
+[color-scheme="light"] .ddi-btn-pill:hover *,
+[color-scheme="light"] .btn-blayden-primary:hover *,
+body.light-mode .theme-action-btn:hover *,
+body.light-mode .footer-initiate-btn:hover * {
+    color: color-mix(in srgb, var(--theme-primary, #7c3aed) 76%, #0f172a) !important;
+}
+
+/* Outline Buttons in Light Mode Hover: clean theme fill + soft elevation shadow (no heavy blur halo) */
+html.light .theme-outline-btn:hover,
+html.light .gd-btn-outline:hover,
+html.light .dev-btn-outline:hover,
+html.light .uiux-btn-outline:hover,
+html.light .btn-orange-outline:hover,
+html.light .btn-blayden-line:hover,
+[color-scheme="light"] .theme-outline-btn:hover,
+[color-scheme="light"] .gd-btn-outline:hover,
+[color-scheme="light"] .dev-btn-outline:hover,
+[color-scheme="light"] .uiux-btn-outline:hover,
+[color-scheme="light"] .btn-orange-outline:hover,
+[color-scheme="light"] .btn-blayden-line:hover {
+    background-color: var(--theme-primary, #7c3aed) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    transform: none !important;
+    box-shadow:
+        0 10px 22px -6px color-mix(in srgb, var(--theme-primary, #7c3aed) 35%, transparent),
+        0 3px 8px -2px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .theme-outline-btn:hover *,
+html.light .gd-btn-outline:hover *,
+html.light .dev-btn-outline:hover *,
+html.light .uiux-btn-outline:hover *,
+html.light .btn-orange-outline:hover *,
+html.light .btn-blayden-line:hover *,
+[color-scheme="light"] .theme-outline-btn:hover *,
+[color-scheme="light"] .gd-btn-outline:hover *,
+[color-scheme="light"] .dev-btn-outline:hover *,
+[color-scheme="light"] .uiux-btn-outline:hover *,
+[color-scheme="light"] .btn-orange-outline:hover *,
+[color-scheme="light"] .btn-blayden-line:hover * {
+    color: var(--theme-on-primary, #ffffff) !important;
+}
+
+/* Footer Submit / Subscribe Buttons in Light Mode Hover */
+html.light footer button[type="submit"]:hover,
+[color-scheme="light"] footer button[type="submit"]:hover {
+    background-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 88%, #0f172a) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    box-shadow: 0 8px 18px -4px color-mix(in srgb, var(--theme-primary, #7c3aed) 35%, transparent) !important;
+    opacity: 1 !important;
+}
+
+/* 8. Light Mode Top Utility Strips, Floating Dock & Portrait Badges (All 7 Themes) */
+html.light .bg-\[\#090909\],
+html.light .bg-\[\#080614\],
+html.light .bg-\[\#050505\],
+[color-scheme="light"] .bg-\[\#090909\],
+[color-scheme="light"] .bg-\[\#080614\],
+[color-scheme="light"] .bg-\[\#050505\],
+body.light-mode .bg-\[\#090909\],
+body.light-mode .bg-\[\#080614\],
+body.light-mode .bg-\[\#050505\] {
+    background-color: #f8fafc !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    color: #475569 !important;
+}
+html.light .bg-\[\#090909\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]),
+html.light .bg-\[\#080614\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]),
+html.light .bg-\[\#050505\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]),
+[color-scheme="light"] .bg-\[\#090909\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]),
+[color-scheme="light"] .bg-\[\#080614\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]),
+[color-scheme="light"] .bg-\[\#050505\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]) {
+    color: #334155 !important;
+}
+html.light .bg-\[\#090909\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]):hover,
+html.light .bg-\[\#080614\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]):hover,
+html.light .bg-\[\#050505\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]):hover,
+[color-scheme="light"] .bg-\[\#090909\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]):hover,
+[color-scheme="light"] .bg-\[\#080614\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]):hover,
+[color-scheme="light"] .bg-\[\#050505\] a:not(.theme-action-btn):not([download]):not([class*="hover:bg-"]):hover {
+    color: color-mix(in srgb, var(--theme-primary, #ff0033) 78%, #0f172a) !important;
+}
+html.light .bg-\[\#080614\] a[download],
+[color-scheme="light"] .bg-\[\#080614\] a[download] {
+    background-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 8%, #ffffff) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 45%, transparent) !important;
+    color: color-mix(in srgb, var(--theme-primary, #7c3aed) 76%, #0f172a) !important;
+}
+html.light .bg-\[\#080614\] a[download]:hover,
+[color-scheme="light"] .bg-\[\#080614\] a[download]:hover {
+    background-color: var(--theme-primary, #7c3aed) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--theme-primary, #7c3aed) 35%, transparent) !important;
+}
+
+/* UI/UX Designer Floating Header Bar in Light Mode */
+html.light .theme-uiux_designer #mainHeader > div,
+[color-scheme="light"] .theme-uiux_designer #mainHeader > div,
+body.light-mode.theme-uiux_designer #mainHeader > div {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Floating Hero Portrait Badges in Light Mode */
+html.light .bg-\[\#070707\]\/90,
+html.light .bg-\[\#0e0e0e\]\/95,
+html.light .bg-\[\#111111\]\/95,
+[color-scheme="light"] .bg-\[\#070707\]\/90,
+[color-scheme="light"] .bg-\[\#0e0e0e\]\/95,
+[color-scheme="light"] .bg-\[\#111111\]\/95,
+body.light-mode .bg-\[\#070707\]\/90,
+body.light-mode .bg-\[\#0e0e0e\]\/95,
+body.light-mode .bg-\[\#111111\]\/95 {
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #ff0033) 40%, rgba(15, 23, 42, 0.1)) !important;
+    color: #0f172a !important;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -2px color-mix(in srgb, var(--theme-primary, #ff0033) 18%, transparent) !important;
+    backdrop-filter: blur(12px) !important;
+}
+
+/* 8.5. Light Mode Theme-Specific Components (Laravel Footer Headline, UI/UX Marquee, Developer & Graphic Footers, App Icon Pills) */
+.laravel-footer-headline {
+    background-image: linear-gradient(90deg, #ffffff, color-mix(in srgb, var(--theme-primary, #00e5ff) 45%, #ffffff), var(--theme-primary, #00e5ff));
+}
+html.light .laravel-footer-headline,
+[color-scheme="light"] .laravel-footer-headline,
+body.light-mode .laravel-footer-headline {
+    background-image: linear-gradient(90deg, #0f172a 0%, color-mix(in srgb, var(--theme-primary, #00e5ff) 76%, #0f172a) 55%, var(--theme-primary, #00e5ff) 100%) !important;
+}
+
+/* UI/UX Designer Footer Kinetic Marquee in Light Mode */
+html.light .uiux-footer-marquee,
+[color-scheme="light"] .uiux-footer-marquee,
+body.light-mode .uiux-footer-marquee {
+    background-color: color-mix(in srgb, var(--theme-primary, #ccff00) 11%, #ffffff) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #ccff00) 32%, rgba(15, 23, 42, 0.08)) !important;
+}
+html.light .uiux-footer-marquee-track,
+[color-scheme="light"] .uiux-footer-marquee-track,
+body.light-mode .uiux-footer-marquee-track {
+    color: color-mix(in srgb, var(--theme-primary, #ccff00) 70%, #0f172a) !important;
+}
+
+/* Developer Footer Status Box, Email Copy Button & Indexed Route Prefixes in Light Mode */
+html.light .bg-\[\#0b0b0b\],
+html.light .bg-\[\#130e27\]\/90,
+[color-scheme="light"] .bg-\[\#0b0b0b\],
+[color-scheme="light"] .bg-\[\#130e27\]\/90,
+body.light-mode .bg-\[\#0b0b0b\],
+body.light-mode .bg-\[\#130e27\]\/90 {
+    background-color: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    color: #0f172a !important;
+    box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+}
+html.light .bg-\[\#0b0b0b\] [style*="--theme-primary"],
+html.light .bg-\[\#130e27\]\/90 [style*="--theme-primary"],
+[color-scheme="light"] .bg-\[\#0b0b0b\] [style*="--theme-primary"],
+[color-scheme="light"] .bg-\[\#130e27\]\/90 [style*="--theme-primary"] {
+    color: color-mix(in srgb, var(--theme-primary, #7c3aed) 74%, #0f172a) !important;
+}
+html.light footer button[onclick*="copyFooterEmail"],
+[color-scheme="light"] footer button[onclick*="copyFooterEmail"],
+body.light-mode footer button[onclick*="copyFooterEmail"] {
+    background-color: #f8fafc !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #1e293b !important;
+}
+html.light footer button[onclick*="copyFooterEmail"]:hover,
+[color-scheme="light"] footer button[onclick*="copyFooterEmail"]:hover {
+    background-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 10%, #ffffff) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    color: color-mix(in srgb, var(--theme-primary, #7c3aed) 76%, #0f172a) !important;
+}
+.dev-footer-routes .dev-route-idx {
+    color: color-mix(in srgb, var(--theme-primary, #00ff88) 70%, #ffffff);
+    margin-right: 0.25rem;
+    font-weight: 700;
+}
+html.light .dev-footer-routes .dev-route-idx,
+[color-scheme="light"] .dev-footer-routes .dev-route-idx {
+    color: color-mix(in srgb, var(--theme-primary, #00ff88) 68%, #0f172a) !important;
+}
+html.light .dev-footer-routes a:hover,
+[color-scheme="light"] .dev-footer-routes a:hover {
+    color: color-mix(in srgb, var(--theme-primary, #00ff88) 74%, #0f172a) !important;
+}
+
+/* Graphic Designer Gallery Header Outline Button & Light Section Surface */
+html.light .bg-\[\#120d24\],
+[color-scheme="light"] .bg-\[\#120d24\],
+body.light-mode .bg-\[\#120d24\] {
+    background-color: #f8fafc !important;
+    border-color: rgba(15, 23, 42, 0.06) !important;
+}
+html.light .bg-\[\#1e1338\],
+[color-scheme="light"] .bg-\[\#1e1338\] {
+    background-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 12%, #ffffff) !important;
+    color: color-mix(in srgb, var(--theme-primary, #7c3aed) 76%, #0f172a) !important;
+}
+
+/* App Developer Dark Crimson Pill & Icon Boxes in Light Mode */
+html.light .bg-\[\#160507\],
+html.light .bg-\[\#180508\],
+html.light .bg-\[\#1c080b\],
+[color-scheme="light"] .bg-\[\#160507\],
+[color-scheme="light"] .bg-\[\#180508\],
+[color-scheme="light"] .bg-\[\#1c080b\] {
+    background-color: color-mix(in srgb, var(--theme-primary, #ff0033) 10%, #ffffff) !important;
+    border-color: color-mix(in srgb, var(--theme-primary, #ff0033) 32%, transparent) !important;
+    color: color-mix(in srgb, var(--theme-primary, #ff0033) 80%, #0f172a) !important;
+}
+
+/* 9. Social Media Icon Buttons Across ALL 7 Themes (Light Mode + Hover Reactivity) */
+a.social-link-btn,
+footer a.social-link-btn,
+#hero a.rounded-full.bg-\[\#181233\] {
+    transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html.light a.social-link-btn,
+html.light footer a.social-link-btn,
+html.light #hero a.rounded-full.bg-\[\#181233\],
+[color-scheme="light"] a.social-link-btn,
+[color-scheme="light"] footer a.social-link-btn,
+[color-scheme="light"] #hero a.rounded-full.bg-\[\#181233\],
+body.light-mode a.social-link-btn,
+body.light-mode footer a.social-link-btn {
+    background-color: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #334155 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+a.social-link-btn:hover,
+footer a.social-link-btn:hover,
+#hero a.rounded-full.bg-\[\#181233\]:hover,
+html.light a.social-link-btn:hover,
+html.light footer a.social-link-btn:hover,
+html.light #hero a.rounded-full.bg-\[\#181233\]:hover,
+[color-scheme="light"] a.social-link-btn:hover,
+[color-scheme="light"] footer a.social-link-btn:hover,
+[color-scheme="light"] #hero a.rounded-full.bg-\[\#181233\]:hover,
+body.light-mode a.social-link-btn:hover,
+body.light-mode footer a.social-link-btn:hover {
+    background-color: var(--theme-primary, #ff0033) !important;
+    border-color: var(--theme-primary, #ff0033) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    box-shadow: 0 8px 20px -4px color-mix(in srgb, var(--theme-primary, #ff0033) 45%, transparent) !important;
+    transform: none !important;
+}
+a.social-link-btn:hover svg,
+footer a.social-link-btn:hover svg,
+#hero a.rounded-full.bg-\[\#181233\]:hover svg,
+html.light a.social-link-btn:hover svg,
+html.light footer a.social-link-btn:hover svg,
+html.light #hero a.rounded-full.bg-\[\#181233\]:hover svg,
+[color-scheme="light"] a.social-link-btn:hover svg,
+[color-scheme="light"] footer a.social-link-btn:hover svg,
+[color-scheme="light"] #hero a.rounded-full.bg-\[\#181233\]:hover svg {
+    color: var(--theme-on-primary, #ffffff) !important;
+    fill: currentColor !important;
 }

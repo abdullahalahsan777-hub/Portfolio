@@ -59,7 +59,7 @@
 .software-card:hover {
     border-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 50%, transparent);
     box-shadow: 0 15px 35px -10px var(--theme-primary-glow, rgba(255, 107, 0, 0.25)), 0 0 15px color-mix(in srgb, var(--theme-primary, #ff6b00) 15%, transparent);
-    transform: translateY(-4px);
+    transform: none;
 }
 
 /* Theme reactive primary CTA button */
@@ -86,7 +86,7 @@
     color: #ffffff;
     border-color: var(--theme-primary, #ff6b00);
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.5)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 107, 0, 0.25));
-    transform: translateY(-2px);
+    transform: none;
 }
 .btn-orange-primary:hover::before {
     transform: translateX(125%);
@@ -106,7 +106,7 @@
     color: var(--theme-on-primary, #ffffff);
     border-color: var(--theme-primary, #ff6b00);
     box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.5)), 0 0 0 3px var(--theme-primary-glow, rgba(255, 107, 0, 0.2));
-    transform: translateY(-2px);
+    transform: none;
 }
 
 /* Continuous running statement ticker */
@@ -150,7 +150,7 @@ html.light .soft-card:hover,
 [color-scheme="light"] .soft-card:hover {
     border-color: var(--theme-primary, #ff6b00) !important;
     box-shadow: 0 15px 35px -8px var(--theme-primary-glow, rgba(255, 107, 0, 0.25)) !important;
-    transform: translateY(-4px);
+    transform: none;
 }
 html.light .software-card h3,
 html.light .soft-card h3,
@@ -189,10 +189,10 @@ html.light .btn-orange-primary:hover,
 html.light .btn-soft-orange:hover,
 [color-scheme="light"] .btn-orange-primary:hover,
 [color-scheme="light"] .btn-soft-orange:hover {
-    background: #0b1120 !important;
-    color: #ffffff !important;
+    background: #ffffff !important;
+    color: color-mix(in srgb, var(--theme-primary, #ff6b00) 76%, #0f172a) !important;
     border-color: var(--theme-primary, #ff6b00) !important;
-    box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.45)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 107, 0, 0.25)) !important;
+    box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--theme-primary, #ff6b00) 32%, transparent), 0 3px 8px -2px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* Theme outline button in light mode */
@@ -227,7 +227,7 @@ body.theme-app_software_developer footer .rounded-full.bg-\[\#121212\]:hover {
     background-color: var(--theme-primary, #ff6b00) !important;
     border-color: var(--theme-primary, #ff6b00) !important;
     color: var(--theme-on-primary, #ffffff) !important;
-    transform: scale(1.18) translateY(-3px) !important;
+    transform: scale(1.08) !important;
     box-shadow: 0 8px 24px var(--theme-primary-glow, rgba(255, 107, 0, 0.55)) !important;
 }
 .app-software-developer-footer a.footer-social-btn:hover svg,
@@ -279,7 +279,7 @@ body.light-mode.theme-app_software_developer footer .rounded-full.bg-\[\#121212\
     background-color: var(--theme-primary, #ff6b00) !important;
     border-color: var(--theme-primary, #ff6b00) !important;
     color: var(--theme-on-primary, #ffffff) !important;
-    transform: scale(1.18) translateY(-3px) !important;
+    transform: scale(1.08) !important;
     box-shadow: 0 8px 25px var(--theme-primary-glow, rgba(255, 107, 0, 0.55)) !important;
 }
 html.light .app-software-developer-footer a.footer-social-btn:hover svg,
@@ -315,7 +315,7 @@ body.light-mode.theme-app_software_developer footer a[title="Back to top"]:hover
     background-color: var(--theme-primary, #ff6b00) !important;
     border-color: var(--theme-primary, #ff6b00) !important;
     color: var(--theme-on-primary, #ffffff) !important;
-    transform: translateY(-3px) !important;
+    transform: none !important;
     box-shadow: 0 8px 20px var(--theme-primary-glow, rgba(255, 107, 0, 0.45)) !important;
 }
 
@@ -362,17 +362,20 @@ body.light-mode.theme-app_software_developer header#mainHeader a span.font-extra
     color: #0f172a !important;
 }
 
-html.light .theme-app_software_developer header#mainHeader nav a,
-[color-scheme="light"] .theme-app_software_developer header#mainHeader nav a,
-body.light-mode.theme-app_software_developer header#mainHeader nav a {
+html.light .theme-app_software_developer header#mainHeader nav a:not(.nav-link-active),
+[color-scheme="light"] .theme-app_software_developer header#mainHeader nav a:not(.nav-link-active),
+body.light-mode.theme-app_software_developer header#mainHeader nav a:not(.nav-link-active) {
     color: #475569 !important;
 }
 
 html.light .theme-app_software_developer header#mainHeader nav a:hover,
+html.light .theme-app_software_developer header#mainHeader nav a.nav-link-active,
 html.light .theme-app_software_developer header#mainHeader nav a.text-\[\#ff6b00\],
 [color-scheme="light"] .theme-app_software_developer header#mainHeader nav a:hover,
+[color-scheme="light"] .theme-app_software_developer header#mainHeader nav a.nav-link-active,
 [color-scheme="light"] .theme-app_software_developer header#mainHeader nav a.text-\[\#ff6b00\],
 body.light-mode.theme-app_software_developer header#mainHeader nav a:hover,
+body.light-mode.theme-app_software_developer header#mainHeader nav a.nav-link-active,
 body.light-mode.theme-app_software_developer header#mainHeader nav a.text-\[\#ff6b00\] {
     color: var(--theme-primary, #ff6b00) !important;
 }

@@ -75,7 +75,7 @@
     background: #0b1120;
     color: #ffffff;
     border-color: var(--theme-primary, #ccff00);
-    transform: translateY(-2px);
+    transform: none;
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(204, 255, 0, 0.55)), 0 0 0 4px var(--theme-primary-glow, rgba(204, 255, 0, 0.25));
 }
 
@@ -99,7 +99,7 @@
     border-color: var(--theme-primary, #ccff00);
     color: var(--theme-on-primary, #080808);
     box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(204, 255, 0, 0.45)), 0 0 0 3px var(--theme-primary-glow, rgba(204, 255, 0, 0.2));
-    transform: translateY(-2px);
+    transform: none;
 }
 
 /* Split Circle Backdrop (Half Black, Half Theme Accent) */
@@ -160,7 +160,7 @@
 .uiux-service-card:hover {
     background: #171717;
     border-color: color-mix(in srgb, var(--theme-primary, #ccff00) 40%, transparent);
-    transform: translateY(-4px);
+    transform: none;
     box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.8);
 }
 
@@ -209,7 +209,7 @@
 .uiux-tool-card:hover {
     background: #1c1c1c;
     border-color: color-mix(in srgb, var(--theme-primary, #ccff00) 35%, transparent);
-    transform: translateY(-4px);
+    transform: none;
     box-shadow: 0 10px 25px -5px var(--theme-primary-glow, rgba(204, 255, 0, 0.15));
 }
 
@@ -233,11 +233,11 @@
 }
 
 .uiux-pricing-card:hover {
-    transform: translateY(-5px);
+    transform: none;
 }
 
 .uiux-pricing-card.featured:hover {
-    transform: scale(1.02) translateY(-5px);
+    transform: scale(1.02);
 }
 
 /* ==========================================================================
@@ -336,12 +336,14 @@ html.light .theme-uiux_designer #mainHeader,
     border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
     box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04) !important;
 }
-html.light .theme-uiux_designer #mainHeader nav a,
-[color-scheme="light"] .theme-uiux_designer #mainHeader nav a {
+html.light .theme-uiux_designer #mainHeader nav a:not(.nav-link-active),
+[color-scheme="light"] .theme-uiux_designer #mainHeader nav a:not(.nav-link-active) {
     color: #475569 !important;
 }
 html.light .theme-uiux_designer #mainHeader nav a:hover,
 [color-scheme="light"] .theme-uiux_designer #mainHeader nav a:hover,
+html.light .theme-uiux_designer #mainHeader nav a.nav-link-active,
+[color-scheme="light"] .theme-uiux_designer #mainHeader nav a.nav-link-active,
 html.light .theme-uiux_designer #mainHeader nav a.font-bold,
 [color-scheme="light"] .theme-uiux_designer #mainHeader nav a.font-bold {
     color: var(--theme-primary, #65a30d) !important;
@@ -468,7 +470,7 @@ html.light .uiux-service-card:hover,
     background: #ffffff !important;
     border-color: var(--theme-primary, #84cc16) !important;
     box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.08) !important;
-    transform: translateY(-4px);
+    transform: none;
 }
 html.light .uiux-service-card h3,
 [color-scheme="light"] .uiux-service-card h3 {
@@ -512,7 +514,7 @@ html.light .uiux-tool-card:hover,
     background: #ffffff !important;
     border-color: var(--theme-primary, #84cc16) !important;
     box-shadow: 0 10px 25px -5px var(--theme-primary-glow, rgba(132, 204, 22, 0.2)) !important;
-    transform: translateY(-4px);
+    transform: none;
 }
 html.light .uiux-tool-card .rounded-2xl.bg-\[\#171717\],
 [color-scheme="light"] .uiux-tool-card .rounded-2xl.bg-\[\#171717\] {
@@ -659,55 +661,62 @@ html.light #contact .rounded-2xl.bg-\[\#111111\],
     border: 1px solid rgba(0, 0, 0, 0.08) !important;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
 }
-/* Contact Section & Contact Page Cards (Left Border & Light Mode) */
-html.light .theme-uiux_designer .rounded-2xl.bg-\[\#111111\],
-html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\],
-[color-scheme="light"] .theme-uiux_designer .rounded-2xl.bg-\[\#111111\],
-[color-scheme="light"] .theme-uiux_designer .rounded-3xl.bg-\[\#111111\],
-body.light-mode.theme-uiux_designer .rounded-2xl.bg-\[\#111111\],
-body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] {
+/* Contact Section & Contact Page Cards (Left Border scoped away from footer bento cards) */
+html.light .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\],
+html.light .theme-uiux_designer .border-l-4.bg-\[\#111111\],
+[color-scheme="light"] .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\],
+[color-scheme="light"] .theme-uiux_designer .border-l-4.bg-\[\#111111\],
+body.light-mode.theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\],
+body.light-mode.theme-uiux_designer .border-l-4.bg-\[\#111111\] {
     background-color: #ffffff !important;
     border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    border-left: 4px solid var(--theme-primary, #65a30d) !important;
+    border-left: 4px solid color-mix(in srgb, var(--theme-primary, #65a30d) 78%, #0f172a) !important;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
 }
-html.light .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] h4,
+html.light .theme-uiux_designer footer .rounded-3xl.bg-\[\#111111\],
+[color-scheme="light"] .theme-uiux_designer footer .rounded-3xl.bg-\[\#111111\],
+body.light-mode.theme-uiux_designer footer .rounded-3xl.bg-\[\#111111\] {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.05) !important;
+}
+html.light .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] h4,
 html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] h4,
-html.light .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] a,
-html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a,
-[color-scheme="light"] .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] h4,
+html.light .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] a:not(.uiux-btn-primary),
+html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:not(.uiux-btn-primary),
+[color-scheme="light"] .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] h4,
 [color-scheme="light"] .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] h4,
-[color-scheme="light"] .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] a,
-[color-scheme="light"] .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a,
-body.light-mode.theme-uiux_designer .rounded-2xl.bg-\[\#111111\] h4,
+[color-scheme="light"] .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] a:not(.uiux-btn-primary),
+[color-scheme="light"] .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:not(.uiux-btn-primary),
+body.light-mode.theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] h4,
 body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] h4,
-body.light-mode.theme-uiux_designer .rounded-2xl.bg-\[\#111111\] a,
-body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a {
+body.light-mode.theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] a:not(.uiux-btn-primary),
+body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:not(.uiux-btn-primary) {
     color: #0f172a !important;
 }
-html.light .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] a:hover,
-html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:hover,
-[color-scheme="light"] .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] a:hover,
-[color-scheme="light"] .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:hover,
-body.light-mode.theme-uiux_designer .rounded-2xl.bg-\[\#111111\] a:hover,
-body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:hover {
-    color: var(--theme-primary, #65a30d) !important;
+html.light .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] a:not(.uiux-btn-primary):hover,
+html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:not(.uiux-btn-primary):hover,
+[color-scheme="light"] .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] a:not(.uiux-btn-primary):hover,
+[color-scheme="light"] .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:not(.uiux-btn-primary):hover,
+body.light-mode.theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] a:not(.uiux-btn-primary):hover,
+body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] a:not(.uiux-btn-primary):hover {
+    color: color-mix(in srgb, var(--theme-primary, #65a30d) 72%, #0f172a) !important;
 }
-html.light .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] p,
+html.light .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] p,
 html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] p,
-[color-scheme="light"] .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] p,
+[color-scheme="light"] .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] p,
 [color-scheme="light"] .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] p,
-body.light-mode.theme-uiux_designer .rounded-2xl.bg-\[\#111111\] p,
+body.light-mode.theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] p,
 body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] p {
     color: #475569 !important;
 }
-html.light .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] span.text-\[\#ccff00\],
+html.light .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] span.text-\[\#ccff00\],
 html.light .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] span.text-\[\#ccff00\],
-[color-scheme="light"] .theme-uiux_designer .rounded-2xl.bg-\[\#111111\] span.text-\[\#ccff00\],
+[color-scheme="light"] .theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] span.text-\[\#ccff00\],
 [color-scheme="light"] .theme-uiux_designer .rounded-3xl.bg-\[\#111111\] span.text-\[\#ccff00\],
-body.light-mode.theme-uiux_designer .rounded-2xl.bg-\[\#111111\] span.text-\[\#ccff00\],
+body.light-mode.theme-uiux_designer #contact .rounded-2xl.bg-\[\#111111\] span.text-\[\#ccff00\],
 body.light-mode.theme-uiux_designer .rounded-3xl.bg-\[\#111111\] span.text-\[\#ccff00\] {
-    color: var(--theme-primary, #65a30d) !important;
+    color: color-mix(in srgb, var(--theme-primary, #65a30d) 72%, #0f172a) !important;
 }
 html.light #contact label,
 [color-scheme="light"] #contact label {
@@ -751,7 +760,7 @@ html.light #blog article.rounded-3xl.bg-\[\#111111\]:hover,
 [color-scheme="light"] #blog article.rounded-3xl.bg-\[\#111111\]:hover {
     border-color: var(--theme-primary, #84cc16) !important;
     box-shadow: 0 15px 35px -5px var(--theme-primary-glow, rgba(132, 204, 22, 0.15)) !important;
-    transform: translateY(-4px);
+    transform: none;
 }
 html.light #blog article h3,
 [color-scheme="light"] #blog article h3 {
@@ -827,10 +836,10 @@ html.light .uiux-btn-primary,
 }
 html.light .uiux-btn-primary:hover,
 [color-scheme="light"] .uiux-btn-primary:hover {
-    background: #0b1120 !important;
-    color: #ffffff !important;
-    border-color: var(--theme-primary, #ccff00) !important;
-    box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(204, 255, 0, 0.55)), 0 0 0 4px var(--theme-primary-glow, rgba(204, 255, 0, 0.25)) !important;
+    background: #ffffff !important;
+    color: color-mix(in srgb, var(--theme-primary, #65a30d) 65%, #0f172a) !important;
+    border-color: var(--theme-primary, #65a30d) !important;
+    box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--theme-primary, #65a30d) 30%, transparent), 0 3px 8px -2px rgba(15, 23, 42, 0.08) !important;
 }
 
 html.light .uiux-btn-outline,

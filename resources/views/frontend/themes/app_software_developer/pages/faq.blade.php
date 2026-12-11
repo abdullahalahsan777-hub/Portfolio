@@ -81,7 +81,7 @@
     <!-- CTA Section -->
     <section class="py-16 bg-[#080808] border-t border-white/5">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="p-8 sm:p-12 rounded-3xl border border-[#ff6b00]/30 shadow-2xl relative overflow-hidden" style="background: linear-gradient(135deg, color-mix(in srgb, var(--theme-primary, #ff6b00) 14%, #111111) 0%, #111111 55%, #080808 100%);">
+            <div class="faq-cta-card p-8 sm:p-12 rounded-3xl border border-[#ff6b00]/30 shadow-2xl relative overflow-hidden">
                 <span class="badge-bracket-orange mb-3 inline-block">{{ $settings['faq_cta_tag'] ?? 'Custom Systems' }}</span>
                 <h3 class="text-2xl sm:text-3xl font-black font-['Outfit'] text-white uppercase tracking-tight mb-3">
                     {{ $settings['faq_cta_title'] ?? 'NEED A CUSTOM SOFTWARE SOLUTION?' }}

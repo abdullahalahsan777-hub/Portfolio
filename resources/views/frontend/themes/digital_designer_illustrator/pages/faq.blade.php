@@ -79,7 +79,7 @@
                 </p>
                 <a href="{{ $settings['faq_cta_btn_url'] ?? route('contact') }}" class="theme-action-btn group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[var(--theme-primary,#e26d9b)] text-[var(--theme-on-primary,#ffffff)] text-xs sm:text-sm font-bold uppercase tracking-wider active:scale-95 transition-all duration-300">
                     <span>{{ $settings['faq_cta_btn_text'] ?? 'Contact Directly' }}</span>
-                    <i class="ph ph-arrow-up-right text-base transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                    <i class="ph ph-arrow-up-right text-base transition-transform duration-300 group-hover:translate-x-0.5"></i>
                 </a>
             </div>
         </div>

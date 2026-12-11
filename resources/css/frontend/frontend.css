@@ -230,18 +230,23 @@ body.light-mode {
 /* Base background overrides for dark page/section container wrappers */
 html.light .min-h-screen,
 [color-scheme="light"] .min-h-screen,
+html.light .bg-\[\#060606\],
 html.light .bg-\[\#070707\],
+html.light .bg-\[\#080614\],
 html.light .bg-\[\#080808\],
 html.light .bg-\[\#090714\],
+html.light .bg-\[\#090909\],
 html.light .bg-\[\#0a0a0a\],
 html.light .bg-\[\#0c0a18\],
 html.light .bg-\[\#0c0c0c\],
 html.light .bg-\[\#0d0d0d\],
 html.light .bg-\[\#0e0b1d\],
 html.light .bg-\[\#0e0e0e\],
+html.light .bg-\[\#0f0c1b\],
 html.light .bg-\[\#050505\],
 html.light .bg-\[\#050608\],
 html.light .bg-\[\#07080b\],
+html.light .bg-\[\#120d24\],
 html.light .bg-\[\#140608\],
 html.light .bg-\[\#140b05\],
 html.light .bg-\[\#150f2b\],
@@ -258,18 +263,23 @@ html.light .bg-slate-900,
 html.light .bg-slate-950,
 html.light .bg-gray-900,
 html.light .bg-gray-950,
+[color-scheme="light"] .bg-\[\#060606\],
 [color-scheme="light"] .bg-\[\#070707\],
+[color-scheme="light"] .bg-\[\#080614\],
 [color-scheme="light"] .bg-\[\#080808\],
 [color-scheme="light"] .bg-\[\#090714\],
+[color-scheme="light"] .bg-\[\#090909\],
 [color-scheme="light"] .bg-\[\#0a0a0a\],
 [color-scheme="light"] .bg-\[\#0c0a18\],
 [color-scheme="light"] .bg-\[\#0c0c0c\],
 [color-scheme="light"] .bg-\[\#0d0d0d\],
 [color-scheme="light"] .bg-\[\#0e0b1d\],
 [color-scheme="light"] .bg-\[\#0e0e0e\],
+[color-scheme="light"] .bg-\[\#0f0c1b\],
 [color-scheme="light"] .bg-\[\#050505\],
 [color-scheme="light"] .bg-\[\#050608\],
 [color-scheme="light"] .bg-\[\#07080b\],
+[color-scheme="light"] .bg-\[\#120d24\],
 [color-scheme="light"] .bg-\[\#140608\],
 [color-scheme="light"] .bg-\[\#140b05\],
 [color-scheme="light"] .bg-\[\#150f2b\],
@@ -320,12 +330,12 @@ html.light h6,
 }
 
 /* Standalone text-white elements that are NOT inside buttons or badges */
-html.light .text-white:not(button):not(button *):not(a.btn-primary):not(a.btn-primary *):not([class*="-btn-"]):not([class*="-btn-"] *):not([class*="btn-"]):not([class*="btn-"] *):not(.highlighted):not(.highlighted *):not(.featured):not(.featured *):not([class*="bg-indigo-600"]):not([class*="bg-indigo-600"] *):not(.bg-\[\#7c3aed\]):not(.bg-\[\#7c3aed\] *):not(.bg-\[\#ff0033\]):not(.bg-\[\#ff0033\] *):not(.from-\[\#ff0033\]):not(.from-\[\#ff0033\] *):not(.bg-\[\#ff6b00\]):not(.bg-\[\#ff6b00\] *):not(.bg-\[\#e26d9b\]):not(.bg-\[\#e26d9b\] *):not(.bg-emerald-600):not(.bg-emerald-600 *):not(.bg-black):not(.bg-black *),
-html.light .text-\[\#ffffff\]:not(button):not(button *):not([class*="-btn-"]):not([class*="-btn-"] *):not([class*="btn-"]):not([class*="btn-"] *):not(.bg-\[\#ff0033\]):not(.bg-\[\#ff0033\] *),
-html.light .text-\[\#f5f3ff\]:not(button):not(button *):not([class*="-btn-"]):not([class*="-btn-"] *):not([class*="btn-"]):not([class*="btn-"] *),
-[color-scheme="light"] .text-white:not(button):not(button *):not(a.btn-primary):not(a.btn-primary *):not([class*="-btn-"]):not([class*="-btn-"] *):not([class*="btn-"]):not([class*="btn-"] *):not(.highlighted):not(.highlighted *):not(.featured):not(.featured *):not([class*="bg-indigo-600"]):not([class*="bg-indigo-600"] *):not(.bg-\[\#7c3aed\]):not(.bg-\[\#7c3aed\] *):not(.bg-\[\#ff0033\]):not(.bg-\[\#ff0033\] *):not(.from-\[\#ff0033\]):not(.from-\[\#ff0033\] *):not(.bg-\[\#ff6b00\]):not(.bg-\[\#ff6b00\] *):not(.bg-\[\#e26d9b\]):not(.bg-\[\#e26d9b\] *):not(.bg-emerald-600):not(.bg-emerald-600 *):not(.bg-black):not(.bg-black *),
-[color-scheme="light"] .text-\[\#ffffff\]:not(button):not(button *):not([class*="-btn-"]):not([class*="-btn-"] *):not([class*="btn-"]):not([class*="btn-"] *):not(.bg-\[\#ff0033\]):not(.bg-\[\#ff0033\] *),
-[color-scheme="light"] .text-\[\#f5f3ff\]:not(button):not(button *):not([class*="-btn-"]):not([class*="-btn-"] *) {
+html.light .text-white:not(button):not(button *):not(a.btn-primary):not(a.btn-primary *):not([class*="-btn"]):not([class*="-btn"] *):not([class*="btn-"]):not([class*="btn-"] *):not(.highlighted):not(.highlighted *):not(.featured):not(.featured *):not([class*="bg-indigo-600"]):not([class*="bg-indigo-600"] *):not(.bg-\[\#7c3aed\]):not(.bg-\[\#7c3aed\] *):not(.bg-\[\#ff0033\]):not(.bg-\[\#ff0033\] *):not(.from-\[\#ff0033\]):not(.from-\[\#ff0033\] *):not(.bg-\[\#ff6b00\]):not(.bg-\[\#ff6b00\] *):not(.bg-\[\#e26d9b\]):not(.bg-\[\#e26d9b\] *):not(.bg-emerald-600):not(.bg-emerald-600 *):not(.bg-black):not(.bg-black *),
+html.light .text-\[\#ffffff\]:not(button):not(button *):not([class*="-btn"]):not([class*="-btn"] *):not([class*="btn-"]):not([class*="btn-"] *):not(.bg-\[\#ff0033\]):not(.bg-\[\#ff0033\] *),
+html.light .text-\[\#f5f3ff\]:not(button):not(button *):not([class*="-btn"]):not([class*="-btn"] *):not([class*="btn-"]):not([class*="btn-"] *),
+[color-scheme="light"] .text-white:not(button):not(button *):not(a.btn-primary):not(a.btn-primary *):not([class*="-btn"]):not([class*="-btn"] *):not([class*="btn-"]):not([class*="btn-"] *):not(.highlighted):not(.highlighted *):not(.featured):not(.featured *):not([class*="bg-indigo-600"]):not([class*="bg-indigo-600"] *):not(.bg-\[\#7c3aed\]):not(.bg-\[\#7c3aed\] *):not(.bg-\[\#ff0033\]):not(.bg-\[\#ff0033\] *):not(.from-\[\#ff0033\]):not(.from-\[\#ff0033\] *):not(.bg-\[\#ff6b00\]):not(.bg-\[\#ff6b00\] *):not(.bg-\[\#e26d9b\]):not(.bg-\[\#e26d9b\] *):not(.bg-emerald-600):not(.bg-emerald-600 *):not(.bg-black):not(.bg-black *),
+[color-scheme="light"] .text-\[\#ffffff\]:not(button):not(button *):not([class*="-btn"]):not([class*="-btn"] *):not([class*="btn-"]):not([class*="btn-"] *):not(.bg-\[\#ff0033\]):not(.bg-\[\#ff0033\] *),
+[color-scheme="light"] .text-\[\#f5f3ff\]:not(button):not(button *):not([class*="-btn"]):not([class*="-btn"] *) {
     color: #0f172a !important;
 }
 
@@ -447,6 +457,9 @@ html.light .dev-pricing-card.featured *,
 html.light .soft-card,
 html.light .software-card,
 html.light .app-card,
+html.light .gallery-item-card,
+html.light .gd-blog-card,
+html.light .gd-testimonial-card,
 html.light .dev-service-card:not(.highlighted),
 html.light .dev-pricing-card:not(.featured),
 html.light .gd-service-row,
@@ -454,16 +467,31 @@ html.light .gd-project-card,
 html.light .gd-resume-card,
 html.light .gd-skill-badge,
 html.light .illustrator-card,
+html.light .bg-\[\#0a0f1d\],
+html.light .bg-\[\#0b0b0b\],
+html.light .bg-\[\#0b101e\],
+html.light .bg-\[\#0c0c0c\],
+html.light .bg-\[\#0c0e13\],
+html.light .bg-\[\#0c1222\],
+html.light .bg-\[\#0d0a17\],
 html.light .bg-\[\#0f0f0f\],
 html.light .bg-\[\#101010\],
 html.light .bg-\[\#111111\],
 html.light .bg-\[\#121212\],
+html.light .bg-\[\#121826\],
+html.light .bg-\[\#130e27\],
+html.light .bg-\[\#130e27\]\/90,
 html.light .bg-\[\#131313\],
 html.light .bg-\[\#141414\],
+html.light .bg-\[\#140f2b\],
+html.light .bg-\[\#150f2c\],
 html.light .bg-\[\#151515\],
+html.light .bg-\[\#15161c\],
 html.light .bg-\[\#161616\],
 html.light .bg-\[\#171717\],
+html.light .bg-\[\#181329\],
 html.light .bg-\[\#181818\],
+html.light .bg-\[\#181a20\],
 html.light .bg-\[\#191919\],
 html.light .bg-\[\#1a1a1a\],
 html.light .bg-\[\#1c1c1c\],
@@ -482,17 +510,38 @@ html.light .bg-black\/80,
 [color-scheme="light"] .soft-card,
 [color-scheme="light"] .software-card,
 [color-scheme="light"] .app-card,
+[color-scheme="light"] .gallery-item-card,
+[color-scheme="light"] .gd-blog-card,
+[color-scheme="light"] .gd-testimonial-card,
 [color-scheme="light"] .dev-service-card:not(.highlighted),
 [color-scheme="light"] .dev-pricing-card:not(.featured),
 [color-scheme="light"] .gd-service-row,
+[color-scheme="light"] .gd-project-card,
+[color-scheme="light"] .gd-resume-card,
+[color-scheme="light"] .gd-skill-badge,
 [color-scheme="light"] .illustrator-card,
+[color-scheme="light"] .bg-\[\#0a0f1d\],
+[color-scheme="light"] .bg-\[\#0b0b0b\],
+[color-scheme="light"] .bg-\[\#0b101e\],
+[color-scheme="light"] .bg-\[\#0c0c0c\],
+[color-scheme="light"] .bg-\[\#0c0e13\],
+[color-scheme="light"] .bg-\[\#0c1222\],
+[color-scheme="light"] .bg-\[\#0d0a17\],
 [color-scheme="light"] .bg-\[\#0f0f0f\],
 [color-scheme="light"] .bg-\[\#101010\],
 [color-scheme="light"] .bg-\[\#111111\],
 [color-scheme="light"] .bg-\[\#121212\],
+[color-scheme="light"] .bg-\[\#121826\],
+[color-scheme="light"] .bg-\[\#130e27\],
+[color-scheme="light"] .bg-\[\#130e27\]\/90,
 [color-scheme="light"] .bg-\[\#141414\],
+[color-scheme="light"] .bg-\[\#140f2b\],
+[color-scheme="light"] .bg-\[\#150f2c\],
+[color-scheme="light"] .bg-\[\#15161c\],
 [color-scheme="light"] .bg-\[\#161616\],
+[color-scheme="light"] .bg-\[\#181329\],
 [color-scheme="light"] .bg-\[\#181818\],
+[color-scheme="light"] .bg-\[\#181a20\],
 [color-scheme="light"] .bg-\[\#1a1a1a\],
 [color-scheme="light"] .bg-\[\#181233\],
 [color-scheme="light"] .bg-\[\#140f29\],
@@ -569,13 +618,13 @@ html.light #mainHeader nav a,
 html.light #mainHeader nav a:hover,
 [color-scheme="light"] #mainHeader nav a:hover,
 body.light-mode #mainHeader nav a:hover {
-    color: var(--theme-accent-hover, #7c3aed) !important;
+    color: var(--theme-primary, var(--theme-accent-hover, #7c3aed)) !important;
 }
 
-html.light #mainHeader nav a.font-bold,
-[color-scheme="light"] #mainHeader nav a.font-bold,
-body.light-mode #mainHeader nav a.font-bold {
-    color: var(--theme-nav-active, #7c3aed) !important;
+html.light #mainHeader nav a.nav-link-active,
+[color-scheme="light"] #mainHeader nav a.nav-link-active,
+body.light-mode #mainHeader nav a.nav-link-active {
+    color: var(--theme-primary, var(--theme-nav-active, #7c3aed)) !important;
 }
 
 html.light #mainHeader a span.font-bold,
@@ -602,22 +651,26 @@ html.light footer,
 }
 
 html.light footer h4,
-html.light footer .font-bold,
+html.light footer blockquote,
+html.light footer strong.font-bold,
+html.light footer div.font-bold:not(button):not(a),
+html.light footer p.font-bold,
 [color-scheme="light"] footer h4,
-[color-scheme="light"] footer .font-bold {
+[color-scheme="light"] footer blockquote,
+[color-scheme="light"] footer strong.font-bold {
     color: #0f172a !important;
 }
 
-html.light footer a:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]),
-[color-scheme="light"] footer a:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) {
+html.light footer a:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]),
+[color-scheme="light"] footer a:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]) {
     color: #64748b !important;
     transition: color 0.2s ease, transform 0.2s ease !important;
 }
 
 /* Footer menu links hover with theme color in light mode */
-html.light footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]),
-[color-scheme="light"] footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]),
-body.light-mode footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) {
+html.light footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]),
+[color-scheme="light"] footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]),
+body.light-mode footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]) {
     color: var(--theme-accent-hover, #7c3aed) !important;
 }
 
@@ -661,7 +714,7 @@ html.light .theme-graphic_designer, [color-scheme="light"] .theme-graphic_design
 }
 html.light .theme-graphic_designer #mainHeader nav a:hover, [color-scheme="light"] .theme-graphic_designer #mainHeader nav a:hover { color: var(--theme-primary, #7c3aed) !important; }
 html.light .theme-graphic_designer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-graphic_designer #mainHeader nav a.font-bold { color: var(--theme-primary, #7c3aed) !important; }
-html.light .theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: var(--theme-primary, #7c3aed) !important; }
+html.light .theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]), [color-scheme="light"] .theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]) { color: var(--theme-primary, #7c3aed) !important; }
 
 /* 2. Developer (GLINT - Theme Reactive Accent) */
 html.light .theme-developer, [color-scheme="light"] .theme-developer, body.theme-developer {
@@ -670,7 +723,7 @@ html.light .theme-developer, [color-scheme="light"] .theme-developer, body.theme
 }
 html.light .theme-developer #mainHeader nav a:hover, [color-scheme="light"] .theme-developer #mainHeader nav a:hover { color: var(--theme-primary, #059669) !important; }
 html.light .theme-developer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-developer #mainHeader nav a.font-bold { color: var(--theme-primary, #059669) !important; }
-html.light .theme-developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: var(--theme-primary, #059669) !important; }
+html.light .theme-developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]), [color-scheme="light"] .theme-developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]) { color: var(--theme-primary, #059669) !important; }
 
 /* 3. UI/UX Designer (Theme Reactive Accent) */
 html.light .theme-uiux_designer, [color-scheme="light"] .theme-uiux_designer, body.theme-uiux_designer {
@@ -679,7 +732,7 @@ html.light .theme-uiux_designer, [color-scheme="light"] .theme-uiux_designer, bo
 }
 html.light .theme-uiux_designer #mainHeader nav a:hover, [color-scheme="light"] .theme-uiux_designer #mainHeader nav a:hover { color: var(--theme-primary, #65a30d) !important; }
 html.light .theme-uiux_designer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-uiux_designer #mainHeader nav a.font-bold { color: var(--theme-primary, #65a30d) !important; }
-html.light .theme-uiux_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-uiux_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: var(--theme-primary, #65a30d) !important; }
+html.light .theme-uiux_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]), [color-scheme="light"] .theme-uiux_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]) { color: var(--theme-primary, #65a30d) !important; }
 
 /* 4. App Developer (Theme Reactive Accent) */
 html.light .theme-app_developer, [color-scheme="light"] .theme-app_developer, body.theme-app_developer {
@@ -688,7 +741,7 @@ html.light .theme-app_developer, [color-scheme="light"] .theme-app_developer, bo
 }
 html.light .theme-app_developer #mainHeader nav a:hover, [color-scheme="light"] .theme-app_developer #mainHeader nav a:hover { color: var(--theme-primary, #ff0033) !important; }
 html.light .theme-app_developer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-app_developer #mainHeader nav a.font-bold { color: var(--theme-primary, #ff0033) !important; }
-html.light .theme-app_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-app_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: var(--theme-primary, #ff0033) !important; }
+html.light .theme-app_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]), [color-scheme="light"] .theme-app_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]) { color: var(--theme-primary, #ff0033) !important; }
 
 /* 5. App & Software Developer (Theme Reactive Accent) */
 html.light .theme-app_software_developer, [color-scheme="light"] .theme-app_software_developer, body.theme-app_software_developer {
@@ -697,16 +750,25 @@ html.light .theme-app_software_developer, [color-scheme="light"] .theme-app_soft
 }
 html.light .theme-app_software_developer #mainHeader nav a:hover, [color-scheme="light"] .theme-app_software_developer #mainHeader nav a:hover { color: var(--theme-primary, #ff6b00) !important; }
 html.light .theme-app_software_developer #mainHeader nav a.font-bold, [color-scheme="light"] .theme-app_software_developer #mainHeader nav a.font-bold { color: var(--theme-primary, #ff6b00) !important; }
-html.light .theme-app_software_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-app_software_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: var(--theme-primary, #ff6b00) !important; }
+html.light .theme-app_software_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]), [color-scheme="light"] .theme-app_software_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]) { color: var(--theme-primary, #ff6b00) !important; }
 
-/* 6. Digital Designer & Illustrator (Electric Magenta / Pink) */
+/* 6. Digital Designer & Illustrator (Theme Reactive Accent) */
 html.light .theme-digital_designer_illustrator, [color-scheme="light"] .theme-digital_designer_illustrator, body.theme-digital_designer_illustrator {
-    --theme-accent-hover: #db2777;
-    --theme-nav-active: #db2777;
+    --theme-accent-hover: var(--theme-primary, #db2777);
+    --theme-nav-active: var(--theme-primary, #db2777);
 }
-html.light .theme-digital_designer_illustrator #mainHeader nav a:hover, [color-scheme="light"] .theme-digital_designer_illustrator #mainHeader nav a:hover { color: #db2777 !important; }
-html.light .theme-digital_designer_illustrator #mainHeader nav a.font-bold, [color-scheme="light"] .theme-digital_designer_illustrator #mainHeader nav a.font-bold { color: #db2777 !important; }
-html.light .theme-digital_designer_illustrator footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]), [color-scheme="light"] .theme-digital_designer_illustrator footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) { color: #db2777 !important; }
+html.light .theme-digital_designer_illustrator #mainHeader nav a:hover, [color-scheme="light"] .theme-digital_designer_illustrator #mainHeader nav a:hover { color: var(--theme-primary, #db2777) !important; }
+html.light .theme-digital_designer_illustrator #mainHeader nav a.nav-link-active, [color-scheme="light"] .theme-digital_designer_illustrator #mainHeader nav a.nav-link-active { color: var(--theme-primary, #db2777) !important; }
+html.light .theme-digital_designer_illustrator footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]), [color-scheme="light"] .theme-digital_designer_illustrator footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]) { color: var(--theme-primary, #db2777) !important; }
+
+/* 7. Laravel Developer (Theme Reactive Accent) */
+html.light .theme-laravel_developer, [color-scheme="light"] .theme-laravel_developer, body.theme-laravel_developer {
+    --theme-accent-hover: var(--theme-primary, #00e5ff);
+    --theme-nav-active: var(--theme-primary, #00e5ff);
+}
+html.light .theme-laravel_developer #mainHeader nav a:hover, [color-scheme="light"] .theme-laravel_developer #mainHeader nav a:hover { color: var(--theme-primary, #00e5ff) !important; }
+html.light .theme-laravel_developer #mainHeader nav a.nav-link-active, [color-scheme="light"] .theme-laravel_developer #mainHeader nav a.nav-link-active { color: var(--theme-primary, #00e5ff) !important; }
+html.light .theme-laravel_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]), [color-scheme="light"] .theme-laravel_developer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn"]):not([class*="btn-"]) { color: var(--theme-primary, #00e5ff) !important; }
 
 /* --------------------------------------------------------------------------
    DARK MODE OVERRIDES
@@ -755,9 +817,9 @@ html.dark #mainHeader,
     border-bottom-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-html.dark #mainHeader nav a,
-[color-scheme="dark"] #mainHeader nav a {
-    color: #cbd5e1 !important;
+html.dark #mainHeader nav a:not(.nav-link-active),
+[color-scheme="dark"] #mainHeader nav a:not(.nav-link-active) {
+    color: #cbd5e1;
 }
 
 html.dark footer,

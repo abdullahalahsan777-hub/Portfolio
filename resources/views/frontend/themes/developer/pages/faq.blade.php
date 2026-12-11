@@ -57,7 +57,7 @@
             </div>
 
             <!-- Still Have Questions CTA Banner -->
-            <div class="mt-16 p-8 sm:p-12 rounded-3xl bg-[#111111] border border-[#00ff88]/30 text-center space-y-4 shadow-2xl">
+            <div class="faq-cta-card mt-16 p-8 sm:p-12 rounded-3xl bg-[#111111] border border-[#00ff88]/30 text-center space-y-4 shadow-2xl">
                 <span class="text-xs font-mono font-bold text-[#00ff88] uppercase tracking-wider block">
                     // {{ $settings['faq_cta_tag'] ?? 'CUSTOM ENGINEERING REQUIREMENTS' }}
                 </span>

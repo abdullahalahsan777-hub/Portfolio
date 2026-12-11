@@ -23,25 +23,51 @@
 
 /* Base Body & Container */
 .theme-graphic_designer {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Poppins', 'Inter', -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-stack-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-stack-display: 'Poppins', 'Inter', -apple-system, sans-serif;
+    --font-stack-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     background-color: var(--gd-bg-main);
     color: var(--gd-text-primary);
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+    letter-spacing: -0.006em;
 }
 
 .theme-graphic_designer h1,
 .theme-graphic_designer h2,
-.theme-graphic_designer h3 {
-    font-family: 'Syne', 'Outfit', -apple-system, sans-serif;
-    letter-spacing: -0.03em;
-    font-weight: 800;
+.theme-graphic_designer .font-display {
+    font-family: 'Poppins', 'Inter', -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+}
+
+.theme-graphic_designer h3,
+.theme-graphic_designer h4 {
+    font-family: 'Poppins', 'Inter', -apple-system, sans-serif;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+}
+
+.theme-graphic_designer .font-mono,
+.theme-graphic_designer .gd-kicker {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .theme-graphic_designer .gd-kicker {
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 0.16em;
-    font-weight: 700;
+    letter-spacing: 0.12em;
+    font-weight: 600;
     text-transform: uppercase;
+}
+
+.theme-graphic_designer .gd-btn-primary,
+.theme-graphic_designer .gd-btn-outline,
+.theme-graphic_designer button,
+.theme-graphic_designer input,
+.theme-graphic_designer textarea,
+.theme-graphic_designer select {
+    font-family: var(--font-sans);
 }
 
 /* Custom Geometric Flower Shape (as seen behind designer in the hero & testimonial) */
@@ -92,7 +118,7 @@
     background: #0b1120;
     color: #ffffff;
     border-color: var(--theme-primary, #7c3aed);
-    transform: translateY(-2px);
+    transform: none;
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(124, 58, 237, 0.6)), 0 0 0 4px var(--theme-primary-glow, rgba(124, 58, 237, 0.25));
 }
 
@@ -115,7 +141,7 @@
     border-color: var(--theme-primary, #7c3aed);
     color: var(--theme-on-primary, #ffffff);
     box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(124, 58, 237, 0.45)), 0 0 0 3px var(--theme-primary-glow, rgba(124, 58, 237, 0.2));
-    transform: translateY(-2px);
+    transform: none;
 }
 
 /* Service Row Cards (What do I offer?) */
@@ -131,8 +157,7 @@
 .gd-service-row:hover {
     background: rgba(30, 22, 64, 0.8);
     border-color: color-mix(in srgb, var(--theme-primary, #a855f7) 40%, transparent);
-    transform: translateX(6px);
-    box-shadow: 0 12px 30px -10px var(--theme-primary-glow, rgba(124, 58, 237, 0.25));
+    box-shadow: 0 12px 30px -10px var(--theme-primary-glow, rgba(124, 58, 237, 0.28));
 }
 
 .gd-service-row:hover .gd-arrow-icon {
@@ -153,7 +178,7 @@
 
 .gd-project-card:hover {
     border-color: color-mix(in srgb, var(--theme-primary, #a855f7) 45%, transparent);
-    transform: translateY(-6px);
+    transform: none;
     box-shadow: 0 20px 40px -10px var(--theme-primary-glow, rgba(124, 58, 237, 0.3));
 }
 
@@ -174,13 +199,41 @@
     border: 1px solid rgba(168, 85, 247, 0.14);
     border-radius: 1.25rem;
     padding: 1.5rem;
-    transition: all 0.3s ease;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .gd-resume-card:hover {
     background: rgba(28, 20, 58, 0.85);
-    border-color: rgba(168, 85, 247, 0.3);
-    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--theme-primary, #a855f7) 42%, transparent);
+    box-shadow: 0 12px 28px -10px var(--theme-primary-glow, rgba(124, 58, 237, 0.25));
+    transform: none;
+}
+
+/* Blog Cards (Silky smooth hover, zero cursor-edge jitter) */
+.gd-blog-card {
+    background: #150f2c;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.5rem;
+    padding: 1rem;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s ease, background-color 0.35s ease;
+    box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.gd-blog-card:hover {
+    background: #1a1236;
+    border-color: color-mix(in srgb, var(--theme-primary, #a855f7) 50%, transparent);
+    transform: none;
+    box-shadow: 0 22px 42px -12px var(--theme-primary-glow, rgba(124, 58, 237, 0.32));
+}
+
+/* Gallery & Testimonial Cards */
+.gd-testimonial-card {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.gd-testimonial-card:hover {
+    border-color: color-mix(in srgb, var(--theme-primary, #a855f7) 55%, transparent);
+    box-shadow: 0 18px 36px -12px var(--theme-primary-glow, rgba(124, 58, 237, 0.28));
 }
 
 /* Skills Tool Cards */
@@ -199,7 +252,7 @@
 .gd-skill-badge:hover {
     background: #211847;
     border-color: rgba(168, 85, 247, 0.4);
-    transform: translateY(-4px);
+    transform: none;
     box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.25);
 }
 
@@ -282,7 +335,7 @@ html.light .gd-service-row:hover,
 [color-scheme="light"] .gd-service-row:hover {
     border-color: var(--theme-primary, #7c3aed) !important;
     box-shadow: 0 15px 35px -8px var(--theme-primary-glow, rgba(124, 58, 237, 0.18)) !important;
-    transform: translateY(-2px);
+    transform: none;
 }
 html.light .gd-service-row h3,
 html.light .gd-service-row .text-white,
@@ -395,7 +448,7 @@ html.light .gd-project-card:hover,
 [color-scheme="light"] .gd-project-card:hover {
     border-color: var(--theme-primary, #7c3aed) !important;
     box-shadow: 0 20px 40px -10px var(--theme-primary-glow, rgba(124, 58, 237, 0.22)) !important;
-    transform: translateY(-6px);
+    transform: none;
 }
 
 html.light .gd-project-card h3,
@@ -559,7 +612,7 @@ html.light .gd-resume-card:hover,
     background-color: #ffffff !important;
     border-color: var(--theme-primary, #7c3aed) !important;
     box-shadow: 0 15px 35px -8px var(--theme-primary-glow, rgba(124, 58, 237, 0.18)) !important;
-    transform: translateY(-4px);
+    transform: none;
 }
 
 html.light .gd-resume-card h4,
@@ -710,23 +763,23 @@ html.light #contact .gd-watermark-text,
 }
 
 /* =========================================================================
-   HEADER & FOOTER MENU HOVER WITH THEME COLOR IN LIGHT MODE
+   HEADER & FOOTER MENU HOVER WITH THEME COLOR IN LIGHT MODE (Scoped)
    ========================================================================= */
-html.light #mainHeader nav a:hover,
-[color-scheme="light"] #mainHeader nav a:hover,
-body.light-mode #mainHeader nav a:hover {
+html.light .theme-graphic_designer #mainHeader nav a:hover,
+[color-scheme="light"] .theme-graphic_designer #mainHeader nav a:hover,
+body.light-mode.theme-graphic_designer #mainHeader nav a:hover {
     color: var(--theme-primary, #7c3aed) !important;
 }
 
-html.light #mainHeader nav a.font-bold,
-[color-scheme="light"] #mainHeader nav a.font-bold,
-body.light-mode #mainHeader nav a.font-bold {
-    color: var(--theme-primary, #7c3aed) !important;
+html.light .theme-graphic_designer #mainHeader nav a.nav-link-active,
+[color-scheme="light"] .theme-graphic_designer #mainHeader nav a.nav-link-active,
+body.light-mode.theme-graphic_designer #mainHeader nav a.nav-link-active {
+    color: var(--theme-on-primary, #ffffff) !important;
 }
 
-html.light footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]),
-[color-scheme="light"] footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]),
-body.light-mode footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) {
+html.light .theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]),
+[color-scheme="light"] .theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]),
+body.light-mode.theme-graphic_designer footer a:hover:not(.btn-primary):not([class*="bg-"]):not([class*="-btn-"]) {
     color: var(--theme-primary, #7c3aed) !important;
 }
 

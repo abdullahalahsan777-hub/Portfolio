@@ -134,25 +134,30 @@
         }
         const triggerBtn = document.getElementById('paletteTriggerBtn');
         if (triggerBtn) {
+            const isLight = document.documentElement.classList.contains('light') || document.documentElement.getAttribute('color-scheme') === 'light';
             triggerBtn.style.borderColor = `#${hex}`;
-            triggerBtn.style.boxShadow = `0 0 20px rgba(${r}, ${g}, ${b}, 0.35), 0 10px 30px rgba(0, 0, 0, 0.8)`;
+            triggerBtn.style.boxShadow = isLight
+                ? `0 0 18px rgba(${r}, ${g}, ${b}, 0.25), 0 8px 24px rgba(15, 23, 42, 0.14)`
+                : `0 0 20px rgba(${r}, ${g}, ${b}, 0.35), 0 10px 30px rgba(0, 0, 0, 0.8)`;
         }
     }
 
     function markActiveColorSwatch(hex) {
         if (!hex) return;
         const normalized = hex.toLowerCase();
+        const isLight = document.documentElement.classList.contains('light') || document.documentElement.getAttribute('color-scheme') === 'light';
+        const ringBg = isLight ? '#ffffff' : '#0a0f1d';
         document.querySelectorAll('.palette-color-btn').forEach(btn => {
             const btnColor = (btn.getAttribute('data-color') || '').toLowerCase();
             const swatch = btn.querySelector('span:first-child');
             const textLabel = btn.querySelector('span:last-child');
             if (swatch) {
                 if (btnColor === normalized) {
-                    swatch.style.boxShadow = `0 0 0 3px #0a0f1d, 0 0 0 5px ${hex}, 0 0 16px ${hex}80`;
+                    swatch.style.boxShadow = `0 0 0 3px ${ringBg}, 0 0 0 5px ${hex}, 0 0 16px ${hex}80`;
                     swatch.style.transform = 'scale(1.08)';
                     if (textLabel) {
                         textLabel.classList.remove('text-neutral-400');
-                        textLabel.classList.add('text-white', 'font-bold');
+                        textLabel.classList.add('font-bold');
                         textLabel.style.color = hex;
                     }
                 } else {

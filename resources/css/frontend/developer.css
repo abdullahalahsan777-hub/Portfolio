@@ -85,7 +85,7 @@
     background: #0b1120;
     color: #ffffff;
     border-color: var(--theme-primary, #00ff88);
-    transform: translateY(-2px);
+    transform: none;
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(0, 255, 136, 0.6)), 0 0 0 4px var(--theme-primary-glow, rgba(0, 255, 136, 0.25));
 }
 
@@ -111,7 +111,7 @@
     border-color: var(--theme-primary, #00ff88);
     color: var(--theme-on-primary, #070707);
     box-shadow: 0 12px 28px -6px var(--theme-primary-glow, rgba(0, 255, 136, 0.45)), 0 0 0 3px var(--theme-primary-glow, rgba(0, 255, 136, 0.2));
-    transform: translateY(-2px);
+    transform: none;
 }
 
 /* Developer Repeating Marquee Ribbon */
@@ -185,7 +185,7 @@
 
 .dev-service-card:hover {
     border-color: color-mix(in srgb, var(--theme-primary, #00ff88) 45%, transparent);
-    transform: translateY(-4px);
+    transform: none;
     box-shadow: 0 15px 35px -10px var(--theme-primary-glow, rgba(0, 255, 136, 0.2));
 }
 
@@ -199,7 +199,7 @@
 }
 
 .dev-service-card.highlighted:hover {
-    transform: scale(1.03) translateY(-4px);
+    transform: scale(1.02);
 }
 
 /* Pricing Card Components */
@@ -214,7 +214,7 @@
 
 .dev-pricing-card:hover {
     border-color: color-mix(in srgb, var(--theme-primary, #00ff88) 40%, transparent);
-    transform: translateY(-4px);
+    transform: none;
 }
 
 .dev-pricing-card.featured {
@@ -226,7 +226,7 @@
 }
 
 .dev-pricing-card.featured:hover {
-    transform: scale(1.04) translateY(-4px);
+    transform: scale(1.02);
 }
 
 /* ==========================================================================
@@ -260,7 +260,7 @@ html.light .dev-service-card:not(.highlighted):hover,
 [color-scheme="light"] .dev-service-card:not(.highlighted):hover {
     border-color: var(--theme-primary, #059669) !important;
     box-shadow: 0 15px 35px -8px var(--theme-primary-glow, rgba(0, 255, 136, 0.25)) !important;
-    transform: translateY(-4px);
+    transform: none;
 }
 html.light .dev-service-card:not(.highlighted) h3,
 [color-scheme="light"] .dev-service-card:not(.highlighted) h3 {
@@ -300,7 +300,7 @@ html.light .dev-pricing-card:not(.featured):hover,
 [color-scheme="light"] .dev-pricing-card:not(.featured):hover {
     border-color: var(--theme-primary, #059669) !important;
     box-shadow: 0 20px 40px -10px var(--theme-primary-glow, rgba(5, 150, 105, 0.18)), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
-    transform: translateY(-4px);
+    transform: none;
 }
 
 html.light .dev-pricing-card:not(.featured) h3,

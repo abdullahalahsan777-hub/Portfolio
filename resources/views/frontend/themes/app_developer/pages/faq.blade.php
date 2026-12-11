@@ -75,7 +75,7 @@
     <!-- CTA Section -->
     <section class="py-16 bg-[#070707] border-t border-white/5">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="p-8 sm:p-12 rounded-3xl border border-[#ff0033]/30 shadow-2xl relative overflow-hidden" style="background: linear-gradient(135deg, color-mix(in srgb, var(--theme-primary, #ff0033) 14%, #0f0f0f) 0%, #0f0f0f 55%, #070707 100%);">
+            <div class="faq-cta-card p-8 sm:p-12 rounded-3xl border border-[#ff0033]/30 shadow-2xl relative overflow-hidden">
                 <span class="text-xs font-mono font-bold text-[#ff0033] uppercase tracking-widest block mb-2">{{ $settings['faq_cta_tag'] ?? '// TAILORED ARCHITECTURE' }}</span>
                 <h3 class="text-2xl sm:text-3xl font-black font-['Outfit'] text-white uppercase tracking-tight mb-3">
                     {{ $settings['faq_cta_title'] ?? 'HAVE A CUSTOM APP REQUIREMENT?' }}

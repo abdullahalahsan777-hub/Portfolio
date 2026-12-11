@@ -75,7 +75,7 @@
 .app-card:hover {
     border-color: color-mix(in srgb, var(--theme-primary, #ff0033) 50%, transparent);
     box-shadow: 0 15px 35px -10px var(--theme-primary-glow, rgba(255, 0, 51, 0.25)), 0 0 15px color-mix(in srgb, var(--theme-primary, #ff0033) 12%, transparent);
-    transform: translateY(-4px);
+    transform: none;
 }
 
 /* Theme Reactive Primary Pill CTA Button */
@@ -107,7 +107,7 @@
     color: #ffffff;
     border-color: var(--theme-primary, #ff0033);
     box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 0, 51, 0.6)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 0, 51, 0.25));
-    transform: translateY(-2px);
+    transform: none;
 }
 
 .btn-pill-red:hover::before {
@@ -129,7 +129,7 @@
 .metallic-badge:hover {
     border-color: var(--theme-primary, #ff0033);
     box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.5), 0 0 25px var(--theme-primary-glow, rgba(255, 0, 51, 0.6)), 0 12px 30px rgba(0, 0, 0, 0.9);
-    transform: translateY(-6px) scale(1.08);
+    transform: scale(1.04);
 }
 
 /* Soft fade for developer hero portrait cutout */
@@ -241,7 +241,7 @@ html.light .app-card:hover,
 [color-scheme="light"] .app-card:hover {
     border-color: color-mix(in srgb, var(--theme-primary, #ff0033) 50%, transparent) !important;
     box-shadow: 0 15px 35px -8px var(--theme-primary-glow, rgba(255, 0, 51, 0.2)) !important;
-    transform: translateY(-4px);
+    transform: none;
 }
 
 html.light .app-card h3,
@@ -485,7 +485,7 @@ html.light .metallic-badge:hover,
     border-color: var(--theme-primary, #ff0033) !important;
     color: var(--theme-on-primary, #ffffff) !important;
     box-shadow: 0 10px 25px var(--theme-primary-glow, rgba(255, 0, 51, 0.45)), 0 0 15px color-mix(in srgb, var(--theme-primary, #ff0033) 30%, transparent) !important;
-    transform: translateY(-6px) scale(1.08) !important;
+    transform: scale(1.04) !important;
 }
 
 html.light .metallic-badge:hover *,
@@ -503,10 +503,10 @@ html.light .btn-pill-red,
 }
 html.light .btn-pill-red:hover,
 [color-scheme="light"] .btn-pill-red:hover {
-    background: #0b1120 !important;
-    color: #ffffff !important;
+    background: #ffffff !important;
+    color: color-mix(in srgb, var(--theme-primary, #ff0033) 76%, #0f172a) !important;
     border-color: var(--theme-primary, #ff0033) !important;
-    box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 0, 51, 0.6)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 0, 51, 0.25)) !important;
+    box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--theme-primary, #ff0033) 32%, transparent), 0 3px 8px -2px rgba(15, 23, 42, 0.08) !important;
 }
 
 /* 5. Header Top Bar in Light Mode (Screenshot 3 fix) */
@@ -580,8 +580,8 @@ html.light .theme-app_developer #mainHeader,
     box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04) !important;
 }
 
-html.light .theme-app_developer #mainHeader nav a,
-[color-scheme="light"] .theme-app_developer #mainHeader nav a {
+html.light .theme-app_developer #mainHeader nav a:not(.nav-link-active),
+[color-scheme="light"] .theme-app_developer #mainHeader nav a:not(.nav-link-active) {
     color: #475569 !important;
     transition: color 0.2s ease !important;
 }
@@ -591,7 +591,9 @@ html.light .theme-app_developer #mainHeader nav a:hover,
     color: var(--theme-primary, #ff0033) !important;
 }
 
+html.light .theme-app_developer #mainHeader nav a.nav-link-active,
 html.light .theme-app_developer #mainHeader nav a.text-\[\#ff0033\],
+[color-scheme="light"] .theme-app_developer #mainHeader nav a.nav-link-active,
 [color-scheme="light"] .theme-app_developer #mainHeader nav a.text-\[\#ff0033\] {
     color: var(--theme-primary, #ff0033) !important;
     font-weight: 800 !important;
@@ -623,7 +625,7 @@ body.light-mode.theme-app_developer .rounded-xl.bg-\[\#141414\]:hover {
     border-color: var(--theme-primary, #ff0033) !important;
     color: var(--theme-on-primary, #ffffff) !important;
     box-shadow: 0 8px 20px var(--theme-primary-glow, rgba(255, 0, 51, 0.4)) !important;
-    transform: translateY(-2px) scale(1.05) !important;
+    transform: scale(1.03) !important;
 }
 
 html.light .theme-app_developer .rounded-xl.bg-\[\#141414\]:hover svg,
@@ -830,7 +832,7 @@ body.light-mode.theme-app_developer #services .app-card:hover a.rounded-full {
     border-color: var(--theme-primary, #ff0033) !important;
     color: var(--theme-on-primary, #ffffff) !important;
     box-shadow: 0 6px 20px var(--theme-primary-glow, rgba(255, 0, 51, 0.45)) !important;
-    transform: translateY(-2px) !important;
+    transform: none !important;
 }
 
 html.light .theme-app_developer #services .app-card a.rounded-full:hover span,

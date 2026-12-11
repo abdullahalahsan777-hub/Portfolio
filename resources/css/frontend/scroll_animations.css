@@ -19,62 +19,89 @@
     transition-delay: var(--reveal-delay, 0ms);
 }
 
-/* Revealed Active State */
-.reveal-init.revealed {
+/* Revealed Active State (temporary until reveal finishes cleanly) */
+.reveal-init.revealed:not(.reveal-done) {
     opacity: 1 !important;
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg) !important;
 }
 
-/* Animation Variants */
+/* Post-reveal settled state: explicitly clear transform so elements stay permanently anchored at (0,0) */
+.reveal-init.revealed.reveal-done {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+    transition-delay: 0ms;
+}
+
+/* Animation Variants (only while unrevealed so settled elements never revert or snap on hover) */
 
 /* 1. Fade Up (Default for Cards, Headings, Paragraphs) */
-.reveal-init.reveal-fade-up,
-.reveal-init:not([class*="reveal-fade-"]):not([class*="reveal-scale"]):not([class*="reveal-zoom"]):not([class*="reveal-flip"]) {
+.reveal-init.reveal-fade-up:not(.revealed),
+.reveal-init:not(.revealed):not([class*="reveal-fade-"]):not([class*="reveal-scale"]):not([class*="reveal-zoom"]):not([class*="reveal-flip"]) {
     transform: translate3d(0, 40px, 0);
 }
 
 /* 2. Fade Down (For Top Header Badges & Breadcrumbs) */
-.reveal-init.reveal-fade-down {
+.reveal-init.reveal-fade-down:not(.revealed) {
     transform: translate3d(0, -32px, 0);
 }
 
 /* 3. Fade Left (Enters from Left side) */
-.reveal-init.reveal-fade-left {
+.reveal-init.reveal-fade-left:not(.revealed) {
     transform: translate3d(-48px, 0, 0);
 }
 
 /* 4. Fade Right (Enters from Right side) */
-.reveal-init.reveal-fade-right {
+.reveal-init.reveal-fade-right:not(.revealed) {
     transform: translate3d(48px, 0, 0);
 }
 
 /* 5. Scale Up (For circular badges, avatars, spotlight cards) */
-.reveal-init.reveal-scale {
+.reveal-init.reveal-scale:not(.revealed) {
     transform: translate3d(0, 24px, 0) scale(0.92);
 }
 
 /* 6. Zoom In (For hero graphics and showcase images) */
-.reveal-init.reveal-zoom-in {
+.reveal-init.reveal-zoom-in:not(.revealed) {
     transform: scale(0.88);
 }
 
 /* 7. Subtle 3D Tilt Up (For modern tech cards) */
-.reveal-init.reveal-flip-up {
+.reveal-init.reveal-flip-up:not(.revealed) {
     transform: perspective(1000px) rotateX(12deg) translate3d(0, 36px, 0);
     transform-origin: center bottom;
 }
 
 /* Smooth Section Level Container Reveal */
-section.section-reveal-init {
+section.section-reveal-init:not(.section-revealed) {
     opacity: 0;
     transform: translate3d(0, 20px, 0);
     transition: opacity 0.9s var(--reveal-ease), transform 0.9s var(--reveal-ease);
     will-change: opacity, transform;
 }
 
+section.section-reveal-init {
+    transition: opacity 0.9s var(--reveal-ease), transform 0.9s var(--reveal-ease);
+}
+
 section.section-reveal-init.section-revealed {
     opacity: 1 !important;
     transform: translate3d(0, 0, 0) !important;
+}
+
+section.section-reveal-init.section-revealed.reveal-done {
+    will-change: auto;
+    transform: none !important;
+}
+
+/* Global Silky-Smooth Card Hover Utility (Stationary, soft glow + shadow) */
+.theme-card-smooth {
+    transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+    backface-visibility: hidden;
+}
+
+.theme-card-smooth:hover {
+    box-shadow: 0 12px 28px -8px var(--theme-primary-glow, rgba(124, 58, 237, 0.25)), 0 4px 14px -4px rgba(0, 0, 0, 0.16);
 }
 
 /* Staggered Delay Utilities for Manual Tagging */

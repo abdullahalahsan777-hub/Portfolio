@@ -62,7 +62,7 @@
                         <span class="font-bold text-[#151618] text-sm">{{ $authorName }}</span>
                     </div>
                 </div>
-                <a href="{{ route('contact') }}" class="ddi-btn-pill">
+                <a href="{{ route('contact') }}" class="ddi-btn-pill theme-action-btn">
                     <span>Discuss this post</span>
                     <span>&rarr;</span>
                 </a>

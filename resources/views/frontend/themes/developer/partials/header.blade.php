@@ -1,130 +1,147 @@
 <!-- =========================================================================
-     TOP INFO BAR & STICKY MAIN HEADER (Developer Theme - GLINT)
-     Sticky navigation bar with active route highlight and mobile support.
+     DEVELOPER (GLINT) HEADER — Razor Terminal Telemetry Bar + Underline Nav
+     100% Dynamic via SiteSetting & ThemeContent + Material Palette Reactive
      ========================================================================= -->
-<!-- Top Info Bar (Desktop) -->
-<div class="bg-[#0a0a0a] border-b border-white/5 py-2 text-xs text-neutral-400 hidden lg:block">
+@php
+    $devEmail = $settings['contact_email'] ?? ($settings['email'] ?? 'glint.info@gmail.com');
+    $devPhone = $settings['contact_phone'] ?? ($settings['phone_one'] ?? '+1 234 567 8900');
+    $devTag = strip_tags($settings['hero_tag'] ?? 'SYS.ARCHITECT');
+    $devCtaText = $settings['hero_cta_text'] ?? ($settings['contact_cta_text'] ?? "LET'S CHAT");
+    $devCvText = $settings['about_cv_text'] ?? 'DOWNLOAD CV';
+    $twoWordLogoImage = $settings['two_word_logo_image'] ?? null;
+@endphp
+
+<!-- Terminal Telemetry Status Ribbon -->
+<div class="bg-[#050505] border-b border-white/[0.07] py-2 text-[11px] font-mono text-neutral-400 hidden lg:block">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        <div class="flex items-center gap-6">
-            <a href="mailto:{{ $settings['contact_email'] ?? 'glint.info@gmail.com' }}" class="flex items-center gap-2 hover:text-[#00ff88] transition-colors">
-                <span class="text-[#00ff88]">✉</span>
-                <span>{{ $settings['contact_email'] ?? 'glint.info@gmail.com' }}</span>
-            </a>
-            <a href="tel:{{ $settings['contact_phone'] ?? '+1234567890' }}" class="flex items-center gap-2 hover:text-[#00ff88] transition-colors font-mono">
-                <span class="text-[#00ff88]">☎</span>
-                <span>{{ $settings['contact_phone'] ?? '+1 234 567 8900' }}</span>
-            </a>
+        <div class="flex items-center gap-5">
+            <span class="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded bg-white/[0.04] border border-white/10 text-neutral-200">
+                <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--theme-primary, #00ff88);"></span>
+                <span>{{ $devTag }}</span>
+            </span>
+            <a href="mailto:{{ $devEmail }}" class="hover:text-[var(--theme-primary,#00ff88)] transition-colors">{{ $devEmail }}</a>
+            <span class="text-white/15">/</span>
+            <a href="tel:{{ preg_replace('/[^\d+]/', '', $devPhone) }}" class="hover:text-[var(--theme-primary,#00ff88)] transition-colors">{{ $devPhone }}</a>
         </div>
         <div class="flex items-center gap-4">
-            <div class="flex items-center gap-3 pr-4 border-r border-white/10 text-neutral-400">
-                <a href="https://github.com" target="_blank" class="hover:text-[#00ff88] transition-colors">GitHub</a>
-                <span>•</span>
-                <a href="{{ $settings['social_linkedin'] ?? 'https://linkedin.com' }}" target="_blank" class="hover:text-[#00ff88] transition-colors">LinkedIn</a>
-                <span>•</span>
-                <a href="{{ $settings['social_twitter'] ?? 'https://twitter.com' }}" target="_blank" class="hover:text-[#00ff88] transition-colors">Twitter</a>
+            <div class="flex items-center gap-3 pr-4 border-r border-white/10">
+                @if(!empty($settings['social_github']))
+                    <a href="{{ $settings['social_github'] }}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary,#00ff88)] transition-colors">GitHub</a>
+                @endif
+                @if(!empty($settings['social_linkedin']))
+                    <a href="{{ $settings['social_linkedin'] }}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary,#00ff88)] transition-colors">LinkedIn</a>
+                @endif
+                @if(!empty($settings['social_twitter']))
+                    <a href="{{ $settings['social_twitter'] }}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--theme-primary,#00ff88)] transition-colors">Twitter</a>
+                @endif
             </div>
             @auth
                 @if(auth()->user()->isAdmin())
-                    <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all whitespace-nowrap">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#00ff88]"></span>
-                        <span>Admin Panel</span>
+                    <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-white/5 hover:bg-white/15 text-white border border-white/10 transition-all">
+                        <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--theme-primary, #00ff88);"></span>
+                        <span>ADMIN</span>
                     </a>
                 @endif
             @endauth
-            <a href="{{ route('cv.download') }}" download class="theme-action-btn group inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[var(--theme-primary,#00ff88)] text-[var(--theme-on-primary,#070707)] font-bold text-[11px] uppercase tracking-wider transition-all duration-300 whitespace-nowrap">
-                <span>DOWNLOAD CV</span>
-                <span class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+            <a href="{{ route('cv.download') }}" download class="theme-action-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-bold text-[10px] uppercase tracking-wider transition-all">
+                <span>{{ $devCvText }}</span>
+                <span>&darr;</span>
             </a>
         </div>
     </div>
 </div>
 
-<!-- Main Sticky Navigation Bar -->
-<header id="mainHeader" class="sticky top-0 z-50 w-full transition-all duration-300 py-3.5 bg-[#070707]/95 backdrop-blur-xl border-b border-white/5 shadow-2xl shadow-black/60 font-['Plus_Jakarta_Sans']">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between">
-                
-                <!-- Brand: GLINT with Theme Accent Cube -->
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
-                    <div class="w-9 h-9 rounded-xl bg-[var(--theme-primary,#00ff88)] text-[var(--theme-on-primary,#070707)] flex items-center justify-center font-black text-base shadow-lg shadow-[var(--theme-primary-glow,rgba(0,255,136,0.3))] group-hover:scale-105 transition-transform">
-                        {{ strtoupper(substr($settings['logo_word_one'] ?? 'G', 0, 1)) }}
-                    </div>
-                    @php
-                        $twoWordLogoImage = $settings['two_word_logo_image'] ?? null;
-                    @endphp
-                    <span class="font-extrabold text-2xl tracking-widest text-white font-['Outfit'] uppercase">
-                        @if(!empty($twoWordLogoImage) && file_exists(public_path($twoWordLogoImage)))
-                            <img src="{{ asset($twoWordLogoImage) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-8 max-w-[160px] object-contain">
-                        @elseif(!empty($settings['logo_word_one']) || !empty($settings['logo_word_two']))
-                            {{ $settings['logo_word_one'] ?? '' }}<span class="text-[#00ff88] ml-1">{{ $settings['logo_word_two'] ?? '' }}.</span>
-                        @else
-                            {{ $settings['site_logo_text'] ?? 'GLINT' }}<span class="text-[#00ff88]">.</span>
+<!-- Main Sticky Navigation: Sharp Architectural Grid & Active Bottom Accent Bar -->
+<header id="mainHeader" class="sticky top-0 z-50 w-full transition-all duration-300 bg-[#070707]/95 backdrop-blur-xl border-b border-white/10 font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-[72px]">
+
+            <!-- Brand Cube Logo -->
+            <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
+                <div class="w-9 h-9 rounded-lg bg-[var(--theme-primary,#00ff88)] text-[var(--theme-on-primary,#070707)] flex items-center justify-center font-black text-base shadow-lg shadow-[var(--theme-primary-glow,rgba(0,255,136,0.3))] group-hover:rotate-6 transition-transform duration-300 font-mono">
+                    {{ strtoupper(substr($settings['logo_word_one'] ?? ($settings['site_logo_text'] ?? 'G'), 0, 1)) }}
+                </div>
+                <span class="font-extrabold text-xl sm:text-2xl tracking-[0.14em] text-white font-['Outfit'] uppercase">
+                    @if(!empty($twoWordLogoImage) && file_exists(public_path($twoWordLogoImage)))
+                        <img src="{{ asset($twoWordLogoImage) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-8 max-w-[160px] object-contain">
+                    @elseif(!empty($settings['logo_word_one']) || !empty($settings['logo_word_two']))
+                        {{ $settings['logo_word_one'] ?? '' }}<span class="ml-1" style="color: var(--theme-primary, #00ff88)">{{ $settings['logo_word_two'] ?? '' }}.</span>
+                    @else
+                        {{ $settings['site_logo_text'] ?? 'GLINT' }}<span style="color: var(--theme-primary, #00ff88)">.</span>
+                    @endif
+                </span>
+            </a>
+
+            <!-- Desktop Architectural Underline Links -->
+            <nav class="hidden lg:flex items-center h-full gap-6 text-[11px] font-mono font-bold uppercase tracking-[0.14em]">
+                @php
+                    $devLinks = [
+                        ['label' => 'Home', 'url' => route('home'), 'active' => request()->routeIs('home')],
+                        ['label' => 'About', 'url' => route('about'), 'active' => request()->routeIs('about')],
+                        ['label' => 'Services', 'url' => route('home') . '#services', 'active' => false],
+                        ['label' => 'Portfolio', 'url' => route('portfolio'), 'active' => request()->routeIs('portfolio')],
+                        ['label' => 'Gallery', 'url' => route('gallery'), 'active' => request()->routeIs('gallery')],
+                        ['label' => 'Blog', 'url' => route('blog'), 'active' => request()->routeIs('blog*')],
+                        ['label' => 'FAQ', 'url' => route('faq'), 'active' => request()->routeIs('faq')],
+                        ['label' => 'Contact', 'url' => route('contact'), 'active' => request()->routeIs('contact')],
+                    ];
+                @endphp
+                @foreach($devLinks as $item)
+                    <a href="{{ $item['url'] }}"
+                        class="relative h-full inline-flex items-center transition-colors {{ $item['active'] ? 'nav-link-active text-[var(--theme-primary,#00ff88)]' : 'text-neutral-400 hover:text-[var(--theme-primary,#00ff88)]' }}">
+                        <span>{{ $item['label'] }}</span>
+                        @if($item['active'])
+                            <span class="absolute bottom-0 left-0 right-0 h-[2px] rounded-t-full" style="background-color: var(--theme-primary, #00ff88); box-shadow: 0 0 12px var(--theme-primary-glow, rgba(0,255,136,0.6));"></span>
                         @endif
-                    </span>
+                    </a>
+                @endforeach
+            </nav>
+
+            <!-- CTA + Mobile Trigger -->
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="{{ route('contact') }}" class="dev-btn-outline py-2 px-4 sm:px-5 rounded-lg text-[11px] font-mono whitespace-nowrap">
+                    <span>{{ $devCtaText }}</span>
+                    <span>&rarr;</span>
                 </a>
 
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex items-center gap-7 text-xs font-bold tracking-wider uppercase font-['Outfit']">
-                    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'text-[#00ff88]' : 'text-neutral-400 hover:text-[#00ff88]' }} transition-colors">Home</a>
-                    <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'text-[#00ff88]' : 'text-neutral-400 hover:text-[#00ff88]' }} transition-colors">About</a>
-                    <a href="{{ route('home') }}#services" class="text-neutral-400 hover:text-[#00ff88] transition-colors">Services</a>
-                    <a href="{{ route('portfolio') }}" class="{{ request()->routeIs('portfolio') ? 'text-[#00ff88]' : 'text-neutral-400 hover:text-[#00ff88]' }} transition-colors">Portfolio</a>
-                    <a href="{{ route('gallery') }}" class="{{ request()->routeIs('gallery') ? 'text-[#00ff88]' : 'text-neutral-400 hover:text-[#00ff88]' }} transition-colors">Gallery</a>
-                    <a href="{{ route('blog') }}" class="{{ request()->routeIs('blog*') ? 'text-[#00ff88]' : 'text-neutral-400 hover:text-[#00ff88]' }} transition-colors">Blog</a>
-                    <a href="{{ route('faq') }}" class="{{ request()->routeIs('faq') ? 'text-[#00ff88]' : 'text-neutral-400 hover:text-[#00ff88]' }} transition-colors">FAQ</a>
-                    <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'text-[#00ff88]' : 'text-neutral-400 hover:text-[#00ff88]' }} transition-colors">Contact</a>
-                </nav>
-
-                <!-- Header Actions -->
-                <div class="flex items-center gap-3 shrink-0">
-                    <a href="{{ route('contact') }}" class="dev-btn-primary group py-1.5 px-3 sm:py-2 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
-                        <span>Get In Touch</span>
-                        <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                        </svg>
-                    </a>
-
-                    <!-- Mobile Menu Hamburger / Grid Toggle -->
-                    <button id="devMobileToggle" type="button" class="md:hidden w-9 h-9 rounded-lg bg-[#141414] border border-white/10 text-[var(--theme-primary,#00ff88)] flex items-center justify-center hover:bg-[var(--theme-primary,#00ff88)] hover:text-[var(--theme-on-primary,#070707)] transition-colors cursor-pointer" title="Toggle Navigation">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
-                            <rect width="6" height="6" rx="1" x="1" y="1"/>
-                            <rect width="6" height="6" rx="1" x="9" y="1"/>
-                            <rect width="6" height="6" rx="1" x="1" y="9"/>
-                            <rect width="6" height="6" rx="1" x="9" y="9"/>
-                        </svg>
-                    </button>
-                </div>
+                <button id="devMobileToggle" type="button" class="lg:hidden w-9 h-9 rounded-lg bg-[#141414] border border-white/10 text-[var(--theme-primary,#00ff88)] flex items-center justify-center hover:bg-[var(--theme-primary,#00ff88)] hover:text-[var(--theme-on-primary,#070707)] transition-colors cursor-pointer" title="Toggle Navigation">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+                        <rect width="6" height="6" rx="1" x="1" y="1"/>
+                        <rect width="6" height="6" rx="1" x="9" y="1"/>
+                        <rect width="6" height="6" rx="1" x="1" y="9"/>
+                        <rect width="6" height="6" rx="1" x="9" y="9"/>
+                    </svg>
+                </button>
             </div>
-
-            <!-- Responsive Mobile Drawer / Menu -->
-            <div id="devMobileMenu" class="hidden md:hidden pt-4 pb-2 border-t border-white/5 mt-3 space-y-2">
-                <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider {{ request()->routeIs('home') ? 'bg-[#00ff88]/10 text-[#00ff88]' : 'text-neutral-300 hover:bg-white/5' }}">Home</a>
-                <a href="{{ route('about') }}" class="block px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider {{ request()->routeIs('about') ? 'bg-[#00ff88]/10 text-[#00ff88]' : 'text-neutral-300 hover:bg-white/5' }}">About</a>
-                <a href="{{ route('home') }}#services" class="block px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-neutral-300 hover:bg-white/5">Services</a>
-                <a href="{{ route('portfolio') }}" class="block px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider {{ request()->routeIs('portfolio') ? 'bg-[#00ff88]/10 text-[#00ff88]' : 'text-neutral-300 hover:bg-white/5' }}">Portfolio</a>
-                <a href="{{ route('gallery') }}" class="block px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider {{ request()->routeIs('gallery') ? 'bg-[#00ff88]/10 text-[#00ff88]' : 'text-neutral-300 hover:bg-white/5' }}">Gallery</a>
-                <a href="{{ route('blog') }}" class="block px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider {{ request()->routeIs('blog*') ? 'bg-[#00ff88]/10 text-[#00ff88]' : 'text-neutral-300 hover:bg-white/5' }}">Blog</a>
-                <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider {{ request()->routeIs('faq') ? 'bg-[#00ff88]/10 text-[#00ff88]' : 'text-neutral-300 hover:bg-white/5' }}">FAQ</a>
-                <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider {{ request()->routeIs('contact') ? 'bg-[#00ff88]/10 text-[#00ff88]' : 'text-neutral-300 hover:bg-white/5' }}">Contact</a>
-            </div>
-
         </div>
-    </header>
 
-    <script>
-        (function() {
-            const toggleBtn = document.getElementById('devMobileToggle');
-            const mobileMenu = document.getElementById('devMobileMenu');
-            if (toggleBtn && mobileMenu) {
-                toggleBtn.addEventListener('click', function() {
-                    mobileMenu.classList.toggle('hidden');
-                });
+        <!-- Mobile Drawer -->
+        <div id="devMobileMenu" class="hidden lg:hidden pt-3 pb-4 border-t border-white/10 space-y-1 font-mono text-xs uppercase tracking-wider">
+            <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">01 / Home</a>
+            <a href="{{ route('about') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">02 / About</a>
+            <a href="{{ route('home') }}#services" class="block px-3 py-2 rounded-lg text-neutral-300 hover:bg-white/5">03 / Services</a>
+            <a href="{{ route('portfolio') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('portfolio') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">04 / Portfolio</a>
+            <a href="{{ route('gallery') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('gallery') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">05 / Gallery</a>
+            <a href="{{ route('blog') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">06 / Blog</a>
+            <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">07 / FAQ</a>
+            <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">08 / Contact</a>
+        </div>
+    </div>
+</header>
 
-                mobileMenu.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', function() {
-                        mobileMenu.classList.add('hidden');
-                    });
+<script>
+    (function() {
+        const toggleBtn = document.getElementById('devMobileToggle');
+        const mobileMenu = document.getElementById('devMobileMenu');
+        if (toggleBtn && mobileMenu) {
+            toggleBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
                 });
-            }
-        })();
-    </script>
+            });
+        }
+    })();
+</script>

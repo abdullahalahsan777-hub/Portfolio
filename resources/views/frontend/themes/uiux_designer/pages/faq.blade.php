@@ -100,7 +100,7 @@
             </script>
 
             <!-- Still Have Questions CTA -->
-            <div class="mt-16 p-8 rounded-3xl bg-[#141414] border border-[#ccff00]/30 text-center space-y-4">
+            <div class="faq-cta-card mt-16 p-8 rounded-3xl bg-[#141414] border border-[#ccff00]/30 text-center space-y-4">
                 <span class="text-xs font-mono font-bold text-[#ccff00] uppercase block">
                     {{ $settings['faq_cta_tag'] ?? 'Need More Answers?' }}
                 </span>

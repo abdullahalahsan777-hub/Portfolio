@@ -1,7 +1,7 @@
 @extends('frontend.layouts.frontend')
 
 @section('content')
-<div class="bg-[#0f0c1b] text-white min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Plus_Jakarta_Sans']">
+<div class="bg-[#0f0c1b] text-white min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Inter']">
 
     <!-- Header Partial -->
     @include('frontend.themes.graphic_designer.partials.header')
@@ -11,7 +11,7 @@
         <div class="absolute top-0 right-1/4 w-96 h-96 bg-[#7c3aed]/10 rounded-full blur-[140px] pointer-events-none -z-10"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <span class="text-xs font-mono font-bold text-[#c084fc] uppercase tracking-widest block mb-2">// CREATIVE PORTFOLIO &amp; VISUAL ARCHIVE</span>
-            <h1 class="text-4xl sm:text-6xl font-black font-['Outfit'] uppercase tracking-tight">
+            <h1 class="text-4xl sm:text-6xl font-black font-['Poppins'] uppercase tracking-tight">
                 VISUAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#a855f7] via-[#c084fc] to-[#f472b6]">GALLERY</span>
             </h1>
             <p class="text-slate-400 text-xs sm:text-sm mt-3 max-w-2xl leading-relaxed">

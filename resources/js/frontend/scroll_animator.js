@@ -23,38 +23,51 @@ export function initScrollAnimator() {
         return;
     }
 
+    function markRevealed(el, observer) {
+        if (!el) return;
+        el.classList.add('revealed');
+        if (observer) observer.unobserve(el);
+
+        const delayMs = parseInt(el.style.getPropertyValue('--reveal-delay') || '0', 10) || 0;
+        setTimeout(() => {
+            el.classList.add('reveal-done');
+            el.style.removeProperty('--reveal-delay');
+        }, 900 + delayMs);
+    }
+
     // 1. Core Intersection Observer for content elements
     const elementObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                const el = entry.target;
-                el.classList.add('revealed');
-                observer.unobserve(el);
+                markRevealed(entry.target, observer);
             }
         });
     }, {
         root: null,
-        rootMargin: '0px 0px -60px 0px',
-        threshold: 0.1
+        rootMargin: '0px 0px 40px 0px',
+        threshold: 0.01
     });
 
     // 2. Observer for top-level section containers
     const sectionObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('section-revealed');
-                observer.unobserve(entry.target);
+                const sec = entry.target;
+                sec.classList.add('section-revealed');
+                observer.unobserve(sec);
+                setTimeout(() => sec.classList.add('reveal-done'), 950);
             }
         });
     }, {
         root: null,
-        rootMargin: '0px 0px -40px 0px',
-        threshold: 0.05
+        rootMargin: '0px 0px 40px 0px',
+        threshold: 0.01
     });
 
     // Auto-discover and prepare sections
     const sections = document.querySelectorAll('main section, body > div > section, section:not([data-no-reveal])');
     sections.forEach((sec, secIdx) => {
+        if (sec.hasAttribute('data-hero-slider') || sec.querySelector('[data-hero-slider]')) return;
         if (!sec.classList.contains('section-reveal-init') && !sec.hasAttribute('data-no-reveal')) {
             sec.classList.add('section-reveal-init');
             sectionObserver.observe(sec);
@@ -73,9 +86,10 @@ export function initScrollAnimator() {
         // Auto-discover grids and list items for staggered cascade
         const grids = sec.querySelectorAll('.grid, .grid-cols-1, .grid-cols-2, .grid-cols-3, .grid-cols-4, [class*="grid-cols-"]');
         grids.forEach(grid => {
+            if (grid.closest('.testimonials-slider-container')) return;
             const cards = grid.children;
-            const count = cards.length;
             Array.from(cards).forEach((card, idx) => {
+                if (card.querySelector('.testimonials-slider-container') || card.classList.contains('testimonials-slide')) return;
                 if (!card.classList.contains('reveal-init') && !card.hasAttribute('data-no-reveal')) {
                     card.classList.add('reveal-init', 'reveal-fade-up');
                     // Compute staggered wave delay (cycles for large grids)
@@ -134,8 +148,7 @@ export function initScrollAnimator() {
         initialVisible.forEach(el => {
             const rect = el.getBoundingClientRect();
             if (rect.top <= windowHeight - 40 && rect.bottom >= 0) {
-                el.classList.add('revealed');
-                elementObserver.unobserve(el);
+                markRevealed(el, elementObserver);
             }
         });
 
@@ -144,6 +157,7 @@ export function initScrollAnimator() {
             if (rect.top <= windowHeight - 40 && rect.bottom >= 0) {
                 sec.classList.add('section-revealed');
                 sectionObserver.unobserve(sec);
+                setTimeout(() => sec.classList.add('reveal-done'), 950);
             }
         });
     }, 60);

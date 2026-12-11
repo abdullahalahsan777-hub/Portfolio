@@ -103,7 +103,7 @@
 
                 <!-- Have More Questions Card -->
                 <div
-                    class="mt-16 p-8 rounded-3xl bg-slate-900 border border-cyan-500/30 text-white text-center space-y-4 shadow-xl">
+                    class="faq-cta-card mt-16 p-8 rounded-3xl border border-cyan-500/30 text-center space-y-4 shadow-xl">
                     <span class="text-xs font-mono font-bold text-[var(--theme-primary)] uppercase tracking-wider block">
                         HAVE A SPECIFIC SYSTEM ARCHITECTURE QUESTION?
                     </span>
