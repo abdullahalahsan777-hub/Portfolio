@@ -1,0 +1,113 @@
+/* ==========================================================================
+   GLOBAL MULTI-DIRECTIONAL HERO SLIDER ENGINE (All 7 Portfolio Themes)
+   Each element enters cleanly from a distinct direction on every slide change.
+   ========================================================================== */
+
+@keyframes heroSlideFromTop {
+    0% { opacity: 0; transform: translate3d(0, -34px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes heroSlideFromLeft {
+    0% { opacity: 0; transform: translate3d(-54px, 0, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes heroSlideFromRight {
+    0% { opacity: 0; transform: translate3d(54px, 0, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes heroSlideFromBottom {
+    0% { opacity: 0; transform: translate3d(0, 40px, 0); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes heroSlideZoomDiag {
+    0% { opacity: 0; transform: scale(0.9) translate3d(32px, -20px, 0); }
+    100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+
+@keyframes heroSlidePopDiag {
+    0% { opacity: 0; transform: scale(0.78) translate3d(-24px, 24px, 0); }
+    75% { opacity: 1; transform: scale(1.03) translate3d(0, 0, 0); }
+    100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+
+[data-hero-slide] {
+    display: none;
+}
+
+[data-hero-slide].hero-slide-active {
+    display: block;
+}
+
+.hero-slide-active .hero-anim-top,
+.hero-slide-active .hero-anim-left,
+.hero-slide-active .hero-anim-right,
+.hero-slide-active .hero-anim-bottom,
+.hero-slide-active .hero-anim-zoom,
+.hero-slide-active .hero-anim-pop {
+    opacity: 0;
+    animation-fill-mode: forwards;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-duration: 0.72s;
+    animation-delay: var(--hero-delay, 0.08s);
+    will-change: opacity, transform;
+}
+
+.hero-slide-active .hero-anim-top    { animation-name: heroSlideFromTop; }
+.hero-slide-active .hero-anim-left   { animation-name: heroSlideFromLeft; }
+.hero-slide-active .hero-anim-right  { animation-name: heroSlideFromRight; }
+.hero-slide-active .hero-anim-bottom { animation-name: heroSlideFromBottom; }
+.hero-slide-active .hero-anim-zoom   { animation-name: heroSlideZoomDiag; animation-duration: 0.85s; }
+.hero-slide-active .hero-anim-pop    { animation-name: heroSlidePopDiag; animation-duration: 0.65s; }
+
+.hero-delay-1 { --hero-delay: 0.08s; }
+.hero-delay-2 { --hero-delay: 0.20s; }
+.hero-delay-3 { --hero-delay: 0.32s; }
+.hero-delay-4 { --hero-delay: 0.44s; }
+.hero-delay-5 { --hero-delay: 0.56s; }
+.hero-delay-6 { --hero-delay: 0.68s; }
+
+/* Subtle Hero Slide Control Styling */
+.hero-slider-dot {
+    height: 0.5rem;
+    width: 1.75rem;
+    border-radius: 9999px;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, opacity 0.3s ease;
+    cursor: pointer;
+    opacity: 0.35;
+}
+
+.hero-slider-dot.is-active {
+    width: 2.75rem;
+    opacity: 1;
+    background-color: var(--theme-primary, #7c3aed) !important;
+    box-shadow: 0 0 12px var(--theme-primary-glow, rgba(124, 58, 237, 0.45));
+}
+
+.hero-slider-arrow {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.hero-slider-arrow:hover {
+    background-color: var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    box-shadow: 0 8px 20px -6px var(--theme-primary-glow, rgba(124, 58, 237, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide-active .hero-anim-top,
+    .hero-slide-active .hero-anim-left,
+    .hero-slide-active .hero-anim-right,
+    .hero-slide-active .hero-anim-bottom,
+    .hero-slide-active .hero-anim-zoom,
+    .hero-slide-active .hero-anim-pop {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+}

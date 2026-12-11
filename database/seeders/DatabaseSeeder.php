@@ -359,5 +359,6 @@ class DatabaseSeeder extends Seeder
         // Seed additional rich elements across all themes
         $this->call(ThemeElementsSeeder::class);
         $this->call(ThemeContentSeeder::class);
+        $this->call(SliderSeeder::class);
     }
 }

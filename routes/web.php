@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\SendEmailController as AdminSendEmailController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\SkillController as AdminSkillController;
+use App\Http\Controllers\Admin\SliderController as AdminSliderController;
 use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
@@ -122,6 +123,8 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     });
 
     // Content Resource Managers (Under Website Group in navigation)
+    Route::post('/sliders/{slider}/toggle-active', [AdminSliderController::class, 'toggleActive'])->name('sliders.toggleActive');
+    Route::resource('sliders', AdminSliderController::class)->except(['create', 'edit', 'show']);
     Route::resource('services', AdminServiceController::class)->except(['create', 'edit', 'show']);
     Route::resource('projects', AdminProjectController::class);
     Route::post('/galleries/{gallery}/toggle-active', [AdminGalleryController::class, 'toggleActive'])->name('galleries.toggleActive');

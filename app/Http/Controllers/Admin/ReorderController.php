@@ -11,6 +11,7 @@ use App\Models\Project;
 use App\Models\ResumeItem;
 use App\Models\Service;
 use App\Models\Skill;
+use App\Models\Slider;
 use App\Models\Testimonial;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -39,6 +40,8 @@ class ReorderController extends Controller
         'pricing_plan'  => PricingPlan::class,
         'testimonials'  => Testimonial::class,
         'testimonial'   => Testimonial::class,
+        'sliders'       => Slider::class,
+        'slider'        => Slider::class,
         'blog'          => BlogPost::class,
         'blog_posts'    => BlogPost::class,
         'blog_post'     => BlogPost::class,
