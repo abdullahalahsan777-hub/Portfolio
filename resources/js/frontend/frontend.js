@@ -80,23 +80,7 @@ export function initFrontend() {
         });
     }
 
-    // 3. Mobile Navigation Drawer Toggles (All themes)
-    const toggleConfigs = [
-        { btn: 'devMobileToggle', menu: 'devMobileMenu' },
-        { btn: 'uiuxMobileToggle', menu: 'uiuxMobileMenu' },
-        { btn: 'gdMobileToggle', menu: 'gdMobileMenu' }
-    ];
-
-    toggleConfigs.forEach(cfg => {
-        const btnEl = document.getElementById(cfg.btn);
-        const menuEl = document.getElementById(cfg.menu);
-        if (btnEl && menuEl) {
-            btnEl.addEventListener('click', (e) => {
-                e.stopPropagation();
-                menuEl.classList.toggle('hidden');
-            });
-        }
-    });
+    // 3. Mobile navigation drawer toggles are handled cleanly inside each theme header partial (with idempotent binding guards).
 
     // 4. Initialize Hero & Testimonials Sliders (All Themes)
     initHeroSliders();

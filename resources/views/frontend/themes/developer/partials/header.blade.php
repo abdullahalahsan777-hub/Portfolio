@@ -99,7 +99,7 @@
 
             <!-- CTA + Mobile Trigger -->
             <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-                <a href="{{ route('contact') }}" class="dev-btn-outline hidden sm:inline-flex py-2 px-4 sm:px-5 rounded-lg text-[11px] font-mono whitespace-nowrap">
+                <a href="{{ route('contact') }}" class="dev-btn-outline desktop-header-cta hidden sm:inline-flex py-2 px-4 sm:px-5 rounded-lg text-[11px] font-mono whitespace-nowrap">
                     <span>{{ $devCtaText }}</span>
                     <span>&rarr;</span>
                 </a>
@@ -116,7 +116,11 @@
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="devMobileMenu" class="hidden lg:hidden pt-3 pb-4 border-t border-white/10 space-y-1 font-mono text-xs uppercase tracking-wider">
+        <div id="devMobileMenu" class="hidden lg:hidden pt-3 pb-4 border-t border-white/10 space-y-1.5 font-mono text-xs uppercase tracking-wider">
+            <div class="pb-3 mb-2 border-b border-white/10 grid grid-cols-2 gap-2 font-sans sm:hidden">
+                <a href="{{ route('contact') }}" class="dev-btn-outline justify-center text-center px-3 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider">{{ $devCtaText }} &rarr;</a>
+                <a href="{{ route('cv.download') }}" download class="theme-action-btn text-center px-3 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider">{{ $devCvText }} &#8595;</a>
+            </div>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">01 / Home</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">02 / About</a>
             <a href="{{ route('home') }}#services" class="block px-3 py-2 rounded-lg text-neutral-300 hover:bg-white/5">03 / Services</a>
@@ -125,10 +129,13 @@
             <a href="{{ route('blog') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">06 / Blog</a>
             <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">07 / FAQ</a>
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">08 / Contact</a>
-            <div class="pt-3 mt-2 border-t border-white/10 grid grid-cols-2 gap-2 font-sans">
-                <a href="{{ route('cv.download') }}" download class="theme-action-btn text-center px-3 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider">{{ $devCvText }} &#8595;</a>
-                <a href="{{ route('contact') }}" class="dev-btn-outline text-center px-3 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider justify-center">{{ $devCtaText }}</a>
-            </div>
+            @auth
+                @if(auth()->user()->isAdmin())
+                    <div class="pt-2 border-t border-white/10 mt-2">
+                        <a href="{{ route('admin.dashboard') }}" class="block text-center px-3 py-2 rounded-lg text-xs font-semibold bg-white/10 text-white">Admin Panel</a>
+                    </div>
+                @endif
+            @endauth
         </div>
     </div>
 </header>
@@ -137,13 +144,18 @@
     (function() {
         const toggleBtn = document.getElementById('devMobileToggle');
         const mobileMenu = document.getElementById('devMobileMenu');
-        if (toggleBtn && mobileMenu) {
-            toggleBtn.addEventListener('click', function() {
+        if (toggleBtn && mobileMenu && toggleBtn.dataset.bound !== '1') {
+            toggleBtn.dataset.bound = '1';
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
                 mobileMenu.classList.toggle('hidden');
+                toggleBtn.setAttribute('aria-expanded', mobileMenu.classList.contains('hidden') ? 'false' : 'true');
             });
             mobileMenu.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', function() {
                     mobileMenu.classList.add('hidden');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
                 });
             });
         }

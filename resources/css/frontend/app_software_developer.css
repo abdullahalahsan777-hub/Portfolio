@@ -381,24 +381,33 @@ body.light-mode.theme-app_software_developer header#mainHeader nav a.text-\[\#ff
 }
 
 html.light .theme-app_software_developer #softMobileMenu,
+html.light .theme-app_software_developer #appSoftDevMobileMenu,
 [color-scheme="light"] .theme-app_software_developer #softMobileMenu,
-body.light-mode.theme-app_software_developer #softMobileMenu {
+[color-scheme="light"] .theme-app_software_developer #appSoftDevMobileMenu,
+body.light-mode.theme-app_software_developer #softMobileMenu,
+body.light-mode.theme-app_software_developer #appSoftDevMobileMenu {
     background-color: #ffffff !important;
     border-color: rgba(0, 0, 0, 0.08) !important;
 }
 
 html.light .theme-app_software_developer #softMobileMenu a,
+html.light .theme-app_software_developer #appSoftDevMobileMenu a:not(.theme-action-btn),
 [color-scheme="light"] .theme-app_software_developer #softMobileMenu a,
-body.light-mode.theme-app_software_developer #softMobileMenu a {
+[color-scheme="light"] .theme-app_software_developer #appSoftDevMobileMenu a:not(.theme-action-btn),
+body.light-mode.theme-app_software_developer #softMobileMenu a,
+body.light-mode.theme-app_software_developer #appSoftDevMobileMenu a:not(.theme-action-btn) {
     color: #0f172a !important;
 }
 
 html.light .theme-app_software_developer #softMobileToggle,
+html.light .theme-app_software_developer #appSoftDevMobileToggle,
 [color-scheme="light"] .theme-app_software_developer #softMobileToggle,
-body.light-mode.theme-app_software_developer #softMobileToggle {
+[color-scheme="light"] .theme-app_software_developer #appSoftDevMobileToggle,
+body.light-mode.theme-app_software_developer #softMobileToggle,
+body.light-mode.theme-app_software_developer #appSoftDevMobileToggle {
     background-color: #f1f5f9 !important;
     border-color: rgba(0, 0, 0, 0.1) !important;
-    color: #0f172a !important;
+    color: var(--theme-primary, #ff6b00) !important;
 }
 
 /* ==========================================================================

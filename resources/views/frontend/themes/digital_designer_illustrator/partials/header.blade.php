@@ -89,7 +89,7 @@
                     </a>
                 </nav>
 
-                <a href="{{ route('contact') }}" class="theme-action-btn hidden sm:inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+                <a href="{{ route('contact') }}" class="theme-action-btn desktop-header-cta hidden sm:inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap">
                     <span>{{ $digiCtaText }}</span>
                     <span>&rarr;</span>
                 </a>
@@ -107,6 +107,10 @@
 
         <!-- Mobile Drawer -->
         <div id="digiMobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-black/5 dark:border-white/10 mt-3 space-y-1.5 text-xs font-bold uppercase tracking-wider">
+            <div class="pb-3 mb-1.5 border-b border-black/5 dark:border-white/10 flex flex-wrap items-center gap-2 font-sans sm:hidden">
+                <a href="{{ route('contact') }}" class="theme-action-btn flex-1 text-center px-3 py-2.5 rounded-full text-[11px] font-bold">{{ $digiCtaText }} &rarr;</a>
+                <a href="{{ route('cv.download') }}" download class="flex-1 text-center px-3 py-2.5 rounded-full border border-[var(--theme-primary,#e26d9b)]/50 text-[var(--theme-primary,#e26d9b)] text-[11px] font-bold">{{ $digiCvText }} &#8595;</a>
+            </div>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">Home</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">About</a>
             <a href="{{ route('home') }}#services" class="block px-3 py-2 rounded-lg text-[#111215] dark:text-white">Services</a>
@@ -115,10 +119,13 @@
             <a href="{{ route('blog') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">Blog</a>
             <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">FAQ</a>
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">Contact</a>
-            <div class="pt-3 mt-2 border-t border-black/5 dark:border-white/10 flex flex-wrap items-center gap-2 font-sans">
-                <a href="{{ route('cv.download') }}" download class="theme-action-btn flex-1 text-center px-3 py-2.5 rounded-full text-[11px] font-bold">{{ $digiCvText }} &#8595;</a>
-                <a href="{{ route('contact') }}" class="flex-1 text-center px-3 py-2.5 rounded-full border border-[var(--theme-primary,#e26d9b)]/50 text-[var(--theme-primary,#e26d9b)] text-[11px] font-bold">{{ $digiCtaText }}</a>
-            </div>
+            @auth
+                @if(auth()->user()->isAdmin())
+                    <div class="pt-2 border-t border-black/5 dark:border-white/10 mt-2 font-sans">
+                        <a href="{{ route('admin.dashboard') }}" class="block text-center px-3 py-2 rounded-full text-xs font-semibold bg-black/5 dark:bg-white/10 text-[#111215] dark:text-white">Admin Panel</a>
+                    </div>
+                @endif
+            @endauth
         </div>
     </div>
 </header>
@@ -127,13 +134,18 @@
     (function() {
         const toggleBtn = document.getElementById('digiMobileToggle');
         const mobileMenu = document.getElementById('digiMobileMenu');
-        if (toggleBtn && mobileMenu) {
-            toggleBtn.addEventListener('click', function() {
+        if (toggleBtn && mobileMenu && toggleBtn.dataset.bound !== '1') {
+            toggleBtn.dataset.bound = '1';
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
                 mobileMenu.classList.toggle('hidden');
+                toggleBtn.setAttribute('aria-expanded', mobileMenu.classList.contains('hidden') ? 'false' : 'true');
             });
             mobileMenu.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', function() {
                     mobileMenu.classList.add('hidden');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
                 });
             });
         }

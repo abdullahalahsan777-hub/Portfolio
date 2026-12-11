@@ -105,7 +105,7 @@
 
             <!-- Header Actions -->
             <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-                <a href="{{ route('contact') }}" class="gd-btn-primary group hidden sm:inline-flex py-2 px-4 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
+                <a href="{{ route('contact') }}" class="gd-btn-primary desktop-header-cta group hidden sm:inline-flex py-2 px-4 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
                     <span>{{ $gdCtaText }}</span>
                     <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -124,7 +124,14 @@
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="gdMobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-white/5 mt-3 space-y-1.5 font-['Inter']">
+        <div id="gdMobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-white/5 mt-3 space-y-2 font-['Inter']">
+            <div class="flex flex-wrap items-center gap-2 pb-2 mb-1 border-b border-white/5 sm:hidden">
+                <a href="{{ route('contact') }}" class="gd-btn-primary flex-1 justify-center py-2.5 px-3 text-[11px] uppercase tracking-wider">
+                    <span>{{ $gdCtaText }}</span>
+                    <span>&rarr;</span>
+                </a>
+                <a href="{{ route('cv.download') }}" download class="flex-1 text-center px-3 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider border border-[var(--theme-primary,#7c3aed)]/40 text-[var(--theme-primary,#c084fc)]">{{ $gdCvText }} &#8595;</a>
+            </div>
             <a href="{{ route('home') }}" class="block px-3.5 py-2 rounded-xl text-xs font-semibold {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#7c3aed)]/20 text-[var(--theme-primary,#c084fc)]' : 'text-slate-300 hover:bg-white/5' }}">Home</a>
             <a href="{{ route('about') }}" class="block px-3.5 py-2 rounded-xl text-xs font-semibold {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#7c3aed)]/20 text-[var(--theme-primary,#c084fc)]' : 'text-slate-300 hover:bg-white/5' }}">About</a>
             <a href="{{ route('home') }}#services" class="block px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5">Services</a>
@@ -135,14 +142,13 @@
             <a href="{{ route('blog') }}" class="block px-3.5 py-2 rounded-xl text-xs font-semibold {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#7c3aed)]/20 text-[var(--theme-primary,#c084fc)]' : 'text-slate-300 hover:bg-white/5' }}">Blog</a>
             <a href="{{ route('faq') }}" class="block px-3.5 py-2 rounded-xl text-xs font-semibold {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#7c3aed)]/20 text-[var(--theme-primary,#c084fc)]' : 'text-slate-300 hover:bg-white/5' }}">FAQ</a>
             <a href="{{ route('contact') }}" class="block px-3.5 py-2 rounded-xl text-xs font-semibold {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#7c3aed)]/20 text-[var(--theme-primary,#c084fc)]' : 'text-slate-300 hover:bg-white/5' }}">Contact</a>
-            <div class="pt-2 flex items-center gap-2 border-t border-white/5 mt-2">
-                <a href="{{ route('cv.download') }}" download class="flex-1 text-center px-3 py-2 rounded-xl text-xs font-bold bg-[var(--theme-primary,#7c3aed)] text-[var(--theme-on-primary,#ffffff)]">{{ $gdCvText }}</a>
-                @auth
-                    @if(auth()->user()->isAdmin())
-                        <a href="{{ route('admin.dashboard') }}" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white">Admin</a>
-                    @endif
-                @endauth
-            </div>
+            @auth
+                @if(auth()->user()->isAdmin())
+                    <div class="pt-2 border-t border-white/5 mt-2">
+                        <a href="{{ route('admin.dashboard') }}" class="block text-center px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white">Admin Panel</a>
+                    </div>
+                @endif
+            @endauth
         </div>
     </div>
 </header>
@@ -151,13 +157,18 @@
     (function() {
         const toggleBtn = document.getElementById('gdMobileToggle');
         const mobileMenu = document.getElementById('gdMobileMenu');
-        if (toggleBtn && mobileMenu) {
-            toggleBtn.addEventListener('click', function() {
+        if (toggleBtn && mobileMenu && toggleBtn.dataset.bound !== '1') {
+            toggleBtn.dataset.bound = '1';
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
                 mobileMenu.classList.toggle('hidden');
+                toggleBtn.setAttribute('aria-expanded', mobileMenu.classList.contains('hidden') ? 'false' : 'true');
             });
             mobileMenu.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', function() {
                     mobileMenu.classList.add('hidden');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
                 });
             });
         }

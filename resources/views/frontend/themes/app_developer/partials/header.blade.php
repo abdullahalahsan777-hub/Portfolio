@@ -85,7 +85,7 @@
 
             <!-- Sharp Beveled CTA + Mobile Toggle -->
             <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-                <a href="{{ route('contact') }}" class="theme-action-btn group hidden sm:inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-md text-xs font-extrabold uppercase tracking-wider whitespace-nowrap">
+                <a href="{{ route('contact') }}" class="theme-action-btn desktop-header-cta group hidden sm:inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-md text-xs font-extrabold uppercase tracking-wider whitespace-nowrap">
                     <span>{{ $appCtaText }}</span>
                     <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
                 </a>
@@ -103,6 +103,10 @@
 
         <!-- Mobile Menu -->
         <div id="appDevMobileMenu" class="hidden lg:hidden pt-4 pb-2 border-t border-white/10 mt-3 space-y-1.5 text-xs font-bold uppercase tracking-wider">
+            <div class="pb-3 mb-1.5 border-b border-white/10 flex flex-wrap items-center gap-2 sm:hidden">
+                <a href="{{ route('contact') }}" class="theme-action-btn flex-1 text-center px-3 py-2.5 rounded-md text-[11px] font-bold">{{ $appCtaText }} &rarr;</a>
+                <a href="{{ route('cv.download') }}" download class="flex-1 text-center px-3 py-2.5 rounded-md border border-[var(--theme-primary,#ff0033)]/50 text-[var(--theme-primary,#ff0033)] text-[11px] font-bold">{{ $appCvText }} &#8595;</a>
+            </div>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-md {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#ff0033)]/20 text-[var(--theme-primary,#ff0033)]' : 'text-neutral-300 hover:bg-white/5' }}">Home</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-md {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#ff0033)]/20 text-[var(--theme-primary,#ff0033)]' : 'text-neutral-300 hover:bg-white/5' }}">About</a>
             <a href="{{ route('home') }}#services" class="block px-3 py-2 rounded-md text-neutral-300 hover:bg-white/5">Services</a>
@@ -111,10 +115,13 @@
             <a href="{{ route('blog') }}" class="block px-3 py-2 rounded-md {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#ff0033)]/20 text-[var(--theme-primary,#ff0033)]' : 'text-neutral-300 hover:bg-white/5' }}">Blog</a>
             <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-md {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#ff0033)]/20 text-[var(--theme-primary,#ff0033)]' : 'text-neutral-300 hover:bg-white/5' }}">FAQ</a>
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-md {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#ff0033)]/20 text-[var(--theme-primary,#ff0033)]' : 'text-neutral-300 hover:bg-white/5' }}">Contact</a>
-            <div class="pt-3 mt-2 border-t border-white/10 flex flex-wrap items-center gap-2">
-                <a href="{{ route('cv.download') }}" download class="theme-action-btn flex-1 text-center px-3 py-2.5 rounded-md text-[11px] font-bold">{{ $appCvText }} &#8595;</a>
-                <a href="{{ route('contact') }}" class="flex-1 text-center px-3 py-2.5 rounded-md border border-[var(--theme-primary,#ff0033)]/50 text-[var(--theme-primary,#ff0033)] text-[11px] font-bold">{{ $appCtaText }}</a>
-            </div>
+            @auth
+                @if(auth()->user()->isAdmin())
+                    <div class="pt-2 border-t border-white/10 mt-2">
+                        <a href="{{ route('admin.dashboard') }}" class="block text-center px-3 py-2 rounded-md text-xs font-semibold bg-white/10 text-white">Admin Panel</a>
+                    </div>
+                @endif
+            @endauth
         </div>
     </div>
 </header>
@@ -123,13 +130,18 @@
     (function() {
         const toggleBtn = document.getElementById('appDevMobileToggle');
         const mobileMenu = document.getElementById('appDevMobileMenu');
-        if (toggleBtn && mobileMenu) {
-            toggleBtn.addEventListener('click', function() {
+        if (toggleBtn && mobileMenu && toggleBtn.dataset.bound !== '1') {
+            toggleBtn.dataset.bound = '1';
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
                 mobileMenu.classList.toggle('hidden');
+                toggleBtn.setAttribute('aria-expanded', mobileMenu.classList.contains('hidden') ? 'false' : 'true');
             });
             mobileMenu.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', function() {
                     mobileMenu.classList.add('hidden');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
                 });
             });
         }

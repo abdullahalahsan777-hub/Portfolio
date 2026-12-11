@@ -868,6 +868,11 @@ footer button[onclick*="copyFooterEmail"] {
 }
 
 @media (max-width: 639px) {
+    #mainHeader .desktop-header-cta,
+    .desktop-header-cta {
+        display: none !important;
+    }
+
     #hero {
         padding-top: 2.5rem !important;
         padding-bottom: 3rem !important;

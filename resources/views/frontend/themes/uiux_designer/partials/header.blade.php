@@ -82,7 +82,7 @@
 
             <!-- CTA Button & Mobile Toggle -->
             <div class="flex items-center gap-2.5 shrink-0">
-                <a href="{{ route('contact') }}" class="uiux-btn-primary hidden sm:inline-flex py-2 px-4 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
+                <a href="{{ route('contact') }}" class="uiux-btn-primary desktop-header-cta hidden sm:inline-flex py-2 px-4 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
                     <span>{{ $uiuxCtaText }}</span>
                     <span>&#8599;</span>
                 </a>
@@ -99,7 +99,11 @@
         </div>
 
         <!-- Mobile Menu inside Floating Dock -->
-        <div id="uiuxMobileMenu" class="hidden lg:hidden pt-3 pb-1 border-t border-white/10 mt-3 space-y-1 text-xs font-semibold">
+        <div id="uiuxMobileMenu" class="hidden lg:hidden pt-3 pb-1 border-t border-white/10 mt-3 space-y-1.5 text-xs font-semibold">
+            <div class="flex flex-wrap items-center gap-2 pb-2.5 mb-1 border-b border-white/10 sm:hidden">
+                <a href="{{ route('contact') }}" class="uiux-btn-primary flex-1 justify-center py-2.5 px-3 text-[11px]">{{ $uiuxCtaText }} &#8599;</a>
+                <a href="{{ route('cv.download') }}" download class="uiux-btn-outline flex-1 justify-center py-2.5 px-3 text-[11px]">{{ $uiuxCvText }} &#8595;</a>
+            </div>
             <a href="{{ route('home') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">Home</a>
             <a href="{{ route('about') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">About</a>
             <a href="{{ route('home') }}#services" class="block px-3 py-2 rounded-xl text-neutral-300 hover:bg-white/5">Services</a>
@@ -108,10 +112,13 @@
             <a href="{{ route('blog') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">Blog</a>
             <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">FAQ</a>
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">Contact</a>
-            <div class="pt-3 mt-2 border-t border-white/10 flex flex-wrap items-center gap-2">
-                <a href="{{ route('cv.download') }}" download class="uiux-btn-primary flex-1 justify-center py-2.5 px-3 text-[11px]">{{ $uiuxCvText }} &#8595;</a>
-                <a href="{{ route('contact') }}" class="uiux-btn-outline flex-1 justify-center py-2.5 px-3 text-[11px]">{{ $uiuxCtaText }}</a>
-            </div>
+            @auth
+                @if(auth()->user()->isAdmin())
+                    <div class="pt-2 border-t border-white/10 mt-2">
+                        <a href="{{ route('admin.dashboard') }}" class="block text-center px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white">Admin Panel</a>
+                    </div>
+                @endif
+            @endauth
         </div>
     </div>
 </header>
@@ -120,13 +127,18 @@
     (function() {
         const toggleBtn = document.getElementById('uiuxMobileToggle');
         const mobileMenu = document.getElementById('uiuxMobileMenu');
-        if (toggleBtn && mobileMenu) {
-            toggleBtn.addEventListener('click', function() {
+        if (toggleBtn && mobileMenu && toggleBtn.dataset.bound !== '1') {
+            toggleBtn.dataset.bound = '1';
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
                 mobileMenu.classList.toggle('hidden');
+                toggleBtn.setAttribute('aria-expanded', mobileMenu.classList.contains('hidden') ? 'false' : 'true');
             });
             mobileMenu.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', function() {
                     mobileMenu.classList.add('hidden');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
                 });
             });
         }

@@ -109,9 +109,9 @@
 </header>
 
 <!-- Slide Mobile Navigation Drawer -->
-<div id="mobileDrawer" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md md:hidden transition-all duration-300">
-    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white dark:bg-[#0a0f1d] border-l border-slate-200 dark:border-white/10 p-6 flex flex-col justify-between shadow-2xl">
-        <div class="space-y-6">
+<div id="mobileDrawer" onclick="if (event.target === this) toggleMobileDrawer()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md md:hidden transition-all duration-300">
+    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white dark:bg-[#0a0f1d] border-l border-slate-200 dark:border-white/10 p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
+        <div class="space-y-5">
             <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-white/10">
                 <span class="font-extrabold text-base text-slate-900 dark:text-white font-['Outfit'] uppercase">
                     {{ $settings['site_logo_text'] ?? 'PORTFOLIO' }}<span style="color: var(--theme-primary, #00e5ff)">.DEV</span>
@@ -122,21 +122,19 @@
                     </svg>
                 </button>
             </div>
-            <nav class="flex flex-col space-y-2.5 font-['Outfit'] text-sm font-bold uppercase tracking-wider">
-                <a href="{{ route('home') }}" class="py-2 px-3 rounded-xl {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Home</a>
-                <a href="{{ route('about') }}" class="py-2 px-3 rounded-xl {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">About</a>
-                <a href="{{ route('portfolio') }}" class="py-2 px-3 rounded-xl {{ request()->routeIs('portfolio') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Portfolio</a>
-                <a href="{{ route('gallery') }}" class="py-2 px-3 rounded-xl {{ request()->routeIs('gallery') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Gallery</a>
-                <a href="{{ route('blog') }}" class="py-2 px-3 rounded-xl {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Blog</a>
-                <a href="{{ route('faq') }}" class="py-2 px-3 rounded-xl {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">FAQs</a>
-                <a href="{{ route('contact') }}" class="py-2 px-3 rounded-xl {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Contact</a>
-            </nav>
-            <div class="pt-4 border-t border-slate-100 dark:border-white/10">
-                <a href="{{ route('cv.download') }}" download class="theme-action-btn w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">
-                    <span>{{ $larCvText }}</span>
-                    <span>&#8595;</span>
-                </a>
+            <div class="pb-3 border-b border-slate-100 dark:border-white/10 flex flex-wrap items-center gap-2">
+                <a href="{{ route('contact') }}" onclick="toggleMobileDrawer()" class="theme-action-btn flex-1 text-center px-3 py-2.5 rounded-xl font-bold text-[11px] uppercase tracking-wider">Hire Me &rarr;</a>
+                <a href="{{ route('cv.download') }}" download class="flex-1 text-center px-3 py-2.5 rounded-xl border border-[var(--theme-primary,#00e5ff)]/40 text-[var(--theme-primary,#00e5ff)] font-bold text-[11px] uppercase tracking-wider">{{ $larCvText }} &#8595;</a>
             </div>
+            <nav class="flex flex-col space-y-2 font-['Outfit'] text-sm font-bold uppercase tracking-wider">
+                <a href="{{ route('home') }}" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl {{ request()->routeIs('home') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Home</a>
+                <a href="{{ route('about') }}" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl {{ request()->routeIs('about') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">About</a>
+                <a href="{{ route('portfolio') }}" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl {{ request()->routeIs('portfolio') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Portfolio</a>
+                <a href="{{ route('gallery') }}" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl {{ request()->routeIs('gallery') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Gallery</a>
+                <a href="{{ route('blog') }}" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Blog</a>
+                <a href="{{ route('faq') }}" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">FAQs</a>
+                <a href="{{ route('contact') }}" onclick="toggleMobileDrawer()" class="py-2 px-3 rounded-xl {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#00e5ff)]/10 text-[var(--theme-primary,#00e5ff)]' : 'text-slate-700 dark:text-slate-300' }}">Contact</a>
+            </nav>
         </div>
         @auth
             @if(auth()->user()->isAdmin())
