@@ -25,7 +25,7 @@ class VersionController extends Controller
         'Account & Profile Management' => 'Admin profile management, avatar image upload, credentials update, and security password controls.',
         'General & Brand Settings' => 'Global site title, metadata, copyright notice, social links, contact coordinates, and brand customization.',
         'Image & Media Engine' => 'Software logo, favicon, dark mode logos, placeholders, and GD-based WebP image optimization pipeline.',
-        'Theme Engine Core' => 'Multi-theme presentation architecture supporting Developer, App Developer, App Software Developer, UI/UX Designer, and Graphic Designer themes.',
+        'Theme Engine Core' => 'Multi-theme presentation architecture supporting 7 complete dual-mode themes (Developer / GLINT, UI/UX Designer, Graphic Designer, App Developer, App & Software Developer, Digital Designer & Illustrator, and Laravel Developer).',
     ];
 
     /**
@@ -40,21 +40,23 @@ class VersionController extends Controller
             [
                 'version'       => 'v1.3.0',
                 'raw_version'   => '1.3.0',
-                'name'          => 'Theme-Scoped Sort Ordering Engine & Flowbite Dark UI Suite',
-                'release_date'  => '2026-11-10',
+                'is_lts'        => true,
+                'name'          => 'Dual-Mode Studio, Dynamic Hero Sliders & Material Palette Engine (v1.3.0 LTS)',
+                'release_date'  => '2026-12-11',
                 'is_current'    => ($cleanCurrentVer === 'v1.3.0'),
                 'is_stable'     => true,
-                'status_label'  => ($cleanCurrentVer === 'v1.3.0') ? 'Current Active Version' : 'Stable Release',
+                'status_label'  => ($cleanCurrentVer === 'v1.3.0') ? 'Current Active Version (LTS)' : 'LTS Release',
                 'status_color'  => ($cleanCurrentVer === 'v1.3.0') ? 'emerald' : 'indigo',
                 'commit'        => 'HEAD',
-                'summary'       => 'Theme-wise sequential sort order engine across all 9 Website modules, SortableJS drag-and-drop reordering with immediate badge feedback, AutoSortOrderById trait with automatic creation sequencing, Flowbite Tailwind dark components and Datepicker with standard YYYY-MM-DD formatting, and complete elimination of static dummy data.',
+                'summary'       => 'Final Long-Term Support (LTS) release unifying 7 dual-mode (Light/Dark) themes with Material 3 dynamic palette reactivity, database-driven Multi-Directional Hero Sliders CRUD, 3-second slider autoplay, stationary perimeter border-slide hover system, theme-matched header/drawer hovers, global Summernote color picker fixes, Campaign Composer workflow improvements, theme-scoped sort ordering, and 100% database-driven frontend data (zero static data).',
                 'version_features' => [
-                    'Theme-Scoped Sort Order Sequencing' => 'Independent 1..N order sequencing across all 9 Website modules (Services, Projects, Galleries, Skills, Resume Items, Pricing, Testimonials, Blog, FAQs), preventing theme ordering collisions.',
-                    'AutoSortOrderById Trait' => 'Automatic sequential assignment on model creation scoped by theme (and type for resume items); removed manual order number inputs from create and edit forms.',
-                    'SortableJS Drag-and-Drop Reordering' => 'Interactive drag handles with real-time UI badge updates and asynchronous backend transaction synchronization per theme container.',
-                    'Flowbite Dark UI Suite Integration' => 'Integrated Flowbite Tailwind components, autohiding datepicker with standard yyyy-mm-dd ISO format, and styled SVG calendar pickers.',
-                    'Zero Static Data Enforcement' => 'Eliminated all hardcoded array fallbacks across all frontend themes and admin modules; all content is dynamically queried and served from MySQL database.',
-                    'Database Type Hardening' => 'Standardized blog post date field to native SQL DATE type and unified model accessors/mutators with strict PHP type declarations.',
+                    '7 Dual-Mode Portfolio Themes (LTS)' => 'Complete Light & Dark mode contrast parity across Developer (GLINT), UI/UX Designer, Graphic Designer, App Developer, App & Software Developer, Digital Designer & Illustrator, and Laravel Developer themes.',
+                    'Dynamic Hero Sliders CRUD Engine' => 'New sliders table and Admin -> Website -> Sliders module powering multi-directional animated hero slides across all 7 themes with 3000ms autoplay.',
+                    'Material Palette 3 & Contrast Polarity' => 'Live 9-color Material Palette Switcher with automatic YIQ ink contrast, theme-tinted light surfaces, and high-contrast accessible hover states.',
+                    'Stationary Perimeter Border-Slide Hover' => 'Eliminated vertical card lift/jump; unified smooth conic perimeter border-slide and soft box-shadow hover transitions across all grids and pages.',
+                    'Campaign Composer & Global Summernote Fix' => 'Global Summernote viewport-clamped text/background color dropdowns and inline search/audience/check controls with scrollable 5-row recipient table.',
+                    'Theme-Scoped Sort Order Sequencing' => 'Independent 1..N order sequencing and SortableJS drag-and-drop reordering via AutoSortOrderById across all Website modules.',
+                    '100% Database-Driven Frontend Purity' => 'Audited and removed all hardcoded dummy testimonial, project, service, and timeline arrays across all 7 themes so every rendered view reads from MySQL.',
                 ],
             ],
             [

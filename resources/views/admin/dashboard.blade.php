@@ -65,7 +65,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                             </svg>
-                            Version: <strong>v{{ $stats['app_version'] ?? config('app.version', '1.0.0') }}</strong>
+                            Version: <strong>v{{ $stats['app_version'] ?? config('app.version', '1.3.0') }} (LTS)</strong>
                         </span>
 
                         @if (!empty($stats['update_status']['update_available']))
@@ -105,7 +105,7 @@
                             class="px-2.5 py-1 rounded-lg bg-[#0090e7]/10 border border-[#0090e7]/30 text-[10px] font-mono text-[#0090e7] font-semibold"
                             title="Official Release Version">
                             Release <span
-                                class="font-bold">v{{ $stats['app_version'] ?? config('app.version', '1.0.0') }}</span>
+                                class="font-bold">v{{ $stats['app_version'] ?? config('app.version', '1.3.0') }} (LTS)</span>
                         </span>
                         <span
                             class="px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-[10px] font-mono text-slate-300">
@@ -1198,7 +1198,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                                 </svg>
-                                v{{ $stats['app_version'] ?? config('app.version', '1.0.0') }}
+                                v{{ $stats['app_version'] ?? config('app.version', '1.3.0') }} (LTS)
                             </span>
                         </div>
                         <div class="flex items-center justify-between py-1.5 border-b border-white/5">

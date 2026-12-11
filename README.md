@@ -2,12 +2,12 @@
 
 > Complete multi-theme portfolio with admin panel to maintain everything.
 
-[![Current Version](https://img.shields.io/badge/Version-v1.3.0-0090e7?style=flat-square&logo=git&logoColor=white)](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0)
-[![Release Status](https://img.shields.io/badge/Release-Stable-emerald?style=flat-square)](https://github.com/abdullahalahsan777-hub/Portfolio/releases)
+[![Current Version](https://img.shields.io/badge/Version-v1.3.0_LTS-0090e7?style=flat-square&logo=git&logoColor=white)](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0)
+[![Release Status](https://img.shields.io/badge/Release-LTS_Final-emerald?style=flat-square)](https://github.com/abdullahalahsan777-hub/Portfolio/releases)
 [![Laravel 12](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
-[![Tailwind CSS 3.4](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4.0-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![Vite](https://img.shields.io/badge/Vite-7.x-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://mysql.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg?style=flat-square)](LICENSE)
 
@@ -54,10 +54,10 @@
 
 | Metric | Details |
 | :--- | :--- |
-| **Current Stable Version** | **`v1.3.0`** |
-| **Release Date** | November 10, 2026 |
+| **Current Stable Version** | **`v1.3.0 (LTS)`** |
+| **Release Date** | December 11, 2026 |
 | **Git Tag** | [`v1.3.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) |
-| **Release Status** | **Stable** (Production-Ready) |
+| **Release Status** | **Long-Term Support (LTS) — Production-Ready Final** |
 | **Laravel Compatibility** | Laravel `12.x` / PHP `8.2+` |
 | **Default Branch** | [`main`](https://github.com/abdullahalahsan777-hub/Portfolio/tree/main) |
 | **Version Releases Center** | [`/admin/versions`](/admin/versions) |
@@ -75,7 +75,7 @@ Across all versions, the foundational modules remain identical, unified, and ful
 3. **Account & Profile Management**: Admin user profile, avatar upload, and password update.
 4. **General & Brand Settings**: Global title, copyright, social coordinates, and brand logos.
 5. **Image & Media Engine**: Logo, favicon, dark mode wordmark, WebP image pipeline.
-6. **Theme Engine Core**: Multi-theme presentation supporting Developer, App Developer, App Software Developer, UI/UX Designer, and Graphic Designer personas.
+6. **Theme Engine Core**: Multi-theme presentation supporting **7 Dual-Mode Personas** (`developer`, `uiux_designer`, `graphic_designer`, `app_developer`, `app_software_developer`, `digital_designer_illustrator`, `laravel_developer`) with Material Palette 3 reactivity and dynamic DB-driven Hero Sliders.
 
 ---
 
@@ -83,7 +83,7 @@ Across all versions, the foundational modules remain identical, unified, and ful
 
 | Version | Status | Release Date | Subsystem / Key Feature Focus | Documentation (README) | Standalone & GitHub Archives | GitHub Release Tag |
 | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
-| **`v1.3.0`** | **Current Stable** | Nov 10, 2026 | **Theme-Scoped Sort Ordering, Flowbite Dark UI & Multi-Agent Intelligence**<br>&bull; Universal AI Agent configs across 7 platforms (Gemini, Claude, ChatGPT, Cursor, Windsurf, Devin, Goose/Codex)<br>&bull; 10 domain skills & 4 architectural personas standardized in `.agents/`<br>&bull; Independent `1..N` sort ordering per theme across all 9 Website modules<br>&bull; `AutoSortOrderById` trait assigning sequential order automatically<br>&bull; Removed manual sort inputs from create/edit forms<br>&bull; Interactive SortableJS drag-and-drop reordering with live badge updates<br>&bull; Integrated Flowbite Tailwind components & autohiding datepicker (`YYYY-MM-DD`)<br>&bull; Zero static/hardcoded data: 100% dynamic MySQL retrieval<br>&bull; Standardized blog date column to SQL `date` type | [`README_v1.3.0.md`](docs/releases/README_v1.3.0.md) | [`.zip`](public/releases/v1.3.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.3.0.tar.gz) | [`v1.3.0 Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) |
+| **`v1.3.0 (LTS)`** | **Current LTS Final** | Dec 11, 2026 | **Dual-Mode 7-Theme Studio, Hero Sliders, Material Palette & LTS Architecture**<br>&bull; 7 complete Dual-Mode (Light & Dark) themes with Material Palette 3 reactivity & accessible Light Mode contrast/hovers<br>&bull; Dynamic Database Hero Sliders CRUD (`Admin -> Website -> Sliders`) with multi-directional entrance animations & 3s slider autoplay<br>&bull; Stationary conic perimeter border-slide hover system + theme-matched nav/drawer menu hovers (zero card jump)<br>&bull; Global Summernote color dropdown viewport fix + Campaign Email Composer single-row toolbar & 5-row scrollable list<br>&bull; Universal AI Agent configs across 7 platforms + 10 domain skills & 4 architectural personas in `.agents/`<br>&bull; Independent `1..N` sort ordering per theme via `AutoSortOrderById` & SortableJS drag-and-drop reordering<br>&bull; Integrated Flowbite Tailwind v4 dark components & autohiding datepicker (`YYYY-MM-DD`)<br>&bull; Zero static/hardcoded data: 100% dynamic MySQL retrieval audited across all 76 frontend views | [`README_v1.3.0.md`](docs/releases/README_v1.3.0.md) | [`.zip`](public/releases/v1.3.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.3.0.tar.gz) | [`v1.3.0 Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) |
 | **`v1.2.0`** | Stable | Oct 02, 2026 | **Enterprise Security & Full Responsive Polish**<br>&bull; Root `.htaccess` gateway protecting `.env`, `composer.json`, `.git`<br>&bull; Upload folder script execution prohibition (`php_flag engine off`)<br>&bull; `uploadFile()` extension blacklist<br>&bull; `SecurityHeadersMiddleware` (CSP/SAMEORIGIN/nosniff)<br>&bull; Public route rate-limiting throttle (15/min)<br>&bull; Fixed 100vh admin sidebar with slim custom scrollbars<br>&bull; Full device responsiveness (desktop, laptop, tab, mobile)<br>&bull; Version Control Releases Hub (`/admin/versions`) | [`README_v1.2.0.md`](docs/releases/README_v1.2.0.md) | [`.zip`](public/releases/v1.2.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.2.0.tar.gz) | [`v1.2.0 Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.2.0) |
 | **`v1.1.9`** | Stable | Sep 15, 2026 | **Newsletter Engine & Pro Pagination**<br>&bull; Newsletter subscriber management & database migration<br>&bull; Public subscription endpoint (`/newsletter/subscribe`)<br>&bull; Dashboard newsletter audience health metrics card<br>&bull; Mathematical windowed pagination (capped to 7 items)<br>&bull; Scroll-to-top button auto-hide on scroll stop | [`README_v1.1.9.md`](docs/releases/README_v1.1.9.md) | [`.zip`](public/releases/v1.1.9.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.9.tar.gz) | [`v1.1.9 Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.9) |
 | **`v1.1.8`** | Stable | Sep 01, 2026 | **Unified System & Browser Diagnostics Center**<br>&bull; Dual-source log viewer: backend `laravel.log` + client `browser.log`<br>&bull; Automated frontend JavaScript error beacon<br>&bull; Structured severity & runtime environment metric cards<br>&bull; One-click combined log download & dual-file clear | [`README_v1.1.8.md`](docs/releases/README_v1.1.8.md) | [`.zip`](public/releases/v1.1.8.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.8.tar.gz) | [`v1.1.8 Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.8) |
@@ -693,25 +693,26 @@ portfolio/
 
 ## Changelog
 
-### [`v1.3.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) — *Current Stable Release* (November 10, 2026)
+### [`v1.3.0 (LTS)`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) — *Final Long-Term Support (LTS) Release* (December 11, 2026)
 
+- **7 Dual-Mode Portfolio Themes & Material Palette Engine**:
+  - Full Light & Dark mode contrast parity across `developer`, `uiux_designer`, `graphic_designer`, `app_developer`, `app_software_developer`, `digital_designer_illustrator`, and `laravel_developer`.
+  - 9-preset Material Palette 3 switcher with automatic YIQ foreground polarity, Light Mode theme-tinted surfaces, crisp accessible ink mixing, and redesigned Light Mode hover inversions.
+  - Replaced legacy upward card lift with stationary conic-gradient perimeter border-slide & soft shadow hover transitions across all sections and nested pages, plus theme-matched desktop & mobile navigation hovers.
+- **Dynamic Hero Sliders Module (`Admin -> Website -> Sliders`)**:
+  - Added database `sliders` table, `Slider` model, `Admin\SliderController`, and seeded 21 slides across all 7 themes.
+  - Multi-directional hero entrance animations and synchronized `3000ms` (3-second) autoplay across Hero and Testimonials sliders.
+- **Admin Composer & Global Summernote Fixes**:
+  - Fixed global Summernote text/background color dropdown clipping and out-of-container overflow across Edit Home and admin rich-text modules.
+  - Streamlined `Compose Campaign Email` toolbar (`Search`, `Audience Group`, `Check All`, `Uncheck All` in a single row), 5-row scrollable recipient container, and live selection counter (`Showing X recipient(s)` / `X Recipient(s) Selected`).
 - **Theme-Scoped Sort Ordering Engine**:
-  - Applied independent `1..N` sequential sort order scoping to all 9 Website group modules (`services`, `projects`, `galleries`, `skills`, `resume_items`, `pricing_plans`, `testimonials`, `blog_posts`, `faqs`), eliminating cross-theme collisions.
+  - Applied independent `1..N` sequential sort order scoping to all Website group modules (`sliders`, `services`, `projects`, `galleries`, `skills`, `resume_items`, `pricing_plans`, `testimonials`, `blog_posts`, `faqs`), eliminating cross-theme collisions.
   - Compound ordering separation for `resume_items` scoped by both `type` (`education`, `experience`) and `theme`.
-  - Removed manual order inputs from all admin create and edit forms.
-  - Implemented `AutoSortOrderById` Eloquent model trait to automatically assign `max('sort_order') + 1` within the model's theme upon creation.
-- **Interactive Drag-and-Drop Reordering**:
-  - Modular SortableJS integration isolating reordering to active theme containers and global containers independently.
-  - Immediate real-time UI badge updates (`Order: #1`, `#2`...) upon drag release.
-  - Asynchronous transactional database persistence via `ReorderController` (`/admin/reorder`).
+  - Implemented `AutoSortOrderById` Eloquent model trait and modular SortableJS drag-and-drop persistence via `ReorderController` (`/admin/reorder`).
 - **Flowbite Dark UI & Datepicker Modernization**:
-  - Integrated Flowbite Tailwind CSS dark components across admin management panels.
-  - Standardized datepicker with autohiding behavior and ISO `yyyy-mm-dd` format.
-  - Enhanced form styling with styled SVG icons and Obsidian-dark inputs.
-- **Zero Static Data & Database Hardening**:
-  - Migrated blog post date column to native SQL `date` type.
-  - Removed all hardcoded static/fallback arrays across all themes in favor of 100% dynamic MySQL database retrieval.
-  - Fully typed Eloquent model accessors and mutators.
+  - Integrated Tailwind CSS v4 + Vite 7 build pipeline and Flowbite dark UI components with ISO `yyyy-mm-dd` autohiding datepicker.
+- **Zero Static Data & Database Hardening (100% DB Purity)**:
+  - Audited all 76 frontend views and eliminated all remaining hardcoded dummy testimonial, project, service, process-step, and profile/timeline arrays in favor of 100% dynamic MySQL database queries.
 
 ### [`v1.2.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.2.0) — *Stable Release* (October 2, 2026)
 

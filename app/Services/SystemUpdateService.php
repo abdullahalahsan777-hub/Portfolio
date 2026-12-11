@@ -104,18 +104,19 @@ class SystemUpdateService
         // Base release definitions enriched dynamically with live GitHub information
         $knownVersions = [
             'v1.3.0' => [
-                'name'         => 'Theme-Scoped Sort Ordering Engine & Flowbite Dark UI Suite',
-                'release_date' => '2026-11-10',
+                'is_lts'       => true,
+                'name'         => 'Dual-Mode Studio, Dynamic Hero Sliders & Material Palette Engine (v1.3.0 LTS)',
+                'release_date' => '2026-12-11',
                 'commit'       => $remoteTagsMap['v1.3.0'] ?? 'HEAD',
-                'summary'      => 'Theme-wise sequential sort order engine across all 9 Website modules, SortableJS drag-and-drop reordering with live badge feedback, AutoSortOrderById trait with automatic sequencing, Flowbite Tailwind dark components and Datepicker (YYYY-MM-DD), zero static data enforcement, and automated GitHub synchronization.',
+                'summary'      => 'Final Long-Term Support (LTS) release unifying 7 dual-mode themes, database Hero Sliders CRUD, Material Palette 3 reactivity, stationary perimeter border-slide hovers, global Summernote palette fixes, theme-scoped SortableJS ordering, and 100% database-driven frontend data.',
                 'version_features' => [
-                    'Theme-Scoped Sort Order Sequencing' => 'Independent 1..N order sequencing across all 9 Website modules (Services, Projects, Galleries, Skills, Resume Items, Pricing, Testimonials, Blog, FAQs), preventing theme ordering collisions.',
-                    'AutoSortOrderById Trait' => 'Automatic sequential assignment on model creation scoped by theme (and type for resume items); removed manual order number inputs from create and edit forms.',
-                    'SortableJS Drag-and-Drop Reordering' => 'Interactive drag handles with real-time UI badge updates and asynchronous backend transaction synchronization per theme container.',
-                    'Flowbite Dark UI Suite Integration' => 'Integrated Flowbite Tailwind components, autohiding datepicker with standard yyyy-mm-dd ISO format, and styled SVG calendar pickers.',
-                    'Automated GitHub Sync & Self-Healing Update' => 'Live GitHub remote inspection, popup changelog preview, and conflict-free Git auto-merge with database schema migrations.',
-                    'Zero Static Data Enforcement' => 'Eliminated all hardcoded array fallbacks across all frontend themes and admin modules; all content is dynamically queried and served from MySQL database.',
-                    'Exclusive SERVER_PORT Binding' => 'Server port is retrieved exclusively from SERVER_PORT in .env, driving artisan serve, dev.sh, dev.bat, and URL generators without static options.',
+                    '7 Dual-Mode Portfolio Themes (LTS)' => 'Complete Light & Dark mode contrast parity across all 7 themes with Material 3 palette adaptation and accessible hover states.',
+                    'Dynamic Hero Sliders CRUD Engine' => 'Database-backed sliders module in Admin -> Website -> Sliders with multi-directional entrance animations and 3000ms autoplay.',
+                    'Stationary Perimeter Border-Slide Hover' => 'Eliminated card jumping across all sections; smooth perimeter border-slide animation paired with soft theme-tinted elevation shadows.',
+                    'Campaign Composer & Global Summernote Fix' => 'Fixed Summernote background/text color dropdown positioning globally and streamlined Campaign Composer recipient selection.',
+                    'Theme-Scoped Sort Order Sequencing' => 'Independent 1..N order sequencing across all Website modules via AutoSortOrderById and SortableJS drag-and-drop reordering.',
+                    'Zero Static Data Enforcement' => 'Removed all hardcoded fallback arrays across frontend themes; every rendered section and page retrieves live data from the database.',
+                    'Exclusive SERVER_PORT Binding' => 'Server port is retrieved exclusively from SERVER_PORT in .env, driving artisan serve, dev scripts, and URL generators.',
                 ],
             ],
             'v1.2.0' => [

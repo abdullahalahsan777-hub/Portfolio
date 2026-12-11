@@ -25,7 +25,7 @@
                             <span
                                 class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                {{ $currentVersion['version'] }} (Current)
+                                {{ $currentVersion['version'] }} LTS (Current)
                             </span>
                             @if (!empty($updateStatus['update_available']))
                                 <span
@@ -303,7 +303,7 @@
                                     </div>
                                     <div>
                                         <p class="text-xs font-bold text-emerald-200">
-                                            Active Production Release: <span class="font-mono">{{ $release['version'] }}</span> (Latest Stable)
+                                            Active Production Release: <span class="font-mono">{{ $release['version'] }} @if(!empty($release['is_lts']) || $release['version'] === 'v1.3.0') (LTS) @endif</span> (Long-Term Support)
                                         </p>
                                         <p class="text-[11px] text-emerald-300/80">
                                             Your software is running on the latest official release. You can re-sync with GitHub anytime.
@@ -329,12 +329,12 @@
                                 <div class="flex items-center gap-3 flex-wrap">
                                     <span
                                         class="text-xl font-black font-mono text-white tracking-tight flex items-center gap-2">
-                                        <span>{{ $release['version'] }}</span>
+                                        <span>{{ $release['version'] }} @if(!empty($release['is_lts']) || $release['version'] === 'v1.3.0') <span class="text-xs px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold">LTS</span> @endif</span>
                                         @if ($release['is_current'])
                                             <span
                                                 class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                                Current Active Version
+                                                {{ $release['status_label'] ?? 'Current Active Version' }}
                                             </span>
                                         @else
                                             <span

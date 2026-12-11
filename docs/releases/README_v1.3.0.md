@@ -1,10 +1,10 @@
-# Portfolio Studio — Version v1.3.0
+# Portfolio Studio — Version v1.3.0 (LTS)
 
-> **Current Stable Production Release**  
-> Theme-Scoped Sort Ordering Engine, Interactive Drag-and-Drop Reordering, Flowbite Dark UI Suite, and Native GitHub Auto-Sync & Self-Healing Merge.
+> **Final Long-Term Support (LTS) Production Release**  
+> 7 Dual-Mode Portfolio Themes, Dynamic Hero Sliders Engine, Material Palette 3 Reactivity, Stationary Perimeter Border-Slide Hover System, Theme-Scoped Sort Ordering Engine, Flowbite Dark UI Suite, Global Summernote & Campaign Fixes, and 100% Database-Driven Content.
 
-[![Version](https://img.shields.io/badge/Version-v1.3.0-00e5ff?style=flat-square&logo=git&logoColor=black)](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0)
-[![Status](https://img.shields.io/badge/Status-Active_Latest-emerald?style=flat-square)](https://github.com/abdullahalahsan777-hub/Portfolio)
+[![Version](https://img.shields.io/badge/Version-v1.3.0_LTS-00e5ff?style=flat-square&logo=git&logoColor=black)](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0)
+[![Status](https://img.shields.io/badge/Status-LTS_Final-emerald?style=flat-square)](https://github.com/abdullahalahsan777-hub/Portfolio)
 [![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
 [![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 
@@ -14,18 +14,31 @@
 
 | Attribute | Specification |
 | :--- | :--- |
-| **Version Tag** | `v1.3.0` |
-| **Release Name** | Theme-Scoped Sort Ordering Engine, Flowbite Dark UI & Universal Multi-Agent Intelligence System |
-| **Release Date** | November 10, 2026 |
-| **Commit Target** | Official Release Tag & HEAD |
-| **Software Status** | **Current Active Version** (Universal Latest Release) |
+| **Version Tag** | `v1.3.0 (LTS)` |
+| **Release Name** | Dual-Mode Studio, Dynamic Hero Sliders, Material Palette Engine & Full LTS Release |
+| **Release Date** | December 11, 2026 |
+| **Commit Target** | Official Release Tag `v1.3.0` & HEAD |
+| **Software Status** | **Current Active Version — Long-Term Support (LTS)** |
 | **Automatic Update Support** | **Built-in Self-Healing GitHub Synchronization Engine** |
 
 ---
 
-## What's New in Version v1.3.0
+## What's New in Version v1.3.0 (LTS)
 
-### 1. Theme-Scoped Sort Order Sequencing
+### 1. Seven Dual-Mode Portfolio Themes & Material Palette 3 Engine
+- Full **Light Mode & Dark Mode** contrast parity across all **7 themes** (`developer`, `uiux_designer`, `graphic_designer`, `app_developer`, `app_software_developer`, `digital_designer_illustrator`, and `laravel_developer`).
+- Interactive **Material Palette Switcher** supporting 9 vibrant presets with automatic YIQ foreground contrast polarity, accessible deepened accent text in Light Mode, and zero-FOUC head initialization.
+- Unified stationary **conic-gradient perimeter border-slide** & soft elevation hover effects across cards and panels (eliminating vertical card jumping), paired with theme-matched header/drawer menu hover indicators and accessible Light Mode button hover inversions.
+
+### 2. Dynamic Hero Sliders Engine & 3-Second Slider Autoplay
+- Database-backed `sliders` table and full `Admin -> Website -> Sliders` CRUD controller with theme isolation and drag-and-drop ordering.
+- All 7 themes feature multi-directional entrance animations (`hero-anim-left`, `hero-anim-right`, `hero-anim-zoom`, `hero-anim-pop`) and synchronized `3000ms` slider autoplay across both Hero and Testimonials sliders.
+
+### 3. Global Summernote Color Palette Fix & Email Campaign Composer UX
+- Viewport-clamped global Summernote text/background color dropdown popovers (`admin.css` + script positioning) eliminating off-screen clipping in Edit Home, Blog, Services, Projects, and Email Campaigns.
+- Streamlined `Compose Campaign Email` toolbar layout (Search, Audience Group, Check All, Uncheck All in one aligned row), footer counters (`Showing X recipient(s)` and `X Recipient(s) Selected`), and clean 5-row scrollable recipient container.
+
+### 4. Theme-Scoped Sort Order Sequencing & SortableJS Reordering
 - Independent `1..N` sort order sequencing across all 9 Website modules (**Services**, **Projects**, **Galleries**, **Skills**, **Resume Items**, **Pricing**, **Testimonials**, **Blog**, **FAQs**).
 - Prevents cross-theme ordering collisions so reordering in one theme does not alter the sequencing in another theme.
 
@@ -41,9 +54,9 @@
 - Integrated Flowbite Tailwind dark components.
 - Auto-hiding datepicker with standard ISO `YYYY-MM-DD` formatting and custom SVG calendar trigger icons.
 
-### 5. Zero Static Data Enforcement
-- 100% elimination of hardcoded array fallbacks across all frontend themes and admin modules.
-- All portfolio items, blogs, skills, and profile details are dynamically queried and served directly from MySQL.
+### 6. Zero Static Data Enforcement (100% Database-Driven LTS Guarantee)
+- 100% elimination of hardcoded dummy testimonial, project, service, process-step, and experience/education fallback arrays across all 7 themes' home and inner pages.
+- All portfolio items, sliders, blogs, skills, timelines, and profile details are dynamically queried and served directly from MySQL.
 
 ### 6. Automated GitHub Sync & Self-Healing Update System
 - Live GitHub remote synchronization comparing local HEAD against `origin/main`.
