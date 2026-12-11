@@ -111,6 +111,7 @@ class SystemUpdateService
                 'summary'      => 'Final Long-Term Support (LTS) release unifying 7 dual-mode themes, database Hero Sliders CRUD, Material Palette 3 reactivity, stationary perimeter border-slide hovers, global Summernote palette fixes, theme-scoped SortableJS ordering, and 100% database-driven frontend data.',
                 'version_features' => [
                     '7 Dual-Mode Portfolio Themes (LTS)' => 'Complete Light & Dark mode contrast parity across all 7 themes with Material 3 palette adaptation and accessible hover states.',
+                    'Mobile-First Responsive Frontend UI' => 'Unified mobile navigation drawers with quick actions, overflow-safe hero sliders/backdrops, scaled mobile typography, and docked bottom-right palette switcher across all 7 themes.',
                     'Dynamic Hero Sliders CRUD Engine' => 'Database-backed sliders module in Admin -> Website -> Sliders with multi-directional entrance animations and 3000ms autoplay.',
                     'Stationary Perimeter Border-Slide Hover' => 'Eliminated card jumping across all sections; smooth perimeter border-slide animation paired with soft theme-tinted elevation shadows.',
                     'Campaign Composer & Global Summernote Fix' => 'Fixed Summernote background/text color dropdown positioning globally and streamlined Campaign Composer recipient selection.',

@@ -28,6 +28,7 @@
 ### 1. Seven Dual-Mode Portfolio Themes & Material Palette 3 Engine
 - Full **Light Mode & Dark Mode** contrast parity across all **7 themes** (`developer`, `uiux_designer`, `graphic_designer`, `app_developer`, `app_software_developer`, `digital_designer_illustrator`, and `laravel_developer`).
 - Interactive **Material Palette Switcher** supporting 9 vibrant presets with automatic YIQ foreground contrast polarity, accessible deepened accent text in Light Mode, and zero-FOUC head initialization.
+- Full mobile-first responsive polish across all 7 headers, slide/dropdown drawers with integrated CTA & CV actions, bounded portrait backdrops & split circles, docked bottom-right mobile palette switcher, and zero horizontal overflow across `.prose` articles and footers.
 - Unified stationary **conic-gradient perimeter border-slide** & soft elevation hover effects across cards and panels (eliminating vertical card jumping), paired with theme-matched header/drawer menu hover indicators and accessible Light Mode button hover inversions.
 
 ### 2. Dynamic Hero Sliders Engine & 3-Second Slider Autoplay
