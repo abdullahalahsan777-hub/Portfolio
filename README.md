@@ -83,16 +83,16 @@ Across all versions, the foundational modules remain identical, unified, and ful
 
 | Version | Status | Release Date | Release Focus | Docs & Downloads |
 | :--- | :---: | :---: | :--- | :---: |
-| **[`v1.3.0 (LTS)`](#v130-lts--final-long-term-support-lts-release-december-11-2026)** | **Current LTS** | Dec 11, 2026 | Dual-Mode 7-Theme Studio, Dynamic Hero Sliders, Material Palette & 100% DB Purity | [`Docs`](docs/releases/README_v1.3.0.md) &bull; [`.zip`](public/releases/v1.3.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.3.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) |
-| **[`v1.2.0`](#v120--stable-release-october-2-2026)** | Stable | Oct 02, 2026 | Enterprise Security Hardening, Version Releases Center & Responsive UI | [`Docs`](docs/releases/README_v1.2.0.md) &bull; [`.zip`](public/releases/v1.2.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.2.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.2.0) |
-| **[`v1.1.9`](#v119--stable-release-september-15-2026)** | Stable | Sep 15, 2026 | Newsletter Subscription Engine, Windowed Pagination & Scroll Auto-Hide | [`Docs`](docs/releases/README_v1.1.9.md) &bull; [`.zip`](public/releases/v1.1.9.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.9.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.9) |
-| **[`v1.1.8`](#v118--stable-release-september-1-2026)** | Stable | Sep 01, 2026 | Unified Backend & Browser Diagnostics Hub with Combined Log Export | [`Docs`](docs/releases/README_v1.1.8.md) &bull; [`.zip`](public/releases/v1.1.8.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.8.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.8) |
-| **[`v1.1.4`](#v114--stable-release-august-2-2026)** | Stable | Aug 02, 2026 | Gmail-Style Dark Mailbox, Draft Autosave & Queued Email Replies | [`Docs`](docs/releases/README_v1.1.4.md) &bull; [`.zip`](public/releases/v1.1.4.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.4.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.4) |
-| **[`v1.1.1`](#v111--stable-release-july-1-2026)** | Stable | Jul 01, 2026 | System Maintenance Mode Toggle, Broadcast Alerts & DB Size Telemetry | [`Docs`](docs/releases/README_v1.1.1.md) &bull; [`.zip`](public/releases/v1.1.1.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.1.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.1) |
-| **[`v1.1.0`](#v110--feature-release-june-1-2026)** | Stable | Jun 01, 2026 | Branded HTTP Error Pages Suite, Exception Context Logs & OAuth Sign-In | [`Docs`](docs/releases/README_v1.1.0.md) &bull; [`.zip`](public/releases/v1.1.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.0) |
-| **[`v1.0.0`](#v100--official-public-release-may-1-2026)** | Foundation | May 01, 2026 | Multi-Theme Portfolio Foundation, Website Group CMS & Brand Settings | [`Docs`](docs/releases/README_v1.0.0.md) &bull; [`.zip`](public/releases/v1.0.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.0.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.0.0) |
+| **[`v1.3.0 (LTS)`](#v130-lts--final-long-term-support-lts-release-december-11-2026)** | **Current LTS** | Dec 11, 2026 | Dual-Mode 7-Theme Studio, Dynamic Hero Sliders, Material Palette & 100% DB Purity | [`Docs`](docs/releases/README_v1.3.0.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.3.0.md) &bull; [`.zip`](public/releases/v1.3.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.3.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) |
+| **[`v1.2.0`](#v120--stable-release-october-2-2026)** | Stable | Oct 02, 2026 | Enterprise Security Hardening, Version Releases Center & Responsive UI | [`Docs`](docs/releases/README_v1.2.0.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.2.0.md) &bull; [`.zip`](public/releases/v1.2.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.2.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.2.0) |
+| **[`v1.1.9`](#v119--stable-release-september-15-2026)** | Stable | Sep 15, 2026 | Newsletter Subscription Engine, Windowed Pagination & Scroll Auto-Hide | [`Docs`](docs/releases/README_v1.1.9.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.1.9.md) &bull; [`.zip`](public/releases/v1.1.9.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.9.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.9) |
+| **[`v1.1.8`](#v118--stable-release-september-1-2026)** | Stable | Sep 01, 2026 | Unified Backend & Browser Diagnostics Hub with Combined Log Export | [`Docs`](docs/releases/README_v1.1.8.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.1.8.md) &bull; [`.zip`](public/releases/v1.1.8.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.8.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.8) |
+| **[`v1.1.4`](#v114--stable-release-august-2-2026)** | Stable | Aug 02, 2026 | Gmail-Style Dark Mailbox, Draft Autosave & Queued Email Replies | [`Docs`](docs/releases/README_v1.1.4.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.1.4.md) &bull; [`.zip`](public/releases/v1.1.4.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.4.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.4) |
+| **[`v1.1.1`](#v111--stable-release-july-1-2026)** | Stable | Jul 01, 2026 | System Maintenance Mode Toggle, Broadcast Alerts & DB Size Telemetry | [`Docs`](docs/releases/README_v1.1.1.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.1.1.md) &bull; [`.zip`](public/releases/v1.1.1.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.1.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.1) |
+| **[`v1.1.0`](#v110--feature-release-june-1-2026)** | Stable | Jun 01, 2026 | Branded HTTP Error Pages Suite, Exception Context Logs & OAuth Sign-In | [`Docs`](docs/releases/README_v1.1.0.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.1.0.md) &bull; [`.zip`](public/releases/v1.1.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.0) |
+| **[`v1.0.0`](#v100--official-public-release-may-1-2026)** | Foundation | May 01, 2026 | Multi-Theme Portfolio Foundation, Website Group CMS & Brand Settings | [`Docs`](docs/releases/README_v1.0.0.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.0.0.md) &bull; [`.zip`](public/releases/v1.0.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.0.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.0.0) |
 
-> Click any version badge above to jump to its detailed breakdown in the [Changelog](#changelog), or open `Docs` for standalone release notes.
+> Click any version badge above to jump to its breakdown in the [Changelog](#changelog), open [`CHANGELOG.md`](CHANGELOG.md) for the full release ledger, or open `Changelog` / `Docs` for standalone per-version documentation.
 
 ---
 
@@ -695,7 +695,9 @@ portfolio/
 
 ## Changelog
 
-### [`v1.3.0 (LTS)`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) — *Final Long-Term Support (LTS) Release* (December 11, 2026)
+> Full master ledger: [`CHANGELOG.md`](CHANGELOG.md) &bull; Dedicated version changelogs: [`docs/releases/CHANGELOG_v*.md`](docs/releases/)
+
+### [`v1.3.0 (LTS)`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) — *Final Long-Term Support (LTS) Release* (December 11, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.3.0.md)
 
 - **Mobile-First Responsive Polish Across All 7 Themes**:
   - Unified mobile navigation headers and interactive drawers with quick Contact CTA and CV download actions, non-overflowing truncated wordmarks, and viewport-scrollable mobile menus.
@@ -719,7 +721,7 @@ portfolio/
 - **Zero Static Data & Database Hardening (100% DB Purity)**:
   - Audited all 76 frontend views and eliminated all remaining hardcoded dummy testimonial, project, service, process-step, and profile/timeline arrays in favor of 100% dynamic MySQL database queries.
 
-### [`v1.2.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.2.0) — *Stable Release* (October 2, 2026)
+### [`v1.2.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.2.0) — *Stable Release* (October 2, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.2.0.md)
 
 - **Enterprise Security Hardening**:
   - Added root gateway `.htaccess` policy blocking direct HTTP access to `.env`, `composer.json`, `.git`, and core Laravel folders.
@@ -734,7 +736,7 @@ portfolio/
   - Pinned 100vh admin sidebar with custom slim scrollbar.
   - Fixed mobile and desktop layout collisions on notifications, users, subscribers, and logs datalists.
 
-### [`v1.1.9`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.9) — *Stable Release* (September 15, 2026)
+### [`v1.1.9`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.9) — *Stable Release* (September 15, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.1.9.md)
 
 - **Newsletter Subscription Subsystem**:
   - Implemented public subscription endpoint (`/newsletter/subscribe`) with duplicate check and validation.
@@ -745,7 +747,7 @@ portfolio/
 - **Scroll-to-Top Interaction**:
   - Added automatic timer to hide the back-to-top button when scrolling stops across all themes.
 
-### [`v1.1.8`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.8) — *Stable Release* (September 1, 2026)
+### [`v1.1.8`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.8) — *Stable Release* (September 1, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.1.8.md)
 
 - **Diagnostics UI Refinement**:
   - Reorganized diagnostic metrics into **two dedicated rows of 5 cards** covering log severity distributions and runtime health (`PHP 8.2 • Laravel v12.0`, Environment/Debug status, storage footprint).
@@ -755,7 +757,7 @@ portfolio/
   - Enhanced **Refresh** button to reload and fetch all live log data across both engines.
   - Added `today` and `backend` status filter options.
 
-### [`v1.1.4`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.4) — *Stable Release* (August 2, 2026)
+### [`v1.1.4`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.4) — *Stable Release* (August 2, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.1.4.md)
 
 - **Mailbox & Inquiry Overhaul**:
   - Redesigned Inquiries Index with Gmail-style dark mode, two-line preview, and hover action triggers.
@@ -767,7 +769,7 @@ portfolio/
 - **Mobile-Responsive Email Templates**:
   - Overhauled all notification and reply email templates for seamless responsiveness across mobile, tablet, and desktop clients.
 
-### [`v1.1.1`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.1) — *Stable Release* (July 1, 2026)
+### [`v1.1.1`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.1) — *Stable Release* (July 1, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.1.1.md)
 
 - **System Maintenance & Infrastructure Hub**:
   - Instant GUI toggle to take frontend offline with customized HTTP 503 downtime message and duration banner.
@@ -775,7 +777,7 @@ portfolio/
   - Real-time database storage telemetry (MySQL `information_schema` and SQLite calculation).
   - Integrated controls to purge compiled views, route caches, and application configurations.
 
-### [`v1.1.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.0) — *Feature Release* (June 1, 2026)
+### [`v1.1.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.0) — *Feature Release* (June 1, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.1.0.md)
 
 - **Custom Error Pages Suite**:
   - Implemented comprehensive branded error pages for 400, 401, 403, 404, 405, 408, 410, 429, 500, 502, 503, and 504.
@@ -786,7 +788,7 @@ portfolio/
 - **Socialite Authentication**:
   - Integrated Google and Facebook OAuth sign-in workflows with automatic user provisioning.
 
-### [`v1.0.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.0.0) — *Official Public Release* (May 1, 2026)
+### [`v1.0.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.0.0) — *Official Public Release* (May 1, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.0.0.md)
 
 - **Multi-Theme Engine**: 6 distinct frontend portfolio personas (`developer`, `digital_designer_illustrator`, `graphic_designer`, `uiux_designer`, `app_developer`, `app_software_developer`).
 - **Admin Control Panel**: Dark control center with real-time statistics and responsive sidebar navigation.
