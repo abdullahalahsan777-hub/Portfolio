@@ -51,12 +51,12 @@
         <div class="flex items-center justify-between">
 
             <!-- Hexagon </> Emblem + Dynamic Brand Wordmark -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-                <div class="relative w-10 h-10 rounded-xl bg-[var(--theme-primary,#00e5ff)] text-[var(--theme-on-primary,#000000)] flex items-center justify-center font-black text-base shadow-lg shadow-[var(--theme-primary-glow,rgba(0,229,255,0.25))] group-hover:scale-105 group-hover:rotate-3 transition-transform">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+                <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[var(--theme-primary,#00e5ff)] text-[var(--theme-on-primary,#000000)] flex items-center justify-center font-black text-sm sm:text-base shadow-lg shadow-[var(--theme-primary-glow,rgba(0,229,255,0.25))] group-hover:scale-105 group-hover:rotate-3 transition-transform shrink-0">
                     <span class="font-mono tracking-tight">&lt;/&gt;</span>
                 </div>
-                <div class="flex flex-col">
-                    <span class="font-black text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white font-['Outfit'] uppercase leading-none">
+                <div class="flex flex-col min-w-0">
+                    <span class="font-black text-base sm:text-xl tracking-tight text-slate-900 dark:text-white font-['Outfit'] uppercase leading-none truncate">
                         @if(!empty($twoWordLogoImage) && file_exists(public_path($twoWordLogoImage)))
                             <img src="{{ asset($twoWordLogoImage) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-7 max-w-[160px] object-contain">
                         @elseif(!empty($settings['logo_word_one']) || !empty($settings['logo_word_two']))
@@ -65,7 +65,7 @@
                             {{ $settings['site_logo_text'] ?? 'MD. ABDULLAH' }}<span style="color: var(--theme-primary, #00e5ff)">.DEV</span>
                         @endif
                     </span>
-                    <span class="text-[10px] font-mono tracking-widest uppercase mt-0.5 font-bold" style="color: var(--theme-primary, #00e5ff);">
+                    <span class="text-[9px] sm:text-[10px] font-mono tracking-wider sm:tracking-widest uppercase mt-0.5 font-bold truncate" style="color: var(--theme-primary, #00e5ff);">
                         {{ $larRoleTag }}
                     </span>
                 </div>

@@ -14,7 +14,7 @@
     <!-- =========================================================================
          2. HERO SECTION
          ========================================================================= -->
-    <section id="hero" data-hero-slider data-autoplay="3000" data-no-reveal class="pt-16 pb-20 relative">
+    <section id="hero" data-hero-slider data-autoplay="3000" data-no-reveal class="pt-12 sm:pt-16 pb-16 sm:pb-20 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
@@ -59,9 +59,9 @@
                                 </div>
 
                                 <!-- Split Circle & Cutout Portrait (4 cols) -->
-                                <div class="lg:col-span-4 relative flex items-center justify-center min-h-[380px] sm:min-h-[440px]">
+                                <div class="lg:col-span-4 relative flex items-center justify-center min-h-[300px] sm:min-h-[440px]">
                                     <div class="hero-anim-zoom hero-delay-2 uiux-split-circle"></div>
-                                    <div class="hero-anim-right hero-delay-3 relative z-10 w-full max-w-[340px] aspect-[4/5] flex items-end justify-center">
+                                    <div class="hero-anim-right hero-delay-3 relative z-10 w-full max-w-[280px] sm:max-w-[340px] mx-auto aspect-[4/5] flex items-end justify-center">
                                         <img src="{{ $slideImage }}" alt="{{ $slide->title_line1 }}"
                                             class="w-full h-full object-cover object-top rounded-3xl filter brightness-105 contrast-105 shadow-2xl">
                                         @if(!empty($slide->badge_text))
@@ -83,27 +83,27 @@
                     ])
                 </div>
 
-                <!-- Right Column (3 cols): Clean Metrics Badges (Anchored steadily beside slider) -->
-                <div class="lg:col-span-3 space-y-6 z-10 lg:pl-6 border-l lg:border-white/10 pt-6 lg:pt-0">
+                <!-- Right Column (3 cols): Clean Metrics Badges (Responsive 3-col strip on mobile, anchored sidebar on desktop) -->
+                <div class="lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-6 z-10 lg:pl-6 lg:border-l border-t lg:border-t-0 border-white/10 pt-6 lg:pt-0 text-center lg:text-left">
                     <div>
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-4xl sm:text-5xl font-black text-white font-['Outfit']" data-counter-target="{{ $settings['experience_years'] ?? 12 }}" data-counter-suffix="+">{{ $settings['experience_years'] ?? '12' }}+</span>
+                        <div class="flex items-baseline justify-center lg:justify-start gap-1">
+                            <span class="text-2xl sm:text-5xl font-black text-white font-['Outfit']" data-counter-target="{{ $settings['experience_years'] ?? 12 }}" data-counter-suffix="+">{{ $settings['experience_years'] ?? '12' }}+</span>
                         </div>
-                        <span class="text-xs font-semibold text-neutral-400 block mt-1">{{ $settings['counter1_title'] ?? 'Years Experience' }}</span>
+                        <span class="text-[11px] sm:text-xs font-semibold text-neutral-400 block mt-1">{{ $settings['counter1_title'] ?? 'Years Experience' }}</span>
                     </div>
 
-                    <div class="pt-4 border-t border-white/10">
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-4xl sm:text-5xl font-black text-white font-['Outfit']" data-counter-target="{{ $settings['completed_projects'] ?? 150 }}" data-counter-suffix="+">{{ $settings['completed_projects'] ?? '150' }}+</span>
+                    <div class="lg:pt-4 lg:border-t border-white/10">
+                        <div class="flex items-baseline justify-center lg:justify-start gap-1">
+                            <span class="text-2xl sm:text-5xl font-black text-white font-['Outfit']" data-counter-target="{{ $settings['completed_projects'] ?? 150 }}" data-counter-suffix="+">{{ $settings['completed_projects'] ?? '150' }}+</span>
                         </div>
-                        <span class="text-xs font-semibold text-neutral-400 block mt-1">{{ $settings['counter2_title'] ?? 'Project Completed' }}</span>
+                        <span class="text-[11px] sm:text-xs font-semibold text-neutral-400 block mt-1">{{ $settings['counter2_title'] ?? 'Project Completed' }}</span>
                     </div>
 
-                    <div class="pt-4 border-t border-white/10">
-                        <div class="flex items-baseline gap-1">
-                            <span class="text-4xl sm:text-5xl font-black text-white font-['Outfit']" data-counter-target="{{ $settings['satisfied_clients'] ?? 100 }}" data-counter-suffix="+">{{ $settings['satisfied_clients'] ?? '100' }}+</span>
+                    <div class="lg:pt-4 lg:border-t border-white/10">
+                        <div class="flex items-baseline justify-center lg:justify-start gap-1">
+                            <span class="text-2xl sm:text-5xl font-black text-white font-['Outfit']" data-counter-target="{{ $settings['satisfied_clients'] ?? 100 }}" data-counter-suffix="+">{{ $settings['satisfied_clients'] ?? '100' }}+</span>
                         </div>
-                        <span class="text-xs font-semibold text-neutral-400 block mt-1">{{ $settings['counter3_title'] ?? 'Happy Clients' }}</span>
+                        <span class="text-[11px] sm:text-xs font-semibold text-neutral-400 block mt-1">{{ $settings['counter3_title'] ?? 'Happy Clients' }}</span>
                     </div>
                 </div>
 

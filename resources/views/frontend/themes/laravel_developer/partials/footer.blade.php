@@ -64,8 +64,8 @@
         <div class="py-12 sm:py-16 border-y border-white/[0.08] overflow-hidden select-none pointer-events-none text-center relative bg-gradient-to-b from-transparent via-white/[0.01] to-transparent">
             <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] pointer-events-none"
                 style="background: linear-gradient(90deg, transparent, var(--theme-primary, #00e5ff), transparent); opacity: 0.35;"></div>
-            <span class="font-['Outfit'] font-black uppercase tracking-[-0.03em] leading-[0.95] inline-block whitespace-nowrap text-white/[0.16] select-none"
-                style="font-size: clamp(2rem, 7.5vw, 6.2rem); -webkit-box-reflect: below -0.22em linear-gradient(transparent 35%, rgba(255, 255, 255, 0.22));">
+            <span class="font-['Outfit'] font-black uppercase tracking-[-0.03em] leading-[0.95] inline-block max-w-full truncate px-2 text-white/[0.16] select-none"
+                style="font-size: clamp(1.75rem, 7.5vw, 6.2rem); -webkit-box-reflect: below -0.22em linear-gradient(transparent 35%, rgba(255, 255, 255, 0.22));">
                 {{ $larWatermark }}
             </span>
         </div>

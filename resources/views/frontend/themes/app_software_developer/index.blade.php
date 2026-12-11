@@ -102,7 +102,7 @@
                                     </div>
                                 @endif
                                 <h1
-                                    class="hero-anim-left hero-delay-2 text-5xl sm:text-7xl lg:text-8xl font-black font-display uppercase tracking-tight text-white leading-none">
+                                    class="hero-anim-left hero-delay-2 text-4xl sm:text-7xl lg:text-8xl font-black font-display uppercase tracking-tight text-white leading-none break-words">
                                     {{ $slide->title_line1 ?: ($settings['hero_title_line1'] ?? 'App & Software') }}
                                     @if($slide->title_line2)
                                         <br><span class="text-white">{{ $slide->title_line2 }}</span>
@@ -137,7 +137,7 @@
 
                             </div>
                             <div class="lg:col-span-5 relative flex items-center justify-center">
-                                <div class="relative w-full max-w-md">
+                                <div class="relative w-full max-w-[300px] sm:max-w-md mx-auto">
                                     <!-- Dynamic Accent Rim Glow Backdrop -->
                                     <div
                                         class="hero-anim-zoom hero-delay-1 absolute inset-0 rounded-3xl blur-3xl transform scale-105 pointer-events-none"
@@ -158,7 +158,7 @@
 
                                     <!-- Bottom Floating Circular Badge -->
                                     <div
-                                        class="appsoft-hero-badge hero-anim-pop hero-delay-4 absolute -bottom-4 -right-4 w-14 h-14 rounded-full border-2 border-[#ff6b00] flex items-center justify-center text-[#ff6b00] font-bold text-lg shadow-xl"
+                                        class="appsoft-hero-badge hero-anim-pop hero-delay-4 absolute bottom-3 right-3 sm:-bottom-4 sm:-right-4 w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-[#ff6b00] flex items-center justify-center text-[#ff6b00] font-bold text-lg shadow-xl"
                                         title="{{ $slide->badge_text ?? '' }}">
                                         ◈
                                     </div>

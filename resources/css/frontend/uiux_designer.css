@@ -104,8 +104,8 @@
 
 /* Split Circle Backdrop (Half Black, Half Theme Accent) */
 .uiux-split-circle {
-    width: 380px;
-    height: 380px;
+    width: min(290px, 78vw);
+    height: min(290px, 78vw);
     border-radius: 50%;
     background: linear-gradient(90deg, #181818 50%, var(--theme-primary, #ccff00) 50%);
     position: absolute;

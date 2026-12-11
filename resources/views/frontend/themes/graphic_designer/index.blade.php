@@ -114,7 +114,7 @@
 
                                 <!-- Iconic Multi-Petal Organic Theme Flower Backdrop -->
                                 <div
-                                    class="hero-anim-zoom hero-delay-2 absolute w-[360px] h-[360px] sm:w-[460px] sm:h-[460px] -z-0 animate-pulse duration-1000 opacity-90">
+                                    class="hero-anim-zoom hero-delay-2 absolute w-[260px] h-[260px] sm:w-[460px] sm:h-[460px] -z-0 animate-pulse duration-1000 opacity-90">
                                     <svg viewBox="0 0 200 200"
                                         class="w-full h-full"
                                         style="color: color-mix(in srgb, var(--theme-primary, #7c3aed) 85%, transparent); filter: drop-shadow(0 20px 50px var(--theme-primary-glow, rgba(124, 58, 237, 0.5)));">
@@ -134,7 +134,7 @@
                                 </div>
 
                                 <!-- Cutout Photo of Designer -->
-                                <div class="hero-anim-right hero-delay-3 relative z-10 w-full max-w-[420px] aspect-[4/5] flex items-end justify-center">
+                                <div class="hero-anim-right hero-delay-3 relative z-10 w-full max-w-[290px] sm:max-w-[420px] mx-auto aspect-[4/5] flex items-end justify-center">
                                     <img src="{{ $slide->image_url ?: (!empty($settings['hero_image']) ? asset($settings['hero_image']) : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85') }}"
                                         alt="{{ $slide->title_line1 ?: ($settings['hero_title_line1'] ?? 'Lead Graphic Designer') }}"
                                         class="w-full h-full object-cover object-top rounded-3xl filter contrast-105 brightness-105 shadow-2xl border border-[#a855f7]/30">
@@ -779,7 +779,7 @@
                     <!-- Right 4 cols: Cutout portrait pointing towards reviews with flower backdrop (Matches screenshot) -->
                     <div class="lg:col-span-4 relative flex items-center justify-center">
 
-                        <div class="absolute w-[280px] h-[280px] -z-0 opacity-80">
+                        <div class="absolute w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] -z-0 opacity-80">
                             <svg viewBox="0 0 200 200" class="w-full h-full text-[#7c3aed]">
                                 <g fill="currentColor" transform="translate(100, 100)">
                                     <circle cx="0" cy="-50" r="32" />

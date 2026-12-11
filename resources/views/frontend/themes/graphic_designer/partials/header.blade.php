@@ -59,14 +59,14 @@
         <div class="flex items-center justify-between gap-4">
 
             <!-- Brand Logo: Geometric Flower Mark + Poppins Wordmark -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-                <div class="w-10 h-10 rounded-full bg-[var(--theme-primary,#7c3aed)] text-[var(--theme-on-primary,#ffffff)] flex items-center justify-center shadow-lg shadow-[var(--theme-primary-glow,rgba(124,58,237,0.4))] group-hover:rotate-45 transition-transform duration-500">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--theme-primary,#7c3aed)] text-[var(--theme-on-primary,#ffffff)] flex items-center justify-center shadow-lg shadow-[var(--theme-primary-glow,rgba(124,58,237,0.4))] group-hover:rotate-45 transition-transform duration-500 shrink-0">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
                     </svg>
                 </div>
-                <div>
-                    <span class="font-bold text-lg sm:text-xl tracking-tight text-white block leading-none font-['Poppins']">
+                <div class="min-w-0">
+                    <span class="font-bold text-base sm:text-xl tracking-tight text-white block leading-none font-['Poppins'] truncate">
                         @if(!empty($twoWordLogoImage) && file_exists(public_path($twoWordLogoImage)))
                             <img src="{{ asset($twoWordLogoImage) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-6 max-w-[140px] object-contain">
                         @elseif(!empty($settings['logo_word_one']) || !empty($settings['logo_word_two']))
@@ -75,7 +75,7 @@
                             {{ $settings['site_logo_text'] ?? 'Studio' }}
                         @endif
                     </span>
-                    <span class="text-[10px] font-mono tracking-wider uppercase font-medium block mt-0.5 truncate max-w-[160px]" style="color: var(--theme-primary, #c084fc)">{{ $gdTagline }}</span>
+                    <span class="text-[10px] font-mono tracking-wider uppercase font-medium block mt-0.5 truncate max-w-[150px] sm:max-w-[180px]" style="color: var(--theme-primary, #c084fc)">{{ $gdTagline }}</span>
                 </div>
             </a>
 
@@ -104,8 +104,8 @@
             </nav>
 
             <!-- Header Actions -->
-            <div class="flex items-center gap-3 shrink-0">
-                <a href="{{ route('contact') }}" class="gd-btn-primary group py-2 px-4 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
+            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <a href="{{ route('contact') }}" class="gd-btn-primary group hidden sm:inline-flex py-2 px-4 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
                     <span>{{ $gdCtaText }}</span>
                     <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />

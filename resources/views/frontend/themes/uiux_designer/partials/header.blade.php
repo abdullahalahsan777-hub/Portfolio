@@ -36,14 +36,14 @@
 </div>
 
 <!-- Sticky Floating Modular Glass Dock Header -->
-<header id="mainHeader" class="sticky top-2.5 z-50 w-full px-3 sm:px-5 pt-2 transition-all duration-300 font-['Plus_Jakarta_Sans']">
-    <div class="max-w-7xl mx-auto rounded-2xl bg-[#101010]/92 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/80 px-4 sm:px-6 py-3">
-        <div class="flex items-center justify-between gap-4">
+<header id="mainHeader" class="sticky top-2.5 z-50 w-full px-2.5 sm:px-5 pt-2 transition-all duration-300 font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto rounded-2xl bg-[#101010]/92 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/80 px-3.5 sm:px-6 py-2.5 sm:py-3">
+        <div class="flex items-center justify-between gap-3 sm:gap-4">
 
             <!-- Brand Logo: Star Emblem + Wordmark -->
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
-                <span class="w-8 h-8 rounded-xl bg-[var(--theme-primary,#ccff00)] text-[var(--theme-on-primary,#080808)] text-lg font-bold font-mono flex items-center justify-center group-hover:rotate-45 transition-transform duration-300 shadow-md shadow-[var(--theme-primary-glow,rgba(204,255,0,0.25))]">&#10022;</span>
-                <span class="font-extrabold text-xl tracking-tight text-white font-['Outfit']">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5 group min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-[var(--theme-primary,#ccff00)] text-[var(--theme-on-primary,#080808)] text-lg font-bold font-mono flex items-center justify-center group-hover:rotate-45 transition-transform duration-300 shadow-md shadow-[var(--theme-primary-glow,rgba(204,255,0,0.25))] shrink-0">&#10022;</span>
+                <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white font-['Outfit'] truncate">
                     @if(!empty($twoWordLogoImage) && file_exists(public_path($twoWordLogoImage)))
                         <img src="{{ asset($twoWordLogoImage) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-7 max-w-[150px] object-contain">
                     @elseif(!empty($settings['logo_word_one']) || !empty($settings['logo_word_two']))
@@ -82,7 +82,7 @@
 
             <!-- CTA Button & Mobile Toggle -->
             <div class="flex items-center gap-2.5 shrink-0">
-                <a href="{{ route('contact') }}" class="uiux-btn-primary py-2 px-4 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
+                <a href="{{ route('contact') }}" class="uiux-btn-primary hidden sm:inline-flex py-2 px-4 sm:px-5 text-[11px] sm:text-xs whitespace-nowrap">
                     <span>{{ $uiuxCtaText }}</span>
                     <span>&#8599;</span>
                 </a>
@@ -108,6 +108,10 @@
             <a href="{{ route('blog') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">Blog</a>
             <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">FAQ</a>
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-xl {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#ccff00)]/15 text-[var(--theme-primary,#ccff00)]' : 'text-neutral-300 hover:bg-white/5' }}">Contact</a>
+            <div class="pt-3 mt-2 border-t border-white/10 flex flex-wrap items-center gap-2">
+                <a href="{{ route('cv.download') }}" download class="uiux-btn-primary flex-1 justify-center py-2.5 px-3 text-[11px]">{{ $uiuxCvText }} &#8595;</a>
+                <a href="{{ route('contact') }}" class="uiux-btn-outline flex-1 justify-center py-2.5 px-3 text-[11px]">{{ $uiuxCtaText }}</a>
+            </div>
         </div>
     </div>
 </header>

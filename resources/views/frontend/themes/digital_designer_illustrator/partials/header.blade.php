@@ -60,11 +60,11 @@
             </nav>
 
             <!-- Centered Serif Brand Masthead -->
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
-                <div class="w-9 h-9 rounded-full bg-white/80 dark:bg-white/10 border border-black/10 dark:border-white/15 text-[var(--theme-primary,#e26d9b)] flex items-center justify-center font-serif text-lg font-bold shadow-sm group-hover:scale-105 transition-transform">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5 group min-w-0">
+                <div class="w-9 h-9 rounded-full bg-white/80 dark:bg-white/10 border border-black/10 dark:border-white/15 text-[var(--theme-primary,#e26d9b)] flex items-center justify-center font-serif text-lg font-bold shadow-sm group-hover:scale-105 transition-transform shrink-0">
                     {{ strtoupper(substr($settings['logo_word_one'] ?? ($settings['site_logo_text'] ?? 'A'), 0, 1)) }}
                 </div>
-                <span class="text-2xl sm:text-3xl tracking-wide text-[#111215] dark:text-white font-serif leading-none">
+                <span class="text-xl sm:text-3xl tracking-wide text-[#111215] dark:text-white font-serif leading-none truncate">
                     @if(!empty($twoWordLogoImage) && file_exists(public_path($twoWordLogoImage)))
                         <img src="{{ asset($twoWordLogoImage) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-8 max-w-[160px] object-contain">
                     @elseif(!empty($settings['logo_word_one']) || !empty($settings['logo_word_two']))
@@ -89,7 +89,7 @@
                     </a>
                 </nav>
 
-                <a href="{{ route('contact') }}" class="theme-action-btn inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+                <a href="{{ route('contact') }}" class="theme-action-btn hidden sm:inline-flex items-center gap-2 py-2 px-4 sm:px-5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap">
                     <span>{{ $digiCtaText }}</span>
                     <span>&rarr;</span>
                 </a>
@@ -115,6 +115,10 @@
             <a href="{{ route('blog') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">Blog</a>
             <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">FAQ</a>
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#e26d9b)]/15 text-[var(--theme-primary,#e26d9b)]' : 'text-[#111215] dark:text-white' }}">Contact</a>
+            <div class="pt-3 mt-2 border-t border-black/5 dark:border-white/10 flex flex-wrap items-center gap-2 font-sans">
+                <a href="{{ route('cv.download') }}" download class="theme-action-btn flex-1 text-center px-3 py-2.5 rounded-full text-[11px] font-bold">{{ $digiCvText }} &#8595;</a>
+                <a href="{{ route('contact') }}" class="flex-1 text-center px-3 py-2.5 rounded-full border border-[var(--theme-primary,#e26d9b)]/50 text-[var(--theme-primary,#e26d9b)] text-[11px] font-bold">{{ $digiCtaText }}</a>
+            </div>
         </div>
     </div>
 </header>

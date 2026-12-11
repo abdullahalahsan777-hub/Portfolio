@@ -57,11 +57,11 @@
         <div class="flex items-center justify-between h-[72px]">
 
             <!-- Brand Cube Logo -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-                <div class="w-9 h-9 rounded-lg bg-[var(--theme-primary,#00ff88)] text-[var(--theme-on-primary,#070707)] flex items-center justify-center font-black text-base shadow-lg shadow-[var(--theme-primary-glow,rgba(0,255,136,0.3))] group-hover:rotate-6 transition-transform duration-300 font-mono">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+                <div class="w-9 h-9 rounded-lg bg-[var(--theme-primary,#00ff88)] text-[var(--theme-on-primary,#070707)] flex items-center justify-center font-black text-base shadow-lg shadow-[var(--theme-primary-glow,rgba(0,255,136,0.3))] group-hover:rotate-6 transition-transform duration-300 font-mono shrink-0">
                     {{ strtoupper(substr($settings['logo_word_one'] ?? ($settings['site_logo_text'] ?? 'G'), 0, 1)) }}
                 </div>
-                <span class="font-extrabold text-xl sm:text-2xl tracking-[0.14em] text-white font-['Outfit'] uppercase">
+                <span class="font-extrabold text-lg sm:text-2xl tracking-[0.12em] sm:tracking-[0.14em] text-white font-['Outfit'] uppercase truncate">
                     @if(!empty($twoWordLogoImage) && file_exists(public_path($twoWordLogoImage)))
                         <img src="{{ asset($twoWordLogoImage) }}" alt="{{ $settings['site_logo_text'] ?? 'Logo' }}" class="h-8 max-w-[160px] object-contain">
                     @elseif(!empty($settings['logo_word_one']) || !empty($settings['logo_word_two']))
@@ -98,8 +98,8 @@
             </nav>
 
             <!-- CTA + Mobile Trigger -->
-            <div class="flex items-center gap-3 shrink-0">
-                <a href="{{ route('contact') }}" class="dev-btn-outline py-2 px-4 sm:px-5 rounded-lg text-[11px] font-mono whitespace-nowrap">
+            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <a href="{{ route('contact') }}" class="dev-btn-outline hidden sm:inline-flex py-2 px-4 sm:px-5 rounded-lg text-[11px] font-mono whitespace-nowrap">
                     <span>{{ $devCtaText }}</span>
                     <span>&rarr;</span>
                 </a>
@@ -125,6 +125,10 @@
             <a href="{{ route('blog') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('blog*') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">06 / Blog</a>
             <a href="{{ route('faq') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('faq') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">07 / FAQ</a>
             <a href="{{ route('contact') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('contact') ? 'bg-[var(--theme-primary,#00ff88)]/15 text-[var(--theme-primary,#00ff88)] font-bold' : 'text-neutral-300 hover:bg-white/5' }}">08 / Contact</a>
+            <div class="pt-3 mt-2 border-t border-white/10 grid grid-cols-2 gap-2 font-sans">
+                <a href="{{ route('cv.download') }}" download class="theme-action-btn text-center px-3 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider">{{ $devCvText }} &#8595;</a>
+                <a href="{{ route('contact') }}" class="dev-btn-outline text-center px-3 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider justify-center">{{ $devCtaText }}</a>
+            </div>
         </div>
     </div>
 </header>

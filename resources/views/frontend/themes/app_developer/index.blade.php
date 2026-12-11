@@ -125,11 +125,11 @@
                                         <span>{{ $slide->tag ?? 'HELLO, I AM' }}</span>
                                     </div>
                                     <div class="space-y-1">
-                                        <h2 class="hero-anim-left hero-delay-2 text-5xl sm:text-7xl lg:text-8xl font-black font-headline uppercase tracking-wide text-[#ff0033] leading-none drop-shadow-sm">
+                                        <h2 class="hero-anim-left hero-delay-2 text-4xl sm:text-7xl lg:text-8xl font-black font-headline uppercase tracking-wide text-[#ff0033] leading-none drop-shadow-sm break-words">
                                             {{ $slide->title_line1 }}
                                         </h2>
                                         @if(!empty($slide->title_line2))
-                                            <h1 class="hero-anim-right hero-delay-3 text-5xl sm:text-7xl lg:text-8xl font-black font-headline uppercase tracking-wide text-white leading-none">
+                                            <h1 class="hero-anim-right hero-delay-3 text-4xl sm:text-7xl lg:text-8xl font-black font-headline uppercase tracking-wide text-white leading-none break-words">
                                                 {{ $slide->title_line2 }}
                                             </h1>
                                         @endif
@@ -160,7 +160,7 @@
                             </div>
 
                             <div class="lg:col-span-5 relative flex items-center justify-center">
-                                <div class="hero-anim-zoom hero-delay-2 relative w-full max-w-lg">
+                                <div class="hero-anim-zoom hero-delay-2 relative w-full max-w-[300px] sm:max-w-lg mx-auto">
                                     <div class="absolute inset-0 rounded-full blur-3xl transform scale-110 pointer-events-none"
                                         style="background: radial-gradient(circle at 30% 70%, color-mix(in srgb, var(--theme-primary, #ff0033) 38%, transparent) 0%, transparent 72%);"></div>
                                     <div class="hero-anim-right hero-delay-3 relative overflow-hidden group hero-portrait-mask rounded-3xl">
@@ -214,9 +214,9 @@
 
                         <!-- 2. PROJECT COMPLETED Stat Card (Centered 15K & PROJECT COMPLETED) -->
                         <div
-                            class="p-6 sm:p-8 rounded-3xl bg-[#0f0f0f] border border-white/10 shadow-xl flex flex-col items-center justify-center text-center space-y-2 hover:border-[#ff0033]/50 transition-colors h-48 sm:h-56">
+                            class="p-5 sm:p-8 rounded-3xl bg-[#0f0f0f] border border-white/10 shadow-xl flex flex-col items-center justify-center text-center space-y-2 hover:border-[#ff0033]/50 transition-colors h-40 sm:h-56">
                             <span
-                                class="text-6xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight"
+                                class="text-4xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight"
                                 data-counter-target="{{ strtoupper($settings['completed_projects'] ?? '15K') }}">{{ strtoupper($settings['completed_projects'] ?? '15K') }}</span>
                             <span
                                 class="text-xs sm:text-sm font-headline uppercase tracking-wider text-[#ff0033] font-bold block mt-1">{{ $settings['completed_projects_label'] ?? ($settings['counter1_title'] ?? 'PROJECT COMPLETED') }}</span>
@@ -224,9 +224,9 @@
 
                         <!-- 3. OUR HAPPY CLIENTS Stat Card (Centered 99 & OUR HAPPY CLIENTS) -->
                         <div
-                            class="p-6 sm:p-8 rounded-3xl bg-[#0f0f0f] border border-white/10 shadow-xl flex flex-col items-center justify-center text-center space-y-2 hover:border-[#ff0033]/50 transition-colors h-48 sm:h-56">
+                            class="p-5 sm:p-8 rounded-3xl bg-[#0f0f0f] border border-white/10 shadow-xl flex flex-col items-center justify-center text-center space-y-2 hover:border-[#ff0033]/50 transition-colors h-40 sm:h-56">
                             <span
-                                class="text-6xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight"
+                                class="text-4xl sm:text-7xl font-black font-headline text-white leading-none tracking-tight"
                                 data-counter-target="{{ $settings['satisfied_clients'] ?? '99' }}">{{ $settings['satisfied_clients'] ?? '99' }}</span>
                             <span
                                 class="text-xs sm:text-sm font-headline uppercase tracking-wider text-[#ff0033] font-bold block mt-1">{{ $settings['satisfied_clients_label'] ?? ($settings['counter2_title'] ?? 'OUR HAPPY CLIENTS') }}</span>

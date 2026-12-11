@@ -817,6 +817,85 @@ html.dark #mainHeader,
     border-bottom-color: rgba(255, 255, 255, 0.1) !important;
 }
 
+/* ==========================================================================
+   MOBILE VIEW RESPONSIVENESS & OVERFLOW PROTECTION (ALL 7 THEMES)
+   ========================================================================== */
+#appDevMobileMenu,
+#appSoftDevMobileMenu,
+#devMobileMenu,
+#digiMobileMenu,
+#gdMobileMenu,
+#uiuxMobileMenu {
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+html.light #appDevMobileMenu,
+html.light #appSoftDevMobileMenu,
+html.light #devMobileMenu,
+html.light #digiMobileMenu,
+html.light #gdMobileMenu,
+html.light #uiuxMobileMenu,
+[color-scheme="light"] #appDevMobileMenu,
+[color-scheme="light"] #appSoftDevMobileMenu,
+[color-scheme="light"] #devMobileMenu,
+[color-scheme="light"] #digiMobileMenu,
+[color-scheme="light"] #gdMobileMenu,
+[color-scheme="light"] #uiuxMobileMenu {
+    border-top-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.prose img,
+.prose video,
+.prose iframe,
+.prose svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.prose pre,
+.prose table {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+footer button[onclick*="copyFooterEmail"] {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: left;
+}
+
+@media (max-width: 639px) {
+    #hero {
+        padding-top: 2.5rem !important;
+        padding-bottom: 3rem !important;
+    }
+
+    section:not(#hero) {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    footer {
+        padding-top: 3rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    h1, h2 {
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+
+    #scrollToTopBtn {
+        right: 0.75rem !important;
+        bottom: 0.85rem !important;
+        width: 2.75rem !important;
+        height: 2.75rem !important;
+    }
+}
+
 html.dark #mainHeader nav a:not(.nav-link-active),
 [color-scheme="dark"] #mainHeader nav a:not(.nav-link-active) {
     color: #cbd5e1;

@@ -79,10 +79,10 @@
 
                             <!-- Right Column (5 cols): Developer Portrait -->
                             <div class="lg:col-span-5 relative flex items-center justify-center">
-                                <div class="hero-anim-zoom hero-delay-2 dev-hero-ring-1 absolute -inset-6 rounded-full border border-white/5 opacity-50 pointer-events-none scale-110"></div>
-                                <div class="hero-anim-zoom hero-delay-3 dev-hero-ring-2 absolute -inset-14 rounded-full border border-dashed border-[#00ff88]/15 pointer-events-none"></div>
+                                <div class="hero-anim-zoom hero-delay-2 dev-hero-ring-1 hidden sm:block absolute -inset-6 rounded-full border border-white/5 opacity-50 pointer-events-none scale-110"></div>
+                                <div class="hero-anim-zoom hero-delay-3 dev-hero-ring-2 hidden sm:block absolute -inset-14 rounded-full border border-dashed border-[#00ff88]/15 pointer-events-none"></div>
 
-                                <div class="hero-anim-right hero-delay-3 dev-hero-img-box relative z-10 w-full max-w-[390px] aspect-[3/4] rounded-3xl overflow-hidden border-2 border-white/10 shadow-2xl bg-[#0c0c0c] group">
+                                <div class="hero-anim-right hero-delay-3 dev-hero-img-box relative z-10 w-full max-w-[290px] sm:max-w-[390px] mx-auto aspect-[3/4] rounded-3xl overflow-hidden border-2 border-white/10 shadow-2xl bg-[#0c0c0c] group">
                                     <img src="{{ $slideImage }}" alt="{{ $slide->title_line1 }}"
                                         class="w-full h-full object-cover object-top filter brightness-105 contrast-105 group-hover:scale-102 transition-transform duration-500">
                                     <div class="hero-anim-pop hero-delay-6 dev-hero-exp-badge absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-[#070707]/90 border border-[#00ff88]/40 backdrop-blur-md flex items-center gap-2">

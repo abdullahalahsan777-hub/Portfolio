@@ -417,7 +417,7 @@
                                     @if($slide->badge_text || $sIdx === 0)
                                         <!-- Part 7: Floating Metric Badge -->
                                         <div
-                                            class="anim-part-7 absolute -bottom-4 -left-4 px-4 py-2.5 rounded-2xl bg-white/95 dark:bg-[#0c1220]/95 border border-[var(--theme-primary)]/40 shadow-xl backdrop-blur-md flex items-center gap-3">
+                                            class="anim-part-7 absolute bottom-3 left-3 sm:-bottom-4 sm:-left-4 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-white/95 dark:bg-[#0c1220]/95 border border-[var(--theme-primary)]/40 shadow-xl backdrop-blur-md flex items-center gap-2.5 sm:gap-3">
                                             <span
                                                 class="w-8 h-8 rounded-xl bg-[var(--theme-primary)]/20 text-[var(--theme-primary)] flex items-center justify-center font-bold text-base">⬡</span>
                                             <div>

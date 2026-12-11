@@ -203,12 +203,12 @@
 
             <!-- Parallax Floating Background Objects from Blayden Template -->
             <div
-                class="absolute -top-10 -left-10 w-72 sm:w-96 lg:w-[480px] pointer-events-none opacity-40 dark:opacity-20 animate-float-1 z-0">
+                class="absolute -top-10 -left-10 w-56 max-w-[65vw] sm:w-96 lg:w-[480px] pointer-events-none opacity-40 dark:opacity-20 animate-float-1 z-0">
                 <img src="{{ asset('blayden/img/backgrounds/1200x1200_bg01.webp') }}" alt="Background Art"
                     class="w-full h-auto">
             </div>
             <div
-                class="absolute top-20 right-0 sm:right-6 lg:right-16 w-80 sm:w-[420px] lg:w-[520px] pointer-events-none opacity-50 dark:opacity-25 animate-float-2 z-0">
+                class="absolute top-20 right-0 sm:right-6 lg:right-16 w-60 max-w-[72vw] sm:w-[420px] lg:w-[520px] pointer-events-none opacity-50 dark:opacity-25 animate-float-2 z-0">
                 <img src="{{ asset('blayden/img/backgrounds/1200x1200_bg02.webp') }}" alt="Background Art"
                     class="w-full h-auto">
             </div>
@@ -244,7 +244,7 @@
                                             </p>
                                         @endif
                                         <h1
-                                            class="hero-anim-left hero-delay-2 text-5xl sm:text-7xl lg:text-8xl font-normal font-editorial tracking-tight text-[var(--text-heading)] leading-[1.05]">
+                                            class="hero-anim-left hero-delay-2 text-4xl sm:text-7xl lg:text-8xl font-normal font-editorial tracking-tight text-[var(--text-heading)] leading-[1.05] break-words">
                                             {!! nl2br(e($slide->title_line1 ?: ($settings['hero_title_line1'] ?? 'Digital designer'))) !!}
                                             @if($slide->title_line2)
                                                 <br><span class="italic font-light text-[var(--text-muted)]">&amp;
