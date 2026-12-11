@@ -45,7 +45,7 @@
                         $excerpt = $isArr ? ($post['excerpt'] ?? '') : ($post->excerpt ?? Str::limit(strip_tags($post->content ?? ''), 120));
                         $author = $isArr ? ($post['author'] ?? ($settings['site_name'] ?? 'Alex Walker')) : ($settings['site_name'] ?? 'Alex Walker');
                     @endphp
-                    <article class="ddi-card-frost rounded-3xl overflow-hidden p-4 group transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl flex flex-col justify-between">
+                    <article class="ddi-card-frost rounded-3xl overflow-hidden p-4 group transition-all duration-500 hover:shadow-2xl flex flex-col justify-between">
                         <div>
                             <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#bcc1c9] mb-4">
                                 <img src="{{ $image ?: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80' }}" alt="{{ $title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">

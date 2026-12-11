@@ -1,7 +1,7 @@
 @extends('frontend.layouts.frontend')
 
 @section('content')
-    <div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white relative">
+    <div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white relative font-['Inter']">
 
         <!-- Subtle Background Ambient Glows -->
         <div
@@ -18,144 +18,166 @@
         <!-- =========================================================================
              2. HERO SECTION
              ========================================================================= -->
-        <section id="hero" class="pt-16 pb-20 overflow-hidden relative">
+        <section id="hero" class="pt-16 pb-20 overflow-hidden relative" data-hero-slider data-autoplay="3000" data-no-reveal>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                @forelse($heroSlides as $sIdx => $slide)
+                    <div class="hero-slide {{ $sIdx === 0 ? 'hero-slide-active' : '' }}" data-hero-slide="{{ $sIdx }}">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-                    <!-- Left Column: Copy & CTAs -->
-                    <div class="lg:col-span-7 space-y-7 z-10">
-                        <!-- Greeting Badge -->
-                        <div
-                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#181233] border border-[#a855f7]/30 text-[#c084fc] text-xs font-medium shadow-sm">
-                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                            <span>👋 {{ $settings['hero_tag'] ?? 'Hello, I am William' }}</span>
-                        </div>
+                            <!-- Left Column: Copy & CTAs -->
+                            <div class="lg:col-span-7 space-y-7 z-10">
+                                <!-- Greeting Badge -->
+                                @if($slide->tag)
+                                    <div
+                                        class="hero-anim-top hero-delay-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#181233] border border-[#a855f7]/30 text-[#c084fc] text-xs font-medium shadow-sm">
+                                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                                        <span>👋 {{ $slide->tag }}</span>
+                                    </div>
+                                @endif
 
-                        <!-- Main Catchy Title -->
-                        <h1
-                            class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white font-['Outfit'] leading-[1.08]">
-                            {!! $settings['hero_title_line1'] ?? 'Crafting' !!}<br>
-                            <span
-                                class="text-transparent bg-clip-text"
-                                style="background-image: linear-gradient(90deg, var(--theme-primary, #a855f7), color-mix(in srgb, var(--theme-primary, #c084fc) 60%, #ffffff), var(--theme-primary, #f472b6));">{!! $settings['hero_title_line2'] ?? 'Intuitive Digital' !!}</span><br>
-                            {!! $settings['hero_title_line3'] ?? 'Experiences' !!}
-                        </h1>
+                                <!-- Main Catchy Title -->
+                                <h1
+                                    class="hero-anim-left hero-delay-2 text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.025em] text-white font-['Poppins'] leading-[1.12]">
+                                    {!! nl2br(e($slide->title_line1 ?: ($settings['hero_title_line1'] ?? 'Crafting'))) !!}<br>
+                                    <span
+                                        class="text-transparent bg-clip-text"
+                                        style="background-image: linear-gradient(90deg, var(--theme-primary, #a855f7), color-mix(in srgb, var(--theme-primary, #c084fc) 60%, #ffffff), var(--theme-primary, #f472b6));">{!! nl2br(e($slide->title_line2 ?: ($settings['hero_title_line2'] ?? 'Intuitive Digital'))) !!}</span>
+                                    @if($slide->title_line3)
+                                        <br>{!! nl2br(e($slide->title_line3)) !!}
+                                    @endif
+                                </h1>
 
-                        <!-- Description -->
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
-                            {{ $settings['hero_description'] ?? 'I am a visual & UI/UX designer focusing on crafting memorable digital experiences, brand identity systems, mobile applications, and interactive storytelling for innovative brands.' }}
-                        </p>
+                                <!-- Description -->
+                                @if($slide->description)
+                                    <p class="hero-anim-right hero-delay-3 text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
+                                        {{ $slide->description }}
+                                    </p>
+                                @endif
 
-                        <!-- CTA Buttons -->
-                        <div class="flex flex-wrap items-center gap-4 pt-2">
-                            <a href="{{ $settings['hero_cta_url'] ?? '#works' }}" class="gd-btn-primary">
-                                <span>{{ $settings['hero_cta_text'] ?? 'My Works' }}</span>
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M7 17L17 7M17 7H7M17 7V17" />
-                                </svg>
-                            </a>
-                            <a href="{{ $settings['hero_cta2_url'] ?? '#contact' }}" class="gd-btn-outline">
-                                <span>{{ $settings['hero_cta2_text'] ?? 'Hire Me' }}</span>
-                            </a>
-                        </div>
+                                <!-- CTA Buttons -->
+                                <div class="hero-anim-bottom hero-delay-4 flex flex-wrap items-center gap-4 pt-2">
+                                    @if($slide->cta_text)
+                                        <a href="{{ $slide->cta_url ?: '#works' }}" class="gd-btn-primary">
+                                            <span>{{ $slide->cta_text }}</span>
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                                    d="M7 17L17 7M17 7H7M17 7V17" />
+                                            </svg>
+                                        </a>
+                                    @endif
+                                    @if($slide->cta2_text)
+                                        <a href="{{ $slide->cta2_url ?: '#contact' }}" class="gd-btn-outline">
+                                            <span>{{ $slide->cta2_text }}</span>
+                                        </a>
+                                    @endif
+                                </div>
 
-                        <!-- Social Icons Pill Row -->
-                        <div class="flex items-center gap-3 pt-4">
-                            <a href="{{ $settings['social_behance'] ?? 'https://behance.net' }}" target="_blank"
-                                class="w-10 h-10 rounded-full bg-[#181233] hover:bg-[#7c3aed] text-slate-300 hover:text-white border border-white/10 hover:border-[#7c3aed] flex items-center justify-center transition-all hover:-translate-y-1"
-                                title="Behance">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-4.971 3-3.467 0-5.834-2.544-5.834-5.917 0-3.468 2.457-6.083 5.763-6.083 3.42 0 5.474 2.518 5.474 6.083h-8.24c.063 1.782 1.341 3.076 2.977 3.076 1.408 0 2.277-.696 2.673-1.624l2.158 1.465zm-2.316-4.437c-.073-1.258-.87-2.42-2.463-2.42-1.542 0-2.378 1.118-2.543 2.42h5.006zm-13.41 7.437h-8v-16h8.217c2.68 0 4.783 1.354 4.783 3.864 0 1.552-.806 2.766-2.091 3.393 1.737.587 2.591 2.052 2.591 3.93 0 2.871-2.298 4.813-5.5 4.813zm-5-10h4.316c1.19 0 2.184-.57 2.184-1.636 0-1.137-.927-1.636-2.184-1.636h-4.316v3.272zm0 7h4.783c1.378 0 2.422-.658 2.422-1.892 0-1.282-1.077-1.975-2.422-1.975h-4.783v3.867z" />
-                                </svg>
-                            </a>
-                            <a href="{{ $settings['social_dribbble'] ?? 'https://dribbble.com' }}" target="_blank"
-                                class="w-10 h-10 rounded-full bg-[#181233] hover:bg-[#ea4c89] text-slate-300 hover:text-white border border-white/10 hover:border-[#ea4c89] flex items-center justify-center transition-all hover:-translate-y-1"
-                                title="Dribbble">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm9.849 10.708a10.024 10.024 0 0 0-4.088-.868c-.201 0-.404.009-.607.027a18.337 18.337 0 0 0-2.023-4.492 10.038 10.038 0 0 1 6.718 5.333zM12 1.996c2.348 0 4.502.81 6.222 2.164a16.275 16.275 0 0 1-1.897 4.197 22.868 22.868 0 0 0-6.19-2.073A10.04 10.04 0 0 1 12 1.996zm-3.693.992c.381.564.739 1.157 1.072 1.776a21.144 21.144 0 0 1-5.074 1.838 10.057 10.057 0 0 1 4.002-3.614zm-6.31 5.922a19.227 19.227 0 0 0 5.397-1.859c.773 1.637 1.396 3.398 1.854 5.234-3.957 1.153-7.227 1.171-7.251 1.171-.005 0-.011 0-.016-.002A9.972 9.972 0 0 1 1.997 12c0-1.127.186-2.211.528-3.228a10.01 10.01 0 0 1-.528.138zm.414 5.326c.491-.01 3.528-.088 7.42-1.229.418 1.488.73 3.012.928 4.542-4.006 1.802-7.28 1.258-7.346 1.246a10.009 10.009 0 0 1-1.002-4.559zm3.435 5.946c.307-.066 3.14-.658 6.945-2.296.721 1.678 1.264 3.447 1.609 5.263a10.024 10.024 0 0 1-8.554-2.967zm10.741 2.222a22.25 22.25 0 0 0-1.63-5.048c1.393-.243 2.825-.371 4.285-.371.492 0 .977.016 1.455.046a10.004 10.004 0 0 1-4.11 5.373zm3.729-4.225a17.472 17.472 0 0 0-1.397-.042c-1.587 0-3.149.146-4.66.425a20.24 20.24 0 0 1-.951-4.707 19.82 19.82 0 0 1 4.414-.075c.676.082 1.332.203 1.966.362a9.982 9.982 0 0 1 .628 4.037z" />
-                                </svg>
-                            </a>
-                            <a href="https://instagram.com" target="_blank"
-                                class="w-10 h-10 rounded-full bg-[#181233] hover:bg-[#c13584] text-slate-300 hover:text-white border border-white/10 hover:border-[#c13584] flex items-center justify-center transition-all hover:-translate-y-1"
-                                title="Instagram">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                                </svg>
-                            </a>
-                            <a href="{{ $settings['social_linkedin'] ?? 'https://linkedin.com' }}" target="_blank"
-                                class="w-10 h-10 rounded-full bg-[#181233] hover:bg-[#0077b5] text-slate-300 hover:text-white border border-white/10 hover:border-[#0077b5] flex items-center justify-center transition-all hover:-translate-y-1"
-                                title="LinkedIn">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                                </svg>
-                            </a>
+                                <!-- Social Icons Pill Row -->
+                                <div class="hero-anim-pop hero-delay-5 flex items-center gap-3 pt-4">
+                                    <a href="{{ $settings['social_behance'] ?? 'https://behance.net' }}" target="_blank"
+                                        class="w-10 h-10 rounded-full bg-[#181233] hover:bg-[#7c3aed] text-slate-300 hover:text-white border border-white/10 hover:border-[#7c3aed] hover:shadow-lg hover:shadow-[var(--theme-primary-glow,rgba(124,58,237,0.3))] flex items-center justify-center transition-all duration-300"
+                                        title="Behance">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-4.971 3-3.467 0-5.834-2.544-5.834-5.917 0-3.468 2.457-6.083 5.763-6.083 3.42 0 5.474 2.518 5.474 6.083h-8.24c.063 1.782 1.341 3.076 2.977 3.076 1.408 0 2.277-.696 2.673-1.624l2.158 1.465zm-2.316-4.437c-.073-1.258-.87-2.42-2.463-2.42-1.542 0-2.378 1.118-2.543 2.42h5.006zm-13.41 7.437h-8v-16h8.217c2.68 0 4.783 1.354 4.783 3.864 0 1.552-.806 2.766-2.091 3.393 1.737.587 2.591 2.052 2.591 3.93 0 2.871-2.298 4.813-5.5 4.813zm-5-10h4.316c1.19 0 2.184-.57 2.184-1.636 0-1.137-.927-1.636-2.184-1.636h-4.316v3.272zm0 7h4.783c1.378 0 2.422-.658 2.422-1.892 0-1.282-1.077-1.975-2.422-1.975h-4.783v3.867z" />
+                                        </svg>
+                                    </a>
+                                    <a href="{{ $settings['social_dribbble'] ?? 'https://dribbble.com' }}" target="_blank"
+                                        class="w-10 h-10 rounded-full bg-[#181233] hover:bg-[#ea4c89] text-slate-300 hover:text-white border border-white/10 hover:border-[#ea4c89] hover:shadow-lg hover:shadow-[var(--theme-primary-glow,rgba(124,58,237,0.3))] flex items-center justify-center transition-all duration-300"
+                                        title="Dribbble">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm9.849 10.708a10.024 10.024 0 0 0-4.088-.868c-.201 0-.404.009-.607.027a18.337 18.337 0 0 0-2.023-4.492 10.038 10.038 0 0 1 6.718 5.333zM12 1.996c2.348 0 4.502.81 6.222 2.164a16.275 16.275 0 0 1-1.897 4.197 22.868 22.868 0 0 0-6.19-2.073A10.04 10.04 0 0 1 12 1.996zm-3.693.992c.381.564.739 1.157 1.072 1.776a21.144 21.144 0 0 1-5.074 1.838 10.057 10.057 0 0 1 4.002-3.614zm-6.31 5.922a19.227 19.227 0 0 0 5.397-1.859c.773 1.637 1.396 3.398 1.854 5.234-3.957 1.153-7.227 1.171-7.251 1.171-.005 0-.011 0-.016-.002A9.972 9.972 0 0 1 1.997 12c0-1.127.186-2.211.528-3.228a10.01 10.01 0 0 1-.528.138zm.414 5.326c.491-.01 3.528-.088 7.42-1.229.418 1.488.73 3.012.928 4.542-4.006 1.802-7.28 1.258-7.346 1.246a10.009 10.009 0 0 1-1.002-4.559zm3.435 5.946c.307-.066 3.14-.658 6.945-2.296.721 1.678 1.264 3.447 1.609 5.263a10.024 10.024 0 0 1-8.554-2.967zm10.741 2.222a22.25 22.25 0 0 0-1.63-5.048c1.393-.243 2.825-.371 4.285-.371.492 0 .977.016 1.455.046a10.004 10.004 0 0 1-4.11 5.373zm3.729-4.225a17.472 17.472 0 0 0-1.397-.042c-1.587 0-3.149.146-4.66.425a20.24 20.24 0 0 1-.951-4.707 19.82 19.82 0 0 1 4.414-.075c.676.082 1.332.203 1.966.362a9.982 9.982 0 0 1 .628 4.037z" />
+                                        </svg>
+                                    </a>
+                                    <a href="https://instagram.com" target="_blank"
+                                        class="w-10 h-10 rounded-full bg-[#181233] hover:bg-[#c13584] text-slate-300 hover:text-white border border-white/10 hover:border-[#c13584] hover:shadow-lg hover:shadow-[var(--theme-primary-glow,rgba(124,58,237,0.3))] flex items-center justify-center transition-all duration-300"
+                                        title="Instagram">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                        </svg>
+                                    </a>
+                                    <a href="{{ $settings['social_linkedin'] ?? 'https://linkedin.com' }}" target="_blank"
+                                        class="w-10 h-10 rounded-full bg-[#181233] hover:bg-[#0077b5] text-slate-300 hover:text-white border border-white/10 hover:border-[#0077b5] hover:shadow-lg hover:shadow-[var(--theme-primary-glow,rgba(124,58,237,0.3))] flex items-center justify-center transition-all duration-300"
+                                        title="LinkedIn">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Visual Portrait with Organic Flower Backdrop -->
+                            <div class="lg:col-span-5 relative flex items-center justify-center">
+
+                                <!-- Iconic Multi-Petal Organic Theme Flower Backdrop -->
+                                <div
+                                    class="hero-anim-zoom hero-delay-2 absolute w-[360px] h-[360px] sm:w-[460px] sm:h-[460px] -z-0 animate-pulse duration-1000 opacity-90">
+                                    <svg viewBox="0 0 200 200"
+                                        class="w-full h-full"
+                                        style="color: color-mix(in srgb, var(--theme-primary, #7c3aed) 85%, transparent); filter: drop-shadow(0 20px 50px var(--theme-primary-glow, rgba(124, 58, 237, 0.5)));">
+                                        <g fill="currentColor" transform="translate(100, 100)">
+                                            <!-- 8 Smooth Flower Petals -->
+                                            <circle cx="0" cy="-60" r="38" />
+                                            <circle cx="42" cy="-42" r="38" />
+                                            <circle cx="60" cy="0" r="38" />
+                                            <circle cx="42" cy="42" r="38" />
+                                            <circle cx="0" cy="60" r="38" />
+                                            <circle cx="-42" cy="42" r="38" />
+                                            <circle cx="-60" cy="0" r="38" />
+                                            <circle cx="-42" cy="-42" r="38" />
+                                            <circle cx="0" cy="0" r="50" />
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <!-- Cutout Photo of Designer -->
+                                <div class="hero-anim-right hero-delay-3 relative z-10 w-full max-w-[420px] aspect-[4/5] flex items-end justify-center">
+                                    <img src="{{ $slide->image_url ?: (!empty($settings['hero_image']) ? asset($settings['hero_image']) : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85') }}"
+                                        alt="{{ $slide->title_line1 ?: ($settings['hero_title_line1'] ?? 'Lead Graphic Designer') }}"
+                                        class="w-full h-full object-cover object-top rounded-3xl filter contrast-105 brightness-105 shadow-2xl border border-[#a855f7]/30">
+                                </div>
+                            </div>
+
                         </div>
                     </div>
+                @empty
+                @endforelse
 
-                    <!-- Right Column: Visual Portrait with Organic Flower Backdrop -->
-                    <div class="lg:col-span-5 relative flex items-center justify-center">
-
-                        <!-- Iconic Multi-Petal Organic Theme Flower Backdrop -->
-                        <div
-                            class="absolute w-[360px] h-[360px] sm:w-[460px] sm:h-[460px] -z-0 animate-pulse duration-1000 opacity-90">
-                            <svg viewBox="0 0 200 200"
-                                class="w-full h-full"
-                                style="color: color-mix(in srgb, var(--theme-primary, #7c3aed) 85%, transparent); filter: drop-shadow(0 20px 50px var(--theme-primary-glow, rgba(124, 58, 237, 0.5)));">
-                                <g fill="currentColor" transform="translate(100, 100)">
-                                    <!-- 8 Smooth Flower Petals -->
-                                    <circle cx="0" cy="-60" r="38" />
-                                    <circle cx="42" cy="-42" r="38" />
-                                    <circle cx="60" cy="0" r="38" />
-                                    <circle cx="42" cy="42" r="38" />
-                                    <circle cx="0" cy="60" r="38" />
-                                    <circle cx="-42" cy="42" r="38" />
-                                    <circle cx="-60" cy="0" r="38" />
-                                    <circle cx="-42" cy="-42" r="38" />
-                                    <circle cx="0" cy="0" r="50" />
-                                </g>
-                            </svg>
-                        </div>
-
-                        <!-- Cutout Photo of Designer Gesturing OK / Thumbs Up -->
-                        <div class="relative z-10 w-full max-w-[420px] aspect-[4/5] flex items-end justify-center">
-                            <img src="{{ !empty($settings['hero_image']) ? asset($settings['hero_image']) : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85' }}"
-                                alt="{{ $settings['hero_title_line1'] ?? 'Lead Graphic Designer' }}"
-                                class="w-full h-full object-cover object-top rounded-3xl filter contrast-105 brightness-105 shadow-2xl border border-[#a855f7]/30">
-                        </div>
-                    </div>
-
-                </div>
+                @include('frontend.partials.hero-slider-controls', [
+                    'slidesCount' => $heroSlides->count(),
+                    'dividerClass' => 'border-white/10',
+                    'counterClass' => 'text-slate-400',
+                    'btnClass' => 'border-white/15 bg-[#181233] text-slate-200',
+                ])
 
                 <!-- Stats Counter Bar (Matches uploaded design) -->
                 <div class="mt-16 pt-10 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
                     <div class="gd-stat-item px-4">
-                        <span class="text-3xl sm:text-5xl font-extrabold text-white block font-['Outfit']"
+                        <span class="text-3xl sm:text-5xl font-extrabold text-white block font-['Poppins']"
                             data-counter-target="{{ $settings['experience_years'] ?? 12 }}"
                             data-counter-suffix="+">{{ $settings['experience_years'] ?? '12' }}+</span>
                         <span
                             class="text-xs font-medium text-slate-400 uppercase tracking-wider mt-1 block">{{ $settings['counter1_title'] ?? 'Years Experience' }}</span>
                     </div>
                     <div class="gd-stat-item px-4">
-                        <span class="text-3xl sm:text-5xl font-extrabold text-white block font-['Outfit']"
+                        <span class="text-3xl sm:text-5xl font-extrabold text-white block font-['Poppins']"
                             data-counter-target="{{ $settings['satisfied_clients'] ?? 250 }}"
                             data-counter-suffix="+">{{ $settings['satisfied_clients'] ?? '250' }}+</span>
                         <span
                             class="text-xs font-medium text-slate-400 uppercase tracking-wider mt-1 block">{{ $settings['counter2_title'] ?? 'Happy Clients' }}</span>
                     </div>
                     <div class="gd-stat-item px-4">
-                        <span class="text-3xl sm:text-5xl font-extrabold text-white block font-['Outfit']"
+                        <span class="text-3xl sm:text-5xl font-extrabold text-white block font-['Poppins']"
                             data-counter-target="{{ $settings['completed_projects'] ?? 680 }}"
                             data-counter-suffix="+">{{ $settings['completed_projects'] ?? '680' }}+</span>
                         <span
                             class="text-xs font-medium text-slate-400 uppercase tracking-wider mt-1 block">{{ $settings['counter3_title'] ?? 'Projects Completed' }}</span>
                     </div>
                     <div class="gd-stat-item px-4">
-                        <span class="text-3xl sm:text-5xl font-extrabold text-white block font-['Outfit']"
+                        <span class="text-3xl sm:text-5xl font-extrabold text-white block font-['Poppins']"
                             data-counter-target="{{ $settings['awards_count'] ?? 18 }}"
                             data-counter-suffix="+">{{ $settings['awards_count'] ?? '18' }}+</span>
                         <span
@@ -177,7 +199,7 @@
                     <div>
                         <span
                             class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">{{ $settings['services_tag'] ?? 'Capabilities' }}</span>
-                        <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Outfit'] tracking-tight">
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Poppins'] tracking-tight">
                             {{ $settings['services_heading'] ?? 'What do I offer?' }}</h2>
                         <p class="text-slate-400 text-sm mt-2 max-w-lg">
                             {{ $settings['services_description'] ?? 'Tailored creative design and digital solution services designed for ambitious modern brands.' }}
@@ -198,7 +220,7 @@
                             <div class="flex items-center gap-6 md:w-1/3">
                                 <span class="text-lg font-mono font-bold text-[#a855f7]">0{{ $index + 1 }}</span>
                                 <h3
-                                    class="text-xl sm:text-2xl font-bold text-white group-hover:text-[#c084fc] transition-colors font-['Outfit']">
+                                    class="text-xl sm:text-2xl font-bold text-white group-hover:text-[#c084fc] transition-colors font-['Poppins']">
                                     {{ $item->title }}</h3>
                             </div>
                             <div class="md:w-1/2">
@@ -235,7 +257,7 @@
                     <div>
                         <span
                             class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">{{ $settings['portfolio_tag'] ?? 'Portfolio' }}</span>
-                        <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Outfit'] tracking-tight">
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Poppins'] tracking-tight">
                             {{ $settings['portfolio_heading'] ?? 'My Latest Works' }}</h2>
                         <p class="text-slate-400 text-sm mt-2 max-w-lg">
                             {{ $settings['portfolio_description'] ?? 'Explore featured design projects across branding, web interfaces, and mobile applications.' }}
@@ -301,7 +323,7 @@
                                     <span
                                         class="text-[11px] font-mono text-[#a855f7] uppercase tracking-wider block">{{ $proj->category }}</span>
                                     <h3
-                                        class="text-xl font-bold text-white group-hover:text-[#c084fc] transition-colors font-['Outfit'] mt-1">
+                                        class="text-xl font-bold text-white group-hover:text-[#c084fc] transition-colors font-['Poppins'] mt-1">
                                         {{ $proj->title }}</h3>
                                 </div>
                                 <a href="{{ $proj->demo_url ?? route('portfolio') }}"
@@ -346,7 +368,7 @@
                     <div>
                         <span
                             class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">{{ $settings['experience_tag'] ?? 'Career Journey' }}</span>
-                        <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Outfit'] tracking-tight">
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Poppins'] tracking-tight">
                             {{ $settings['experience_heading'] ?? 'My Resume' }}</h2>
                         <p class="text-slate-400 text-sm mt-2 max-w-lg">
                             {{ $settings['experience_description'] ?? 'A chronicle of academic foundations and professional creative milestones.' }}
@@ -369,7 +391,7 @@
 
                     <!-- Column 1: Education -->
                     <div class="space-y-4">
-                        <div class="flex items-center gap-2 mb-6 text-white font-bold text-lg font-['Outfit']">
+                        <div class="flex items-center gap-2 mb-6 text-white font-bold text-lg font-['Poppins']">
                             <svg class="w-5 h-5 text-[#a855f7]" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -385,7 +407,7 @@
                                     <span
                                         class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#7c3aed]/20 text-[#c084fc] font-semibold">{{ $edu['grade'] }}</span>
                                 </div>
-                                <h4 class="text-base font-bold text-white font-['Outfit']">{{ $edu['title'] }}</h4>
+                                <h4 class="text-base font-bold text-white font-['Poppins']">{{ $edu['title'] }}</h4>
                                 <p class="text-xs text-slate-400 mt-1">{{ $edu['institution'] }}</p>
                             </div>
                         @endforeach
@@ -393,7 +415,7 @@
 
                     <!-- Column 2: Work Experience -->
                     <div class="space-y-4">
-                        <div class="flex items-center gap-2 mb-6 text-white font-bold text-lg font-['Outfit']">
+                        <div class="flex items-center gap-2 mb-6 text-white font-bold text-lg font-['Poppins']">
                             <svg class="w-5 h-5 text-[#a855f7]" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -408,7 +430,7 @@
                                     <span class="text-xs font-mono font-bold text-[#a855f7]">{{ $exp['period'] }}</span>
                                     <span class="text-[10px] font-mono text-slate-400">{{ $exp['company'] }}</span>
                                 </div>
-                                <h4 class="text-base font-bold text-white font-['Outfit']">{{ $exp['title'] }}</h4>
+                                <h4 class="text-base font-bold text-white font-['Poppins']">{{ $exp['title'] }}</h4>
                                 <p class="text-xs text-slate-300 mt-1 leading-relaxed">{{ $exp['description'] }}</p>
                             </div>
                         @endforeach
@@ -429,7 +451,7 @@
                 <div class="max-w-2xl mx-auto mb-14">
                     <span
                         class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">{{ $settings['skills_tag'] ?? 'Arsenal' }}</span>
-                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Outfit'] tracking-tight">
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Poppins'] tracking-tight">
                         {{ $settings['skills_title'] ?? ($settings['skills_heading'] ?? 'My Skills') }}</h2>
                     <p class="text-slate-400 text-sm mt-2">
                         {{ $settings['skills_subtitle'] ?? ($settings['skills_description'] ?? 'Tools and software I rely on every day to craft pixel-perfect visual experiences.') }}
@@ -443,7 +465,7 @@
                             $sName = strtolower($skill->name);
                         @endphp
                         <div
-                            class="gd-skill-badge group p-4 rounded-2xl bg-[#150f2c] border border-white/5 hover:border-[#a855f7]/40 transition-all flex flex-col items-center text-center shadow-lg hover:shadow-[#a855f7]/10 hover:-translate-y-1 duration-300">
+                            class="gd-skill-badge group p-4 rounded-2xl bg-[#150f2c] border border-white/5 hover:border-[#a855f7]/40 transition-all flex flex-col items-center text-center shadow-lg hover:shadow-[#a855f7]/15 duration-300">
                             <div
                                 class="w-12 h-12 rounded-2xl bg-[#0c0a18] flex items-center justify-center text-[#a855f7] font-bold text-base group-hover:scale-110 transition-transform mb-3 border border-white/10 shrink-0">
                                 @if (
@@ -481,11 +503,11 @@
                                     <svg class="w-7 h-7" viewBox="0 0 46 24">
                                         <rect x="0" y="0" width="21" height="24" rx="4" fill="#2b0000"
                                             stroke="#FF9A00" stroke-width="1.2" />
-                                        <text x="10.5" y="16" font-family="'Outfit', sans-serif" font-weight="900"
+                                        <text x="10.5" y="16" font-family="'Poppins', sans-serif" font-weight="900"
                                             font-size="11" fill="#FF9A00" text-anchor="middle">Ai</text>
                                         <rect x="25" y="0" width="21" height="24" rx="4" fill="#001429"
                                             stroke="#31A8FF" stroke-width="1.2" />
-                                        <text x="35.5" y="16" font-family="'Outfit', sans-serif" font-weight="900"
+                                        <text x="35.5" y="16" font-family="'Poppins', sans-serif" font-weight="900"
                                             font-size="11" fill="#31A8FF" text-anchor="middle">Ps</text>
                                     </svg>
                                 @elseif(str_contains($sName, 'illustrator'))
@@ -493,7 +515,7 @@
                                     <svg class="w-6 h-6" viewBox="0 0 24 24">
                                         <rect width="24" height="24" rx="5" fill="#2b0000"
                                             stroke="#FF9A00" stroke-width="1.2" />
-                                        <text x="12" y="16" font-family="'Outfit', sans-serif" font-weight="900"
+                                        <text x="12" y="16" font-family="'Poppins', sans-serif" font-weight="900"
                                             font-size="11" fill="#FF9A00" text-anchor="middle">Ai</text>
                                     </svg>
                                 @elseif(str_contains($sName, 'photoshop'))
@@ -501,7 +523,7 @@
                                     <svg class="w-6 h-6" viewBox="0 0 24 24">
                                         <rect width="24" height="24" rx="5" fill="#001429"
                                             stroke="#31A8FF" stroke-width="1.2" />
-                                        <text x="12" y="16" font-family="'Outfit', sans-serif" font-weight="900"
+                                        <text x="12" y="16" font-family="'Poppins', sans-serif" font-weight="900"
                                             font-size="11" fill="#31A8FF" text-anchor="middle">Ps</text>
                                     </svg>
                                 @elseif(str_contains($sName, 'after effect'))
@@ -509,7 +531,7 @@
                                     <svg class="w-6 h-6" viewBox="0 0 24 24">
                                         <rect width="24" height="24" rx="5" fill="#0c0029"
                                             stroke="#9999FF" stroke-width="1.2" />
-                                        <text x="12" y="16" font-family="'Outfit', sans-serif" font-weight="900"
+                                        <text x="12" y="16" font-family="'Poppins', sans-serif" font-weight="900"
                                             font-size="11" fill="#9999FF" text-anchor="middle">Ae</text>
                                     </svg>
                                 @elseif(str_contains($sName, 'cinema 4d') || str_contains($sName, 'c4d'))
@@ -517,7 +539,7 @@
                                     <svg class="w-6 h-6" viewBox="0 0 24 24">
                                         <rect width="24" height="24" rx="5" fill="#001026"
                                             stroke="#0070BA" stroke-width="1.2" />
-                                        <text x="12" y="16" font-family="'Outfit', sans-serif" font-weight="900"
+                                        <text x="12" y="16" font-family="'Poppins', sans-serif" font-weight="900"
                                             font-size="9" fill="#2EA3F2" text-anchor="middle">C4D</text>
                                     </svg>
                                 @elseif(str_contains($sName, 'blender'))
@@ -676,108 +698,77 @@
                 <div class="max-w-2xl mb-14">
                     <span
                         class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">{{ $settings['testimonials_tag'] ?? 'Social Proof' }}</span>
-                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Outfit'] tracking-tight">
-                        {{ $settings['testimonials_heading'] ?? 'Clients Testimonials' }}</h2>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Poppins'] tracking-tight">
+                        {{ $settings['testimonials_title'] ?? ($settings['testimonials_heading'] ?? 'Clients Testimonials') }}</h2>
                     <p class="text-slate-400 text-sm mt-2">
-                        {{ $settings['testimonials_description'] ?? 'What creative directors and product leaders say about working together.' }}
+                        {{ $settings['testimonials_subtitle'] ?? ($settings['testimonials_description'] ?? 'What creative directors and product leaders say about working together.') }}
                     </p>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
-                    <!-- Left 8 cols: Testimonial Cards Slider -->
-                    <div class="lg:col-span-8">
+                    <!-- Left 8 cols: Testimonial Cards Slider (min-w-0 required in CSS Grid so slider clips cleanly) -->
+                    <div class="lg:col-span-8 min-w-0">
                         @php
-                            $allTestimonials =
-                                $testimonials->count() > 0
-                                    ? $testimonials
-                                    : collect([
-                                        (object) [
-                                            'content' =>
-                                                'Working with William was an absolute pleasure. His attention to detail and user-focused design approach significantly improved our product\'s usability.',
-                                            'client_name' => 'John Doe',
-                                            'client_role' => 'Head of Legal & Compliance',
-                                            'company' => 'Tech Innovators',
-                                            'avatar' => null,
-                                        ],
-                                        (object) [
-                                            'content' =>
-                                                'The brand assets, 3D typography, and marketing illustrations gave our startup an ultra-premium visual edge. Conversion increased by 35%.',
-                                            'client_name' => 'Sophia Laurent',
-                                            'client_role' => 'Creative Director',
-                                            'company' => 'Atelier Studio',
-                                            'avatar' => null,
-                                        ],
-                                        (object) [
-                                            'content' =>
-                                                'Exceptional visual polish and quick turnaround. The complete identity system was delivered ahead of our international product launch.',
-                                            'client_name' => 'Marcus Vance',
-                                            'client_role' => 'VP Marketing',
-                                            'company' => 'HyperScale',
-                                            'avatar' => null,
-                                        ],
-                                        (object) [
-                                            'content' =>
-                                                'Unmatched creative energy and aesthetic mastery. Truly one of the finest graphic design partners we have ever collaborated with.',
-                                            'client_name' => 'Elena Rostova',
-                                            'client_role' => 'Product Lead',
-                                            'company' => 'FinTrack Global',
-                                            'avatar' => null,
-                                        ],
-                                    ]);
-
-                            if ($allTestimonials->count() < 4) {
+                            $allTestimonials = $testimonials ?? collect();
+                            while ($allTestimonials->count() > 0 && $allTestimonials->count() < 4) {
                                 $allTestimonials = $allTestimonials->concat($allTestimonials);
                             }
                         @endphp
 
-                        <div class="testimonials-slider-container relative overflow-hidden" data-autoplay="5000">
-                            <div class="testimonials-slider-track flex transition-transform duration-700 ease-out -mx-3">
-                                @foreach ($allTestimonials as $testimony)
-                                    <div class="testimonials-slide w-full sm:w-1/2 flex-shrink-0 px-3">
-                                        <div
-                                            class="p-7 rounded-3xl bg-[#150f2c] border border-[#a855f7]/20 flex flex-col justify-between space-y-6 shadow-xl relative h-full">
-                                            <div>
-                                                <div
-                                                    class="text-[#a855f7] text-4xl font-serif leading-none font-bold mb-3">
-                                                    “</div>
-                                                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                                                    "{{ $testimony->content }}"
-                                                </p>
-                                            </div>
-                                            <div class="flex items-center gap-4 pt-4 border-t border-white/10">
-                                                @if (!empty($testimony->avatar))
-                                                    <img src="{{ $testimony->avatar }}"
-                                                        alt="{{ $testimony->client_name }}"
-                                                        class="w-11 h-11 rounded-full object-cover border-2 border-[#a855f7]">
-                                                @else
-                                                    <div
-                                                        class="w-11 h-11 rounded-full bg-[#1e1338] border-2 border-[#a855f7] flex items-center justify-center font-bold text-white uppercase text-xs">
-                                                        {{ substr($testimony->client_name ?? 'C', 0, 2) }}
-                                                    </div>
-                                                @endif
+                        <div class="testimonials-slider-container relative" data-autoplay="3000">
+                            <div class="overflow-hidden rounded-3xl">
+                                <div class="testimonials-slider-track flex transition-transform duration-700 ease-out -mx-3">
+                                    @forelse ($allTestimonials as $testimony)
+                                        <div class="testimonials-slide w-full md:w-1/2 flex-shrink-0 px-3 box-border">
+                                            <div
+                                                class="gd-testimonial-card p-7 rounded-3xl bg-[#150f2c] border border-[#a855f7]/20 flex flex-col justify-between space-y-6 shadow-xl relative h-full">
                                                 <div>
-                                                    <h4 class="text-sm font-bold text-white font-['Outfit']">
-                                                        {{ $testimony->client_name }}</h4>
-                                                    <span
-                                                        class="text-[11px] text-slate-400">{{ $testimony->client_role ?? 'Client' }}
-                                                        {{ !empty($testimony->company) ? '• ' . $testimony->company : '' }}</span>
+                                                    <div
+                                                        class="text-[var(--theme-primary,#a855f7)] text-4xl font-serif leading-none font-bold mb-3">
+                                                        “</div>
+                                                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                                        “{{ trim($testimony->content, " \t\n\r\0\x0B\"'“”") }}”
+                                                    </p>
+                                                </div>
+                                                <div class="flex items-center gap-4 pt-4 border-t border-white/10">
+                                                    @if (!empty($testimony->avatar))
+                                                        <img src="{{ str_starts_with($testimony->avatar, 'http') ? $testimony->avatar : asset($testimony->avatar) }}"
+                                                            alt="{{ $testimony->client_name }}"
+                                                            class="w-11 h-11 rounded-full object-cover border-2 border-[var(--theme-primary,#a855f7)]">
+                                                    @else
+                                                        <div
+                                                            class="w-11 h-11 rounded-full bg-[#1e1338] border-2 border-[var(--theme-primary,#a855f7)] flex items-center justify-center font-bold text-white uppercase text-xs">
+                                                            {{ substr($testimony->client_name ?? 'C', 0, 2) }}
+                                                        </div>
+                                                    @endif
+                                                    <div>
+                                                        <h4 class="text-sm font-bold text-white font-['Poppins']">
+                                                            {{ $testimony->client_name }}</h4>
+                                                        <span
+                                                            class="text-[11px] text-slate-400">{{ $testimony->client_role ?? 'Client' }}
+                                                            {{ !empty($testimony->company) ? '• ' . $testimony->company : '' }}</span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                @endforeach
+                                    @empty
+                                        <div class="w-full px-3 text-center py-10 text-xs text-slate-400 font-mono">
+                                            No client testimonials published yet.
+                                        </div>
+                                    @endforelse
+                                </div>
                             </div>
 
                             <!-- Slider Controls: Prev/Next & Dots -->
                             <div class="flex items-center justify-start gap-5 mt-8">
                                 <button type="button"
-                                    class="testimonials-prev-btn w-9 h-9 rounded-full bg-white/5 hover:bg-[#a855f7] hover:text-white border border-[#a855f7]/30 text-white flex items-center justify-center transition-all cursor-pointer shadow-sm text-xs"
+                                    class="testimonials-prev-btn w-10 h-10 rounded-full bg-white/5 hover:bg-[var(--theme-primary,#7c3aed)] hover:text-[var(--theme-on-primary,#ffffff)] border border-[var(--theme-primary,#a855f7)]/35 hover:border-[var(--theme-primary,#7c3aed)] text-white flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm text-sm"
                                     aria-label="Previous testimonial">
                                     &#8592;
                                 </button>
-                                <div class="testimonials-dots flex items-center gap-2 text-[#a855f7]"></div>
+                                <div class="testimonials-dots flex items-center gap-2 text-[var(--theme-primary,#a855f7)]"></div>
                                 <button type="button"
-                                    class="testimonials-next-btn w-9 h-9 rounded-full bg-white/5 hover:bg-[#a855f7] hover:text-white border border-[#a855f7]/30 text-white flex items-center justify-center transition-all cursor-pointer shadow-sm text-xs"
+                                    class="testimonials-next-btn w-10 h-10 rounded-full bg-white/5 hover:bg-[var(--theme-primary,#7c3aed)] hover:text-[var(--theme-on-primary,#ffffff)] border border-[var(--theme-primary,#a855f7)]/35 hover:border-[var(--theme-primary,#7c3aed)] text-white flex items-center justify-center transition-all duration-300 cursor-pointer shadow-sm text-sm"
                                     aria-label="Next testimonial">
                                     &#8594;
                                 </button>
@@ -822,7 +813,7 @@
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                     <div>
                         <span class="text-xs font-mono font-bold text-[#c084fc] uppercase tracking-widest block mb-2">// CREATIVE ARCHIVE</span>
-                        <h2 class="text-3xl sm:text-5xl font-black font-['Outfit'] uppercase text-white">
+                        <h2 class="text-3xl sm:text-5xl font-black font-['Poppins'] uppercase text-white">
                             PHOTO &amp; ART <span class="text-transparent bg-clip-text" style="background-image: linear-gradient(90deg, var(--theme-primary, #a855f7), color-mix(in srgb, var(--theme-primary, #f472b6) 65%, #ffffff));">GALLERY</span>
                         </h2>
                         <p class="text-slate-400 text-xs sm:text-sm mt-2 max-w-xl">
@@ -899,10 +890,10 @@
                     <div>
                         <span
                             class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">{{ $settings['blog_tag'] ?? 'Articles & Insights' }}</span>
-                        <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Outfit'] tracking-tight">
-                            {{ $settings['blog_heading'] ?? 'Recent blog' }}</h2>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Poppins'] tracking-tight">
+                            {{ $settings['blog_title'] ?? ($settings['blog_heading'] ?? 'Recent blog') }}</h2>
                         <p class="text-slate-400 text-sm mt-2 max-w-lg">
-                            {{ $settings['blog_description'] ?? 'Thoughts on design engineering, user psychology, and creative direction.' }}
+                            {{ $settings['blog_subtitle'] ?? ($settings['blog_description'] ?? 'Thoughts on design engineering, user psychology, and creative direction.') }}
                         </p>
                     </div>
                     <div>
@@ -915,34 +906,39 @@
                 <!-- Blog 3-Cards Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     @foreach ($blogPosts as $post)
-                        <article
-                            class="p-4 rounded-3xl bg-[#150f2c] border border-white/10 hover:border-[#a855f7]/40 transition-all hover:-translate-y-2 group shadow-xl">
-                            <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-black/40 mb-5 relative">
-                                <img src="{{ $post['image'] }}" alt="{{ $post['title'] }}"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                <span
-                                    class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#7c3aed] text-white shadow-md">
-                                    {{ $post['category'] }}
-                                </span>
-                            </div>
-                            <div class="px-2 space-y-2">
-                                <span class="text-[11px] font-mono text-slate-400">{{ $post['date'] }} &bull;
-                                    {{ $post['read_time'] }}</span>
-                                <h3
-                                    class="text-base font-bold text-white group-hover:text-[#c084fc] transition-colors font-['Outfit'] line-clamp-2 leading-snug">
-                                    {{ $post['title'] }}
-                                </h3>
-                                <div class="pt-2">
-                                    <a href="#contact"
-                                        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#a855f7] hover:text-[#c084fc] transition-colors">
-                                        <span>Read Article</span>
-                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
-                                            stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                                d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                        </svg>
-                                    </a>
+                        @php
+                            $postSlug = is_array($post) ? ($post['slug'] ?? null) : ($post->slug ?? null);
+                            $postUrl = $postSlug ? route('blog.detail', $postSlug) : route('blog');
+                        @endphp
+                        <article class="gd-blog-card group flex flex-col justify-between">
+                            <div>
+                                <div class="aspect-[16/10] rounded-2xl overflow-hidden bg-black/40 mb-5 relative">
+                                    <img src="{{ $post['image'] }}" alt="{{ $post['title'] }}"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">
+                                    <span
+                                        class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[var(--theme-primary,#7c3aed)] text-[var(--theme-on-primary,#ffffff)] shadow-md">
+                                        {{ $post['category'] }}
+                                    </span>
                                 </div>
+                                <div class="px-2 space-y-2">
+                                    <span class="text-[11px] font-mono text-slate-400 block">{{ $post['date'] }} &bull;
+                                        {{ $post['read_time'] }}</span>
+                                    <h3
+                                        class="text-base font-bold text-white group-hover:text-[var(--theme-primary,#c084fc)] transition-colors duration-300 font-['Poppins'] line-clamp-2 leading-snug">
+                                        <a href="{{ $postUrl }}">{{ $post['title'] }}</a>
+                                    </h3>
+                                </div>
+                            </div>
+                            <div class="px-2 pt-3">
+                                <a href="{{ $postUrl }}"
+                                    class="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--theme-primary,#a855f7)] hover:opacity-85 transition-colors">
+                                    <span>Read Article</span>
+                                    <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                            d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                </a>
                             </div>
                         </article>
                     @endforeach
@@ -964,7 +960,7 @@
                         <div>
                             <span
                                 class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">{{ $settings['contact_tag'] ?? 'Reach Out' }}</span>
-                            <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Outfit'] tracking-tight">
+                            <h2 class="text-3xl sm:text-5xl font-extrabold text-white font-['Poppins'] tracking-tight">
                                 {{ $settings['contact_heading'] ?? 'Get in touch' }}</h2>
                             <p class="text-slate-300 text-sm mt-3 leading-relaxed">
                                 {{ $settings['contact_description'] ?? "Have a new project or an ambitious brand overhaul? Drop me a message and let's create something extraordinary together." }}

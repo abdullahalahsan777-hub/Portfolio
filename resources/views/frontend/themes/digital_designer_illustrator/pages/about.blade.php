@@ -75,7 +75,7 @@
                     </a>
                     <a href="{{ route('portfolio') }}" class="theme-outline-btn group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border-2 border-[var(--theme-primary,#e26d9b)] text-[var(--theme-primary,#e26d9b)] font-bold text-xs uppercase tracking-wider active:scale-95 transition-all duration-300">
                         <span>View Projects</span>
-                        <i class="ph ph-arrow-up-right transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                        <i class="ph ph-arrow-up-right transition-transform duration-300 group-hover:translate-x-0.5"></i>
                     </a>
                 </div>
             </div>
@@ -131,7 +131,7 @@
                         $iconConfig = ['bg' => 'bg-[#062029]', 'border' => 'border-[#61DAFB]/60', 'text' => '!text-[#61DAFB]', 'badge' => 'Re', 'sub' => 'React'];
                     }
                 @endphp
-                <div class="software-card group relative p-6 rounded-3xl bg-white/70 dark:bg-[#0d0f14] backdrop-blur-xl border border-black/10 dark:border-white/10 hover:border-[#e26d9b]/50 dark:hover:border-[#e26d9b]/50 text-center hover:-translate-y-2 hover:shadow-xl dark:hover:shadow-2xl dark:hover:shadow-[#e26d9b]/10 transition-all duration-300 flex flex-col items-center">
+                <div class="software-card group relative p-6 rounded-3xl bg-white/70 dark:bg-[#0d0f14] backdrop-blur-xl border border-black/10 dark:border-white/10 hover:border-[#e26d9b]/50 dark:hover:border-[#e26d9b]/50 text-center hover:shadow-xl dark:hover:shadow-2xl dark:hover:shadow-[#e26d9b]/10 transition-all duration-300 flex flex-col items-center">
                     
                     <!-- Creative Stack Icon Badge -->
                     <div class="w-14 h-14 mb-3.5 rounded-2xl {{ $iconConfig['bg'] }} {{ $iconConfig['border'] }} border shadow-md flex items-center justify-center font-bold text-base {{ $iconConfig['text'] }} group-hover:scale-110 transition-transform duration-300 relative overflow-hidden">

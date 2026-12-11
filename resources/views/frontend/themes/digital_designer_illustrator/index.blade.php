@@ -82,8 +82,8 @@
         .blayden-card:hover {
             background: var(--bg-card-hover);
             border-color: rgba(226, 109, 155, 0.5);
-            box-shadow: 0 20px 45px -12px rgba(226, 109, 155, 0.25);
-            transform: translateY(-4px);
+            box-shadow: 0 16px 38px -10px rgba(226, 109, 155, 0.25);
+            transform: none;
         }
 
         /* Template Buttons */
@@ -107,7 +107,7 @@
             border-color: var(--accent-rose);
             color: #ffffff;
             background: var(--accent-rose);
-            transform: translateY(-2px);
+            transform: none;
             box-shadow: 0 10px 25px -5px rgba(226, 109, 155, 0.4);
         }
 
@@ -132,7 +132,7 @@
         .btn-blayden-primary:hover {
             background: var(--accent-rose-hover);
             color: #ffffff;
-            transform: translateY(-2px);
+            transform: none;
             box-shadow: 0 14px 30px -4px rgba(226, 109, 155, 0.6);
         }
 
@@ -198,7 +198,8 @@
              - Media Divider Image & Lewis Carroll Blockquote
              ========================================================================= -->
         <section id="home"
-            class="relative pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden border-b border-[var(--section-line)]">
+            class="relative pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden border-b border-[var(--section-line)]"
+            data-hero-slider data-autoplay="3000" data-no-reveal>
 
             <!-- Parallax Floating Background Objects from Blayden Template -->
             <div
@@ -230,47 +231,74 @@
                         </span>
                     </div>
 
-                    <!-- Main Headline Content (col-8) -->
-                    <div class="lg:col-span-8 space-y-8">
-                        <div class="space-y-4">
-                            <p
-                                class="text-sm sm:text-base font-bold uppercase tracking-widest text-[#e26d9b] font-['Outfit']">
-                                {{ $settings['hero_tag'] ?? 'Hello! I am Alex Walker' }}
-                            </p>
-                            <h1
-                                class="text-5xl sm:text-7xl lg:text-8xl font-normal font-editorial tracking-tight text-[var(--text-heading)] leading-[1.05]">
-                                {!! nl2br(e($settings['hero_title_line1'] ?? 'Digital designer')) !!}<br>
-                                <span class="italic font-light text-[var(--text-muted)]">&amp;
-                                    {!! nl2br(e($settings['hero_title_line2'] ?? 'illustrator')) !!}</span>
-                                <span class="text-[#e26d9b] inline-block hover:scale-110 transition-transform">⤡</span>
-                            </h1>
-                        </div>
+                    <!-- Main Headline Content (col-8) Dynamic Hero Slider -->
+                    <div class="lg:col-span-8 space-y-6">
+                        @forelse($heroSlides as $sIdx => $slide)
+                            <div class="hero-slide {{ $sIdx === 0 ? 'hero-slide-active' : '' }}" data-hero-slide="{{ $sIdx }}">
+                                <div class="space-y-8">
+                                    <div class="space-y-4">
+                                        @if($slide->tag)
+                                            <p
+                                                class="hero-anim-top hero-delay-1 text-sm sm:text-base font-bold uppercase tracking-widest text-[#e26d9b] font-['Outfit']">
+                                                {{ $slide->tag }}
+                                            </p>
+                                        @endif
+                                        <h1
+                                            class="hero-anim-left hero-delay-2 text-5xl sm:text-7xl lg:text-8xl font-normal font-editorial tracking-tight text-[var(--text-heading)] leading-[1.05]">
+                                            {!! nl2br(e($slide->title_line1 ?: ($settings['hero_title_line1'] ?? 'Digital designer'))) !!}
+                                            @if($slide->title_line2)
+                                                <br><span class="italic font-light text-[var(--text-muted)]">&amp;
+                                                    {!! nl2br(e($slide->title_line2)) !!}</span>
+                                            @endif
+                                            <span class="text-[#e26d9b] inline-block hover:scale-110 transition-transform">⤡</span>
+                                        </h1>
+                                        @if($slide->description)
+                                            <p class="hero-anim-right hero-delay-3 text-sm sm:text-base text-[var(--text-muted)] max-w-2xl leading-relaxed">
+                                                {{ $slide->description }}
+                                            </p>
+                                        @endif
+                                    </div>
 
-                        <!-- Action Buttons -->
-                        <div class="flex flex-wrap items-center gap-4 pt-2">
-                            <a href="{{ $settings['hero_cta_url'] ?? '#portfolio' }}" class="btn-blayden-line">
-                                <span>{{ $settings['hero_cta_text'] ?? 'Scroll for more' }}</span>
-                                <i class="ph ph-arrow-down-right"></i>
-                            </a>
-                            <a href="{{ $settings['hero_cta2_url'] ?? '#contact' }}" class="btn-blayden-primary">
-                                <span>{{ $settings['hero_cta2_text'] ?? 'Get In Touch' }}</span>
-                                <i class="ph ph-envelope-simple"></i>
-                            </a>
-                        </div>
+                                    <!-- Action Buttons -->
+                                    <div class="hero-anim-bottom hero-delay-3 flex flex-wrap items-center gap-4 pt-2">
+                                        @if($slide->cta_text)
+                                            <a href="{{ $slide->cta_url ?: '#portfolio' }}" class="btn-blayden-line">
+                                                <span>{{ $slide->cta_text }}</span>
+                                                <i class="ph ph-arrow-down-right"></i>
+                                            </a>
+                                        @endif
+                                        @if($slide->cta2_text)
+                                            <a href="{{ $slide->cta2_url ?: '#contact' }}" class="btn-blayden-primary">
+                                                <span>{{ $slide->cta2_text }}</span>
+                                                <i class="ph ph-envelope-simple"></i>
+                                            </a>
+                                        @endif
+                                    </div>
 
-                        <!-- Content Block: Image Divider matching Blayden .main-image-1 / Floating Cards -->
-                        <div class="pt-8">
-                            <div
-                                class="relative rounded-3xl overflow-hidden shadow-2xl border border-[var(--border-card)] blayden-card group">
-                                <img src="{{ !empty($settings['hero_image']) ? asset($settings['hero_image']) : asset('images/digital_designer_illustrator/hero_cards.jpg') }}"
-                                    onerror="this.src='{{ asset('blayden/img/backgrounds/1400x1000_d02.webp') }}'"
-                                    alt="Creative Showcase"
-                                    class="w-full h-auto object-cover max-h-[600px] group-hover:scale-102 transition-transform duration-1000">
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)]/50 via-transparent to-transparent pointer-events-none">
+                                    <!-- Content Block: Showcase Visual -->
+                                    <div class="hero-anim-right hero-delay-4 pt-6">
+                                        <div
+                                            class="relative rounded-3xl overflow-hidden shadow-2xl border border-[var(--border-card)] blayden-card group">
+                                            <img src="{{ $slide->image_url ?: (!empty($settings['hero_image']) ? asset($settings['hero_image']) : asset('images/digital_designer_illustrator/hero_cards.jpg')) }}"
+                                                onerror="this.src='{{ asset('blayden/img/backgrounds/1400x1000_d02.webp') }}'"
+                                                alt="{{ $slide->title_line1 ?: 'Creative Showcase' }}"
+                                                class="w-full h-auto object-cover max-h-[600px] group-hover:scale-102 transition-transform duration-1000">
+                                            <div
+                                                class="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)]/50 via-transparent to-transparent pointer-events-none">
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        @empty
+                        @endforelse
+
+                        @include('frontend.partials.hero-slider-controls', [
+                            'slidesCount' => $heroSlides->count(),
+                            'dividerClass' => 'border-[var(--section-line)]',
+                            'counterClass' => 'text-[var(--text-muted)]',
+                            'btnClass' => 'border-[var(--border-card)] bg-[var(--bg-card)] text-[var(--text-heading)]',
+                        ])
 
                         <!-- Content Block: Large Quote Block matching Blayden Template -->
                         <div class="pt-6">
@@ -841,40 +869,13 @@
                             </div>
                         </div>
 
-                        <!-- Testimonials Slider matching Blayden Feature 26: 2 items in one row, auto-slide 1 item every 5 seconds -->
+                        <!-- Testimonials Slider: strictly driven by database records -->
                         @php
-                            $allTestimonials =
-                                $testimonials->count() > 0
-                                    ? $testimonials
-                                    : collect([
-                                        (object) [
-                                            'content' =>
-                                                'Alex delivered an extraordinary website that increased our client conversion by 48%. His eye for detail and clean code architecture are unmatched.',
-                                            'client_name' => 'Marcus Vance',
-                                            'client_position' => 'Founder & CEO',
-                                        ],
-                                        (object) [
-                                            'content' =>
-                                                'Alex brought a rare poetic sensibility to our brand launch. The delicate interplay between minimalism and emotional richness transformed our identity.',
-                                            'client_name' => 'Sophia Laurent',
-                                            'client_position' => 'Creative Director',
-                                        ],
-                                        (object) [
-                                            'content' =>
-                                                'Working with Alex was the best decision we made for our SaaS re-launch. The animations, speed, and backend responsiveness are truly world-class.',
-                                            'client_name' => 'Sophia Chen',
-                                            'client_position' => 'VP of Product',
-                                        ],
-                                        (object) [
-                                            'content' =>
-                                                'Uncompromising craft and meticulous attention to detail. Alex delivered stunning visual systems well ahead of schedule.',
-                                            'client_name' => 'Julian Vance',
-                                            'client_position' => 'Head of Design',
-                                        ],
-                                    ]);
-
-                            if ($allTestimonials->count() < 4) {
-                                $allTestimonials = $allTestimonials->concat($allTestimonials);
+                            $allTestimonials = $testimonials ?? collect();
+                            if ($allTestimonials->count() > 0 && $allTestimonials->count() < 4) {
+                                while ($allTestimonials->count() < 4) {
+                                    $allTestimonials = $allTestimonials->concat($allTestimonials);
+                                }
                             }
                         @endphp
 
@@ -887,10 +888,10 @@
                                 </h3>
                             </div>
 
-                            <div class="testimonials-slider-container relative overflow-hidden" data-autoplay="5000">
+                            <div class="testimonials-slider-container relative overflow-hidden" data-autoplay="3000">
                                 <div
                                     class="testimonials-slider-track flex transition-transform duration-700 ease-out -mx-3">
-                                    @foreach ($allTestimonials as $testimony)
+                                    @forelse ($allTestimonials as $testimony)
                                         <div class="testimonials-slide w-full md:w-1/2 flex-shrink-0 px-3">
                                             <div
                                                 class="blayden-card p-8 rounded-3xl space-y-4 h-full flex flex-col justify-between">
@@ -919,7 +920,11 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    @endforeach
+                                    @empty
+                                        <div class="w-full px-3 text-center py-8 text-xs text-[var(--text-muted)] font-mono">
+                                            No client testimonials published yet.
+                                        </div>
+                                    @endforelse
                                 </div>
 
                                 <!-- Slider Controls: Prev/Next & Dots -->

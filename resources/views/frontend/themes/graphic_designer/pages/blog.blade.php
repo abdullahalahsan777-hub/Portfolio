@@ -1,7 +1,7 @@
 @extends('frontend.layouts.frontend')
 
 @section('content')
-<div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Plus_Jakarta_Sans']">
+<div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Inter']">
 
     <!-- Header Partial (Sticky Navigation) -->
     @include('frontend.themes.graphic_designer.partials.header')
@@ -13,7 +13,7 @@
             <span class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">
                 {{ $settings['blog_hero_tag'] ?? ($settings['blog_tag'] ?? 'THOUGHTS & PROCESS') }}
             </span>
-            <h1 class="text-4xl sm:text-6xl font-black font-['Outfit'] tracking-tight">
+            <h1 class="text-4xl sm:text-6xl font-black font-['Poppins'] tracking-tight">
                 {{ $settings['blog_hero_title_line1'] ?? 'Design Articles &' }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">{{ $settings['blog_hero_title_highlight'] ?? 'Creative Insights' }}</span>
             </h1>
             <p class="text-slate-300 text-sm mt-3 max-w-2xl leading-relaxed">
@@ -64,7 +64,7 @@
                                 <span class="text-[11px] font-mono text-slate-400">
                                     {{ $date }} &bull; {{ $readTime }} &bull; By {{ $author }}
                                 </span>
-                                <h2 class="text-2xl font-bold font-['Outfit'] text-white group-hover:text-[#c084fc] transition-colors leading-snug">
+                                <h2 class="text-2xl font-bold font-['Poppins'] text-white group-hover:text-[#c084fc] transition-colors leading-snug">
                                     <a href="{{ route('blog.detail', $slug) }}">{{ $title }}</a>
                                 </h2>
                                 <p class="text-xs text-slate-400 leading-relaxed">{{ $excerpt }}</p>

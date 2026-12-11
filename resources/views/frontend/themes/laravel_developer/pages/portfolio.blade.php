@@ -28,13 +28,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[var(--theme-primary)] text-xs font-mono font-bold w-fit mb-4">
                 <span>&lt;code:deployments&gt;</span>
-                <span>// ARCHITECTURAL PORTFOLIO</span>
+                <span>{{ $settings['portfolio_hero_tag'] ?? '// ARCHITECTURAL PORTFOLIO' }}</span>
             </div>
             <h1 class="text-4xl sm:text-6xl font-black font-['Outfit'] uppercase tracking-tight text-slate-900 dark:text-white">
-                FEATURED <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500">PROJECTS &amp;</span> SYSTEMS
+                {{ $settings['portfolio_hero_title_line1'] ?? 'FEATURED PROJECTS &' }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500">{{ $settings['portfolio_hero_title_highlight'] ?? 'SYSTEMS' }}</span>
             </h1>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
-                Mission-critical enterprise ERPs, high-traffic multi-store POS engines, dynamic invoice backends, and decoupled RESTful APIs engineered by Md. Abdullah Al Ahsan.
+                {{ $settings['portfolio_hero_description'] ?? ($settings['portfolio_subtitle'] ?? '') }}
             </p>
 
             <!-- AngularJS Interactive Filter Tabs -->

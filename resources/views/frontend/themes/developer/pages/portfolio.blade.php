@@ -23,19 +23,8 @@
     <!-- Projects Grid (Browser Mockup Cards) -->
     <section class="py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            @php
-                $projectList = (isset($projects) && $projects->count() > 0) ? $projects : [
-                    ['title' => 'Nordic Living E-Commerce', 'category' => 'Web Platform', 'tags' => 'Laravel, Vue.js, Tailwind', 'img' => 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=700&q=80'],
-                    ['title' => 'FinTrack Telemetry Dashboard', 'category' => 'SaaS Dashboard', 'tags' => 'PHP 8.2, MySQL, Redis', 'img' => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80'],
-                    ['title' => 'Aether Cloud Agency Portal', 'category' => 'API & Cloud', 'tags' => 'AWS, Docker, REST API', 'img' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80'],
-                    ['title' => 'Steakhouse & Gourmet Bistro', 'category' => 'Ordering Portal', 'tags' => 'Tailwind, Laravel, Stripe', 'img' => 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80'],
-                    ['title' => 'Metropolis Real Estate Portal', 'category' => 'Enterprise System', 'tags' => 'Vue 3, GraphQL, Postgres', 'img' => 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80'],
-                    ['title' => 'OmniPulse IoT Telemetry Engine', 'category' => 'Microservice Stack', 'tags' => 'Kafka, Go, Docker', 'img' => 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80'],
-                ];
-            @endphp
-
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @foreach($projectList as $proj)
+                @forelse($projects ?? collect() as $proj)
                     @php
                         $title = is_array($proj) ? ($proj['title'] ?? '') : ($proj->title ?? '');
                         $category = is_array($proj) ? ($proj['category'] ?? '') : ($proj->category ?? 'Web Platform');
@@ -50,10 +39,10 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-                                <span class="text-[10px] font-mono text-neutral-500 ml-2">https://app.glint.io/demo</span>
+                                <span class="text-[10px] font-mono text-neutral-500 ml-2">{{ $proj->demo_url ?? ($proj->project_url ?? parse_url(config('app.url'), PHP_URL_HOST)) }}</span>
                             </div>
                             <div class="aspect-[16/11] bg-black/50 overflow-hidden relative">
-                                <img src="{{ !empty($img) ? (str_starts_with($img, 'http') ? $img : asset($img)) : 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=700&q=80' }}"
+                                <img src="{{ !empty($img) ? (str_starts_with($img, 'http') ? $img : asset($img)) : asset($settings['hero_image'] ?? 'images/themes/developer/workspace_video.jpg') }}"
                                     alt="{{ $title }}"
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             </div>
@@ -70,12 +59,14 @@
                             </div>
                         </div>
                         <div class="p-6 pt-0">
-                            <a href="{{ route('contact') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00ff88] uppercase tracking-wider hover:underline">
+                            <a href="{{ $proj->project_url ?? ($proj->demo_url ?? route('contact')) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00ff88] uppercase tracking-wider hover:underline">
                                 <span>{{ $settings['portfolio_cta_text'] ?? 'Request Architecture Tour' }}</span> ➔
                             </a>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <div class="col-span-full text-center py-14 text-xs text-neutral-400 font-mono">No projects found in database.</div>
+                @endforelse
             </div>
 
         </div>

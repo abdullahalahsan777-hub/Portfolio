@@ -19,7 +19,7 @@
         <!-- =========================================================================
                          2. HERO SECTION (Matches Screenshot: Bold Headline + Developer in Checkered Shirt)
                          ========================================================================= -->
-        <section id="hero" class="pt-16 pb-20 relative overflow-hidden">
+        <section id="hero" data-hero-slider data-autoplay="3000" data-no-reveal class="pt-16 pb-20 relative overflow-hidden">
             <!-- Subtle Topographic Wave SVG Backdrop -->
             <svg class="absolute inset-0 w-full h-full opacity-[0.03] pointer-events-none text-[var(--theme-primary,#00ff88)]" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -31,78 +31,79 @@
             </svg>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                @foreach($heroSlides as $sIdx => $slide)
+                    @php
+                        $slideImage = $slide->image_url ?? (!empty($settings['hero_image']) ? asset($settings['hero_image']) : (file_exists(public_path('images/themes/developer/hero_portrait.jpg')) ? asset('images/themes/developer/hero_portrait.jpg') : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85'));
+                    @endphp
+                    <div data-hero-slide class="{{ $sIdx === 0 ? 'hero-slide-active' : '' }}">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
-                    <!-- Left Column (7 cols): Bold Headline & CTA -->
-                    <div class="lg:col-span-7 space-y-6">
-                        <div
-                            class="dev-hero-tag inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#121212] border border-[#00ff88]/30 text-[#00ff88] text-xs font-mono">
-                            <span class="w-2 h-2 rounded-full bg-[#00ff88] animate-ping"></span>
-                            <span>// {{ $settings['hero_tag'] ?? 'LEAD SOFTWARE ARCHITECT' }}</span>
-                        </div>
+                            <!-- Left Column (7 cols): Bold Headline & CTA -->
+                            <div class="lg:col-span-7 space-y-6">
+                                <div class="hero-anim-top hero-delay-1 dev-hero-tag inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#121212] border border-[#00ff88]/30 text-[#00ff88] text-xs font-mono">
+                                    <span class="w-2 h-2 rounded-full bg-[#00ff88] animate-ping"></span>
+                                    <span>// {{ $slide->tag ?? ($settings['hero_tag'] ?? 'LEAD SOFTWARE ARCHITECT') }}</span>
+                                </div>
 
-                        <h1
-                            class="dev-hero-title text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white font-['Outfit'] uppercase leading-[1.05]">
-                            <span class="text-[#00ff88]">{{ $settings['hero_title_line1'] ?? 'IMAGINATION' }}</span><br>
-                            {{ $settings['hero_title_line2'] ?? 'IS MORE IMPORTANT THAN KNOWLEDGE' }}
-                        </h1>
+                                <h1 class="dev-hero-title text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white font-['Outfit'] uppercase leading-[1.05]">
+                                    <span class="hero-anim-left hero-delay-2 block text-[#00ff88]">{{ $slide->title_line1 }}</span>
+                                    @if(!empty($slide->title_line2))
+                                        <span class="hero-anim-right hero-delay-3 block">{{ $slide->title_line2 }}</span>
+                                    @endif
+                                </h1>
 
-                        <p class="dev-hero-desc text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-xl">
-                            {{ $settings['hero_description'] ?? 'I build resilient web platforms, decoupled backend APIs, and enterprise cloud solutions engineered for high concurrency, rock-solid stability, and sub-second execution.' }}
-                        </p>
+                                <p class="hero-anim-bottom hero-delay-4 dev-hero-desc text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-xl">
+                                    {{ $slide->description ?? ($settings['hero_description'] ?? '') }}
+                                </p>
 
-                        <!-- Dot Matrix Decorative Accent -->
-                        <div class="dev-hero-dots flex items-center gap-2 py-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#00ff88]"></span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#00ff88]/60"></span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#00ff88]/30"></span>
-                            <span class="dev-hero-line w-12 h-[1px] bg-white/10"></span>
-                            <span
-                                class="dev-hero-badge-text text-[11px] font-mono text-neutral-500 uppercase tracking-widest">{{ $settings['hero_badge'] ?? 'PRODUCTION ENGINEER' }}</span>
-                        </div>
+                                <div class="hero-anim-left hero-delay-5 dev-hero-dots flex items-center gap-2 py-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#00ff88]"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#00ff88]/60"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#00ff88]/30"></span>
+                                    <span class="dev-hero-line w-12 h-[1px] bg-white/10"></span>
+                                    <span class="dev-hero-badge-text text-[11px] font-mono text-neutral-500 uppercase tracking-widest">{{ $slide->subtitle ?: ($settings['hero_badge'] ?? 'PRODUCTION ENGINEER') }}</span>
+                                </div>
 
-                        <div class="pt-2 flex flex-wrap items-center gap-4">
-                            <a href="{{ $settings['hero_cta_url'] ?? route('contact') }}" class="dev-btn-primary">
-                                <span>{{ $settings['hero_cta_text'] ?? 'GET STARTED' }}</span>
-                                <span class="w-5 h-5 rounded bg-black/20 flex items-center justify-center text-xs">➔</span>
-                            </a>
-                            <a href="{{ $settings['hero_cta2_url'] ?? route('portfolio') }}" class="dev-btn-outline">
-                                <span>{{ $settings['hero_cta2_text'] ?? 'VIEW PROJECTS' }}</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Right Column (5 cols): Developer Cutout Portrait in Checkered Shirt -->
-                    <div class="lg:col-span-5 relative flex items-center justify-center">
-
-                        <!-- Decorative Topographic Contour Ring Background -->
-                        <div
-                            class="dev-hero-ring-1 absolute -inset-6 rounded-full border border-white/5 opacity-50 pointer-events-none scale-110">
-                        </div>
-                        <div
-                            class="dev-hero-ring-2 absolute -inset-14 rounded-full border border-dashed border-[#00ff88]/15 pointer-events-none">
-                        </div>
-
-                        <!-- Developer Image Container -->
-                        <div
-                            class="dev-hero-img-box relative z-10 w-full max-w-[390px] aspect-[3/4] rounded-3xl overflow-hidden border-2 border-white/10 shadow-2xl bg-[#0c0c0c] group">
-                            <img src="{{ !empty($settings['hero_image']) ? asset($settings['hero_image']) : (file_exists(public_path('images/themes/developer/hero_portrait.jpg')) ? asset('images/themes/developer/hero_portrait.jpg') : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85') }}"
-                                alt="{{ $settings['hero_title_line1'] ?? 'Lead Software Engineer' }}"
-                                class="w-full h-full object-cover object-top filter brightness-105 contrast-105 group-hover:scale-102 transition-transform duration-500">
-                            <!-- Floating Stat Badge -->
-                            <div
-                                class="dev-hero-exp-badge absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-[#070707]/90 border border-[#00ff88]/40 backdrop-blur-md flex items-center gap-2">
-                                <span class="dev-badge-icon text-[#00ff88] text-sm">⬢</span>
-                                <span class="dev-badge-text text-[10px] font-mono font-bold text-white uppercase">
-                                    <span data-counter-target="{{ $settings['experience_years'] ?? '10' }}"
-                                        data-counter-suffix="+">{{ $settings['experience_years'] ?? '10' }}+</span>
-                                    YRS EXP</span>
+                                <div class="hero-anim-bottom hero-delay-5 pt-2 flex flex-wrap items-center gap-4">
+                                    <a href="{{ $slide->cta_url ?: route('contact') }}" class="dev-btn-primary">
+                                        <span>{{ $slide->cta_text ?: 'GET STARTED' }}</span>
+                                        <span class="w-5 h-5 rounded bg-black/20 flex items-center justify-center text-xs">&#10132;</span>
+                                    </a>
+                                    @if(!empty($slide->cta2_text))
+                                        <a href="{{ $slide->cta2_url ?: route('portfolio') }}" class="dev-btn-outline">
+                                            <span>{{ $slide->cta2_text }}</span>
+                                        </a>
+                                    @endif
+                                </div>
                             </div>
+
+                            <!-- Right Column (5 cols): Developer Portrait -->
+                            <div class="lg:col-span-5 relative flex items-center justify-center">
+                                <div class="hero-anim-zoom hero-delay-2 dev-hero-ring-1 absolute -inset-6 rounded-full border border-white/5 opacity-50 pointer-events-none scale-110"></div>
+                                <div class="hero-anim-zoom hero-delay-3 dev-hero-ring-2 absolute -inset-14 rounded-full border border-dashed border-[#00ff88]/15 pointer-events-none"></div>
+
+                                <div class="hero-anim-right hero-delay-3 dev-hero-img-box relative z-10 w-full max-w-[390px] aspect-[3/4] rounded-3xl overflow-hidden border-2 border-white/10 shadow-2xl bg-[#0c0c0c] group">
+                                    <img src="{{ $slideImage }}" alt="{{ $slide->title_line1 }}"
+                                        class="w-full h-full object-cover object-top filter brightness-105 contrast-105 group-hover:scale-102 transition-transform duration-500">
+                                    <div class="hero-anim-pop hero-delay-6 dev-hero-exp-badge absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-[#070707]/90 border border-[#00ff88]/40 backdrop-blur-md flex items-center gap-2">
+                                        <span class="dev-badge-icon text-[#00ff88] text-sm">&#11042;</span>
+                                        <span class="dev-badge-text text-[10px] font-mono font-bold text-white uppercase">
+                                            {{ $slide->badge_text ?: (($settings['experience_years'] ?? '10') . '+ YRS EXP') }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
-
                     </div>
+                @endforeach
 
-                </div>
+                @include('frontend.partials.hero-slider-controls', [
+                    'dividerClass' => 'border-white/10',
+                    'dotBg' => 'bg-white/20',
+                    'counterClass' => 'text-neutral-400',
+                    'btnClass' => 'border-white/15 bg-[#121212] text-white'
+                ])
             </div>
         </section>
 
@@ -390,51 +391,23 @@
                 </h2>
 
                 @php
-                    $allTestimonials = $testimonials->count() > 0 ? $testimonials : collect([
-                        (object)[
-                            'content' => 'GILROY IS A GREAT AND SUPER-PROFESSIONAL SERVICE PROVIDER, WHICH BROUGHT NEW TECHNOLOGIES, NEW METHODOLOGY, AND A FRESH PERSPECTIVE TO OUR PROJECT.',
-                            'client_name' => 'Jack Metiyo Shina',
-                            'client_role' => 'Founder & Managing Partner',
-                            'company' => 'NYC, USA',
-                            'avatar' => null
-                        ],
-                        (object)[
-                            'content' => 'Exceptional full-stack execution with sub-second database queries and zero downtime deployment pipeline. Highly recommended for enterprise projects.',
-                            'client_name' => 'Marcus Vance',
-                            'client_role' => 'VP of Engineering',
-                            'company' => 'CloudScale',
-                            'avatar' => null
-                        ],
-                        (object)[
-                            'content' => 'The software architecture and microservices design were rock-solid. Handled over 10M daily events with effortless stability.',
-                            'client_name' => 'Elena Rostova',
-                            'client_role' => 'CTO',
-                            'company' => 'FinTrack Global',
-                            'avatar' => null
-                        ],
-                        (object)[
-                            'content' => 'Spotless Laravel and Vue.js engineering. Delivered well ahead of our venture round deadline with comprehensive test coverage.',
-                            'client_name' => 'Kenneth Burton',
-                            'client_role' => 'Tech Lead',
-                            'company' => 'Apex Labs',
-                            'avatar' => null
-                        ],
-                    ]);
-
-                    if ($allTestimonials->count() < 4) {
-                        $allTestimonials = $allTestimonials->concat($allTestimonials);
+                    $allTestimonials = $testimonials ?? collect();
+                    if ($allTestimonials->count() > 0 && $allTestimonials->count() < 4) {
+                        while ($allTestimonials->count() < 4) {
+                            $allTestimonials = $allTestimonials->concat($allTestimonials);
+                        }
                     }
                 @endphp
 
-                <div class="testimonials-slider-container relative overflow-hidden" data-autoplay="5000">
+                <div class="testimonials-slider-container relative overflow-hidden" data-autoplay="3000">
                     <div class="testimonials-slider-track flex transition-transform duration-700 ease-out -mx-3">
-                        @foreach($allTestimonials as $testimony)
+                        @forelse($allTestimonials as $testimony)
                             <div class="testimonials-slide w-full md:w-1/2 flex-shrink-0 px-3 text-left">
                                 <div class="p-8 sm:p-10 rounded-3xl bg-[#111111] border border-white/10 shadow-2xl space-y-6 relative h-full flex flex-col justify-between">
                                     <div>
                                         <div class="text-[#00ff88] text-5xl font-black leading-none font-serif mb-3">“</div>
                                         <p class="text-sm sm:text-base font-bold text-white uppercase font-['Outfit'] tracking-wide leading-relaxed">
-                                            "{{ $testimony->content }}"
+                                            “{{ trim($testimony->content, " \t\n\r\0\x0B\"'“”") }}”
                                         </p>
                                     </div>
                                     <div class="flex items-center gap-4 pt-4 border-t border-white/5">
@@ -459,7 +432,11 @@
                                     </div>
                                 </div>
                             </div>
-                        @endforeach
+                        @empty
+                            <div class="w-full px-3 text-center py-10 text-xs text-neutral-400 font-mono">
+                                No client testimonials published yet.
+                            </div>
+                        @endforelse
                     </div>
 
                     <!-- Slider Controls: Prev/Next & Dots -->

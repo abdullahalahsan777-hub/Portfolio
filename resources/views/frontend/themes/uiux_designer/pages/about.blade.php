@@ -54,30 +54,23 @@
         </div>
     </section>
 
-    <!-- My Design Process (5 Steps) -->
+    <!-- My Design Process (Dynamic Services/Methodology from DB) -->
     <section class="py-20 bg-[#0c0c0c] border-t border-b border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-xl mx-auto mb-14">
-                <span class="text-xs font-mono font-bold text-[#ccff00] uppercase tracking-widest block mb-2">Methodology</span>
-                <h2 class="text-3xl font-extrabold font-['Outfit']">My 5-Step Product Process</h2>
+                <span class="text-xs font-mono font-bold text-[#ccff00] uppercase tracking-widest block mb-2">{{ $settings['services_tag'] ?? 'Methodology' }}</span>
+                <h2 class="text-3xl font-extrabold font-['Outfit']">{{ $settings['services_title'] ?? 'My Product Design Process' }}</h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-                @php
-                    $steps = [
-                        ['num' => '01', 'title' => 'Discovery & Audit', 'desc' => 'Stakeholder alignment, analytics review, and competitor benchmarking.'],
-                        ['num' => '02', 'title' => 'User Research', 'desc' => 'Personas, user journey maps, and behavioral heuristics.'],
-                        ['num' => '03', 'title' => 'Wireframing', 'desc' => 'Rapid iterative low-fidelity flows and spatial architecture.'],
-                        ['num' => '04', 'title' => 'Design System', 'desc' => 'Atomic Figma tokens, states, accessibility validation, and prototypes.'],
-                        ['num' => '05', 'title' => 'Handoff & Support', 'desc' => 'Engineering spec handoff, QA walk-throughs, and post-launch analytics.'],
-                    ];
-                @endphp
-                @foreach($steps as $s)
+                @forelse(($services ?? collect())->take(5) as $idx => $s)
                     <div class="p-6 rounded-2xl bg-[#121212] border border-white/5 space-y-3">
-                        <span class="text-xs font-mono font-bold text-[#ccff00]">{{ $s['num'] }}</span>
-                        <h4 class="text-sm font-bold text-white font-['Outfit']">{{ $s['title'] }}</h4>
-                        <p class="text-xs text-neutral-400 leading-relaxed">{{ $s['desc'] }}</p>
+                        <span class="text-xs font-mono font-bold text-[#ccff00]">{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                        <h4 class="text-sm font-bold text-white font-['Outfit']">{{ $s->title }}</h4>
+                        <p class="text-xs text-neutral-400 leading-relaxed">{{ $s->description }}</p>
                     </div>
-                @endforeach
+                @empty
+                    <div class="col-span-full text-center py-8 text-xs text-neutral-400 font-mono">Methodology services are managed dynamically via the Admin Panel.</div>
+                @endforelse
             </div>
         </div>
     </section>

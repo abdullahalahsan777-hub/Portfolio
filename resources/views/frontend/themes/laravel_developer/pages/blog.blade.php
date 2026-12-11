@@ -24,13 +24,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[var(--theme-primary)] text-xs font-mono font-bold w-fit mb-4">
                 <span>&lt;articles:tech_notes&gt;</span>
-                <span>// ARCHITECTURAL WRITINGS</span>
+                <span>{{ $settings['blog_hero_tag'] ?? '// ARCHITECTURAL WRITINGS' }}</span>
             </div>
             <h1 class="text-4xl sm:text-6xl font-black font-['Outfit'] uppercase tracking-tight text-slate-900 dark:text-white">
-                ENGINEERING <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500">ARTICLES &amp;</span> INSIGHTS
+                {{ $settings['blog_hero_title_line1'] ?? 'ENGINEERING ARTICLES &' }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500">{{ $settings['blog_hero_title_highlight'] ?? 'INSIGHTS' }}</span>
             </h1>
             <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
-                In-depth technical writing on Laravel 11 internals, multi-tenant databases, queue worker scaling, and reactive web architecture by Md. Abdullah Al Ahsan.
+                {{ $settings['blog_hero_description'] ?? ($settings['blog_subtitle'] ?? '') }}
             </p>
         </div>
     </section>

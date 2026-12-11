@@ -14,53 +14,76 @@
     <!-- =========================================================================
          2. HERO SECTION
          ========================================================================= -->
-    <section id="hero" class="pt-16 pb-20 relative">
+    <section id="hero" data-hero-slider data-autoplay="3000" data-no-reveal class="pt-16 pb-20 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                
-                <!-- Left Column (5 cols): Intro Copy & CTAs -->
-                <div class="lg:col-span-5 space-y-6 z-10">
-                    <span class="text-sm font-semibold tracking-wider text-neutral-400 block font-['Outfit']">Hello, I'm</span>
-                    
-                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white font-['Outfit'] leading-[1.05]">
-                        {{ $settings['hero_title'] ?? 'Roy C. Jones' }}<br>
-                        <span class="text-neutral-400 font-extrabold text-3xl sm:text-5xl block mt-1">{{ $settings['hero_subtitle'] ?? 'UI/UX designer' }}</span>
-                    </h1>
 
-                    <p class="text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-md">
-                        {{ $settings['hero_description'] ?? 'I am a visual designer focusing on digital experiences, brand identity, user interfaces, wireframing, and interactive design systems.' }}
-                    </p>
+                <!-- Left 9 cols: Interactive Multi-Side Hero Slider (5-col Copy + 4-col Split-Circle Portrait) -->
+                <div class="lg:col-span-9 min-w-0">
+                    @foreach($heroSlides as $sIdx => $slide)
+                        @php
+                            $slideImage = $slide->image_url ?? (!empty($settings['hero_image']) ? asset($settings['hero_image']) : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85');
+                        @endphp
+                        <div data-hero-slide class="{{ $sIdx === 0 ? 'hero-slide-active' : '' }}">
+                            <div class="grid grid-cols-1 lg:grid-cols-9 gap-10 items-center">
+                                <!-- Copy & CTAs (5 cols) -->
+                                <div class="lg:col-span-5 space-y-6 z-10">
+                                    <span class="hero-anim-top hero-delay-1 text-sm font-semibold tracking-wider text-neutral-400 block font-['Outfit']">
+                                        {{ $slide->tag ?? "Hello, I'm" }}
+                                    </span>
 
-                    <!-- CTA Buttons -->
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="{{ $settings['hero_cta_url'] ?? '#contact' }}" class="uiux-btn-primary">
-                            <span>{{ $settings['hero_cta_text'] ?? 'Hire Me' }}</span>
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                            </svg>
-                        </a>
-                        <a href="{{ $settings['hero_cta2_url'] ?? '#projects' }}" class="uiux-btn-outline">
-                            <span>{{ $settings['hero_cta2_text'] ?? 'My Portfolio' }}</span>
-                        </a>
-                    </div>
+                                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white font-['Outfit'] leading-[1.05]">
+                                        <span class="hero-anim-left hero-delay-2 block">{{ $slide->title_line1 }}</span>
+                                        @if(!empty($slide->title_line2))
+                                            <span class="hero-anim-right hero-delay-3 text-neutral-400 font-extrabold text-3xl sm:text-5xl block mt-1">{{ $slide->title_line2 }}</span>
+                                        @endif
+                                    </h1>
+
+                                    <p class="hero-anim-bottom hero-delay-4 text-neutral-400 text-xs sm:text-sm leading-relaxed max-w-md">
+                                        {{ $slide->description ?? ($settings['hero_description'] ?? '') }}
+                                    </p>
+
+                                    <div class="hero-anim-bottom hero-delay-5 flex flex-wrap items-center gap-4 pt-2">
+                                        <a href="{{ $slide->cta_url ?: '#contact' }}" class="uiux-btn-primary">
+                                            <span>{{ $slide->cta_text ?: 'Hire Me' }}</span>
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                            </svg>
+                                        </a>
+                                        @if(!empty($slide->cta2_text))
+                                            <a href="{{ $slide->cta2_url ?: '#projects' }}" class="uiux-btn-outline">
+                                                <span>{{ $slide->cta2_text }}</span>
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <!-- Split Circle & Cutout Portrait (4 cols) -->
+                                <div class="lg:col-span-4 relative flex items-center justify-center min-h-[380px] sm:min-h-[440px]">
+                                    <div class="hero-anim-zoom hero-delay-2 uiux-split-circle"></div>
+                                    <div class="hero-anim-right hero-delay-3 relative z-10 w-full max-w-[340px] aspect-[4/5] flex items-end justify-center">
+                                        <img src="{{ $slideImage }}" alt="{{ $slide->title_line1 }}"
+                                            class="w-full h-full object-cover object-top rounded-3xl filter brightness-105 contrast-105 shadow-2xl">
+                                        @if(!empty($slide->badge_text))
+                                            <div class="hero-anim-pop hero-delay-6 absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-[#111111]/95 border border-[var(--theme-primary,#ccff00)]/40 text-[11px] font-mono font-bold text-white shadow-lg">
+                                                {{ $slide->badge_text }}
+                                            </div>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+
+                    @include('frontend.partials.hero-slider-controls', [
+                        'dividerClass' => 'border-white/10',
+                        'dotBg' => 'bg-white/20',
+                        'counterClass' => 'text-neutral-400',
+                        'btnClass' => 'border-white/15 bg-[#141414] text-white'
+                    ])
                 </div>
 
-                <!-- Center Column (4 cols): Split Circle Backdrop & Pointing Designer Cutout -->
-                <div class="lg:col-span-4 relative flex items-center justify-center min-h-[380px] sm:min-h-[440px]">
-                    <!-- The iconic Split Circle (Half Black, Half Lime as seen in the uploaded design) -->
-                    <div class="uiux-split-circle"></div>
-
-                    <!-- Cutout Photo of Designer Pointing in Olive Tee -->
-                    <div class="relative z-10 w-full max-w-[340px] aspect-[4/5] flex items-end justify-center">
-                        <img
-                            src="{{ !empty($settings['hero_image']) ? asset($settings['hero_image']) : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85' }}"
-                            alt="{{ $settings['hero_title'] ?? 'Roy C. Jones' }}"
-                            class="w-full h-full object-cover object-top filter brightness-105 contrast-105"
-                        >
-                    </div>
-                </div>
-
-                <!-- Right Column (3 cols): Clean Metrics Badges -->
+                <!-- Right Column (3 cols): Clean Metrics Badges (Anchored steadily beside slider) -->
                 <div class="lg:col-span-3 space-y-6 z-10 lg:pl-6 border-l lg:border-white/10 pt-6 lg:pt-0">
                     <div>
                         <div class="flex items-baseline gap-1">
@@ -488,50 +511,18 @@
             </div>
 
             @php
-                $allTestimonials = $testimonials->count() > 0 ? $testimonials : collect([
-                    (object)[
-                        'content' => 'Alex turned our fragmented product into an intuitive, high-converting design system. Our user satisfaction score skyrocketed by 40%.',
-                        'name' => 'Rosalie D. Graham',
-                        'role' => 'CEO & Founder',
-                        'company' => 'Nox Digital',
-                        'rating' => 5,
-                        'avatar' => null
-                    ],
-                    (object)[
-                        'content' => 'Exceptional attention to micro-interactions and usability testing. The prototype passed stakeholder sign-off on the first presentation.',
-                        'name' => 'Kenneth C. Burton',
-                        'role' => 'Lead Product Designer',
-                        'company' => 'Creative Minds',
-                        'rating' => 5,
-                        'avatar' => null
-                    ],
-                    (object)[
-                        'content' => 'The mobile design patterns and tokenized component architecture allowed our engineering team to ship twice as fast.',
-                        'name' => 'Sophia Chen',
-                        'role' => 'VP of Product',
-                        'company' => 'Kinetix Software',
-                        'rating' => 5,
-                        'avatar' => null
-                    ],
-                    (object)[
-                        'content' => 'A master of aesthetic minimalism and user clarity. Working with Alex was the highlight of our company rebrand.',
-                        'name' => 'Marcus Vance',
-                        'role' => 'Founder',
-                        'company' => 'Aura Studio',
-                        'rating' => 5,
-                        'avatar' => null
-                    ],
-                ]);
-
-                if ($allTestimonials->count() < 4) {
-                    $allTestimonials = $allTestimonials->concat($allTestimonials);
+                $allTestimonials = $testimonials ?? collect();
+                if ($allTestimonials->count() > 0 && $allTestimonials->count() < 4) {
+                    while ($allTestimonials->count() < 4) {
+                        $allTestimonials = $allTestimonials->concat($allTestimonials);
+                    }
                 }
             @endphp
 
-            <!-- Testimonial Slider: 2 items in one row on desktop, 1 on mobile, auto-slide 1 item every 5s -->
-            <div class="testimonials-slider-container relative overflow-hidden" data-autoplay="5000">
+            <!-- Testimonial Slider: strictly driven by database records -->
+            <div class="testimonials-slider-container relative overflow-hidden" data-autoplay="3000">
                 <div class="testimonials-slider-track flex transition-transform duration-700 ease-out -mx-3">
-                    @foreach($allTestimonials as $testimony)
+                    @forelse($allTestimonials as $testimony)
                         <div class="testimonials-slide w-full md:w-1/2 flex-shrink-0 px-3">
                             <div class="p-8 rounded-3xl bg-[#111111] border border-white/10 flex flex-col justify-between space-y-6 shadow-xl h-full">
                                 <div>
@@ -541,7 +532,7 @@
                                         @endfor
                                     </div>
                                     <p class="text-neutral-300 text-xs sm:text-sm leading-relaxed">
-                                        "{{ $testimony->content }}"
+                                        “{{ trim($testimony->content, " \t\n\r\0\x0B\"'“”") }}”
                                     </p>
                                 </div>
                                 <div class="flex items-center gap-4 pt-4 border-t border-white/10">
@@ -563,7 +554,11 @@
                                 </div>
                             </div>
                         </div>
-                    @endforeach
+                    @empty
+                        <div class="w-full px-3 text-center py-10 text-xs text-neutral-400 font-mono">
+                            No client testimonials published yet.
+                        </div>
+                    @endforelse
                 </div>
 
                 <!-- Slider Controls: Prev/Next & Dots -->

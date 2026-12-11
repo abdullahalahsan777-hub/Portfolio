@@ -45,7 +45,7 @@
                     ];
                     $t = $gradientThemes[$index % count($gradientThemes)];
                 @endphp
-                <div class="portfolio-card group relative rounded-3xl overflow-hidden p-5 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl bg-white/70 dark:bg-[#0c0e13] backdrop-blur-xl border border-black/10 dark:border-white/10 hover:border-[#e26d9b]/50 dark:hover:border-[#e26d9b]/50 flex flex-col justify-between">
+                <div class="portfolio-card group relative rounded-3xl overflow-hidden p-5 transition-all duration-500 hover:shadow-2xl bg-white/70 dark:bg-[#0c0e13] backdrop-blur-xl border border-black/10 dark:border-white/10 hover:border-[#e26d9b]/50 dark:hover:border-[#e26d9b]/50 flex flex-col justify-between">
                     
                     <div>
                         <!-- Media Card Container -->

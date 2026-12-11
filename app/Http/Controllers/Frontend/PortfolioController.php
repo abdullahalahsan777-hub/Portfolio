@@ -14,6 +14,7 @@ use App\Models\ResumeItem;
 use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Skill;
+use App\Models\Slider;
 use App\Models\Testimonial;
 use App\Models\ThemeContent;
 use Illuminate\Http\JsonResponse;
@@ -63,7 +64,41 @@ class PortfolioController extends Controller
         $themeContents = ThemeContent::forTheme($theme, $page);
 
         // Merge site settings with theme_contents, with theme_contents taking priority
-        return array_merge($allSettings, $themeContents);
+        $merged = array_merge($allSettings, $themeContents);
+
+        // Normalize bidirectional aliases between site_settings and theme_contents (page options)
+        $aliasGroups = [
+            ['contact_email', 'footer_email', 'email'],
+            ['contact_phone', 'footer_phone', 'phone_one'],
+            ['contact_location', 'footer_address', 'location', 'contact_address'],
+            ['site_logo_text', 'site_name'],
+            ['footer_logo_text', 'site_logo_text', 'site_name'],
+            ['footer_about_text', 'footer_bio', 'about_software'],
+            ['copyright_text', 'site_copyright'],
+            ['testimonials_title', 'testimonials_heading'],
+            ['testimonials_subtitle', 'testimonials_description'],
+            ['blog_title', 'blog_heading'],
+            ['blog_subtitle', 'blog_description'],
+        ];
+
+        foreach ($aliasGroups as $group) {
+            $resolved = null;
+            foreach ($group as $key) {
+                if (isset($merged[$key]) && trim((string) $merged[$key]) !== '') {
+                    $resolved = $merged[$key];
+                    break;
+                }
+            }
+            if ($resolved !== null) {
+                foreach ($group as $key) {
+                    if (! isset($merged[$key]) || trim((string) $merged[$key]) === '') {
+                        $merged[$key] = $resolved;
+                    }
+                }
+            }
+        }
+
+        return $merged;
     }
 
     /**
@@ -174,6 +209,30 @@ class PortfolioController extends Controller
         // Only keep items that have a valid, accessible image
         $recentGalleries = $recentGalleries->filter(fn ($item) => $item->hasValidImage())->values();
 
+        $heroSlides = Slider::active()->where('theme', $activeTheme)->orderBy('sort_order')->orderBy('id')->get();
+        if ($heroSlides->isEmpty()) {
+            $heroSlides = Slider::active()->forTheme($activeTheme)->orderBy('sort_order')->orderBy('id')->get();
+        }
+        if ($heroSlides->isEmpty()) {
+            $heroSlides = collect([
+                new Slider([
+                    'theme' => $activeTheme,
+                    'tag' => $settings['hero_tag'] ?? 'CREATIVE PORTFOLIO',
+                    'title_line1' => $settings['hero_title_line1'] ?? ($settings['hero_title'] ?? 'Crafting'),
+                    'title_line2' => $settings['hero_title_line2'] ?? ($settings['hero_subtitle'] ?? 'Digital Experiences'),
+                    'title_line3' => $settings['hero_title_line3'] ?? null,
+                    'subtitle' => $settings['hero_badge'] ?? null,
+                    'description' => $settings['hero_description'] ?? '',
+                    'cta_text' => $settings['hero_cta_text'] ?? 'Hire Me',
+                    'cta_url' => $settings['hero_cta_url'] ?? '#contact',
+                    'cta2_text' => $settings['hero_cta2_text'] ?? 'View Projects',
+                    'cta2_url' => $settings['hero_cta2_url'] ?? '#portfolio',
+                    'badge_text' => $settings['hero_exp_badge'] ?? null,
+                    'image' => $settings['hero_image'] ?? null,
+                ]),
+            ]);
+        }
+
         $viewName = "frontend.themes.{$activeTheme}.index";
         if (! view()->exists($viewName)) {
             $viewName = 'frontend.themes.graphic_designer.index';
@@ -199,6 +258,7 @@ class PortfolioController extends Controller
         $this->data['faqs'] = $faqs;
         $this->data['recentGalleries'] = $recentGalleries;
         $this->data['galleries'] = $recentGalleries;
+        $this->data['heroSlides'] = $heroSlides;
 
         return view($viewName, $this->data);
     }
@@ -221,6 +281,24 @@ class PortfolioController extends Controller
             $skills = Skill::orderBy('sort_order')->orderBy('id')->take(12)->get();
         }
 
+        $resumeExperience = ResumeItem::where('type', 'experience')->whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        if ($resumeExperience->isEmpty()) {
+            $resumeExperience = ResumeItem::where('type', 'experience')->orderBy('sort_order')->orderBy('id')->get();
+        }
+
+        $resumeEducation = ResumeItem::where('type', 'education')->whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        if ($resumeEducation->isEmpty()) {
+            $resumeEducation = ResumeItem::where('type', 'education')->orderBy('sort_order')->orderBy('id')->get();
+        }
+
+        $services = Service::where('theme', $activeTheme)->orderBy('sort_order')->orderBy('id')->get();
+        if ($services->isEmpty()) {
+            $services = Service::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        }
+        if ($services->isEmpty()) {
+            $services = Service::orderBy('sort_order')->orderBy('id')->take(6)->get();
+        }
+
         $themeMode = $this->getThemeMode();
 
         $viewName = "frontend.themes.{$activeTheme}.pages.about";
@@ -232,6 +310,9 @@ class PortfolioController extends Controller
         $this->data['themeMode'] = $themeMode;
         $this->data['settings'] = $settings;
         $this->data['skills'] = $skills;
+        $this->data['services'] = $services;
+        $this->data['resumeExperience'] = $resumeExperience;
+        $this->data['resumeEducation'] = $resumeEducation;
 
         return view($viewName, $this->data);
     }

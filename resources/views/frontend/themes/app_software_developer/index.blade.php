@@ -34,8 +34,8 @@
 
         .soft-card:hover {
             border-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 50%, transparent);
-            box-shadow: 0 15px 35px -10px var(--theme-primary-glow, rgba(255, 107, 0, 0.25));
-            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -8px var(--theme-primary-glow, rgba(255, 107, 0, 0.25));
+            transform: none;
         }
 
         /* Theme reactive primary pill/rectangle button */
@@ -52,7 +52,7 @@
             color: #ffffff;
             border-color: var(--theme-primary, #ff6b00);
             box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.5)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 107, 0, 0.25));
-            transform: translateY(-2px);
+            transform: none;
         }
     </style>
 
@@ -70,7 +70,8 @@
              - Studio developer portrait with amber rim light
              ========================================================================= -->
         <section
-            class="relative pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden bg-gradient-to-b from-[#0a0a0a] via-[#080808] to-[#0a0a0a]">
+            class="relative pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden bg-gradient-to-b from-[#0a0a0a] via-[#080808] to-[#0a0a0a]"
+            data-hero-slider data-autoplay="3000" data-no-reveal>
             <!-- Giant Faint Background Watermark -->
             <div class="absolute -top-10 left-1/2 -translate-x-1/2 watermark-text z-0">
                 DEVELOPER
@@ -85,73 +86,96 @@
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                @forelse($heroSlides as $sIdx => $slide)
+                    <div class="hero-slide {{ $sIdx === 0 ? 'hero-slide-active' : '' }}" data-hero-slide="{{ $sIdx }}">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-                    <!-- Left: Hero Headline & Subtitle -->
-                    <div class="lg:col-span-7 space-y-6">
+                            <!-- Left: Hero Headline & Subtitle -->
+                            <div class="lg:col-span-7 space-y-6">
 
-                        <!-- Small Role Subtitle -->
-                        <div
-                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#ff6b00]/30 text-[#ff6b00] text-xs font-mono font-bold tracking-widest uppercase"
-                            style="background-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 12%, #080808);">
-                            <span class="w-2 h-2 rounded-full bg-[#ff6b00] animate-pulse"></span>
-                            <span>{{ $settings['hero_tag'] ?? 'EXPERT DEVELOPER' }}</span>
-                        </div>
-                        <h1
-                            class="text-5xl sm:text-7xl lg:text-8xl font-black font-display uppercase tracking-tight text-white leading-none">
-                            {{ $settings['hero_title_line1'] ?? ($settings['hero_title'] ?? 'App & Software') }}<br>
-                            <span
-                                class="text-white">{{ $settings['hero_title_line2'] ?? ($settings['hero_subtitle'] ?? 'Developer') }}</span>
-                        </h1>
+                                <!-- Small Role Subtitle -->
+                                @if($slide->tag)
+                                    <div
+                                        class="appsoft-hero-pill hero-anim-top hero-delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#ff6b00]/30 text-[#ff6b00] text-xs font-mono font-bold tracking-widest uppercase">
+                                        <span class="w-2 h-2 rounded-full bg-[#ff6b00] animate-pulse"></span>
+                                        <span>{{ $slide->tag }}</span>
+                                    </div>
+                                @endif
+                                <h1
+                                    class="hero-anim-left hero-delay-2 text-5xl sm:text-7xl lg:text-8xl font-black font-display uppercase tracking-tight text-white leading-none">
+                                    {{ $slide->title_line1 ?: ($settings['hero_title_line1'] ?? 'App & Software') }}
+                                    @if($slide->title_line2)
+                                        <br><span class="text-white">{{ $slide->title_line2 }}</span>
+                                    @endif
+                                    @if($slide->title_line3)
+                                        <br><span style="color: var(--theme-primary, #ff6b00);">{{ $slide->title_line3 }}</span>
+                                    @endif
+                                </h1>
 
-                        <!-- Bio Description -->
-                        <p class="text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
-                            {{ $settings['hero_description'] ?? 'Architecting resilient software systems, native & cross-platform mobile apps, and scalable cloud microservices engineered for high velocity and sub-second performance.' }}
-                        </p>
-                        <div class="pt-4 flex flex-wrap items-center gap-5">
-                            <a href="{{ $settings['hero_cta_url'] ?? route('contact') }}"
-                                class="theme-action-btn group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[var(--theme-primary,#ff6b00)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider font-display active:scale-95 transition-all duration-300">
-                                <span>{{ $settings['hero_cta_text'] ?? 'Contact Me' }}</span>
-                                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-                            </a>
-                            <a href="{{ $settings['hero_cta2_url'] ?? route('portfolio') }}"
-                                class="theme-outline-btn group inline-flex items-center gap-2 px-6 py-4 rounded-xl text-xs font-bold uppercase tracking-wider font-display transition-all duration-300">
-                                <span>{{ $settings['hero_cta2_text'] ?? 'View Projects' }}</span>
-                                <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
-                            </a>
-                        </div>
+                                <!-- Bio Description -->
+                                @if($slide->description)
+                                    <p class="hero-anim-right hero-delay-3 text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
+                                        {{ $slide->description }}
+                                    </p>
+                                @endif
+                                <div class="hero-anim-bottom hero-delay-4 pt-4 flex flex-wrap items-center gap-5">
+                                    @if($slide->cta_text)
+                                        <a href="{{ $slide->cta_url ?: route('contact') }}"
+                                            class="theme-action-btn group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[var(--theme-primary,#ff6b00)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider font-display active:scale-95 transition-all duration-300">
+                                            <span>{{ $slide->cta_text }}</span>
+                                            <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                                        </a>
+                                    @endif
+                                    @if($slide->cta2_text)
+                                        <a href="{{ $slide->cta2_url ?: route('portfolio') }}"
+                                            class="theme-outline-btn group inline-flex items-center gap-2 px-6 py-4 rounded-xl text-xs font-bold uppercase tracking-wider font-display transition-all duration-300">
+                                            <span>{{ $slide->cta2_text }}</span>
+                                            <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                                        </a>
+                                    @endif
+                                </div>
 
-                    </div>
-                    <div class="lg:col-span-5 relative flex items-center justify-center">
-                        <div class="relative w-full max-w-md">
-                            <!-- Dynamic Accent Rim Glow Backdrop -->
-                            <div
-                                class="absolute inset-0 rounded-3xl blur-3xl transform scale-105 pointer-events-none"
-                                style="background: radial-gradient(circle at 20% 80%, color-mix(in srgb, var(--theme-primary, #ff6b00) 28%, transparent) 0%, transparent 70%);">
                             </div>
+                            <div class="lg:col-span-5 relative flex items-center justify-center">
+                                <div class="relative w-full max-w-md">
+                                    <!-- Dynamic Accent Rim Glow Backdrop -->
+                                    <div
+                                        class="hero-anim-zoom hero-delay-1 absolute inset-0 rounded-3xl blur-3xl transform scale-105 pointer-events-none"
+                                        style="background: radial-gradient(circle at 20% 80%, color-mix(in srgb, var(--theme-primary, #ff6b00) 28%, transparent) 0%, transparent 70%);">
+                                    </div>
 
-                            <!-- Cutout portrait image -->
-                            <div
-                                class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#0d0d0d] group">
-                                <img src="{{ !empty($settings['hero_image']) ? asset($settings['hero_image']) : asset('images/app_software_developer/hero.jpg') }}"
-                                    alt="{{ $settings['hero_title'] ?? 'App & Software Developer' }}"
-                                    class="w-full h-auto object-cover transform group-hover:scale-102 transition-transform duration-700">
-                                <!-- Bottom ambient fade -->
-                                <div
-                                    class="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-60">
+                                    <!-- Cutout portrait image -->
+                                    <div
+                                        class="hero-anim-right hero-delay-2 relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#0d0d0d] group">
+                                        <img src="{{ $slide->image_url ?: (!empty($settings['hero_image']) ? asset($settings['hero_image']) : asset('images/app_software_developer/hero.jpg')) }}"
+                                            alt="{{ $slide->title_line1 ?: 'App & Software Developer' }}"
+                                            class="w-full h-auto object-cover transform group-hover:scale-102 transition-transform duration-700">
+                                        <!-- Bottom ambient fade -->
+                                        <div
+                                            class="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-60">
+                                        </div>
+                                    </div>
+
+                                    <!-- Bottom Floating Circular Badge -->
+                                    <div
+                                        class="appsoft-hero-badge hero-anim-pop hero-delay-4 absolute -bottom-4 -right-4 w-14 h-14 rounded-full border-2 border-[#ff6b00] flex items-center justify-center text-[#ff6b00] font-bold text-lg shadow-xl"
+                                        title="{{ $slide->badge_text ?? '' }}">
+                                        ◈
+                                    </div>
                                 </div>
                             </div>
 
-                            <!-- Bottom Floating Circular Badge (Matches Reference Image) -->
-                            <div
-                                class="absolute -bottom-4 -right-4 w-14 h-14 rounded-full border-2 border-[#ff6b00] flex items-center justify-center text-[#ff6b00] font-bold text-lg shadow-xl"
-                                style="background-color: color-mix(in srgb, var(--theme-primary, #ff6b00) 14%, #0a0a0a); box-shadow: 0 12px 30px -6px var(--theme-primary-glow, rgba(255, 107, 0, 0.35));">
-                                ◈
-                            </div>
                         </div>
                     </div>
+                @empty
+                @endforelse
 
-                </div>
+                @include('frontend.partials.hero-slider-controls', [
+                    'slidesCount' => $heroSlides->count(),
+                    'dividerClass' => 'border-white/10',
+                    'counterClass' => 'text-neutral-400',
+                    'btnClass' => 'border-white/15 bg-white/5 text-neutral-200',
+                ])
             </div>
         </section>
 
@@ -315,72 +339,9 @@
                             </div>
                         </div>
                     @empty
-                        @php
-                            $defaultSoftwareServices = [
-                                [
-                                    'title' => 'Web Development',
-                                    'desc' =>
-                                        'High-performance responsive web applications built with modern frameworks and resilient cloud APIs.',
-                                ],
-                                [
-                                    'title' => 'App Development',
-                                    'desc' =>
-                                        'Native iOS, Android, and cross-platform Flutter and React Native mobile applications.',
-                                ],
-                                [
-                                    'title' => 'Software Architecture',
-                                    'desc' =>
-                                        'Scalable microservices, database design, Docker containerization, and distributed cloud systems.',
-                                ],
-                                [
-                                    'title' => 'Cloud & DevOps',
-                                    'desc' =>
-                                        'CI/CD automated deployment pipelines, performance audits, container orchestration, and server security.',
-                                ],
-                            ];
-                        @endphp
-                        @foreach ($defaultSoftwareServices as $index => $dSoftService)
-                            @php
-                                $serviceImg = $softwareServiceImages[$index % 4];
-                            @endphp
-                            <div class="soft-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between group">
-                                <div>
-                                    <!-- Visual Service Illustration Image -->
-                                    <div
-                                        class="relative rounded-xl overflow-hidden aspect-[16/10] mb-5 border border-black/5 dark:border-white/10 bg-black/10 shadow-sm group-hover:border-[#ff6b00]/40 transition-colors">
-                                        <img src="{{ $serviceImg }}" alt="{{ $dSoftService['title'] }}"
-                                            class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
-                                            loading="lazy">
-                                        <div
-                                            class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none">
-                                        </div>
-                                        <div
-                                            class="absolute top-3 left-3 w-8 h-8 rounded-lg bg-[#1a0e05]/90 border border-[#ff6b00]/40 text-[#ff6b00] flex items-center justify-center font-bold text-sm shadow-md">
-                                            ◈
-                                        </div>
-                                    </div>
-
-                                    <h3
-                                        class="text-lg font-bold font-display text-white group-hover:text-[#ff6b00] transition-colors mb-2">
-                                        {{ $dSoftService['title'] }}
-                                    </h3>
-                                    <p class="text-xs text-neutral-400 leading-relaxed">
-                                        {{ $dSoftService['desc'] }}
-                                    </p>
-                                </div>
-                                <div
-                                    class="pt-5 mt-4 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
-                                    <span
-                                        class="text-[11px] font-mono font-bold text-[#ff6b00] uppercase tracking-wider">
-                                        {{ sprintf('%02d', $index + 1) }}
-                                    </span>
-                                    <a href="{{ route('contact') }}"
-                                        class="w-9 h-9 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-[#ff6b00] text-neutral-700 dark:text-neutral-300 hover:text-white flex items-center justify-center transition-colors">
-                                        &rarr;
-                                    </a>
-                                </div>
-                            </div>
-                        @endforeach
+                        <div class="col-span-full text-center py-10 text-xs text-neutral-400 font-mono">
+                            No services found in database.
+                        </div>
                     @endforelse
                 </div>
 
@@ -433,57 +394,8 @@
                             </div>
                         </div>
                     @empty
-                        <div class="soft-card rounded-2xl overflow-hidden group">
-                            <div class="relative h-64 overflow-hidden bg-black/80">
-                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
-                                    alt="Code Workspace"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            </div>
-                            <div class="p-6 space-y-2">
-                                <span
-                                    class="text-[10px] font-mono text-[#ff6b00] uppercase font-bold tracking-wider block">Web
-                                    Application</span>
-                                <h3
-                                    class="text-lg font-bold font-display text-white group-hover:text-[#ff6b00] transition-colors">
-                                    Enterprise Cloud Dashboard</h3>
-                                <p class="text-xs text-neutral-400">High throughput real-time metrics dashboard for
-                                    cloud telemetry.</p>
-                            </div>
-                        </div>
-
-                        <div class="soft-card rounded-2xl overflow-hidden group">
-                            <div class="relative h-64 overflow-hidden bg-black/80">
-                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
-                                    alt="Mobile Setup"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            </div>
-                            <div class="p-6 space-y-2">
-                                <span
-                                    class="text-[10px] font-mono text-[#ff6b00] uppercase font-bold tracking-wider block">Mobile
-                                    App</span>
-                                <h3
-                                    class="text-lg font-bold font-display text-white group-hover:text-[#ff6b00] transition-colors">
-                                    Cross-Platform Fintech Suite</h3>
-                                <p class="text-xs text-neutral-400">Secure banking application built with Flutter and
-                                    Go microservices.</p>
-                            </div>
-                        </div>
-
-                        <div class="soft-card rounded-2xl overflow-hidden group">
-                            <div class="relative h-64 overflow-hidden bg-black/80">
-                                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
-                                    alt="Terminal"
-                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            </div>
-                            <div class="p-6 space-y-2">
-                                <span
-                                    class="text-[10px] font-mono text-[#ff6b00] uppercase font-bold tracking-wider block">Architecture</span>
-                                <h3
-                                    class="text-lg font-bold font-display text-white group-hover:text-[#ff6b00] transition-colors">
-                                    Vortex Microservices Hub</h3>
-                                <p class="text-xs text-neutral-400">Distributed event-driven backend handling 50M+
-                                    monthly transactions.</p>
-                            </div>
+                        <div class="col-span-full text-center py-12 text-xs text-neutral-400 font-mono">
+                            No featured projects found in database.
                         </div>
                     @endforelse
                 </div>
@@ -520,48 +432,20 @@
                     </h2>
                 </div>
 
-                <!-- Testimonials Slider: 2 items in one row on desktop, 1 on mobile, auto-slides 1 item every 5s -->
+                <!-- Testimonials Slider: strictly driven by database records -->
                 @php
-                    $allTestimonials =
-                        $testimonials->count() > 0
-                            ? $testimonials
-                            : collect([
-                                (object) [
-                                    'content' =>
-                                        'Tanu engineered our mobile and web platform with phenomenal execution speed and structural cleanliness. Our users love the smooth touch performance.',
-                                    'client_name' => 'Marcus Vance',
-                                    'client_role' => 'CTO, Apex Cloud Labs',
-                                ],
-                                (object) [
-                                    'content' =>
-                                        'Working with Tanu on our distributed backend was the best engineering decision we made. High uptime, zero database latency, and spotless code documentation.',
-                                    'client_name' => 'Helena Rostova',
-                                    'client_role' => 'VP Engineering, FinGlobal',
-                                ],
-                                (object) [
-                                    'content' =>
-                                        'Alex brought a rare poetic sensibility to our brand launch. The delicate interplay between minimalism and emotional richness transformed our identity.',
-                                    'client_name' => 'Sophia Laurent',
-                                    'client_role' => 'Creative Director, Atelier Nord',
-                                ],
-                                (object) [
-                                    'content' =>
-                                        'Uncompromising craft and meticulous attention to detail. Outstanding software engineering leadership and delivery ahead of schedule.',
-                                    'client_name' => 'Julian Vance',
-                                    'client_role' => 'Head of Product, Lumina Form',
-                                ],
-                            ]);
-
-                    // Ensure minimum 4 slides so carousel has items to slide 1 item every 5 seconds seamlessly
-                    if ($allTestimonials->count() < 4) {
-                        $allTestimonials = $allTestimonials->concat($allTestimonials);
+                    $allTestimonials = $testimonials ?? collect();
+                    if ($allTestimonials->count() > 0 && $allTestimonials->count() < 4) {
+                        while ($allTestimonials->count() < 4) {
+                            $allTestimonials = $allTestimonials->concat($allTestimonials);
+                        }
                     }
                 @endphp
 
                 <div class="testimonials-slider-container relative overflow-hidden max-w-6xl mx-auto"
-                    data-autoplay="5000">
+                    data-autoplay="3000">
                     <div class="testimonials-slider-track flex transition-transform duration-700 ease-out -mx-3">
-                        @foreach ($allTestimonials as $testimonial)
+                        @forelse ($allTestimonials as $testimonial)
                             <div class="testimonials-slide w-full md:w-1/2 flex-shrink-0 px-3">
                                 <div
                                     class="soft-card p-8 sm:p-9 rounded-2xl relative h-full flex flex-col justify-between">
@@ -586,7 +470,11 @@
                                     </div>
                                 </div>
                             </div>
-                        @endforeach
+                        @empty
+                            <div class="w-full px-3 text-center py-10 text-xs text-neutral-400 font-mono">
+                                No client testimonials published yet.
+                            </div>
+                        @endforelse
                     </div>
 
                     <!-- Slider Controls: Prev/Next & Dots -->

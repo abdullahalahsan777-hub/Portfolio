@@ -41,8 +41,8 @@
 
         .app-card:hover {
             border-color: rgba(255, 0, 51, 0.5);
-            box-shadow: 0 15px 35px -10px rgba(255, 0, 51, 0.25), 0 0 15px rgba(255, 0, 51, 0.1);
-            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -8px rgba(255, 0, 51, 0.25), 0 0 15px rgba(255, 0, 51, 0.1);
+            transform: none;
         }
 
         /* Theme reactive pill primary CTA button */
@@ -64,7 +64,7 @@
             color: #ffffff;
             border-color: var(--theme-primary, #ff0033);
             box-shadow: 0 16px 36px -6px var(--theme-primary-glow, rgba(255, 0, 51, 0.6)), 0 0 0 4px var(--theme-primary-glow, rgba(255, 0, 51, 0.25));
-            transform: translateY(-2px);
+            transform: none;
         }
 
         .btn-pill-red:active {
@@ -82,7 +82,7 @@
         .metallic-badge:hover {
             border-color: var(--theme-primary, #ff0033);
             box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.5), 0 0 25px var(--theme-primary-glow, rgba(255, 0, 51, 0.6)), 0 12px 30px rgba(0, 0, 0, 0.9);
-            transform: translateY(-6px) scale(1.08);
+            transform: scale(1.04);
         }
 
         /* Soft fade for developer hero cutout */
@@ -98,122 +98,93 @@
 
     <main id="mainContent">
         <!-- Hero Section -->
-        <section
+        <section id="hero" data-hero-slider data-autoplay="3000" data-no-reveal
             class="relative pt-8 pb-16 lg:pt-14 lg:pb-24 overflow-hidden bg-gradient-to-b from-[#0a0a0a] via-[#070707] to-[#0a0a0a]">
             <!-- Atmospheric Red Ambient Spotlights -->
-            <div
-                class="absolute top-1/4 -left-36 w-[550px] h-[550px] bg-[#ff0033]/15 rounded-full blur-[170px] pointer-events-none pulse-ambient">
-            </div>
-            <div
-                class="absolute top-1/3 right-4 w-[650px] h-[650px] bg-[#ff0033]/25 rounded-full blur-[200px] pointer-events-none">
-            </div>
+            <div class="absolute top-1/4 -left-36 w-[550px] h-[550px] bg-[#ff0033]/15 rounded-full blur-[170px] pointer-events-none pulse-ambient"></div>
+            <div class="absolute top-1/3 right-4 w-[650px] h-[650px] bg-[#ff0033]/25 rounded-full blur-[200px] pointer-events-none"></div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-
-                    <!-- Left: Hero Text & Information -->
-                    <div class="lg:col-span-7 relative">
-                        <div class="hidden sm:flex flex-col items-center gap-3 absolute -left-7 top-4">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#ff0033] shadow-[0_0_6px_#ff0033]"></span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-                            <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
-                        </div>
-
-                        <div class="space-y-6 sm:pl-3">
-                            <!-- Small Red Pill Badge -->
-                            <div
-                                class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#180508] border border-[#ff0033]/50 text-[#ff0033] text-xs font-mono font-bold tracking-widest uppercase shadow-md shadow-[#ff0033]/15">
-                                <span class="w-2 h-2 rounded-full bg-[#ff0033] animate-ping"></span>
-                                <span>HELLO, I AM</span>
-                            </div>
-                            <div class="space-y-1">
-                                <h2
-                                    class="text-5xl sm:text-7xl lg:text-8xl font-black font-headline uppercase tracking-wide text-[#ff0033] leading-none drop-shadow-sm">
-                                    {{ $settings['hero_title'] ?? 'ALEX RIVERA' }}
-                                </h2>
-                                <h1
-                                    class="text-5xl sm:text-7xl lg:text-8xl font-black font-headline uppercase tracking-wide text-white leading-none">
-                                    {{ $settings['hero_subtitle'] ?? 'FULL STACK DEVELOPER' }}
-                                </h1>
-                            </div>
-
-                            <!-- Divider Dash & Subtitle -->
-                            <div class="flex items-center gap-3">
-                                <span class="w-10 h-1 bg-[#ff0033] rounded-full"></span>
-                                <span
-                                    class="text-xs font-mono font-bold tracking-wider uppercase text-neutral-400">{{ $settings['hero_badge'] ?? 'Mobile Architect • Cloud Engineer • Cross-Platform Specialist' }}</span>
-                            </div>
-
-                            <!-- Brief Bio -->
-                            <p class="text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
-                                {{ $settings['hero_description'] ?? 'Crafting high-velocity mobile ecosystems on iOS and Android, sub-second API microservices, and reactive user interfaces. Transforming complex operational challenges into elegant, production-grade applications.' }}
-                            </p>
-
-                            <!-- CTA Row with Red Pill Button + Social Icons -->
-                            <div class="pt-2 flex flex-wrap items-center gap-5 sm:gap-6">
-
-                                <!-- Theme Reactive HIRE ME with Circular Arrow Badge -->
-                                <a href="{{ $settings['hero_cta_url'] ?? route('contact') }}"
-                                    class="theme-action-btn inline-flex items-center justify-center py-3.5 px-8 rounded-full bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider font-display gap-3 group transition-all duration-300">
-                                    <span>{{ $settings['hero_cta_text'] ?? 'Hire Me' }}</span>
-                                    <span
-                                        class="w-6 h-6 rounded-full bg-black/25 group-hover:bg-white/10 flex items-center justify-center text-current text-xs transition-transform duration-300 group-hover:translate-x-1">
-                                        &rarr;
-                                    </span>
-                                </a>
-
-                                <!-- Social Icons with Red Hover Ring -->
-                                <div class="flex items-center gap-2.5">
-                                    <a href="{{ $settings['social_github'] ?? 'https://github.com' }}" target="_blank"
-                                        class="w-11 h-11 rounded-xl bg-[#141414] border border-white/10 hover:border-[#ff0033] text-neutral-300 hover:text-[#ff0033] flex items-center justify-center transition-all hover:scale-105 shadow-md"
-                                        title="GitHub">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                                        </svg>
-                                    </a>
-                                    <a href="{{ $settings['social_linkedin'] ?? 'https://linkedin.com' }}"
-                                        target="_blank"
-                                        class="w-11 h-11 rounded-xl bg-[#141414] border border-white/10 hover:border-[#ff0033] text-neutral-300 hover:text-[#ff0033] flex items-center justify-center transition-all hover:scale-105 shadow-md"
-                                        title="LinkedIn">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                            <path
-                                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                                        </svg>
-                                    </a>
-                                    <a href="{{ $settings['social_twitter'] ?? 'https://twitter.com' }}"
-                                        target="_blank"
-                                        class="w-11 h-11 rounded-xl bg-[#141414] border border-white/10 hover:border-[#ff0033] text-neutral-300 hover:text-[#ff0033] flex items-center justify-center transition-all hover:scale-105 shadow-md"
-                                        title="Twitter / X">
-                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                            <path
-                                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                                        </svg>
-                                    </a>
+                @foreach($heroSlides as $sIdx => $slide)
+                    @php
+                        $slideImage = $slide->image_url ?? (!empty($settings['hero_image']) ? asset($settings['hero_image']) : asset('images/app_developer/hero.jpg'));
+                    @endphp
+                    <div data-hero-slide class="{{ $sIdx === 0 ? 'hero-slide-active' : '' }}">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                            <!-- Left: Hero Text & Information -->
+                            <div class="lg:col-span-7 relative">
+                                <div class="hidden sm:flex flex-col items-center gap-3 absolute -left-7 top-4 hero-anim-top hero-delay-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#ff0033] shadow-[0_0_6px_#ff0033]"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white/20"></span>
                                 </div>
 
+                                <div class="space-y-6 sm:pl-3">
+                                    <div class="hero-anim-top hero-delay-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#180508] border border-[#ff0033]/50 text-[#ff0033] text-xs font-mono font-bold tracking-widest uppercase shadow-md shadow-[#ff0033]/15">
+                                        <span class="w-2 h-2 rounded-full bg-[#ff0033] animate-ping"></span>
+                                        <span>{{ $slide->tag ?? 'HELLO, I AM' }}</span>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <h2 class="hero-anim-left hero-delay-2 text-5xl sm:text-7xl lg:text-8xl font-black font-headline uppercase tracking-wide text-[#ff0033] leading-none drop-shadow-sm">
+                                            {{ $slide->title_line1 }}
+                                        </h2>
+                                        @if(!empty($slide->title_line2))
+                                            <h1 class="hero-anim-right hero-delay-3 text-5xl sm:text-7xl lg:text-8xl font-black font-headline uppercase tracking-wide text-white leading-none">
+                                                {{ $slide->title_line2 }}
+                                            </h1>
+                                        @endif
+                                    </div>
+
+                                    @if(!empty($slide->subtitle))
+                                        <div class="hero-anim-left hero-delay-4 flex items-center gap-3">
+                                            <span class="w-10 h-1 bg-[#ff0033] rounded-full"></span>
+                                            <span class="text-xs font-mono font-bold tracking-wider uppercase text-neutral-400">{{ $slide->subtitle }}</span>
+                                        </div>
+                                    @endif
+
+                                    <p class="hero-anim-bottom hero-delay-4 text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
+                                        {{ $slide->description ?? ($settings['hero_description'] ?? '') }}
+                                    </p>
+
+                                    <div class="hero-anim-bottom hero-delay-5 pt-2 flex flex-wrap items-center gap-5 sm:gap-6">
+                                        <a href="{{ $slide->cta_url ?: route('contact') }}"
+                                            class="theme-action-btn inline-flex items-center justify-center py-3.5 px-8 rounded-full bg-[var(--theme-primary,#ff0033)] text-[var(--theme-on-primary,#ffffff)] text-xs font-black uppercase tracking-wider font-display gap-3 group transition-all duration-300">
+                                            <span>{{ $slide->cta_text ?: 'Hire Me' }}</span>
+                                            <span class="w-6 h-6 rounded-full bg-black/25 group-hover:bg-white/10 flex items-center justify-center text-current text-xs transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+                                        </a>
+                                        @include('frontend.partials.social-links', [
+                                            'btnClass' => 'w-11 h-11 rounded-xl bg-[#141414] border border-white/10 hover:border-[var(--theme-primary,#ff0033)] text-neutral-300 hover:text-[var(--theme-primary,#ff0033)] flex items-center justify-center transition-all shadow-md'
+                                        ])
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 relative flex items-center justify-center">
+                                <div class="hero-anim-zoom hero-delay-2 relative w-full max-w-lg">
+                                    <div class="absolute inset-0 rounded-full blur-3xl transform scale-110 pointer-events-none"
+                                        style="background: radial-gradient(circle at 30% 70%, color-mix(in srgb, var(--theme-primary, #ff0033) 38%, transparent) 0%, transparent 72%);"></div>
+                                    <div class="hero-anim-right hero-delay-3 relative overflow-hidden group hero-portrait-mask rounded-3xl">
+                                        <img src="{{ $slideImage }}" alt="{{ $slide->title_line1 }}"
+                                            class="w-full h-auto object-cover transform group-hover:scale-102 transition-transform duration-700"
+                                            style="filter: drop-shadow(0 20px 50px color-mix(in srgb, var(--theme-primary, #ff0033) 25%, transparent));">
+                                    </div>
+                                    @if(!empty($slide->badge_text))
+                                        <div class="hero-anim-pop hero-delay-6 absolute bottom-4 left-4 px-3.5 py-1.5 rounded-xl bg-[#0e0e0e]/95 border border-[var(--theme-primary,#ff0033)]/45 text-[11px] font-mono font-bold text-white shadow-xl">
+                                            {{ $slide->badge_text }}
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="lg:col-span-5 relative flex items-center justify-center">
-                        <div class="relative w-full max-w-lg">
-                            <!-- Radiant Accent Rim Spotlight -->
-                            <div
-                                class="absolute inset-0 rounded-full blur-3xl transform scale-110 pointer-events-none"
-                                style="background: radial-gradient(circle at 30% 70%, color-mix(in srgb, var(--theme-primary, #ff0033) 38%, transparent) 0%, transparent 72%);">
-                            </div>
+                @endforeach
 
-                            <!-- Free-standing developer portrait with subtle rim glow and bottom soft fade -->
-                            <div class="relative overflow-hidden group hero-portrait-mask">
-                                <img src="{{ !empty($settings['hero_image']) ? asset($settings['hero_image']) : asset('images/app_developer/hero.jpg') }}"
-                                    alt="{{ $settings['hero_title'] ?? 'Alex Rivera Full Stack & App Developer' }}"
-                                    class="w-full h-auto object-cover transform group-hover:scale-102 transition-transform duration-700"
-                                    style="filter: drop-shadow(0 20px 50px color-mix(in srgb, var(--theme-primary, #ff0033) 25%, transparent));">
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+                @include('frontend.partials.hero-slider-controls', [
+                    'dividerClass' => 'border-white/10',
+                    'dotBg' => 'bg-white/20',
+                    'counterClass' => 'text-neutral-400',
+                    'btnClass' => 'border-white/15 bg-[#141414] text-white'
+                ])
             </div>
         </section>
 

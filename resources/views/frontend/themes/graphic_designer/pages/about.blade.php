@@ -1,7 +1,7 @@
 @extends('frontend.layouts.frontend')
 
 @section('content')
-<div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Plus_Jakarta_Sans']">
+<div class="bg-[#0c0a18] text-[#f5f3ff] min-h-screen selection:bg-[#7c3aed] selection:text-white font-['Inter']">
 
     <!-- Header Partial (Sticky Navigation) -->
     @include('frontend.themes.graphic_designer.partials.header')
@@ -13,7 +13,7 @@
             <span class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block mb-2">
                 {{ $settings['about_hero_tag'] ?? ($settings['about_tag'] ?? 'ABOUT THE STUDIO') }}
             </span>
-            <h1 class="text-4xl sm:text-6xl font-black font-['Outfit'] tracking-tight">
+            <h1 class="text-4xl sm:text-6xl font-black font-['Poppins'] tracking-tight">
                 {{ $settings['about_hero_title_line1'] ?? 'Crafting Visual Legacies &' }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">{{ $settings['about_hero_title_highlight'] ?? 'Digital Art' }}</span>
             </h1>
             <p class="text-slate-300 text-sm mt-3 max-w-2xl leading-relaxed">
@@ -38,7 +38,7 @@
                 <span class="text-xs font-mono font-bold text-[#a855f7] uppercase tracking-widest block">
                     {{ $settings['about_narrative_tag'] ?? 'Artistic Journey' }}
                 </span>
-                <h2 class="text-3xl font-extrabold font-['Outfit']">
+                <h2 class="text-3xl font-extrabold font-['Poppins']">
                     {{ $settings['about_narrative_title'] ?? ($settings['about_heading'] ?? 'Rooted in Typography, Elevated by Interaction') }}
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -46,12 +46,12 @@
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                     <div class="p-5 rounded-2xl bg-[#150f2c] border border-white/5">
-                        <span class="text-3xl font-black text-white font-['Outfit']" data-counter-target="{{ $settings['about_stat1_value'] ?? '680+' }}">{{ $settings['about_stat1_value'] ?? '680+' }}</span>
+                        <span class="text-3xl font-black text-white font-['Poppins']" data-counter-target="{{ $settings['about_stat1_value'] ?? '680+' }}">{{ $settings['about_stat1_value'] ?? '680+' }}</span>
                         <h4 class="text-xs font-bold text-white mt-1">{{ $settings['about_stat1_title'] ?? 'Creative Deliverables' }}</h4>
                         <p class="text-[11px] text-slate-400 mt-0.5">{{ $settings['about_stat1_subtext'] ?? 'Identities, packaging, and interactive design.' }}</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-[#150f2c] border border-white/5">
-                        <span class="text-3xl font-black text-white font-['Outfit']" data-counter-target="{{ $settings['about_stat2_value'] ?? '18+' }}">{{ $settings['about_stat2_value'] ?? '18+' }}</span>
+                        <span class="text-3xl font-black text-white font-['Poppins']" data-counter-target="{{ $settings['about_stat2_value'] ?? '18+' }}">{{ $settings['about_stat2_value'] ?? '18+' }}</span>
                         <h4 class="text-xs font-bold text-white mt-1">{{ $settings['about_stat2_title'] ?? 'Design Awards' }}</h4>
                         <p class="text-[11px] text-slate-400 mt-0.5">{{ $settings['about_stat2_subtext'] ?? 'Awwwards, FWA, and Behance Curator Picks.' }}</p>
                     </div>
