@@ -34,9 +34,9 @@
             </p>
 
             <!-- Category Filter Pills -->
-            <div class="flex flex-wrap items-center gap-2 pt-8" id="galleryCategoryFilter">
+            <div class="flex flex-wrap items-center gap-2.5 pt-8" id="galleryCategoryFilter">
                 <button type="button" onclick="filterFrontendGallery('all')" data-cat="all"
-                    class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[var(--theme-primary)] text-black font-bold shadow-md shadow-cyan-500/20">
+                    class="gallery-filter-btn theme-filter-btn is-active px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                     All Photos ({{ $galleries->count() }})
                 </button>
                 @foreach($categories as $category)
@@ -44,7 +44,7 @@
                         $count = $galleries->where('category', $category)->count();
                     @endphp
                     <button type="button" onclick="filterFrontendGallery('{{ addslashes($category) }}')" data-cat="{{ $category }}"
-                        class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-white border border-slate-200 dark:border-white/10">
+                        class="gallery-filter-btn theme-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                         {{ $category }} ({{ $count }})
                     </button>
                 @endforeach
@@ -142,11 +142,7 @@
         const buttons = document.querySelectorAll('.gallery-filter-btn');
 
         buttons.forEach(btn => {
-            if (btn.getAttribute('data-cat') === category) {
-                btn.className = 'gallery-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[var(--theme-primary)] text-black font-bold shadow-md shadow-cyan-500/20';
-            } else {
-                btn.className = 'gallery-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-white border border-slate-200 dark:border-white/10';
-            }
+            btn.classList.toggle('is-active', btn.getAttribute('data-cat') === category);
         });
 
         cards.forEach(card => {

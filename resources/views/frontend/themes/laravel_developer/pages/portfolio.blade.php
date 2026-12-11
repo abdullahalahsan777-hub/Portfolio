@@ -38,30 +38,30 @@
             </p>
 
             <!-- AngularJS Interactive Filter Tabs -->
-            <div class="flex flex-wrap items-center gap-2 pt-8">
+            <div class="flex flex-wrap items-center gap-2.5 pt-8">
                 <button type="button" ng-click="setCategory('all')"
-                    ng-class="{'bg-[var(--theme-primary)] text-black font-bold shadow-md shadow-cyan-500/20': selectedCategory === 'all', 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-white border border-slate-200 dark:border-white/10': selectedCategory !== 'all'}"
-                    class="px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer">
+                    ng-class="{'is-active': selectedCategory === 'all'}"
+                    class="theme-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                     All Systems ({{ count($projects) }})
                 </button>
                 <button type="button" ng-click="setCategory('ERP Systems')"
-                    ng-class="{'bg-[var(--theme-primary)] text-black font-bold shadow-md shadow-cyan-500/20': selectedCategory === 'ERP Systems', 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-white border border-slate-200 dark:border-white/10': selectedCategory !== 'ERP Systems'}"
-                    class="px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer">
+                    ng-class="{'is-active': selectedCategory === 'ERP Systems'}"
+                    class="theme-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                     ERP &amp; Management
                 </button>
                 <button type="button" ng-click="setCategory('POS & Retail')"
-                    ng-class="{'bg-[var(--theme-primary)] text-black font-bold shadow-md shadow-cyan-500/20': selectedCategory === 'POS & Retail', 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-white border border-slate-200 dark:border-white/10': selectedCategory !== 'POS & Retail'}"
-                    class="px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer">
+                    ng-class="{'is-active': selectedCategory === 'POS & Retail'}"
+                    class="theme-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                     POS &amp; Inventory
                 </button>
                 <button type="button" ng-click="setCategory('Backend Engines')"
-                    ng-class="{'bg-[var(--theme-primary)] text-black font-bold shadow-md shadow-cyan-500/20': selectedCategory === 'Backend Engines', 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-white border border-slate-200 dark:border-white/10': selectedCategory !== 'Backend Engines'}"
-                    class="px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer">
+                    ng-class="{'is-active': selectedCategory === 'Backend Engines'}"
+                    class="theme-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                     Backend Engines
                 </button>
                 <button type="button" ng-click="setCategory('E-Commerce')"
-                    ng-class="{'bg-[var(--theme-primary)] text-black font-bold shadow-md shadow-cyan-500/20': selectedCategory === 'E-Commerce', 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-white border border-slate-200 dark:border-white/10': selectedCategory !== 'E-Commerce'}"
-                    class="px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer">
+                    ng-class="{'is-active': selectedCategory === 'E-Commerce'}"
+                    class="theme-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                     E-Commerce
                 </button>
             </div>

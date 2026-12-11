@@ -15,12 +15,10 @@ export function initGraphicDesignerTheme() {
 
                 // Update active tab styles
                 filterButtons.forEach(btn => {
-                    btn.classList.remove('bg-[#7c3aed]', 'text-white', 'shadow-lg');
-                    btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+                    btn.classList.remove('is-active', 'bg-[#7c3aed]', 'text-white', 'shadow-lg');
                 });
 
-                button.classList.add('bg-[#7c3aed]', 'text-white', 'shadow-lg');
-                button.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/5');
+                button.classList.add('is-active');
 
                 // Filter Cards with smooth opacity
                 projectCards.forEach(card => {

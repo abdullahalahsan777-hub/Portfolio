@@ -921,6 +921,60 @@ html.light .mobile-menu-actions,
     color: var(--theme-on-primary, #ffffff) !important;
 }
 
+/* Unified Theme-Reactive Filter Pills (Gallery & Portfolio across ALL 7 Themes) */
+.theme-filter-btn {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #cbd5e1 !important;
+    font-weight: 600 !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.theme-filter-btn:not(.is-active):hover {
+    background-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 16%, #111827) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px -6px var(--theme-primary-glow, rgba(124, 58, 237, 0.38)) !important;
+}
+
+html.light .theme-filter-btn,
+[color-scheme="light"] .theme-filter-btn {
+    background-color: #ffffff !important;
+    border: 1px solid color-mix(in srgb, var(--theme-primary, #7c3aed) 22%, rgba(15, 23, 42, 0.08)) !important;
+    color: #334155 !important;
+    box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.06) !important;
+}
+
+html.light .theme-filter-btn:not(.is-active):hover,
+[color-scheme="light"] .theme-filter-btn:not(.is-active):hover {
+    background-color: color-mix(in srgb, var(--theme-primary, #7c3aed) 10%, #ffffff) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    color: color-mix(in srgb, var(--theme-primary, #7c3aed) 78%, #0f172a) !important;
+    box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--theme-primary, #7c3aed) 28%, transparent) !important;
+}
+
+.theme-filter-btn.is-active,
+html.light .theme-filter-btn.is-active,
+[color-scheme="light"] .theme-filter-btn.is-active {
+    background-color: var(--theme-primary, #7c3aed) !important;
+    background-image: none !important;
+    border: 1.5px solid var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 10px 22px -6px var(--theme-primary-glow, rgba(124, 58, 237, 0.45)) !important;
+}
+
+.theme-filter-btn.is-active:hover,
+html.light .theme-filter-btn.is-active:hover,
+[color-scheme="light"] .theme-filter-btn.is-active:hover {
+    background-color: var(--theme-primary, #7c3aed) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    box-shadow:
+        0 12px 24px -6px var(--theme-primary-glow, rgba(124, 58, 237, 0.5)),
+        0 0 0 3px color-mix(in srgb, var(--theme-primary, #7c3aed) 22%, transparent) !important;
+}
+
 html.light #appDevMobileMenu,
 html.light #appSoftDevMobileMenu,
 html.light #devMobileMenu,

@@ -433,7 +433,15 @@ html.light [data-gd-filter].bg-\[\#7c3aed\],
 [color-scheme="light"] [data-gd-filter].bg-\[\#7c3aed\] {
     background-color: var(--theme-primary, #7c3aed) !important;
     color: var(--theme-on-primary, #ffffff) !important;
+    border-color: var(--theme-primary, #7c3aed) !important;
     box-shadow: 0 8px 20px -4px var(--theme-primary-glow, rgba(124, 58, 237, 0.45)) !important;
+}
+html.light [data-gd-filter].bg-\[\#7c3aed\]:hover,
+[color-scheme="light"] [data-gd-filter].bg-\[\#7c3aed\]:hover,
+[data-gd-filter].bg-\[\#7c3aed\]:hover {
+    background-color: var(--theme-primary, #7c3aed) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    box-shadow: 0 10px 24px -4px var(--theme-primary-glow, rgba(124, 58, 237, 0.55)), 0 0 0 3px color-mix(in srgb, var(--theme-primary, #7c3aed) 22%, transparent) !important;
 }
 
 /* Portfolio Project Cards */

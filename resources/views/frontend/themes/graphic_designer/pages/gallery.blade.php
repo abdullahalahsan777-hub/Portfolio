@@ -19,9 +19,9 @@
             </p>
 
             <!-- Category Filter Pills -->
-            <div class="flex flex-wrap items-center gap-2 pt-8" id="gdGalleryFilter">
+            <div class="flex flex-wrap items-center gap-2.5 pt-8" id="gdGalleryFilter">
                 <button type="button" onclick="filterGdGallery('all')" data-cat="all"
-                    class="gd-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-gradient-to-r from-[#7c3aed] to-[#a855f7] text-white font-bold shadow-md shadow-[#7c3aed]/25">
+                    class="gd-filter-btn theme-filter-btn is-active px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                     All Works ({{ $galleries->count() }})
                 </button>
                 @foreach($categories as $category)
@@ -29,7 +29,7 @@
                         $count = $galleries->where('category', $category)->count();
                     @endphp
                     <button type="button" onclick="filterGdGallery('{{ addslashes($category) }}')" data-cat="{{ $category }}"
-                        class="gd-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#181329] text-slate-300 hover:text-white border border-white/10">
+                        class="gd-filter-btn theme-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                         {{ $category }} ({{ $count }})
                     </button>
                 @endforeach
@@ -110,11 +110,7 @@
         const buttons = document.querySelectorAll('.gd-filter-btn');
 
         buttons.forEach(btn => {
-            if (btn.getAttribute('data-cat') === cat) {
-                btn.className = 'gd-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-gradient-to-r from-[#7c3aed] to-[#a855f7] text-white font-bold shadow-md shadow-[#7c3aed]/25';
-            } else {
-                btn.className = 'gd-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#181329] text-slate-300 hover:text-white border border-white/10';
-            }
+            btn.classList.toggle('is-active', btn.getAttribute('data-cat') === cat);
         });
 
         cards.forEach(card => {

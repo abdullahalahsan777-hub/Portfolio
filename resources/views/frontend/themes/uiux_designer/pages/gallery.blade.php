@@ -19,9 +19,9 @@
             </p>
 
             <!-- Category Filter Pills -->
-            <div class="flex flex-wrap items-center gap-2 pt-8" id="uiuxGalleryFilter">
+            <div class="flex flex-wrap items-center gap-2.5 pt-8" id="uiuxGalleryFilter">
                 <button type="button" onclick="filterUiuxGallery('all')" data-cat="all"
-                    class="uiux-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#ccff00] text-[#080808] font-bold shadow-md shadow-[#ccff00]/25">
+                    class="uiux-filter-btn theme-filter-btn is-active px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                     All Photos ({{ $galleries->count() }})
                 </button>
                 @foreach($categories as $category)
@@ -29,7 +29,7 @@
                         $count = $galleries->where('category', $category)->count();
                     @endphp
                     <button type="button" onclick="filterUiuxGallery('{{ addslashes($category) }}')" data-cat="{{ $category }}"
-                        class="uiux-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#141414] text-neutral-300 hover:text-white border border-white/10">
+                        class="uiux-filter-btn theme-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                         {{ $category }} ({{ $count }})
                     </button>
                 @endforeach
@@ -110,11 +110,7 @@
         const buttons = document.querySelectorAll('.uiux-filter-btn');
 
         buttons.forEach(btn => {
-            if (btn.getAttribute('data-cat') === cat) {
-                btn.className = 'uiux-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#ccff00] text-[#080808] font-bold shadow-md shadow-[#ccff00]/25';
-            } else {
-                btn.className = 'uiux-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#141414] text-neutral-300 hover:text-white border border-white/10';
-            }
+            btn.classList.toggle('is-active', btn.getAttribute('data-cat') === cat);
         });
 
         cards.forEach(card => {

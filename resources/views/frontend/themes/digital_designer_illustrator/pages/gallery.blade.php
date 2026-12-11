@@ -19,9 +19,9 @@
             </p>
 
             <!-- Category Filter Pills -->
-            <div class="flex flex-wrap items-center gap-2 pt-8" id="digiGalleryFilter">
+            <div class="flex flex-wrap items-center gap-2.5 pt-8" id="digiGalleryFilter">
                 <button type="button" onclick="filterDigiGallery('all')" data-cat="all"
-                    class="digi-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#e26d9b] text-white font-bold shadow-md shadow-[#e26d9b]/25">
+                    class="digi-filter-btn theme-filter-btn is-active px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                     All Artworks ({{ $galleries->count() }})
                 </button>
                 @foreach($categories as $category)
@@ -29,7 +29,7 @@
                         $count = $galleries->where('category', $category)->count();
                     @endphp
                     <button type="button" onclick="filterDigiGallery('{{ addslashes($category) }}')" data-cat="{{ $category }}"
-                        class="digi-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-white dark:bg-[#14151a] text-[#596070] dark:text-neutral-300 hover:text-[#e26d9b] border border-black/5 dark:border-white/10">
+                        class="digi-filter-btn theme-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                         {{ $category }} ({{ $count }})
                     </button>
                 @endforeach
@@ -110,11 +110,7 @@
         const buttons = document.querySelectorAll('.digi-filter-btn');
 
         buttons.forEach(btn => {
-            if (btn.getAttribute('data-cat') === cat) {
-                btn.className = 'digi-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#e26d9b] text-white font-bold shadow-md shadow-[#e26d9b]/25';
-            } else {
-                btn.className = 'digi-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-white dark:bg-[#14151a] text-[#596070] dark:text-neutral-300 hover:text-[#e26d9b] border border-black/5 dark:border-white/10';
-            }
+            btn.classList.toggle('is-active', btn.getAttribute('data-cat') === cat);
         });
 
         cards.forEach(card => {

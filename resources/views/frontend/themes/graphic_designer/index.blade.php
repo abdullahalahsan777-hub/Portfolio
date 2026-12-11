@@ -271,25 +271,25 @@
                 </div>
 
                 <!-- Filter Tabs -->
-                <div class="flex flex-wrap items-center gap-2 mb-12">
+                <div class="flex flex-wrap items-center gap-2.5 mb-12">
                     <button type="button" data-gd-filter="all"
-                        class="px-5 py-2 rounded-full text-xs font-bold transition-all bg-[#7c3aed] text-white shadow-lg shadow-purple-900/30">
+                        class="theme-filter-btn is-active px-5 py-2 rounded-full text-xs cursor-pointer">
                         All Works
                     </button>
                     <button type="button" data-gd-filter="uiux"
-                        class="px-5 py-2 rounded-full text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all">
+                        class="theme-filter-btn px-5 py-2 rounded-full text-xs cursor-pointer">
                         UI/UX Design
                     </button>
                     <button type="button" data-gd-filter="branding"
-                        class="px-5 py-2 rounded-full text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all">
+                        class="theme-filter-btn px-5 py-2 rounded-full text-xs cursor-pointer">
                         Branding
                     </button>
                     <button type="button" data-gd-filter="mobile"
-                        class="px-5 py-2 rounded-full text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all">
+                        class="theme-filter-btn px-5 py-2 rounded-full text-xs cursor-pointer">
                         Mobile Apps
                     </button>
                     <button type="button" data-gd-filter="graphic"
-                        class="px-5 py-2 rounded-full text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-all">
+                        class="theme-filter-btn px-5 py-2 rounded-full text-xs cursor-pointer">
                         Graphic Art
                     </button>
                 </div>

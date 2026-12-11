@@ -233,11 +233,11 @@ button,
 }
 
 .theme-developer .from-\[\#00ff88\] {
-    --tw-gradient-from: var(--theme-primary, #00ff88) var(--tw-gradient-from-position) !important;
+    --tw-gradient-from: var(--theme-primary, #00ff88) !important;
 }
 .theme-developer .to-\[\#00df76\],
 .theme-developer .to-\[\#00ff88\] {
-    --tw-gradient-to: var(--theme-primary, #00df76) var(--tw-gradient-to-position) !important;
+    --tw-gradient-to: var(--theme-primary, #00df76) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -493,11 +493,11 @@ button,
 
 .theme-graphic_designer .from-\[\#7c3aed\],
 .theme-graphic_designer .from-\[\#a855f7\] {
-    --tw-gradient-from: var(--theme-primary, #7c3aed) var(--tw-gradient-from-position) !important;
+    --tw-gradient-from: var(--theme-primary, #7c3aed) !important;
 }
 .theme-graphic_designer .to-\[\#a855f7\],
 .theme-graphic_designer .to-\[\#c084fc\] {
-    --tw-gradient-to: color-mix(in srgb, var(--theme-primary, #7c3aed) 70%, #ffffff) var(--tw-gradient-to-position) !important;
+    --tw-gradient-to: color-mix(in srgb, var(--theme-primary, #7c3aed) 75%, #ffffff) !important;
 }
 
 /* --------------------------------------------------------------------------

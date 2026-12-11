@@ -19,9 +19,9 @@
             </p>
 
             <!-- Category Filter Pills -->
-            <div class="flex flex-wrap items-center gap-2 pt-8" id="appDevGalleryFilter">
+            <div class="flex flex-wrap items-center gap-2.5 pt-8" id="appDevGalleryFilter">
                 <button type="button" onclick="filterAppDevGallery('all')" data-cat="all"
-                    class="appdev-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#ff0033] text-white font-bold shadow-md shadow-[#ff0033]/25">
+                    class="appdev-filter-btn theme-filter-btn is-active px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                     All Photos ({{ $galleries->count() }})
                 </button>
                 @foreach($categories as $category)
@@ -29,7 +29,7 @@
                         $count = $galleries->where('category', $category)->count();
                     @endphp
                     <button type="button" onclick="filterAppDevGallery('{{ addslashes($category) }}')" data-cat="{{ $category }}"
-                        class="appdev-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#141414] text-neutral-300 hover:text-white border border-white/10">
+                        class="appdev-filter-btn theme-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider cursor-pointer">
                         {{ $category }} ({{ $count }})
                     </button>
                 @endforeach
@@ -110,11 +110,7 @@
         const buttons = document.querySelectorAll('.appdev-filter-btn');
 
         buttons.forEach(btn => {
-            if (btn.getAttribute('data-cat') === cat) {
-                btn.className = 'appdev-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#ff0033] text-white font-bold shadow-md shadow-[#ff0033]/25';
-            } else {
-                btn.className = 'appdev-filter-btn px-4 py-2 rounded-xl text-xs font-mono uppercase tracking-wider transition-all cursor-pointer bg-[#141414] text-neutral-300 hover:text-white border border-white/10';
-            }
+            btn.classList.toggle('is-active', btn.getAttribute('data-cat') === cat);
         });
 
         cards.forEach(card => {
