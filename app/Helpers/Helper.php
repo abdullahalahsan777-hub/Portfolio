@@ -548,6 +548,6 @@ if (! function_exists('serverPort')) {
             } catch (\Throwable $e) {}
         }
 
-        return $default ?? '8000';
+        return $default ?? '8044';
     }
 }

@@ -25,7 +25,7 @@ class ServeCommand extends BaseServeCommand
             if (!empty($envPort) && is_numeric($envPort)) {
                 $port = (int) $envPort;
             } else {
-                $port = (int) config('app.port', 8000);
+                $port = (int) config('app.port', 8044);
             }
         }
 
