@@ -31,7 +31,7 @@ class PortfolioController extends Controller
      */
     private function getActiveTheme(): string
     {
-        $allowedThemes = ['developer', 'graphic_designer', 'uiux_designer', 'app_developer', 'app_software_developer', 'digital_designer_illustrator', 'laravel_developer'];
+        $allowedThemes = SiteSetting::getAllowedThemeKeys(false);
         $requestedTheme = request()->query('theme', session('user_theme'));
         if ($requestedTheme && in_array($requestedTheme, $allowedThemes, true)) {
             return $requestedTheme;
@@ -516,6 +516,34 @@ class PortfolioController extends Controller
         $this->data['activeTheme'] = $activeTheme;
         $this->data['themeMode'] = $themeMode;
         $this->data['settings'] = $settings;
+
+        return view($viewName, $this->data);
+    }
+
+    /**
+     * Render any extra theme-specific page uploaded in pages/{slug}.blade.php.
+     */
+    public function themePage(string $slug): View
+    {
+        $activeTheme = $this->getActiveTheme();
+        $themeMode = $this->getThemeMode();
+        $viewName = "frontend.themes.{$activeTheme}.pages.{$slug}";
+
+        if (! view()->exists($viewName)) {
+            abort(404);
+        }
+
+        $this->data['activeTheme'] = $activeTheme;
+        $this->data['themeMode'] = $themeMode;
+        $this->data['settings'] = $this->getSettings(null, $slug);
+        $this->data['services'] = Service::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        $this->data['projects'] = Project::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        $this->data['skills'] = Skill::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        $this->data['blogPosts'] = $this->getBlogPosts($activeTheme);
+        $this->data['faqs'] = $this->getFaqs($activeTheme);
+        $this->data['galleries'] = Gallery::active()->forTheme($activeTheme)->orderBy('sort_order')->orderByDesc('id')->get();
+        $this->data['pricingPlans'] = PricingPlan::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        $this->data['testimonials'] = Testimonial::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
 
         return view($viewName, $this->data);
     }

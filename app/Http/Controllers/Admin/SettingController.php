@@ -3,13 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Notification;
 use App\Models\SiteSetting;
+use App\Models\User;
+use App\Services\ThemePackageService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Auth;
-use App\Models\Notification;
 use Illuminate\View\View;
 
 class SettingController extends Controller
@@ -99,6 +102,8 @@ class SettingController extends Controller
     public function theme(): View
     {
         $this->data['settings'] = SiteSetting::all()->pluck('value', 'key')->toArray();
+        $this->data['customThemes'] = SiteSetting::getCustomThemes();
+        $this->data['themeUploadJobs'] = array_values(SiteSetting::getThemeUploadJobs());
 
         return view('admin.settings.theme', $this->data);
     }
@@ -106,10 +111,10 @@ class SettingController extends Controller
     /**
      * Update Active Theme and Theme Mode
      */
-    public function updateTheme(Request $request): RedirectResponse
+    public function updateTheme(Request $request, ThemePackageService $themeService): RedirectResponse
     {
         $validated = $request->validate([
-            'active_theme' => 'required|string|in:developer,graphic_designer,uiux_designer,app_developer,app_software_developer,digital_designer_illustrator,laravel_developer',
+            'active_theme' => ['required', 'string', SiteSetting::getAllowedThemesRule(false)],
             'theme_mode' => 'nullable|string|in:dark,light,system',
         ]);
 
@@ -126,19 +131,200 @@ class SettingController extends Controller
         ]);
 
         $themeTitle = ucfirst(str_replace('_', ' ', $validated['active_theme']));
-        Notification::record([
-            'user_id' => Auth::id(),
-            'type' => 'settings',
-            'title' => 'Theme Settings Changed',
-            'message' => "Active portfolio theme switched to '{$themeTitle}' in {$validated['theme_mode']} mode.",
-            'action_url' => route('admin.settings.theme'),
-            'icon' => 'settings',
-            'color' => 'purple',
-        ]);
+        $actorName = Auth::user()?->name ?? 'User';
+        $themeService->notifyThemeEvent(
+            'theme.activated',
+            "Theme Settings Changed: {$themeTitle}",
+            "{$actorName} switched the active portfolio theme to '{$themeTitle}' ({$validated['theme_mode']} mode).",
+            Auth::id(),
+            [
+                'action' => 'activate',
+                'theme_key' => $validated['active_theme'],
+                'theme_title' => $themeTitle,
+                'theme_mode' => $validated['theme_mode'],
+            ],
+            'settings',
+            'purple',
+            true
+        );
 
         flash()->success('Theme settings updated and applied successfully.');
 
         return redirect()->back();
+    }
+
+    /**
+     * Queue an uploaded HTML or Blade theme package (.zip) for background CLI/Queue installation & DB seeding.
+     */
+    public function uploadTheme(Request $request, ThemePackageService $themeService): JsonResponse|RedirectResponse
+    {
+        $validated = $request->validate([
+            'theme_zip' => 'required|file|mimes:zip|max:51200',
+            'theme_title' => 'required_without:theme_name|nullable|string|max:100',
+            'theme_name' => 'nullable|string|max:48',
+            'accent_color' => ['nullable', 'string', 'regex:/^#?[0-9a-fA-F]{6}$/'],
+            'description' => 'nullable|string|max:300',
+        ]);
+
+        try {
+            $meta = collect($validated)->except('theme_zip')->all();
+            $job = $themeService->dispatchBackgroundUpload($request->file('theme_zip'), $meta, Auth::id());
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => "Theme '{$job['theme_title']}' queued for background installation & seeding.",
+                    'job' => $job,
+                ]);
+            }
+
+            flash()->info("Theme '{$job['theme_title']}' queued! Background job & CLI worker are extracting pages, generating Seeder, and seeding the database.");
+        } catch (\Throwable $e) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage(),
+                ], 422);
+            }
+
+            flash()->error($e->getMessage());
+        }
+
+        return redirect()->route('admin.settings.theme');
+    }
+
+    /**
+     * Return JSON status of background theme upload, page analysis, and seeding jobs.
+     */
+    public function themeJobsStatus(): JsonResponse
+    {
+        return response()->json([
+            'jobs' => array_values(SiteSetting::getThemeUploadJobs()),
+        ]);
+    }
+
+    /**
+     * Export and download any theme (built-in or uploaded) organized cleanly into folders (.zip).
+     */
+    public function downloadTheme(string $themeKey, ThemePackageService $themeService)
+    {
+        try {
+            $zipPath = $themeService->exportThemeZip($themeKey);
+            $themes = SiteSetting::getAvailableThemes();
+            $themeTitle = $themes[$themeKey]['name'] ?? Str::headline($themeKey);
+            $actorName = Auth::user()?->name ?? 'User';
+
+            $themeService->notifyThemeEvent(
+                'theme.downloaded',
+                "Theme Package Downloaded: {$themeTitle}",
+                "{$actorName} exported and downloaded '{$themeKey}_theme.zip'.",
+                Auth::id(),
+                [
+                    'action' => 'download',
+                    'theme_key' => $themeKey,
+                    'theme_title' => $themeTitle,
+                ],
+                'settings',
+                'sky',
+                true
+            );
+
+            return response()->download($zipPath, "{$themeKey}_theme.zip")->deleteFileAfterSend(true);
+        } catch (\Throwable $e) {
+            flash()->error($e->getMessage());
+
+            return redirect()->route('admin.settings.theme');
+        }
+    }
+
+    /**
+     * Queue deletion of an uploaded custom theme via background jobs queue + CLI worker.
+     * Built-in default themes cannot be deleted; themes uploaded by Superadmin can only be deleted by Superadmin.
+     */
+    public function deleteTheme(Request $request, string $themeKey, ThemePackageService $themeService): JsonResponse|RedirectResponse
+    {
+        if (SiteSetting::isDefaultTheme($themeKey)) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Default built-in themes cannot be deleted.',
+                ], 422);
+            }
+
+            flash()->error('Default built-in themes cannot be deleted.');
+
+            return redirect()->route('admin.settings.theme');
+        }
+
+        $customThemes = SiteSetting::getCustomThemes();
+        if (! isset($customThemes[$themeKey])) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Uploaded theme '{$themeKey}' does not exist.",
+                ], 404);
+            }
+
+            flash()->error("Uploaded theme '{$themeKey}' does not exist.");
+
+            return redirect()->route('admin.settings.theme');
+        }
+
+        /** @var User|null $currentUser */
+        $currentUser = Auth::user();
+        if (! $themeService->canDeleteTheme($themeKey, $currentUser)) {
+            $actorName = $currentUser?->name ?? 'Unknown User';
+            $actorRole = $currentUser?->role ?? 'user';
+
+            $themeService->notifyThemeEvent(
+                'delete.blocked',
+                "Blocked Unauthorized Theme Deletion: {$themeKey}",
+                "{$actorName} ({$actorRole}) attempted to delete Super Admin-uploaded theme '{$themeKey}' without Super Admin permission.",
+                Auth::id(),
+                [
+                    'action' => 'delete',
+                    'step' => 'blocked',
+                    'theme_key' => $themeKey,
+                ],
+                'warning',
+                'amber',
+                true
+            );
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Forbidden: Only a Super Admin can delete themes uploaded by a Super Admin.',
+                ], 403);
+            }
+
+            abort(403, 'Only a Super Admin can delete themes uploaded by a Super Admin.');
+        }
+
+        try {
+            $job = $themeService->dispatchBackgroundDelete($themeKey, Auth::id());
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => "Theme '{$job['theme_title']}' deletion queued for background processing.",
+                    'job' => $job,
+                ]);
+            }
+
+            flash()->info("Theme '{$job['theme_title']}' deletion queued! Background job & CLI worker are removing files, plugins, seeder, and database records.");
+        } catch (\Throwable $e) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage(),
+                ], 422);
+            }
+
+            flash()->error($e->getMessage());
+        }
+
+        return redirect()->route('admin.settings.theme');
     }
 
     /**
@@ -284,7 +470,7 @@ class SettingController extends Controller
     public function update(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'active_theme' => 'nullable|string|in:developer,graphic_designer,uiux_designer,app_developer,app_software_developer,digital_designer_illustrator,laravel_developer',
+            'active_theme' => ['nullable', 'string', SiteSetting::getAllowedThemesRule(false)],
             'theme_mode' => 'nullable|string|in:dark,light,system',
             'site_title' => 'nullable|string|max:150',
             'site_logo_text' => 'nullable|string|max:50',

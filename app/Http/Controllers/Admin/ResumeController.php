@@ -41,7 +41,7 @@ class ResumeController extends Controller
             'period' => 'required|string|max:100',
             'grade' => 'nullable|string|max:100',
             'description' => 'nullable|string',
-            'theme' => 'required|string|in:all,developer,graphic_designer,uiux_designer,app_developer,app_software_developer,digital_designer_illustrator,laravel_developer',
+            'theme' => ['required', 'string', \App\Models\SiteSetting::getAllowedThemesRule(true)],
             'sort_order' => 'nullable|integer',
         ]);
 
@@ -86,7 +86,7 @@ class ResumeController extends Controller
             'period' => 'required|string|max:100',
             'grade' => 'nullable|string|max:100',
             'description' => 'nullable|string',
-            'theme' => 'required|string|in:all,developer,graphic_designer,uiux_designer,app_developer,app_software_developer,digital_designer_illustrator,laravel_developer',
+            'theme' => ['required', 'string', \App\Models\SiteSetting::getAllowedThemesRule(true)],
             'sort_order' => 'nullable|integer',
         ]);
 

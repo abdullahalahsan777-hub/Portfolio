@@ -74,7 +74,22 @@
         ],
     ];
 
-    $cfg = $preloaderThemes[$themeKey] ?? $preloaderThemes['developer'];
+    $customMeta = \App\Models\SiteSetting::getCustomThemes()[$themeKey] ?? null;
+    if ($customMeta && ! isset($preloaderThemes[$themeKey])) {
+        $customColor = $customMeta['color'] ?? '#38bdf8';
+        $cfg = [
+            'badge' => strtoupper(str_replace('_', '.', $themeKey)),
+            'tagline' => 'Loading Custom Theme & Assets...',
+            'bg' => 'bg-slate-50 dark:bg-[#09101d]',
+            'accent' => $customColor,
+            'cardBg' => 'bg-white/90 dark:bg-[#0f172a]/90 border-white/20',
+            'badgeClass' => 'text-sky-600 dark:text-sky-300 bg-sky-500/10 border-sky-500/30',
+            'brandTextClass' => 'text-slate-900 dark:text-white',
+            'taglineClass' => 'text-slate-600 dark:text-slate-400',
+        ];
+    } else {
+        $cfg = $preloaderThemes[$themeKey] ?? $preloaderThemes['developer'];
+    }
     $brandName = trim(($settings['logo_word_one'] ?? '') . ' ' . ($settings['logo_word_two'] ?? ''));
     if ($brandName === '') {
         $brandName = $settings['site_logo_text'] ?? 'Portfolio Studio';

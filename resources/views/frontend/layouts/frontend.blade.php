@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
+        $availableThemesMeta = \App\Models\SiteSetting::getAvailableThemes();
         $defaultTitles = [
             'developer' => 'Alex Rivera — Lead Software Architect',
             'uiux_designer' => 'Roy C. Jones — UI/UX Designer',
@@ -15,6 +16,88 @@
             'digital_designer_illustrator' => 'Alex Walker — Digital Designer & Illustrator',
             'laravel_developer' => 'Md. Abdullah Al Ahsan — Full-Stack Laravel Architect',
         ];
+        foreach ($availableThemesMeta as $tKey => $tMeta) {
+            if (! isset($defaultTitles[$tKey]) && ! empty($tMeta['name'])) {
+                $defaultTitles[$tKey] = $tMeta['name'] . ' — Portfolio Studio';
+            }
+        }
+        $defaultAccentMap = [];
+        foreach ($availableThemesMeta as $tKey => $tMeta) {
+            $defaultAccentMap[$tKey] = $tMeta['color'] ?? '#00e5ff';
+        }
+        $isCustomActiveTheme = ! \App\Models\SiteSetting::isDefaultTheme($activeTheme ?? 'developer');
+        $customThemeCssFiles = [];
+        $customThemeJsFiles = [];
+        $customThemePluginCss = [];
+        $customThemePluginJs = [];
+        $customThemeExternalCss = [];
+        $customThemeExternalJs = [];
+        if ($isCustomActiveTheme) {
+            $customThemeMeta = \App\Models\SiteSetting::getCustomThemes()[$activeTheme] ?? [];
+            $customThemePluginCss = is_array($customThemeMeta['plugin_css_files'] ?? null) ? $customThemeMeta['plugin_css_files'] : [];
+            $customThemePluginJs = is_array($customThemeMeta['plugin_js_files'] ?? null) ? $customThemeMeta['plugin_js_files'] : [];
+            $pluginsJson = public_path("themes/{$activeTheme}/plugins.json");
+            if ((empty($customThemePluginCss) && empty($customThemePluginJs)) && file_exists($pluginsJson)) {
+                $pManifest = json_decode((string) file_get_contents($pluginsJson), true) ?: [];
+                $customThemePluginCss = is_array($pManifest['plugin_css_files'] ?? null) ? $pManifest['plugin_css_files'] : [];
+                $customThemePluginJs = is_array($pManifest['plugin_js_files'] ?? null) ? $pManifest['plugin_js_files'] : [];
+            }
+
+            $extJson = public_path("themes/{$activeTheme}/css/external-links.json");
+            if (file_exists($extJson)) {
+                $customThemeExternalCss = json_decode((string) file_get_contents($extJson), true) ?: [];
+            }
+            $extJsJson = public_path("themes/{$activeTheme}/js/external-scripts.json");
+            if (file_exists($extJsJson)) {
+                $customThemeExternalJs = json_decode((string) file_get_contents($extJsJson), true) ?: [];
+            }
+            $pubCssDir = public_path("themes/{$activeTheme}/css");
+            if (is_dir($pubCssDir)) {
+                foreach (\Illuminate\Support\Facades\File::allFiles($pubCssDir) as $cFile) {
+                    if (strtolower($cFile->getExtension()) === 'css') {
+                        $customThemeCssFiles[] = 'themes/' . $activeTheme . '/css/' . str_replace('\\', '/', $cFile->getRelativePathname());
+                    }
+                }
+                usort($customThemeCssFiles, function (string $a, string $b) use ($activeTheme) {
+                    $rank = function (string $path) use ($activeTheme): int {
+                        $low = strtolower($path);
+                        if (str_contains($low, 'bootstrap') || str_contains($low, 'normalize') || str_contains($low, 'reset')) {
+                            return 0;
+                        }
+                        if (str_contains($low, "{$activeTheme}_theme_base.css")) {
+                            return 3;
+                        }
+                        if (str_contains($low, 'style.css')) {
+                            return 2;
+                        }
+                        return 1;
+                    };
+                    $ra = $rank($a);
+                    $rb = $rank($b);
+                    return $ra === $rb ? strcmp($a, $b) : ($ra <=> $rb);
+                });
+            }
+            $pubJsDir = public_path("themes/{$activeTheme}/js");
+            if (is_dir($pubJsDir)) {
+                foreach (\Illuminate\Support\Facades\File::allFiles($pubJsDir) as $jFile) {
+                    if (strtolower($jFile->getExtension()) === 'js') {
+                        $customThemeJsFiles[] = 'themes/' . $activeTheme . '/js/' . str_replace('\\', '/', $jFile->getRelativePathname());
+                    }
+                }
+                usort($customThemeJsFiles, function (string $a, string $b) use ($activeTheme) {
+                    $rank = function (string $path) use ($activeTheme): int {
+                        $low = strtolower(basename($path));
+                        if (in_array($low, ['main.js', 'app.js', 'script.js', "{$activeTheme}.js"], true)) {
+                            return 2;
+                        }
+                        return 1;
+                    };
+                    $ra = $rank($a);
+                    $rb = $rank($b);
+                    return $ra === $rb ? strcmp($a, $b) : ($ra <=> $rb);
+                });
+            }
+        }
         $currentThemeTitle = $settings['site_title'] ?? ($defaultTitles[$activeTheme ?? 'developer'] ?? 'Portfolio — Visual & Digital Architect');
     @endphp
     <meta name="description" content="{{ $currentThemeTitle }}">
@@ -36,15 +119,7 @@
         (function() {
             // 1. Material Palette Custom Accent Initialization (Instant Zero-FOUC)
             try {
-                const defaultThemeColors = {
-                    'developer': '#00ff88',
-                    'uiux_designer': '#ccff00',
-                    'graphic_designer': '#7c3aed',
-                    'app_developer': '#ff0033',
-                    'app_software_developer': '#ff6b00',
-                    'digital_designer_illustrator': '#e26d9b',
-                    'laravel_developer': '#00e5ff'
-                };
+                const defaultThemeColors = @json($defaultAccentMap);
                 const activeTheme = "{{ $activeTheme }}";
                 const themeDefault = defaultThemeColors[activeTheme] || '#00e5ff';
                 const savedAccent = localStorage.getItem('portfolio_theme_color') || localStorage.getItem('laravel_theme_color') || themeDefault;
@@ -107,6 +182,18 @@
     <!-- Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+    @if($isCustomActiveTheme)
+        @foreach($customThemeExternalCss as $extCssUrl)
+            <link rel="stylesheet" href="{{ $extCssUrl }}">
+        @endforeach
+        @foreach($customThemePluginCss as $relPluginCss)
+            <link rel="stylesheet" href="{{ asset($relPluginCss) }}">
+        @endforeach
+        @foreach($customThemeCssFiles as $relCssPath)
+            <link rel="stylesheet" href="{{ asset($relCssPath) }}">
+        @endforeach
+    @endif
+
     <!-- Lightbox3 Image Preview Plugin -->
     <link rel="stylesheet" href="{{ asset('assets/plugins/lightbox3/lightbox3.css') }}?v=1.3.0">
 </head>
@@ -133,6 +220,18 @@
     @include('partials.browser-logger')
     <!-- Lightbox3 Image Preview Plugin -->
     @include('partials.lightbox3')
+
+    @if($isCustomActiveTheme)
+        @foreach($customThemeExternalJs as $extJsUrl)
+            <script src="{{ $extJsUrl }}" defer></script>
+        @endforeach
+        @foreach($customThemePluginJs as $relPluginJs)
+            <script src="{{ asset($relPluginJs) }}" defer></script>
+        @endforeach
+        @foreach($customThemeJsFiles as $relJsPath)
+            <script src="{{ asset($relJsPath) }}" defer></script>
+        @endforeach
+    @endif
 </body>
 
 </html>

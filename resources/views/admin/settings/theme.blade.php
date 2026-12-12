@@ -5,10 +5,149 @@
 @section('page_subtitle', 'Visual Appearance & Layout')
 
 @section('content')
-    <div class="w-full space-y-8">
-        <div>
-            <h1 class="text-2xl font-extrabold text-white">Theme &amp; Visual Appearance</h1>
-            <p class="text-xs text-slate-400 mt-1">Select the live aesthetic presented to visitors and define color scheme behavior (Dark / Light / System).</p>
+    <div x-data="{
+            uploadModalOpen: {{ $errors->hasAny(['theme_zip', 'theme_title']) ? 'true' : 'false' }},
+            deleteModalOpen: false,
+            deleteThemeKey: '',
+            deleteThemeTitle: '',
+            selectedZipName: '',
+            uploadJobs: @js($themeUploadJobs ?? []),
+            pollTimer: null,
+            init() {
+                if (this.hasActiveJobs()) {
+                    this.startPolling();
+                }
+            },
+            hasActiveJobs() {
+                return this.uploadJobs.some(j => j.status === 'queued' || j.status === 'processing');
+            },
+            startPolling() {
+                if (this.pollTimer) return;
+                this.pollTimer = setInterval(async () => {
+                    try {
+                        const res = await fetch('{{ route('admin.settings.theme.jobsStatus') }}', { headers: { 'Accept': 'application/json' } });
+                        if (!res.ok) return;
+                        const data = await res.json();
+                        const hadActive = this.hasActiveJobs();
+                        this.uploadJobs = data.jobs || [];
+                        if (hadActive && !this.hasActiveJobs()) {
+                            clearInterval(this.pollTimer);
+                            this.pollTimer = null;
+                            window.location.reload();
+                        }
+                    } catch (e) {}
+                }, 2000);
+            },
+            openDeleteModal(key, title) {
+                this.deleteThemeKey = key;
+                this.deleteThemeTitle = title;
+                this.deleteModalOpen = true;
+            }
+        }"
+        class="w-full space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-extrabold text-white">Theme &amp; Visual Appearance</h1>
+                <p class="text-xs text-slate-400 mt-1">Select the live aesthetic presented to visitors, upload HTML theme ZIP packages, and download or manage installed themes.</p>
+            </div>
+            <button type="button" @click="uploadModalOpen = true"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-sky-600 hover:bg-sky-500 text-white shadow-lg shadow-sky-600/25 transition-all cursor-pointer shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                <span>Upload Theme (.zip)</span>
+            </button>
+        </div>
+
+        <!-- UPLOAD THEME MODAL -->
+        <div x-show="uploadModalOpen" x-cloak
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+            <div @click.away="uploadModalOpen = false"
+                class="w-full max-w-xl rounded-3xl bg-[#09101d] border border-white/15 shadow-2xl overflow-hidden">
+                <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-sky-400 font-bold">Theme Package Installer</span>
+                        <h3 class="text-lg font-extrabold text-white mt-0.5">Upload HTML Theme (.zip)</h3>
+                    </div>
+                    <button type="button" @click="uploadModalOpen = false"
+                        class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <form action="{{ route('admin.settings.theme.upload') }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-5">
+                    @csrf
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Theme ZIP File <span class="text-rose-400">*</span></label>
+                        <label
+                            class="flex flex-col items-center justify-center w-full p-5 rounded-2xl border-2 border-dashed border-sky-500/35 bg-black/40 hover:border-sky-400 cursor-pointer transition-colors">
+                            <svg class="w-7 h-7 text-sky-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                            </svg>
+                            <span class="text-xs font-semibold text-white" x-text="selectedZipName ? selectedZipName : 'Choose a .zip theme package (max 50MB)'"></span>
+                            <span class="text-[10px] text-slate-400 mt-1">HTML templates, CSS, JS, images, fonts, or exported theme ZIP</span>
+                            <input type="file" name="theme_zip" accept=".zip,application/zip" required class="hidden"
+                                @change="selectedZipName = $event.target.files[0] ? $event.target.files[0].name : ''">
+                        </label>
+                        @error('theme_zip')
+                            <p class="text-xs text-rose-400 mt-1.5">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Theme Name <span class="text-rose-400">*</span></label>
+                        <input type="text" name="theme_title" value="{{ old('theme_title') }}" required placeholder="e.g. Studio Noir"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white text-xs focus:border-sky-500 focus:outline-none">
+                        @error('theme_title')
+                            <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-end gap-3">
+                        <button type="button" @click="uploadModalOpen = false"
+                            class="px-4 py-2.5 rounded-xl text-xs text-slate-400 hover:text-white transition-colors cursor-pointer">Cancel</button>
+                        <button type="submit"
+                            class="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-sky-600 hover:bg-sky-500 text-white shadow-lg shadow-sky-600/25 transition-all cursor-pointer">
+                            Upload &amp; Install Theme
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- DELETE CONFIRMATION MODAL (Uploaded Themes Only) -->
+        <div x-show="deleteModalOpen" x-cloak
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+            <div @click.away="deleteModalOpen = false"
+                class="w-full max-w-md rounded-3xl bg-[#09101d] border border-rose-500/30 shadow-2xl p-6 space-y-5">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Delete Uploaded Theme?</h3>
+                        <p class="text-xs text-slate-400 mt-1">
+                            This will permanently remove <strong class="text-white" x-text="deleteThemeTitle"></strong> (<code class="text-rose-300" x-text="deleteThemeKey"></code>) including all views, CSS, JS, and uploaded assets.
+                        </p>
+                    </div>
+                </div>
+                <form :action="'{{ url('admin/settings/theme') }}/' + deleteThemeKey" method="POST" class="flex items-center justify-end gap-3 pt-2 border-t border-white/10">
+                    @csrf
+                    @method('DELETE')
+                    <button type="button" @click="deleteModalOpen = false"
+                        class="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white cursor-pointer">Cancel</button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/25 cursor-pointer">Delete Theme</button>
+                </form>
+            </div>
         </div>
 
         <form action="{{ route('admin.settings.theme.update') }}" method="POST" class="space-y-8">
@@ -115,6 +254,29 @@
                         ],
                     ];
 
+                    foreach (\App\Models\SiteSetting::getCustomThemes() as $cKey => $cMeta) {
+                        if (! isset($themeCards[$cKey])) {
+                            $cAccent = $cMeta['color'] ?? ($cMeta['accent'] ?? '#38bdf8');
+                            $themeCards[$cKey] = [
+                                'title' => $cMeta['name'] ?? ucfirst(str_replace('_', ' ', $cKey)),
+                                'accent' => $cAccent,
+                                'active_bg' => $cMeta['active_bg'] ?? '#0f172a',
+                                'desc_class' => 'text-slate-300',
+                                'label_class' => 'text-sky-300',
+                                'description' => $cMeta['description'] ?? 'Uploaded custom HTML portfolio theme.',
+                                'swatches' => $cMeta['swatches'] ?? ['#09101d', $cAccent, '#ffffff'],
+                                'palette_name' => $cMeta['palette_name'] ?? 'Custom Uploaded',
+                                'is_custom' => true,
+                                'pages' => $cMeta['pages'] ?? [],
+                                'plugins' => $cMeta['plugins'] ?? [],
+                                'seeder_file' => $cMeta['seeder_file'] ?? null,
+                                'uploaded_by_name' => $cMeta['uploaded_by_name'] ?? null,
+                                'uploaded_by_role' => $cMeta['uploaded_by_role'] ?? 'user',
+                                'is_superadmin_protected' => (bool) ($cMeta['uploaded_by_superadmin'] ?? (($cMeta['uploaded_by_role'] ?? null) === 'superadmin')),
+                            ];
+                        }
+                    }
+
                     $keysOrder = array_keys($themeCards);
                     $orderedThemeCards = collect($themeCards)
                         ->sortBy(function ($item, $key) use ($currentTheme, $keysOrder) {
@@ -127,6 +289,9 @@
                     @foreach ($orderedThemeCards as $themeKey => $theme)
                         @php
                             $isActive = $currentTheme === $themeKey;
+                            $isCustomTheme = ! \App\Models\SiteSetting::isDefaultTheme($themeKey);
+                            $isSuperadminProtected = $isCustomTheme && ! empty($theme['is_superadmin_protected']);
+                            $canDeleteThisTheme = $isCustomTheme && (! $isSuperadminProtected || (auth()->check() && auth()->user()->isSuperAdmin()));
                         @endphp
                         <label
                             class="relative cursor-pointer rounded-2xl p-5 border-2 transition-all flex flex-col justify-between space-y-4 border-white/10 bg-black/40 hover:border-white/30"
@@ -135,9 +300,14 @@
                                 : ''"
                             style="{{ $isActive ? "border-color: {$theme['accent']}; background-color: {$theme['active_bg']}; box-shadow: 0 20px 25px -5px {$theme['accent']}33;" : '' }}">
                             <div class="space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <span class="w-3.5 h-3.5 rounded-full border-2 inline-block"
-                                        style="background-color: {{ $theme['accent'] }}; border-color: {{ $theme['active_bg'] }};"></span>
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-3.5 h-3.5 rounded-full border-2 inline-block"
+                                            style="background-color: {{ $theme['accent'] }}; border-color: {{ $theme['active_bg'] }};"></span>
+                                        <span class="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md border {{ $isCustomTheme ? 'bg-sky-500/15 border-sky-400/30 text-sky-300' : 'bg-white/5 border-white/10 text-slate-400' }}">
+                                            {{ $isCustomTheme ? 'Uploaded' : 'Default' }}
+                                        </span>
+                                    </div>
                                     <input type="radio" name="active_theme" value="{{ $themeKey }}"
                                         x-model="selectedTheme"
                                         {{ $isActive ? 'checked' : '' }}
@@ -157,12 +327,67 @@
                                     {!! $theme['description'] !!}
                                 </p>
                             </div>
-                            <div class="flex items-center gap-1.5 pt-2 border-t border-white/10">
-                                @foreach ($theme['swatches'] as $swatch)
-                                    <span class="w-4 h-4 rounded-full border border-white/20"
-                                        style="background-color: {{ $swatch }};"></span>
-                                @endforeach
-                                <span class="text-[10px] font-mono {{ $theme['label_class'] }} ml-auto">{{ $theme['palette_name'] }}</span>
+                            <div class="space-y-2.5 pt-2 border-t border-white/10">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    @foreach ($theme['swatches'] as $swatch)
+                                        <span class="w-4 h-4 rounded-full border border-white/20"
+                                            style="background-color: {{ $swatch }};"></span>
+                                    @endforeach
+                                    @if (! empty($theme['seeder_file']))
+                                        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-300" title="{{ $theme['seeder_file'] }}">
+                                            {{ basename($theme['seeder_file']) }}
+                                        </span>
+                                    @endif
+                                    @if (! empty($theme['plugins']))
+                                        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-violet-500/10 border border-violet-500/25 text-violet-300" title="{{ implode(', ', $theme['plugins']) }}">
+                                            {{ count($theme['plugins']) }} {{ count($theme['plugins']) === 1 ? 'Plugin' : 'Plugins' }}
+                                        </span>
+                                    @endif
+                                    @if ($isCustomTheme && ! empty($theme['uploaded_by_name']))
+                                        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded {{ $isSuperadminProtected ? 'bg-amber-500/10 border-amber-500/30 text-amber-300' : 'bg-white/5 border-white/10 text-slate-300' }} border" title="Uploaded by {{ $theme['uploaded_by_name'] }} ({{ $theme['uploaded_by_role'] }})">
+                                            by {{ $theme['uploaded_by_name'] }}{{ $isSuperadminProtected ? ' (Superadmin)' : '' }}
+                                        </span>
+                                    @endif
+                                    <span class="text-[10px] font-mono {{ $theme['label_class'] }} ml-auto">{{ $theme['palette_name'] }}</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-white/5">
+                                    <a href="{{ route('admin.settings.theme.download', $themeKey) }}" @click.stop
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-slate-300 hover:text-sky-300 text-[11px] font-mono font-semibold transition-colors">
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>Download</span>
+                                    </a>
+
+                                    @if ($isCustomTheme && $canDeleteThisTheme)
+                                        <button type="button"
+                                            @click.stop.prevent="openDeleteModal('{{ $themeKey }}', @js($theme['title']))"
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/25 border border-rose-500/25 text-rose-300 text-[11px] font-mono font-semibold transition-colors cursor-pointer">
+                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                            <span>Delete</span>
+                                        </button>
+                                    @elseif ($isSuperadminProtected)
+                                        <span class="text-[10px] font-mono text-amber-300/90 inline-flex items-center gap-1" title="Uploaded by Super Admin. Only Super Admin can delete this theme.">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                            </svg>
+                                            <span>Superadmin Only</span>
+                                        </span>
+                                    @else
+                                        <span class="text-[10px] font-mono text-slate-500 inline-flex items-center gap-1">
+                                            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                            </svg>
+                                            <span>Protected</span>
+                                        </span>
+                                    @endif
+                                </div>
                             </div>
                         </label>
                     @endforeach

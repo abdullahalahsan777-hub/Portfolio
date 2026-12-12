@@ -55,11 +55,122 @@ class SiteSetting extends Model
     }
 
     /**
+     * Determine whether a theme key belongs to the protected built-in default themes.
+     */
+    public static function isDefaultTheme(string $themeKey): bool
+    {
+        return in_array($themeKey, self::THEMES, true);
+    }
+
+    /**
+     * Retrieve all uploaded custom themes stored in settings whose view directory exists.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function getCustomThemes(): array
+    {
+        $raw = static::get('custom_themes');
+        if (empty($raw)) {
+            return [];
+        }
+
+        $decoded = is_array($raw) ? $raw : json_decode((string) $raw, true);
+        if (! is_array($decoded)) {
+            return [];
+        }
+
+        return array_filter($decoded, function ($meta, $key) {
+            return is_string($key) && is_array($meta) && is_dir(resource_path("views/frontend/themes/{$key}"));
+        }, ARRAY_FILTER_USE_BOTH);
+    }
+
+    /**
+     * Register or update metadata for an uploaded custom theme.
+     */
+    public static function registerCustomTheme(string $themeKey, array $metadata): void
+    {
+        $customThemes = static::getCustomThemes();
+        $customThemes[$themeKey] = $metadata;
+        static::set('custom_themes', json_encode($customThemes, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), 'theme');
+    }
+
+    /**
+     * Remove an uploaded custom theme from the custom_themes registry.
+     */
+    public static function unregisterCustomTheme(string $themeKey): void
+    {
+        $customThemes = static::getCustomThemes();
+        unset($customThemes[$themeKey]);
+        static::set('custom_themes', json_encode($customThemes, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), 'theme');
+    }
+
+    /**
+     * Get recent background theme upload/seeding job status entries.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public static function getThemeUploadJobs(): array
+    {
+        $raw = static::get('custom_theme_jobs');
+        if (empty($raw)) {
+            return [];
+        }
+
+        $decoded = is_array($raw) ? $raw : json_decode((string) $raw, true);
+
+        return is_array($decoded) ? $decoded : [];
+    }
+
+    /**
+     * Create or update a background theme upload job status entry.
+     *
+     * @param array<string, mixed> $attributes
+     */
+    public static function upsertThemeUploadJob(string $jobId, array $attributes): array
+    {
+        $jobs = static::getThemeUploadJobs();
+        $existing = $jobs[$jobId] ?? [];
+        $jobs[$jobId] = array_merge($existing, $attributes, [
+            'id' => $jobId,
+            'updated_at' => now()->toDateTimeString(),
+        ]);
+
+        // Retain latest 10 jobs cleanly sorted newest first
+        uasort($jobs, fn ($a, $b) => strcmp((string) ($b['created_at'] ?? ''), (string) ($a['created_at'] ?? '')));
+        $jobs = array_slice($jobs, 0, 10, true);
+
+        static::set('custom_theme_jobs', json_encode($jobs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE), 'theme');
+
+        return $jobs[$jobId];
+    }
+
+    /**
+     * Get all allowed theme keys (built-in + custom uploaded), optionally prefixed with 'all'.
+     */
+    public static function getAllowedThemeKeys(bool $includeAll = false): array
+    {
+        $keys = array_keys(static::getAvailableThemes());
+        if ($includeAll) {
+            array_unshift($keys, 'all');
+        }
+
+        return array_values(array_unique($keys));
+    }
+
+    /**
+     * Build Laravel validation 'in:...' rule for all available themes.
+     */
+    public static function getAllowedThemesRule(bool $includeAll = false): string
+    {
+        return 'in:' . implode(',', static::getAllowedThemeKeys($includeAll));
+    }
+
+    /**
      * Get all supported themes with styling metadata.
      */
     public static function getAvailableThemes(): array
     {
-        return [
+        $themes = [
             'developer' => [
                 'name'       => 'Developer (GLINT)',
                 'short'      => 'Developer',
@@ -124,6 +235,18 @@ class SiteSetting extends Model
                 'icon'       => 'paint-brush',
             ],
         ];
+
+        foreach ($themes as $key => $meta) {
+            $themes[$key]['is_custom'] = false;
+        }
+
+        foreach (static::getCustomThemes() as $key => $meta) {
+            if (! isset($themes[$key])) {
+                $themes[$key] = array_merge($meta, ['is_custom' => true]);
+            }
+        }
+
+        return $themes;
     }
 
     /**

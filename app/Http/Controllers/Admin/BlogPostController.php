@@ -56,7 +56,7 @@ class BlogPostController extends Controller
             'image'              => 'nullable|string|max:500',
             'excerpt'            => 'required|string|max:500',
             'content'            => 'required|string',
-            'theme'              => 'required|string|in:all,developer,graphic_designer,uiux_designer,app_developer,app_software_developer,digital_designer_illustrator,laravel_developer',
+            'theme'              => ['required', 'string', \App\Models\SiteSetting::getAllowedThemesRule(true)],
             'sort_order'         => 'nullable|integer',
             'is_published'       => 'nullable|boolean',
         ]);
@@ -137,7 +137,7 @@ class BlogPostController extends Controller
             'image'              => 'nullable|string|max:500',
             'excerpt'            => 'required|string|max:500',
             'content'            => 'required|string',
-            'theme'              => 'required|string|in:all,developer,graphic_designer,uiux_designer,app_developer,app_software_developer,digital_designer_illustrator,laravel_developer',
+            'theme'              => ['required', 'string', \App\Models\SiteSetting::getAllowedThemesRule(true)],
             'sort_order'         => 'nullable|integer',
             'is_published'       => 'nullable|boolean',
         ]);

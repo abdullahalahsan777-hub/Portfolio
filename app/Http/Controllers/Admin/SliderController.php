@@ -14,7 +14,6 @@ use Illuminate\View\View;
 
 class SliderController extends Controller
 {
-    private const ALLOWED_THEMES = 'all,developer,graphic_designer,uiux_designer,app_developer,app_software_developer,digital_designer_illustrator,laravel_developer';
 
     /**
      * Display a listing of hero slides grouped by theme.
@@ -156,7 +155,7 @@ class SliderController extends Controller
     private function validateSlide(Request $request): array
     {
         $validated = $request->validate([
-            'theme' => 'required|string|in:' . self::ALLOWED_THEMES,
+            'theme' => ['required', 'string', SiteSetting::getAllowedThemesRule(true)],
             'tag' => 'nullable|string|max:255',
             'title_line1' => 'required|string|max:255',
             'title_line2' => 'nullable|string|max:255',

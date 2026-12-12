@@ -795,11 +795,8 @@
                                 class="block text-xs font-bold text-white truncate transition-colors">{{ auth()->user()->name }}</span>
                             <div class="flex items-center gap-1.5 mt-0.5">
                                 <span
-                                    class="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.2 rounded {{ auth()->user()?->isSuperAdmin() ? 'bg-rose-500/20 text-rose-300' : 'bg-indigo-500/20 text-indigo-300' }} font-semibold">{{ auth()->user()?->isSuperAdmin() ? 'Super Admin' : (auth()->user()?->isAdmin() ? 'Admin' : ucfirst(auth()->user()?->role ?? 'User')) }}</span>
+                                    class="text-[9px] font-mono uppercase tracking-wider px-1.5 py-0.2 rounded whitespace-nowrap {{ auth()->user()?->isSuperAdmin() ? 'bg-rose-500/20 text-rose-300' : 'bg-indigo-500/20 text-indigo-300' }} font-semibold">{{ auth()->user()?->isSuperAdmin() ? 'Super Admin' : (auth()->user()?->isAdmin() ? 'Admin' : ucfirst(auth()->user()?->role ?? 'User')) }}</span>
                                 <span class="text-[10px] text-slate-400 truncate">Online</span>
-                                <a href="{{ route('admin.versions.index') }}"
-                                    class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#0090e7]/15 hover:bg-[#0090e7]/25 text-[#0090e7] font-semibold transition-colors"
-                                    title="View Version Releases">v{{ config('app.version', '1.3.0') }} LTS</a>
                             </div>
                         </div>
                     </div>
@@ -2513,8 +2510,9 @@
                     if (newest && newest.id !== knownLatestNotificationId) {
                         knownLatestNotificationId = newest.id;
 
-                        // Only show live popup toast for genuine inbound events (not local UI actions or status updates)
-                        const isSelfOrStatusUpdate = newest.title && (
+                        // Only show live popup toast for genuine inbound events or theme pipeline events
+                        const isThemeEvent = Boolean(newest.data && newest.data.module === 'theme');
+                        const isSelfOrStatusUpdate = !isThemeEvent && newest.title && (
                             newest.title.toLowerCase().includes('marked as') ||
                             newest.title.toLowerCase().includes('deleted') ||
                             newest.title.toLowerCase().includes('email sent')

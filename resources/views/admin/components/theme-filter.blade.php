@@ -379,6 +379,15 @@
                 color: '#00e5ff',
                 badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
             }
+            @foreach (\App\Models\SiteSetting::getCustomThemes() as $cKey => $cMeta)
+                ,
+                @json($cKey): {
+                    name: @json($cMeta['name'] ?? $cKey),
+                    short: @json($cMeta['short'] ?? $cKey),
+                    color: @json($cMeta['color'] ?? '#38bdf8'),
+                    badge: @json($cMeta['badge'] ?? 'bg-sky-500/20 text-sky-300 border-sky-500/30')
+                }
+            @endforeach
             @if ($showGlobalOptions)
                 ,
                 'all': {

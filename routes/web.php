@@ -53,6 +53,7 @@ Route::get('/blog', [PortfolioController::class, 'blog'])->name('blog');
 Route::get('/blog/{slug}', [PortfolioController::class, 'blogDetail'])->name('blog.detail');
 Route::get('/faq', [PortfolioController::class, 'faq'])->name('faq');
 Route::get('/contact', [PortfolioController::class, 'contact'])->name('contact');
+Route::get('/page/{slug}', [PortfolioController::class, 'themePage'])->where('slug', '[a-z0-9_-]+')->name('theme.page');
 Route::post('/contact', [PortfolioController::class, 'submitContact'])->name('contact.submit')->middleware('throttle:15,1');
 Route::get('/download-cv', [PortfolioController::class, 'downloadCv'])->name('cv.download');
 
@@ -189,6 +190,10 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         // Theme Settings
         Route::get('/theme', [AdminSettingController::class, 'theme'])->name('theme');
         Route::post('/theme', [AdminSettingController::class, 'updateTheme'])->name('theme.update');
+        Route::post('/theme/upload', [AdminSettingController::class, 'uploadTheme'])->name('theme.upload');
+        Route::get('/theme/jobs-status', [AdminSettingController::class, 'themeJobsStatus'])->name('theme.jobsStatus');
+        Route::get('/theme/{themeKey}/download', [AdminSettingController::class, 'downloadTheme'])->where('themeKey', '[a-z0-9_]+')->name('theme.download');
+        Route::delete('/theme/{themeKey}', [AdminSettingController::class, 'deleteTheme'])->where('themeKey', '[a-z0-9_]+')->name('theme.delete');
 
         // Image Upload
         Route::get('/images', [AdminSettingController::class, 'images'])->name('images');

@@ -65,7 +65,7 @@ class GalleryController extends Controller
         $validated = $request->validate([
             'title'       => 'required|string|max:180',
             'category'    => 'required|string|max:80',
-            'theme'       => 'required|string|in:all,developer,graphic_designer,uiux_designer,app_developer,app_software_developer,digital_designer_illustrator,laravel_developer',
+            'theme'       => ['required', 'string', SiteSetting::getAllowedThemesRule(true)],
             'image_file'  => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:10240',
             'image_url'   => 'nullable|string|max:500',
             'is_featured' => 'nullable|boolean',
@@ -118,7 +118,7 @@ class GalleryController extends Controller
         $validated = $request->validate([
             'title'       => 'required|string|max:180',
             'category'    => 'required|string|max:80',
-            'theme'       => 'required|string|in:all,developer,graphic_designer,uiux_designer,app_developer,app_software_developer,digital_designer_illustrator,laravel_developer',
+            'theme'       => ['required', 'string', SiteSetting::getAllowedThemesRule(true)],
             'image_file'  => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:10240',
             'image_url'   => 'nullable|string|max:500',
             'is_featured' => 'nullable|boolean',

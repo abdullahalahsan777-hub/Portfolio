@@ -192,15 +192,7 @@
 
     // Initialize saved custom palette or theme default on load
     document.addEventListener('DOMContentLoaded', () => {
-        const defaultThemeColors = {
-            'developer': '#00ff88',
-            'uiux_designer': '#ccff00',
-            'graphic_designer': '#7c3aed',
-            'app_developer': '#ff0033',
-            'app_software_developer': '#ff6b00',
-            'digital_designer_illustrator': '#e26d9b',
-            'laravel_developer': '#00e5ff'
-        };
+        const defaultThemeColors = @json(collect(\App\Models\SiteSetting::getAvailableThemes())->mapWithKeys(fn($m, $k) => [$k => $m['color'] ?? '#00e5ff'])->all());
         const activeTheme = "{{ $activeTheme ?? 'developer' }}";
         const themeDefault = defaultThemeColors[activeTheme] || '#00e5ff';
         const savedColor = localStorage.getItem('portfolio_theme_color') || localStorage.getItem('laravel_theme_color') || themeDefault;

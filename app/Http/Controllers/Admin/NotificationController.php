@@ -115,6 +115,7 @@ class NotificationController extends Controller
                 'user_name' => $item->user ? $item->user->name : 'System',
                 'user_avatar' => $item->user && $item->user->avatar ? asset($item->user->avatar) : null,
                 'time_ago' => $item->created_at->diffForHumans(),
+                'data' => $item->data,
                 'view_url' => route('admin.notifications.show', $item),
             ];
         });
