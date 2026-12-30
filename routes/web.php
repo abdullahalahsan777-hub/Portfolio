@@ -47,12 +47,17 @@ use Illuminate\Support\Facades\Route;
 // Public Frontend Routes
 Route::get('/', [PortfolioController::class, 'index'])->name('home');
 Route::get('/about', [PortfolioController::class, 'about'])->name('about');
+Route::get('/services', [PortfolioController::class, 'services'])->name('services');
 Route::get('/portfolio', [PortfolioController::class, 'portfolio'])->name('portfolio');
 Route::get('/gallery', [PortfolioController::class, 'gallery'])->name('gallery');
 Route::get('/blog', [PortfolioController::class, 'blog'])->name('blog');
 Route::get('/blog/{slug}', [PortfolioController::class, 'blogDetail'])->name('blog.detail');
 Route::get('/faq', [PortfolioController::class, 'faq'])->name('faq');
 Route::get('/contact', [PortfolioController::class, 'contact'])->name('contact');
+Route::get('/privacy-policy', [PortfolioController::class, 'privacyPolicy'])->name('privacy');
+Route::get('/terms-and-conditions', [PortfolioController::class, 'terms'])->name('terms');
+Route::get('/cookies', [PortfolioController::class, 'cookies'])->name('cookies');
+Route::get('/careers', [PortfolioController::class, 'careers'])->name('careers');
 Route::get('/page/{slug}', [PortfolioController::class, 'themePage'])->where('slug', '[a-z0-9_-]+')->name('theme.page');
 Route::post('/contact', [PortfolioController::class, 'submitContact'])->name('contact.submit')->middleware('throttle:15,1');
 Route::get('/download-cv', [PortfolioController::class, 'downloadCv'])->name('cv.download');
@@ -66,7 +71,7 @@ Route::post('/log/browser-error', [AdminLogController::class, 'recordBrowserErro
 
 // Legacy Route Aliases
 Route::get('/projects', [PortfolioController::class, 'portfolio'])->name('project');
-Route::get('/services', [PortfolioController::class, 'index'])->name('service');
+Route::get('/service', [PortfolioController::class, 'services'])->name('service');
 Route::get('/resume', [PortfolioController::class, 'index'])->name('resume');
 
 // Authentication Routes
@@ -82,7 +87,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update')->middleware('throttle:5,1');
 
-    // Social Authentication (Google & Facebook)
+    // Social Authentication (Google, Facebook & GitHub)
     Route::get('/auth/{provider}', [AuthController::class, 'redirectToProvider'])->name('auth.social');
     Route::get('/auth/{provider}/callback', [AuthController::class, 'handleProviderCallback'])->name('auth.social.callback');
 });
@@ -218,31 +223,35 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     // ONLY ADMIN CAN ACCESS: System Maintenance & User Management
     Route::middleware(['admin'])->group(function () {
 
+        // Help Center (GitHub Updates, Cache & Queue Controls)
+        Route::get('/help-center', [AdminMaintenanceController::class, 'helpCenter'])->name('help-center.index');
+
         // Maintenance & System Management Module
         Route::prefix('maintenance')->name('maintenance.')->group(function() {
             Route::get('/', [AdminMaintenanceController::class, 'index'])->name('index');
             Route::post('/cache', [AdminMaintenanceController::class, 'clearCache'])->name('clearCache');
             Route::post('/toggle', [AdminMaintenanceController::class, 'toggleMaintenance'])->name('toggle');
-            Route::post('/upgrade-status', [AdminMaintenanceController::class, 'upgradeStatus'])->name('upgradeStatus');
             Route::get('/preview-email', [AdminMaintenanceController::class, 'previewEmail'])->name('previewEmail');
             Route::post('/send-test-email', [AdminMaintenanceController::class, 'sendTestEmail'])->name('sendTestEmail');
+            Route::post('/upgrade-status', [AdminMaintenanceController::class, 'upgradeStatus'])->name('upgradeStatus');
             Route::post('/queue/work', [AdminMaintenanceController::class, 'runQueueWorker'])->name('queueWork');
             Route::post('/queue/retry', [AdminMaintenanceController::class, 'retryFailedJobs'])->name('queueRetry');
             Route::post('/queue/flush', [AdminMaintenanceController::class, 'flushFailedJobs'])->name('queueFlush');
             Route::post('/queue/clear', [AdminMaintenanceController::class, 'clearQueue'])->name('queueClear');
         });
 
-        // User Management Module
+        // User Management Module (Admin & Superadmin Only)
         Route::prefix('users')->name('users.')->group(function() {
             Route::get('/', [AdminUserController::class, 'index'])->name('index');
             Route::post('/', [AdminUserController::class, 'store'])->name('store');
             Route::get('/{user}', [AdminUserController::class, 'show'])->name('show');
             Route::put('/{user}', [AdminUserController::class, 'update'])->name('update');
             Route::post('/{user}/role', [AdminUserController::class, 'toggleRole'])->name('toggleRole');
+            Route::post('/{user}/set-password', [AdminUserController::class, 'setUserPassword'])->name('setPassword');
             Route::delete('/{user}', [AdminUserController::class, 'destroy'])->name('destroy');
         });
 
-        // Send Email Module
+        // Send Email Module (Admin & Superadmin Only)
         Route::prefix('send-email')->name('send-email.')->group(function() {
             Route::get('/', [AdminSendEmailController::class, 'index'])->name('index');
             Route::get('/create', [AdminSendEmailController::class, 'create'])->name('create');
