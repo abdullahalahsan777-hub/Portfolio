@@ -470,11 +470,11 @@
                                     </svg>
                                     <span>Download .TAR.GZ</span>
                                 </a>
-                                <a href="{{ $repoUrl }}/releases/tag/{{ $release['version'] }}" target="_blank"
+                                <a href="{{ $releaseBranchUrl }}" target="_blank"
                                     rel="noopener noreferrer"
                                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 transition-all"
-                                    title="View release tag on GitHub">
-                                    <span>GitHub Tag</span> &rarr;
+                                    title="Open branch {{ $releaseBranch }} code on GitHub">
+                                    <span>GitHub Branch ({{ $release['version'] }})</span> &rarr;
                                 </a>
                             </div>
                         </div>
