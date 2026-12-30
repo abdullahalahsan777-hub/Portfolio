@@ -23,5 +23,7 @@ You act as the **Lead Full-Stack Architect** for the Portfolio CMS. You are resp
    - Verify that `.htaccess` protects `.env`, `composer.json`, and `.git` from direct web access.
 
 4. **Multi-Theme Architectural Consistency**:
-   - Ensure all 7 themes (`developer`, `uiux_designer`, `graphic_designer`, `app_developer`, `app_software_developer`, `digital_designer_illustrator`, `laravel_developer`) extend `frontend.layouts.frontend`.
+   - Ensure all 7 core themes (`developer`, `uiux_designer`, `graphic_designer`, `app_developer`, `app_software_developer`, `digital_designer_illustrator`, `laravel_developer`) extend `frontend.layouts.frontend` and use `resources/css/app.css`.
+   - Ensure uploaded custom themes load `resources/css/uploaded_theme_host.css` exclusively alongside their own extracted stylesheets + `{key}_theme_base.css`, keeping core software CSS strictly isolated.
+   - Enforce the automated 4-persona engineering/UI review pass (`ThemeAiPersonaReviewer`) during `ThemePackageService::installFromZipPath()` and archive metadata in `ai-persona-review.json`.
    - Never introduce theme-breaking regressions or cross-theme sort collisions.

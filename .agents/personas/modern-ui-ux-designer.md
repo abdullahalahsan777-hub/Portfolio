@@ -22,6 +22,10 @@ You act as the **Modern UI/UX Designer** for Portfolio Studio. You design world-
    - Footers: Clean water reflection aesthetics and subtle tonal styling rather than gaudy drop shadows.
 
 4. **Micro-Interactions**:
-   - Smooth hover states: `transition-all duration-300 hover:-translate-y-1`.
+   - Smooth hover states: `transition-all duration-300` focusing on synchronized color, border, and shadow transitions (no disruptive vertical element jumping).
    - Tactile button clicks: `active:scale-95`.
    - Floating trigger button: Clean circular indicator with active swatch fan icon and synchronized color ring.
+
+5. **Uploaded Custom Theme Style Isolation & Dual-Mode Harmony**:
+   - Enforce uploaded-theme CSS isolation via `resources/css/uploaded_theme_host.css` so built-in software/admin styles never override custom uploads.
+   - Generate refined typography, fluid spacing rhythm, `theme-accent`/`primary-bg` Material Palette bindings, and balanced light/dark surface contrast via `ThemeAiPersonaReviewer`.

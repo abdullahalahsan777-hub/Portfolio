@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class SettingController extends Controller
@@ -81,11 +82,13 @@ class SettingController extends Controller
             session(['user_theme_mode' => $validated['theme_mode']]);
         }
 
+        $actor = Auth::user();
+        $actorName = $actor ? $actor->name : 'An administrator';
         Notification::record([
             'user_id' => Auth::id(),
             'type' => 'settings',
-            'title' => 'General Settings Updated',
-            'message' => 'Site branding, contact info, and metadata were updated.',
+            'title' => 'General Site Settings Saved',
+            'message' => "{$actorName} updated the general site configuration (branding, contact details, and metadata) on " . now()->format('M d, Y \a\t h:i A') . ". Changes are now live across the public website.",
             'action_url' => route('admin.settings.general'),
             'icon' => 'settings',
             'color' => 'indigo',
@@ -118,8 +121,12 @@ class SettingController extends Controller
             'theme_mode' => 'nullable|string|in:dark,light,system',
         ]);
 
-        if (empty($validated['theme_mode'])) {
-            $validated['theme_mode'] = 'system';
+        $previousTheme = SiteSetting::getActiveTheme();
+        $previousMode = SiteSetting::get('theme_mode', 'system');
+        $themeSwitched = $previousTheme !== $validated['active_theme'];
+
+        if (empty($validated['theme_mode']) || ($themeSwitched && $validated['theme_mode'] === $previousMode)) {
+            $validated['theme_mode'] = SiteSetting::getThemeDefaultMode($validated['active_theme']);
         }
 
         SiteSetting::set('active_theme', $validated['active_theme'], 'theme');
@@ -158,17 +165,45 @@ class SettingController extends Controller
      */
     public function uploadTheme(Request $request, ThemePackageService $themeService): JsonResponse|RedirectResponse
     {
-        $validated = $request->validate([
-            'theme_zip' => 'required|file|mimes:zip|max:51200',
-            'theme_title' => 'required_without:theme_name|nullable|string|max:100',
-            'theme_name' => 'nullable|string|max:48',
-            'accent_color' => ['nullable', 'string', 'regex:/^#?[0-9a-fA-F]{6}$/'],
-            'description' => 'nullable|string|max:300',
-        ]);
+        $actor = Auth::user() ?? Auth::guard('admin')->user();
+        $actorId = $actor?->id;
+        $actorName = $actor?->name ?? 'System';
+        $actorRole = $actor instanceof User ? ($actor->isSuperAdmin() ? 'superadmin' : ($actor->role ?? 'user')) : 'user';
+        $attemptedTitle = trim((string) ($request->input('theme_title') ?: ($request->input('theme_name') ?: 'Uploaded Theme')));
+
+        try {
+            $validated = $request->validate([
+                'theme_zip' => 'required|file|mimes:zip|max:51200',
+                'theme_title' => 'required_without:theme_name|nullable|string|max:100',
+                'theme_name' => 'nullable|string|max:48',
+                'accent_color' => ['nullable', 'string', 'regex:/^#?[0-9a-fA-F]{6}$/'],
+                'description' => 'nullable|string|max:300',
+            ]);
+        } catch (ValidationException $e) {
+            $firstError = collect($e->errors())->flatten()->first() ?? 'Theme upload validation failed.';
+            $themeService->notifyThemeEvent(
+                'upload.rejected',
+                "Theme Upload Rejected: {$attemptedTitle}",
+                "{$actorName} ({$actorRole}) attempted a theme upload rejected at validation: {$firstError}",
+                $actorId,
+                [
+                    'action' => 'upload',
+                    'step' => 'rejected',
+                    'theme_title' => $attemptedTitle,
+                    'errors' => $e->errors(),
+                ],
+                'warning',
+                'amber',
+                true
+            );
+
+            throw $e;
+        }
 
         try {
             $meta = collect($validated)->except('theme_zip')->all();
-            $job = $themeService->dispatchBackgroundUpload($request->file('theme_zip'), $meta, Auth::id());
+            $job = $themeService->dispatchBackgroundUpload($request->file('theme_zip'), $meta, $actorId);
+            session()->forget('user_theme');
 
             if ($request->expectsJson()) {
                 return response()->json([
@@ -180,6 +215,21 @@ class SettingController extends Controller
 
             flash()->info("Theme '{$job['theme_title']}' queued! Background job & CLI worker are extracting pages, generating Seeder, and seeding the database.");
         } catch (\Throwable $e) {
+            $themeService->notifyThemeEvent(
+                'upload.rejected',
+                "Theme Upload Failed to Queue: {$attemptedTitle}",
+                "{$actorName} ({$actorRole}) encountered a pre-queue upload error: " . Str::limit($e->getMessage(), 200),
+                $actorId,
+                [
+                    'action' => 'upload',
+                    'step' => 'rejected',
+                    'theme_title' => $attemptedTitle,
+                ],
+                'warning',
+                'rose',
+                true
+            );
+
             if ($request->expectsJson()) {
                 return response()->json([
                     'success' => false,
@@ -271,7 +321,7 @@ class SettingController extends Controller
         }
 
         /** @var User|null $currentUser */
-        $currentUser = Auth::user();
+        $currentUser = Auth::user() ?? Auth::guard('admin')->user();
         if (! $themeService->canDeleteTheme($themeKey, $currentUser)) {
             $actorName = $currentUser?->name ?? 'Unknown User';
             $actorRole = $currentUser?->role ?? 'user';
@@ -280,7 +330,7 @@ class SettingController extends Controller
                 'delete.blocked',
                 "Blocked Unauthorized Theme Deletion: {$themeKey}",
                 "{$actorName} ({$actorRole}) attempted to delete Super Admin-uploaded theme '{$themeKey}' without Super Admin permission.",
-                Auth::id(),
+                $currentUser?->id,
                 [
                     'action' => 'delete',
                     'step' => 'blocked',
@@ -302,7 +352,7 @@ class SettingController extends Controller
         }
 
         try {
-            $job = $themeService->dispatchBackgroundDelete($themeKey, Auth::id());
+            $job = $themeService->dispatchBackgroundDelete($themeKey, $currentUser?->id);
 
             if ($request->expectsJson()) {
                 return response()->json([

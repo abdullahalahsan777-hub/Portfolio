@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../resources/views/frontend/layouts/frontend.blade.php';
+@source '../../resources/views/frontend/partials/**/*.blade.php';
+@source '../../resources/views/frontend/themes/**/*.blade.php';
+
+/* Zero-FOUC Alpine.js Cloak Guard */
+[x-cloak] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Isolated Host Stylesheet for Uploaded Custom Themes
+   Zero bleed from core software frontend.css, built-in 7 themes, or admin.css.
+   Provides Tailwind utilities + Material 3 Palette host accents + preloader/scrollbar support.
+   ========================================================================== */
+:root {
+    --theme-primary: #00e5ff;
+    --theme-primary-rgb: 0, 229, 255;
+    --theme-primary-glow: rgba(0, 229, 255, 0.35);
+    --theme-on-primary: #000000;
+}
+
+::selection {
+    background-color: var(--theme-primary) !important;
+    color: var(--theme-on-primary, #000000) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--theme-primary) !important;
+    box-shadow: 0 0 0 3px var(--theme-primary-glow) !important;
+    outline: none !important;
+}
+
+*,
+*::before,
+*::after,
+html,
+body {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+::-webkit-scrollbar {
+    width: 0px !important;
+    height: 0px !important;
+    display: none !important;
+    background: transparent !important;
+}
+
+.nicescroll-rails {
+    border-radius: 9999px !important;
+    background: transparent !important;
+}
+
+/* Prevent Tailwind v4 .collapse { visibility: collapse; } from hiding Bootstrap accordions & navbars */
+.custom-uploaded-theme .collapse.show,
+.custom-uploaded-theme .accordion-collapse,
+.custom-uploaded-theme .accordion-collapse.collapse,
+.custom-uploaded-theme .accordion-collapse.collapse.show,
+.custom-uploaded-theme .accordion-collapse.collapsing,
+.custom-uploaded-theme .accordion-body,
+.custom-uploaded-theme .faq-answer,
+.custom-uploaded-theme .faq-body,
+.custom-uploaded-theme .navbar-collapse,
+.custom-uploaded-theme .navbar-collapse.collapse {
+    visibility: visible !important;
+}
+
+.custom-uploaded-theme .accordion-body,
+.custom-uploaded-theme .faq-answer,
+.custom-uploaded-theme .faq-body,
+.custom-uploaded-theme details[open] > *:not(summary) {
+    opacity: 1 !important;
+    color: color-mix(in srgb, var(--uploaded-text, #f8fafc) 88%, var(--uploaded-muted, #cbd5e1)) !important;
+}
+
+.custom-uploaded-theme .accordion-body *,
+.custom-uploaded-theme .faq-answer *,
+.custom-uploaded-theme .faq-body *,
+.custom-uploaded-theme details[open] > p {
+    visibility: visible !important;
+    color: inherit !important;
+}
+
+/* Uploaded Theme Navbar Dropdown Submenu Design (Light & Dark Mode Safe) */
+.custom-uploaded-theme .dropdown-menu {
+    min-width: 13.5rem !important;
+    padding: 0.5rem !important;
+    margin-top: 0.5rem !important;
+    border-radius: 0.85rem !important;
+    z-index: 1080 !important;
+    overflow: hidden !important;
+    visibility: visible !important;
+}
+
+.custom-uploaded-theme .dropdown-menu .dropdown-item,
+.custom-uploaded-theme .dropdown-menu > a,
+.custom-uploaded-theme .dropdown-menu .nav-link,
+.custom-uploaded-theme .dropdown-menu .nav-link.active {
+    display: block !important;
+    width: 100% !important;
+    padding: 0.55rem 0.95rem !important;
+    margin: 0 !important;
+    border-radius: 0.55rem !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: background-color 0.18s ease, color 0.18s ease !important;
+}
+
+html.light .custom-uploaded-theme .dropdown-menu,
+[color-scheme="light"] .custom-uploaded-theme .dropdown-menu {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.18) !important;
+    color: #0f172a !important;
+}
+
+html.light .custom-uploaded-theme .dropdown-menu .dropdown-item,
+html.light .custom-uploaded-theme .dropdown-menu > a,
+html.light .custom-uploaded-theme .dropdown-menu .nav-link,
+[color-scheme="light"] .custom-uploaded-theme .dropdown-menu .dropdown-item,
+[color-scheme="light"] .custom-uploaded-theme .dropdown-menu > a,
+[color-scheme="light"] .custom-uploaded-theme .dropdown-menu .nav-link {
+    color: #1e293b !important;
+}
+
+html.light .custom-uploaded-theme .dropdown-menu .dropdown-item:hover,
+html.light .custom-uploaded-theme .dropdown-menu > a:hover,
+html.light .custom-uploaded-theme .dropdown-menu .nav-link:hover,
+html.light .custom-uploaded-theme .dropdown-menu .dropdown-item.active,
+html.light .custom-uploaded-theme .dropdown-menu > a.active,
+html.light .custom-uploaded-theme .dropdown-menu .nav-link.active,
+[color-scheme="light"] .custom-uploaded-theme .dropdown-menu .dropdown-item:hover,
+[color-scheme="light"] .custom-uploaded-theme .dropdown-menu .dropdown-item.active {
+    background-color: rgba(var(--theme-primary-rgb), 0.12) !important;
+    color: color-mix(in srgb, var(--theme-primary) 72%, #0f172a) !important;
+    font-weight: 600 !important;
+}
+
+html.dark .custom-uploaded-theme .dropdown-menu,
+[color-scheme="dark"] .custom-uploaded-theme .dropdown-menu {
+    background-color: #0f172a !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.7) !important;
+    color: #f8fafc !important;
+}
+
+html.dark .custom-uploaded-theme .dropdown-menu .dropdown-item,
+html.dark .custom-uploaded-theme .dropdown-menu > a,
+html.dark .custom-uploaded-theme .dropdown-menu .nav-link,
+[color-scheme="dark"] .custom-uploaded-theme .dropdown-menu .dropdown-item,
+[color-scheme="dark"] .custom-uploaded-theme .dropdown-menu > a,
+[color-scheme="dark"] .custom-uploaded-theme .dropdown-menu .nav-link {
+    color: #e2e8f0 !important;
+}
+
+html.dark .custom-uploaded-theme .dropdown-menu .dropdown-item:hover,
+html.dark .custom-uploaded-theme .dropdown-menu > a:hover,
+html.dark .custom-uploaded-theme .dropdown-menu .nav-link:hover,
+html.dark .custom-uploaded-theme .dropdown-menu .dropdown-item.active,
+html.dark .custom-uploaded-theme .dropdown-menu > a.active,
+html.dark .custom-uploaded-theme .dropdown-menu .nav-link.active,
+[color-scheme="dark"] .custom-uploaded-theme .dropdown-menu .dropdown-item:hover,
+[color-scheme="dark"] .custom-uploaded-theme .dropdown-menu .dropdown-item.active {
+    background-color: rgba(var(--theme-primary-rgb), 0.18) !important;
+    color: var(--theme-primary) !important;
+    font-weight: 600 !important;
+}

@@ -37,9 +37,27 @@ class ProcessDeleteThemeJob implements ShouldQueue
         SiteSetting::upsertThemeUploadJob($this->jobId, [
             'action' => 'delete',
             'status' => 'processing',
-            'stage' => 'Removing theme views, CSS, JS, assets, seeder, plugins, and database records...',
+            'stage' => 'Queue worker started: removing theme views, CSS, JS, assets, seeder, plugins, and database records...',
             'started_at' => now()->toDateTimeString(),
         ]);
+
+        $themeService->notifyThemeEvent(
+            'delete.processing',
+            "Theme Removal Started (2/5): {$themeTitle}",
+            "Background queue worker started cleanup for uploaded theme '{$this->themeKey}'.",
+            $this->userId,
+            [
+                'action' => 'delete',
+                'step' => 2,
+                'total_steps' => 5,
+                'job_id' => $this->jobId,
+                'theme_key' => $this->themeKey,
+                'theme_title' => $themeTitle,
+            ],
+            'trash',
+            'amber',
+            true
+        );
 
         try {
             $summary = $themeService->deleteUploadedTheme($this->themeKey, $this->jobId, $this->userId);
@@ -58,13 +76,13 @@ class ProcessDeleteThemeJob implements ShouldQueue
 
             $themeService->notifyThemeEvent(
                 'delete.completed',
-                "Theme Removal Completed (4/4): " . ($summary['theme_title'] ?? $themeTitle),
+                "Theme Removal Completed (5/5): " . ($summary['theme_title'] ?? $themeTitle),
                 "Background queue & CLI worker finished deleting '{$this->themeKey}' (" . count($summary['deleted_plugins'] ?? []) . " plugin(s), " . ($summary['deleted_db_rows'] ?? 0) . " DB rows removed).",
                 $this->userId,
                 [
                     'action' => 'delete',
-                    'step' => 4,
-                    'total_steps' => 4,
+                    'step' => 5,
+                    'total_steps' => 5,
                     'job_id' => $this->jobId,
                     'theme_key' => $this->themeKey,
                     'theme_title' => $summary['theme_title'] ?? $themeTitle,
@@ -103,5 +121,45 @@ class ProcessDeleteThemeJob implements ShouldQueue
 
             Log::error("ProcessDeleteThemeJob [{$this->jobId}] failed for '{$this->themeKey}': {$e->getMessage()}");
         }
+    }
+
+    /**
+     * Handle fatal queue worker timeout or uncaught deletion error so Admins and Superadmins are notified.
+     */
+    public function failed(\Throwable $exception): void
+    {
+        $customThemes = SiteSetting::getCustomThemes();
+        $themeTitle = (string) ($customThemes[$this->themeKey]['name'] ?? Str::headline($this->themeKey));
+
+        SiteSetting::upsertThemeUploadJob($this->jobId, [
+            'action' => 'delete',
+            'status' => 'failed',
+            'stage' => 'Queue deletion worker terminated unexpectedly.',
+            'error_message' => Str::limit($exception->getMessage(), 500),
+            'finished_at' => now()->toDateTimeString(),
+        ]);
+
+        try {
+            app(ThemePackageService::class)->notifyThemeEvent(
+                'delete.failed',
+                "Theme Removal Worker Crashed: {$themeTitle}",
+                Str::limit($exception->getMessage(), 220),
+                $this->userId,
+                [
+                    'action' => 'delete',
+                    'step' => 'failed',
+                    'job_id' => $this->jobId,
+                    'theme_key' => $this->themeKey,
+                    'theme_title' => $themeTitle,
+                ],
+                'warning',
+                'rose',
+                true
+            );
+        } catch (\Throwable $notifyEx) {
+            Log::error("ProcessDeleteThemeJob::failed notification error [{$this->jobId}]: {$notifyEx->getMessage()}");
+        }
+
+        Log::error("ProcessDeleteThemeJob [{$this->jobId}] fatal failure for '{$this->themeKey}': {$exception->getMessage()}");
     }
 }

@@ -185,7 +185,7 @@ class AiController extends Controller
     }
 
     /**
-     * Structured data for the 10 AI Engineering Skills.
+     * Structured data for the 11 AI Engineering Skills.
      */
     protected function getSkillsData(): array
     {
@@ -269,6 +269,14 @@ class AiController extends Controller
                 'file' => '.agents/skills/post-deploy-verification.md',
                 'globs' => 'tests/**/*.php, phpunit.xml',
                 'summary' => 'Automated test suite (php artisan test), view cache compilation checks, self-healing merge verification, and release tag synchronization.',
+            ],
+            [
+                'id' => 'uploaded-theme-architecture',
+                'title' => 'Uploaded Theme Architecture, Style Isolation & 4-Persona Workflow',
+                'category' => 'Multi-Theme Engineering',
+                'file' => '.agents/skills/uploaded-theme-architecture.md',
+                'globs' => 'app/Services/ThemePackageService.php, app/Services/ThemeAiPersonaReviewer.php, resources/css/uploaded_theme_host.css, resources/views/frontend/layouts/frontend.blade.php, public/themes/**',
+                'summary' => 'Separates core software stylesheets (app.css) from uploaded custom themes via uploaded_theme_host.css and applies automated 4-persona design/code refinement via ThemeAiPersonaReviewer.',
             ],
         ];
     }

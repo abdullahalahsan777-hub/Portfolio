@@ -26,4 +26,5 @@ Canonical agent documentation is in `.agents/`:
 - `.agents/skills/angularjs-slider.md` — AngularJS hero slider framework bridge
 - `.agents/skills/conversation-inquiry.md` — Client communications mailbox
 - `.agents/skills/post-deploy-verification.md` — Pre/post-deploy verification
+- `.agents/skills/uploaded-theme-architecture.md` — Uploaded theme isolation (`uploaded_theme_host.css`) & 4-persona automated review (`ThemeAiPersonaReviewer`)
 - `.agents/personas/` — Lead Architect, UI/UX Designer, QA Engineer, Context Inference

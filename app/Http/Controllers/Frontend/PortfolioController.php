@@ -523,6 +523,83 @@ class PortfolioController extends Controller
     /**
      * Render any extra theme-specific page uploaded in pages/{slug}.blade.php.
      */
+    /**
+     * Render the Services page for the active theme.
+     */
+    public function services(): View
+    {
+        return $this->renderDynamicPage(['services', 'service'], 'Services', 'Explore professional solutions, development, and consulting services.');
+    }
+
+    /**
+     * Render the Privacy Policy page for the active theme.
+     */
+    public function privacyPolicy(): View
+    {
+        return $this->renderDynamicPage(['privacy-policy', 'privacy'], 'Privacy Policy', 'How we collect, protect, and respect your personal information.');
+    }
+
+    /**
+     * Render the Terms & Conditions page for the active theme.
+     */
+    public function terms(): View
+    {
+        return $this->renderDynamicPage(['terms-and-conditions', 'terms-condition', 'terms'], 'Terms & Conditions', 'Guidelines and service terms governing use of this website.');
+    }
+
+    /**
+     * Render the Cookies Policy page for the active theme.
+     */
+    public function cookies(): View
+    {
+        return $this->renderDynamicPage(['cookies', 'cookie-policy'], 'Cookie Policy', 'How cookies and local preferences improve your browsing experience.');
+    }
+
+    /**
+     * Render the Careers page for the active theme.
+     */
+    public function careers(): View
+    {
+        return $this->renderDynamicPage(['careers', 'career'], 'Careers', 'Open roles, collaboration opportunities, and ways to work together.');
+    }
+
+    /**
+     * Render a theme-specific page if available, otherwise fall back cleanly to the dynamic layout page.
+     *
+     * @param array<int, string> $candidateSlugs
+     */
+    private function renderDynamicPage(array $candidateSlugs, string $fallbackTitle, string $fallbackSubtitle): View
+    {
+        $activeTheme = $this->getActiveTheme();
+        $themeMode = $this->getThemeMode();
+        $primarySlug = $candidateSlugs[0];
+
+        $this->data['activeTheme'] = $activeTheme;
+        $this->data['themeMode'] = $themeMode;
+        $this->data['settings'] = $this->getSettings(null, $primarySlug);
+        $this->data['services'] = Service::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        $this->data['projects'] = Project::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        $this->data['skills'] = Skill::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        $this->data['blogPosts'] = $this->getBlogPosts($activeTheme);
+        $this->data['faqs'] = $this->getFaqs($activeTheme);
+        $this->data['galleries'] = Gallery::active()->forTheme($activeTheme)->orderBy('sort_order')->orderByDesc('id')->get();
+        $this->data['pricingPlans'] = PricingPlan::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+        $this->data['testimonials'] = Testimonial::whereIn('theme', ['all', $activeTheme])->orderBy('sort_order')->orderBy('id')->get();
+
+        foreach ($candidateSlugs as $slug) {
+            $viewName = "frontend.themes.{$activeTheme}.pages.{$slug}";
+            if (view()->exists($viewName)) {
+                return view($viewName, $this->data);
+            }
+        }
+
+        $this->data['pageSlug'] = $primarySlug;
+        $this->data['pageTitle'] = $fallbackTitle;
+        $this->data['pageSubtitle'] = $fallbackSubtitle;
+
+        return view('frontend.pages.dynamic', $this->data);
+    }
+
     public function themePage(string $slug): View
     {
         $activeTheme = $this->getActiveTheme();
@@ -598,10 +675,20 @@ class PortfolioController extends Controller
     }
 
     /**
-     * Download or view the uploaded CV / Resume PDF file.
+     * Download or view the user's own uploaded CV / Resume PDF when logged in,
+     * falling back to the primary site CV for public visitors.
      */
     public function downloadCv(): BinaryFileResponse|RedirectResponse
     {
+        $user = auth()->user() ?? auth()->guard('admin')->user();
+        if ($user && ! empty($user->resume_pdf_file) && file_exists(public_path($user->resume_pdf_file))) {
+            $userFilename = $user->resume_pdf_name ?: basename($user->resume_pdf_file);
+
+            return response()->download(public_path($user->resume_pdf_file), $userFilename, [
+                'Content-Type' => 'application/pdf',
+            ]);
+        }
+
         $pdfPath = SiteSetting::get('resume_pdf_file');
         $originalName = SiteSetting::get('resume_pdf_name', 'Curriculum_Vitae.pdf');
 

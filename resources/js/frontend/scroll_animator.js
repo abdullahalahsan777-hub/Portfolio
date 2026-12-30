@@ -140,27 +140,30 @@ export function initScrollAnimator() {
         elementObserver.observe(el);
     });
 
-    // Check elements already visible in initial viewport and reveal immediately
-    setTimeout(() => {
-        const initialVisible = document.querySelectorAll('.reveal-init:not(.revealed)');
+    // Check elements already visible in initial viewport using batched read-then-write (zero forced reflow)
+    requestAnimationFrame(() => {
         const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        const initialVisible = Array.from(document.querySelectorAll('.reveal-init:not(.revealed)'));
+        const unrevealedSections = Array.from(document.querySelectorAll('section.section-reveal-init:not(.section-revealed)'));
 
-        initialVisible.forEach(el => {
+        // Pass 1: Read all geometry before mutating any classes
+        const elementsToReveal = initialVisible.filter(el => {
             const rect = el.getBoundingClientRect();
-            if (rect.top <= windowHeight - 40 && rect.bottom >= 0) {
-                markRevealed(el, elementObserver);
-            }
+            return rect.top <= windowHeight - 40 && rect.bottom >= 0;
+        });
+        const sectionsToReveal = unrevealedSections.filter(sec => {
+            const rect = sec.getBoundingClientRect();
+            return rect.top <= windowHeight - 40 && rect.bottom >= 0;
         });
 
-        document.querySelectorAll('section.section-reveal-init:not(.section-revealed)').forEach(sec => {
-            const rect = sec.getBoundingClientRect();
-            if (rect.top <= windowHeight - 40 && rect.bottom >= 0) {
-                sec.classList.add('section-revealed');
-                sectionObserver.unobserve(sec);
-                setTimeout(() => sec.classList.add('reveal-done'), 950);
-            }
+        // Pass 2: Apply all DOM mutations together
+        elementsToReveal.forEach(el => markRevealed(el, elementObserver));
+        sectionsToReveal.forEach(sec => {
+            sec.classList.add('section-revealed');
+            sectionObserver.unobserve(sec);
+            setTimeout(() => sec.classList.add('reveal-done'), 950);
         });
-    }, 60);
+    });
 
     // Re-scan when tab or filter changes (e.g. portfolio category switch)
     window.addEventListener('resize', debounce(() => {

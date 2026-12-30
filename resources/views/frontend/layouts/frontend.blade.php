@@ -87,6 +87,9 @@
                 usort($customThemeJsFiles, function (string $a, string $b) use ($activeTheme) {
                     $rank = function (string $path) use ($activeTheme): int {
                         $low = strtolower(basename($path));
+                        if ($low === '00_runtime_guard.js') {
+                            return 0;
+                        }
                         if (in_array($low, ['main.js', 'app.js', 'script.js', "{$activeTheme}.js"], true)) {
                             return 2;
                         }
@@ -100,9 +103,22 @@
         }
         $currentThemeTitle = $settings['site_title'] ?? ($defaultTitles[$activeTheme ?? 'developer'] ?? 'Portfolio — Visual & Digital Architect');
     @endphp
+    @php
+        $siteFaviconUrl = ! empty($settings['site_favicon'])
+            ? asset($settings['site_favicon'])
+            : asset('images/defaults/favicon.svg');
+        $sitePlaceholderUrl = ! empty($settings['site_placeholder'])
+            ? asset($settings['site_placeholder'])
+            : asset('images/defaults/placeholder.svg');
+    @endphp
+    <link rel="icon" href="{{ $siteFaviconUrl }}">
+    <link rel="apple-touch-icon" href="{{ ! empty($settings['mini_logo']) ? asset($settings['mini_logo']) : $siteFaviconUrl }}">
     <meta name="description" content="{{ $currentThemeTitle }}">
 
     <title>{{ $currentThemeTitle }}</title>
+    <script>
+        window.__SITE_PLACEHOLDER__ = @json($sitePlaceholderUrl);
+    </script>
 
     <!-- Google Fonts: Modern Professional Typography Suite -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,7 +138,10 @@
                 const defaultThemeColors = @json($defaultAccentMap);
                 const activeTheme = "{{ $activeTheme }}";
                 const themeDefault = defaultThemeColors[activeTheme] || '#00e5ff';
-                const savedAccent = localStorage.getItem('portfolio_theme_color') || localStorage.getItem('laravel_theme_color') || themeDefault;
+                const lastActiveTheme = localStorage.getItem('portfolio_active_theme');
+                const savedAccent = (lastActiveTheme && lastActiveTheme !== activeTheme)
+                    ? themeDefault
+                    : (localStorage.getItem('portfolio_theme_color') || localStorage.getItem('laravel_theme_color') || themeDefault);
                 const root = document.documentElement;
                 root.style.setProperty('--theme-primary', savedAccent);
                 const hex = savedAccent.replace('#', '');
@@ -131,8 +150,34 @@
                 const b = parseInt(hex.substr(4, 2), 16) || 0;
                 root.style.setProperty('--theme-primary-rgb', `${r}, ${g}, ${b}`);
                 root.style.setProperty('--theme-primary-glow', `rgba(${r}, ${g}, ${b}, 0.35)`);
+                root.style.setProperty('--bs-primary', savedAccent);
+                root.style.setProperty('--bs-primary-rgb', `${r}, ${g}, ${b}`);
+                root.style.setProperty('--primary', savedAccent);
+                root.style.setProperty('--accent', savedAccent);
+                root.style.setProperty('--theme-accent', savedAccent);
                 const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
                 root.style.setProperty('--theme-on-primary', (yiq >= 120) ? '#000000' : '#ffffff');
+
+                const savedCustomRaw = localStorage.getItem('portfolio_custom_swatch') || localStorage.getItem('portfolio_active_swatch');
+                if (savedCustomRaw && (!lastActiveTheme || lastActiveTheme === activeTheme)) {
+                    const cfg = JSON.parse(savedCustomRaw);
+                    if (cfg && cfg.primary) {
+                        root.classList.add('has-custom-swatch');
+                        root.style.setProperty('--swatch-bg', cfg.bg);
+                        root.style.setProperty('--swatch-surface', cfg.surface);
+                        root.style.setProperty('--swatch-text', cfg.text);
+                        root.style.setProperty('--swatch-muted', cfg.muted);
+                        root.style.setProperty('--swatch-hover', cfg.hover);
+                        root.style.setProperty('--swatch-active', cfg.active);
+                        root.style.setProperty('--swatch-border', cfg.border);
+                        root.style.setProperty('--swatch-opacity', String(cfg.opacity ?? 1));
+                        root.style.setProperty('--swatch-blur', `${cfg.blur ?? 14}px`);
+                        root.style.setProperty('--swatch-density', String(cfg.density ?? 1));
+                        root.style.setProperty('--swatch-transition', `${cfg.transition ?? 250}ms`);
+                        root.style.setProperty('--swatch-fade', `${cfg.fade ?? 350}ms`);
+                        root.style.setProperty('--swatch-glow-intensity', String(cfg.glow ?? 0.35));
+                    }
+                }
             } catch (e) {}
 
             // 2. Light / Dark / System Mode Initialization
@@ -180,7 +225,11 @@
     </script>
 
     <!-- Vite Assets -->
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @if($isCustomActiveTheme)
+        @vite(['resources/css/uploaded_theme_host.css', 'resources/js/app.js'])
+    @else
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @endif
 
     @if($isCustomActiveTheme)
         @foreach($customThemeExternalCss as $extCssUrl)

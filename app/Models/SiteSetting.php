@@ -238,15 +238,41 @@ class SiteSetting extends Model
 
         foreach ($themes as $key => $meta) {
             $themes[$key]['is_custom'] = false;
+            $themes[$key]['default_mode'] = $key === 'digital_designer_illustrator' ? 'light' : 'dark';
         }
 
         foreach (static::getCustomThemes() as $key => $meta) {
             if (! isset($themes[$key])) {
-                $themes[$key] = array_merge($meta, ['is_custom' => true]);
+                $detectedMode = $meta['default_mode'] ?? (! empty($meta['color_config']['is_dark']) ? 'dark' : 'light');
+                $themes[$key] = array_merge($meta, [
+                    'is_custom' => true,
+                    'default_mode' => in_array($detectedMode, ['dark', 'light'], true) ? $detectedMode : 'dark',
+                ]);
             }
         }
 
         return $themes;
+    }
+
+    /**
+     * Resolve the auto-detected or native default color mode ('dark' or 'light') for any theme.
+     */
+    public static function getThemeDefaultMode(?string $key): string
+    {
+        $themes = static::getAvailableThemes();
+        $meta = $themes[$key ?? ''] ?? null;
+
+        if (is_array($meta)) {
+            $mode = $meta['default_mode'] ?? null;
+            if (in_array($mode, ['dark', 'light'], true)) {
+                return $mode;
+            }
+            if (array_key_exists('is_dark', $meta['color_config'] ?? [])) {
+                return $meta['color_config']['is_dark'] ? 'dark' : 'light';
+            }
+        }
+
+        return $key === 'digital_designer_illustrator' ? 'light' : 'dark';
     }
 
     /**
