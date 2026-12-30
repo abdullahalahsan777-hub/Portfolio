@@ -51,4 +51,12 @@ return [
             : (rtrim(env('APP_URL', 'http://127.0.0.1') . (env('SERVER_PORT') && !str_contains(env('APP_URL', ''), ':') ? ':' . env('SERVER_PORT') : ''), '/') . '/auth/facebook/callback'),
     ],
 
+    'github' => [
+        'client_id' => env('GITHUB_CLIENT_ID'),
+        'client_secret' => env('GITHUB_CLIENT_SECRET'),
+        'redirect' => (!empty(env('GITHUB_REDIRECT_URI')) && !str_contains(env('GITHUB_REDIRECT_URI'), '${'))
+            ? env('GITHUB_REDIRECT_URI')
+            : (rtrim(env('APP_URL', 'http://127.0.0.1') . (env('SERVER_PORT') && !str_contains(env('APP_URL', ''), ':') ? ':' . env('SERVER_PORT') : ''), '/') . '/auth/github/callback'),
+    ],
+
 ];

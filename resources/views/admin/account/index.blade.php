@@ -441,23 +441,33 @@
                                 d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
                     </div>
-                    <div>
-                        <h2 class="text-sm font-bold text-white">Security & Password</h2>
-                        <p class="text-[11px] text-slate-400">Change your administrative account login password</p>
+                    <div id="setPasswordSection">
+                        <h2 class="text-sm font-bold text-white">{{ empty(auth()->user()->password) ? 'Set Your Password' : 'Security & Password' }}</h2>
+                        <p class="text-[11px] text-slate-400">
+                            {{ empty(auth()->user()->password) ? 'Add a password so you can also sign in with your email address' : 'Change your administrative account login password' }}
+                        </p>
                     </div>
                 </div>
+
+                @if (empty(auth()->user()->password))
+                    <div class="mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200">
+                        Signed in via <strong>{{ ucfirst(auth()->user()->provider ?: 'OAuth') }}</strong>. No password is set on this account yet.
+                    </div>
+                @endif
 
                 <form action="{{ route('admin.account.password') }}" method="POST" class="space-y-4">
                     @csrf
 
-                    <div>
-                        <label class="block text-xs font-mono text-slate-400 mb-1.5 font-medium">Current Password</label>
-                        <input type="password" name="current_password" required placeholder="••••••••"
-                            class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-xs focus:outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500 transition-all">
-                        @error('current_password')
-                            <span class="text-[11px] text-rose-400 mt-1 block">{{ $message }}</span>
-                        @enderror
-                    </div>
+                    @if (! empty(auth()->user()->password))
+                        <div>
+                            <label class="block text-xs font-mono text-slate-400 mb-1.5 font-medium">Current Password</label>
+                            <input type="password" name="current_password" required placeholder="••••••••"
+                                class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-xs focus:outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500 transition-all">
+                            @error('current_password')
+                                <span class="text-[11px] text-rose-400 mt-1 block">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    @endif
 
                     <div>
                         <label class="block text-xs font-mono text-slate-400 mb-1.5 font-medium">New Password</label>
@@ -477,8 +487,8 @@
 
                     <div class="pt-2">
                         <button type="submit"
-                            class="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-rose-600/90 hover:bg-rose-600 text-white shadow-lg shadow-rose-600/20 transition-all cursor-pointer">
-                            Update Password
+                            class="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider {{ empty(auth()->user()->password) ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20' : 'bg-rose-600/90 hover:bg-rose-600 text-white shadow-lg shadow-rose-600/20' }} transition-all cursor-pointer">
+                            {{ empty(auth()->user()->password) ? 'Set Your Password' : 'Update Password' }}
                         </button>
                     </div>
                 </form>

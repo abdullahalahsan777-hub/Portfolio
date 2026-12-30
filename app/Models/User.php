@@ -32,6 +32,10 @@ class User extends Authenticatable
         'bio',
         'provider',
         'provider_id',
+        'resume_pdf_file',
+        'resume_pdf_name',
+        'resume_pdf_size',
+        'resume_pdf_updated_at',
     ];
 
     /**
@@ -71,6 +75,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password'          => 'hashed',
+            'resume_pdf_updated_at' => 'datetime',
         ];
     }
 

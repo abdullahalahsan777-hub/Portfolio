@@ -69,14 +69,20 @@ class UserController extends Controller
         $totalUsers = User::count();
         $adminCount = User::where('role', 'admin')->count();
         $regularCount = User::where('role', '!=', 'admin')->count();
-        $recentCount = User::where('created_at', '>=', now()->subDays(30))->count();
+        $googleCount = User::where('provider', 'google')->count();
+        $facebookCount = User::where('provider', 'facebook')->count();
+        $githubCount = User::where('provider', 'github')->count();
+        $thirdPartyCount = User::whereIn('provider', ['google', 'facebook', 'github'])->count();
 
         $this->data['users'] = $users;
         $this->data['allUsers'] = $allUsers;
         $this->data['totalUsers'] = $totalUsers;
         $this->data['adminCount'] = $adminCount;
         $this->data['regularCount'] = $regularCount;
-        $this->data['recentCount'] = $recentCount;
+        $this->data['thirdPartyCount'] = $thirdPartyCount;
+        $this->data['googleCount'] = $googleCount;
+        $this->data['facebookCount'] = $facebookCount;
+        $this->data['githubCount'] = $githubCount;
         $this->data['perPage'] = $perPage;
         $this->data['search'] = $search;
         $this->data['role'] = $role;
@@ -359,13 +365,45 @@ class UserController extends Controller
      */
     public function account(): View
     {
-        $this->data['user'] = Auth::user();
-        $this->data['cvFile'] = SiteSetting::get('resume_pdf_file');
-        $this->data['cvName'] = SiteSetting::get('resume_pdf_name', 'resume.pdf');
-        $this->data['cvSize'] = SiteSetting::get('resume_pdf_size');
-        $this->data['cvUpdatedAt'] = SiteSetting::get('resume_pdf_updated_at');
+        /** @var User $user */
+        $user = Auth::user();
+        $this->data['user'] = $user;
+        $this->data['cvFile'] = $user->resume_pdf_file;
+        $this->data['cvName'] = $user->resume_pdf_name ?: 'resume.pdf';
+        $this->data['cvSize'] = $user->resume_pdf_size;
+        $this->data['cvUpdatedAt'] = $user->resume_pdf_updated_at;
 
         return view('admin.account.index', $this->data);
+    }
+
+    /**
+     * Allow Admin / Superadmin to set a password for a user (e.g. passwordless OAuth accounts).
+     */
+    public function setUserPassword(Request $request, User $user): RedirectResponse
+    {
+        $request->validate([
+            'password' => 'required|string|min:6|confirmed',
+        ]);
+
+        $user->update([
+            'password' => Hash::make($request->password),
+        ]);
+
+        $actor = Auth::user();
+        $actorName = $actor instanceof User ? "{$actor->name} ({$actor->role})" : 'An administrator';
+        Notification::record([
+            'user_id' => $user->id,
+            'type' => 'auth',
+            'title' => 'Login Password Configured',
+            'message' => "{$actorName} set a new login password for {$user->name} ({$user->email}) on " . now()->format('M d, Y \a\t h:i A') . ". This account can now sign in directly using its email address and password alongside any connected social login.",
+            'action_url' => route('admin.account'),
+            'icon' => 'check',
+            'color' => 'emerald',
+        ]);
+
+        flash()->success("Password set successfully for {$user->name}!");
+
+        return redirect()->back();
     }
 
     /**
@@ -397,8 +435,8 @@ class UserController extends Controller
         Notification::record([
             'user_id' => $user->id,
             'type' => 'user',
-            'title' => 'Profile Updated Successfully',
-            'message' => "Your personal account profile details ({$user->email}) were updated successfully.",
+            'title' => 'Account Profile Updated',
+            'message' => "{$user->name} updated their account profile details ({$user->email}) on " . now()->format('M d, Y \a\t h:i A') . ($request->hasFile('avatar') ? ', including a new profile photo.' : '.'),
             'action_url' => route('admin.account'),
             'icon' => 'user',
             'color' => 'cyan',
@@ -414,15 +452,19 @@ class UserController extends Controller
      */
     public function updateAccountPassword(Request $request): RedirectResponse
     {
-        $request->validate([
-            'current_password' => 'required|string',
-            'password' => 'required|string|min:6|confirmed',
-        ]);
-
         /** @var User $user */
         $user = Auth::user();
+        $hasPassword = ! empty($user->password);
 
-        if (!Hash::check($request->current_password, $user->password)) {
+        $rules = [
+            'password' => 'required|string|min:6|confirmed',
+        ];
+        if ($hasPassword) {
+            $rules['current_password'] = 'required|string';
+        }
+        $request->validate($rules);
+
+        if ($hasPassword && ! Hash::check($request->current_password, $user->password)) {
             return back()->withErrors(['current_password' => 'Current password does not match our records.']);
         }
 
@@ -433,14 +475,18 @@ class UserController extends Controller
         Notification::record([
             'user_id' => $user->id,
             'type' => 'auth',
-            'title' => 'Password Changed Successfully',
-            'message' => 'Your account security password was changed successfully.',
+            'title' => $hasPassword ? 'Account Password Changed' : 'Account Password Created',
+            'message' => $hasPassword
+                ? "{$user->name} ({$user->email}) changed their login password on " . now()->format('M d, Y \a\t h:i A') . ". If you did not make this change, contact an administrator right away."
+                : "{$user->name} ({$user->email}) added a password to their account on " . now()->format('M d, Y \a\t h:i A') . ". Email-and-password sign-in is now enabled alongside any linked social provider.",
             'action_url' => route('admin.account'),
             'icon' => 'check',
             'color' => 'emerald',
         ]);
 
-        flash()->important('Account password changed successfully.');
+        flash()->important($hasPassword
+            ? 'Account password changed successfully.'
+            : 'Your password has been set successfully!');
 
         return back();
     }

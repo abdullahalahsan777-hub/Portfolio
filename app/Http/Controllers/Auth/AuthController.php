@@ -163,8 +163,8 @@ class AuthController extends Controller
         Notification::record([
             'user_id' => null,
             'type' => 'user',
-            'title' => 'New User Registered',
-            'message' => "User '{$user->name}' ({$user->email}) created an account as {$user->role}.",
+            'title' => 'New Account Registered',
+            'message' => "{$user->name} ({$user->email}) signed up for a new {$user->role} account on " . now()->format('M d, Y \a\t h:i A') . " from IP {$request->ip()}. You can review their profile or adjust permissions under User Management.",
             'action_url' => route('admin.users.show', $user->id),
             'icon' => 'user',
             'color' => 'cyan',
@@ -174,8 +174,8 @@ class AuthController extends Controller
         Notification::record([
             'user_id' => $user->id,
             'type' => 'user',
-            'title' => 'Welcome to Portfolio Studio!',
-            'message' => 'Your account was created successfully. Explore your dashboard and account settings.',
+            'title' => "Welcome, {$user->name}",
+            'message' => "Thanks for joining! Your account ({$user->email}) is active and ready to use. Visit Account Settings to finish your profile details or upload your personal resume PDF.",
             'action_url' => route('user.dashboard'),
             'icon' => 'check',
             'color' => 'emerald',
@@ -199,8 +199,8 @@ class AuthController extends Controller
             Notification::record([
                 'user_id' => $user->id,
                 'type' => 'auth',
-                'title' => 'Logout Activity',
-                'message' => "User account '{$user->name}' signed out of the session.",
+                'title' => 'Signed Out',
+                'message' => "{$user->name} ({$user->email}) signed out cleanly on " . now()->format('M d, Y \a\t h:i A') . " from IP {$request->ip()}.",
                 'action_url' => route('login'),
                 'icon' => 'user',
                 'color' => 'slate',
@@ -221,7 +221,7 @@ class AuthController extends Controller
      */
     public function redirectToProvider(string $provider): \Symfony\Component\HttpFoundation\RedirectResponse|\Illuminate\Http\RedirectResponse
     {
-        if (!in_array($provider, ['google', 'facebook'])) {
+        if (!in_array($provider, ['google', 'facebook', 'github'], true)) {
             return redirect()->route('login')->withErrors([
                 'email' => 'Unsupported social login provider.',
             ]);
@@ -248,7 +248,7 @@ class AuthController extends Controller
      */
     public function handleProviderCallback(string $provider): RedirectResponse
     {
-        if (!in_array($provider, ['google', 'facebook'])) {
+        if (!in_array($provider, ['google', 'facebook', 'github'], true)) {
             return redirect()->route('login')->withErrors([
                 'email' => 'Unsupported social login provider.',
             ]);
@@ -321,8 +321,8 @@ class AuthController extends Controller
         Notification::record([
             'user_id' => $user->id,
             'type' => 'auth',
-            'title' => 'Social Login Activity',
-            'message' => 'Signed in via ' . ucfirst($provider) . ' from IP ' . request()->ip(),
+            'title' => 'Signed In via ' . ucfirst($provider),
+            'message' => "{$user->name} ({$user->email}) signed in through " . ucfirst($provider) . " on " . now()->format('M d, Y \a\t h:i A') . " from IP " . request()->ip() . (empty($user->password) ? '. No local password is set yet — you can add one anytime from the profile menu.' : '.'),
             'action_url' => route('admin.account'),
             'icon' => 'user',
             'color' => 'indigo',
