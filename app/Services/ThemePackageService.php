@@ -298,7 +298,7 @@ class ThemePackageService
 
             if ($jobId) {
                 SiteSetting::upsertThemeUploadJob($jobId, [
-                    'stage' => 'Generated seeder and seeded database records. Running 4-persona AI design & code review...',
+                    'stage' => 'Generated seeder and seeded database records. Running layout, contrast, and isolation checks...',
                 ]);
             }
 

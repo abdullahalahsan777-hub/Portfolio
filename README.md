@@ -34,9 +34,10 @@
   - [5. Page Elements Management](#5-page-elements-management)
   - [6. Message & Inquiry Center](#6-message--inquiry-center)
   - [7. System & Browser Diagnostics Hub](#7-system--browser-diagnostics-hub)
-  - [8. Social Authentication (Google & Facebook)](#8-social-authentication-google--facebook)
+  - [8. Social Authentication (Google, Facebook & GitHub)](#8-social-authentication-google-facebook--github)
   - [9. Performance & Cache Optimization](#9-performance--cache-optimization)
   - [10. Queue & Background Processing](#10-queue--background-processing)
+  - [11. Help Center, Uploaded Themes, User Resume PDF & JSON Read Receipts](#11-help-center-uploaded-themes-user-resume-pdf--json-read-receipts)
 - [AI Agents & Universal Developer Intelligence System](#ai-agents--universal-developer-intelligence-system)
   - [Supported AI Coding Agents](#supported-ai-coding-agents)
   - [AI Engineering Skills Suite](#ai-engineering-skills-suite)
@@ -472,7 +473,7 @@ Monitor runtime errors and frontend console events under **System Logs** (`/admi
 
 ---
 
-### 8. Social Authentication (Google & Facebook)
+### 8. Social Authentication (Google, Facebook & GitHub)
 
 Configure OAuth credentials in `.env` to enable single-click social login:
 
@@ -486,10 +487,18 @@ GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
 FACEBOOK_CLIENT_ID="your-facebook-app-id"
 FACEBOOK_CLIENT_SECRET="your-facebook-app-secret"
 FACEBOOK_REDIRECT_URI="${APP_URL}/auth/facebook/callback"
+
+# GitHub OAuth
+GITHUB_CLIENT_ID="your-github-client-id"
+GITHUB_CLIENT_SECRET="your-github-client-secret"
+GITHUB_REDIRECT_URI="${APP_URL}/auth/github/callback"
 ```
 
 1. **Google Console**: Obtain credentials from [Google Cloud Console > Credentials](https://console.cloud.google.com/apis/credentials).
 2. **Facebook Developers**: Create an app and obtain credentials from [Meta for Developers](https://developers.facebook.com/apps/).
+3. **GitHub OAuth Apps**: Create an OAuth App in [GitHub Developer Settings](https://github.com/settings/developers) with the callback URL above.
+
+Users signing in via OAuth without a local password automatically see a **Set Your Password** button in the profile dropdown (and Admins/Superadmins see it in **User Management**), opening the reusable `#setPasswordModal` popup to add email-and-password sign-in anytime.
 
 ---
 
@@ -522,6 +531,16 @@ For asynchronous email dispatch and background tasks:
 ```bash
 php artisan queue:work --tries=3 --timeout=90
 ```
+
+---
+
+### 11. Help Center, Uploaded Themes, User Resume PDF & JSON Read Receipts
+
+- **Help Center (`/admin/help-center`)**: Admin & Superadmin menu directly below **Notifications** hosting **Software Version & GitHub Update Control**, **Application Cache & Speed Management**, and **Jobs Queue & Background Worker Control**.
+- **Uploaded Theme Engine (ZIP)**: Upload custom HTML theme ZIP archives from **Theme Settings**; background jobs extract, convert icons to inline SVG, isolate styles (`uploaded_theme_host.css`), generate a database seeder, register dynamic routes, and support download/delete.
+- **User-Wise Resume (CV) PDF**: Each user uploads and manages their own PDF under `public/uploads/resume/user_{id}/`; `/download-cv` serves the logged-in user's own resume (falling back to the Superadmin/site PDF for guests).
+- **JSON Notification Read Receipts**: Notifications store independent read entries in a JSON `read` column separated by `superadmin`, `admin`, and `user` (`user_id`, `name`, `role`, `read_at`, and best-effort `mac_address`), with **Admin Read** / **User Read** summary cards, right-side filter drawers, full-page AJAX filtering, and instant read/unread color updates.
+- **Consistent Admin Filter Drawers**: Right-side slide-over filter drawers across **Notifications**, **User Management** (with Third-Party App summary card & OAuth badges), **Send Mail** (with **Email List** count title), and **Client Inquiries** (with toolbar **Per page** capsule), plus inline **Sort** & **Searchbox** on **Subscribers**.
 
 ---
 
