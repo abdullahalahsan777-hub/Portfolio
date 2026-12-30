@@ -15,17 +15,12 @@ class NotificationCreated implements ShouldBroadcast
 
     public Notification $notification;
 
-    /**
-     * Create a new event instance.
-     */
     public function __construct(Notification $notification)
     {
         $this->notification = $notification->load('user');
     }
 
     /**
-     * Get the channels the event should broadcast on.
-     *
      * @return array<int, \Illuminate\Broadcasting\Channel>
      */
     public function broadcastOn(): array
@@ -39,17 +34,12 @@ class NotificationCreated implements ShouldBroadcast
         return $channels;
     }
 
-    /**
-     * The event's broadcast name.
-     */
     public function broadcastAs(): string
     {
         return 'notification.created';
     }
 
     /**
-     * Get the data to broadcast.
-     *
      * @return array<string, mixed>
      */
     public function broadcastWith(): array
@@ -65,7 +55,8 @@ class NotificationCreated implements ShouldBroadcast
             'action_url' => $this->notification->action_url,
             'icon' => $this->notification->icon,
             'color' => $this->notification->color,
-            'is_read' => $this->notification->is_read,
+            'read' => $this->notification->read,
+            'is_read' => false,
             'created_at_human' => $this->notification->created_at->diffForHumans(),
             'created_at' => $this->notification->created_at->format('M d, Y h:i A'),
         ];
