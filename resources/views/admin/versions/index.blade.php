@@ -130,7 +130,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="p-4 rounded-2xl bg-black/40 border border-white/5 space-y-1">
                     <span class="text-[11px] font-mono text-slate-400 block">Current Version</span>
-                    <div class="text-lg font-bold font-mono text-white">{{ $updateStatus['current_version'] ?? 'v1.3.0' }}
+                    <div class="text-lg font-bold font-mono text-white">{{ $updateStatus['current_version'] ?? 'v1.4.0' }}
                     </div>
                     <span class="text-[10px] font-mono text-slate-500">Official Tagged Release</span>
                 </div>
@@ -241,7 +241,7 @@
             </div>
         </div>
 
-        <!-- 3. Software Version Releases Matrix (v1.3.0 to v1.0.0) -->
+        <!-- 3. Software Version Releases Matrix (v1.4.0 to v1.0.0) -->
         <div class="space-y-4">
             <div class="flex items-center justify-between px-1">
                 <div class="flex items-center gap-2">
@@ -310,7 +310,7 @@
                                     <div>
                                         <p class="text-xs font-bold text-emerald-200">
                                             Active Production Release: <span class="font-mono">{{ $release['version'] }}
-                                                @if (!empty($release['is_lts']) || $release['version'] === 'v1.3.0')
+                                                @if (!empty($release['is_lts']) || in_array($release['version'], ['v1.3.0', 'v1.4.0'], true))
                                                     (LTS)
                                                 @endif
                                             </span>

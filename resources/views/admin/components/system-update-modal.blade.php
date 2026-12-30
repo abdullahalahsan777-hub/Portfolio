@@ -5,8 +5,8 @@
             $modalUpdateStatus = app(\App\Services\SystemUpdateService::class)->getStatus();
         } catch (\Throwable $e) {
             $modalUpdateStatus = [
-                'current_version' => config('app.version', '1.3.0'),
-                'latest_version' => config('app.version', '1.3.0'),
+                'current_version' => config('app.version', '1.4.0'),
+                'latest_version' => config('app.version', '1.4.0'),
                 'update_available' => false,
                 'is_behind' => false,
                 'commits_behind' => 0,
@@ -98,7 +98,7 @@
                 <div class="sm:col-span-5 space-y-1">
                     <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Currently Installed</span>
                     <div class="flex items-center gap-2">
-                        <span id="modalCurrentVersionLabel" class="text-base font-bold font-mono text-white">{{ $modalUpdateStatus['current_version'] ?? 'v1.3.0' }}</span>
+                        <span id="modalCurrentVersionLabel" class="text-base font-bold font-mono text-white">{{ $modalUpdateStatus['current_version'] ?? 'v1.4.0' }}</span>
                         <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Local HEAD</span>
                     </div>
                     <p class="text-[11px] font-mono text-slate-400 truncate">

@@ -2,7 +2,7 @@
 
 > Complete multi-theme portfolio with admin panel to maintain everything.
 
-[![Current Version](https://img.shields.io/badge/Version-v1.3.0_LTS-0090e7?style=flat-square&logo=git&logoColor=white)](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0)
+[![Current Version](https://img.shields.io/badge/Version-v1.4.0_LTS-0090e7?style=flat-square&logo=git&logoColor=white)](https://github.com/abdullahalahsan777-hub/Portfolio/tree/version/v1.4.0)
 [![Release Status](https://img.shields.io/badge/Release-LTS_Final-emerald?style=flat-square)](https://github.com/abdullahalahsan777-hub/Portfolio/releases)
 [![Laravel 12](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 [![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://php.net)
@@ -16,7 +16,7 @@
 ## Table of Contents
 
 - [Version & Release Information](#version--release-information)
-- [Software Version Control & Releases Matrix (v1.0.0 – v1.3.0)](#software-version-control--releases-matrix-v100--v130)
+- [Software Version Control & Releases Matrix (v1.0.0 – v1.4.0)](#software-version-control--releases-matrix-v100--v140)
 - [Automated GitHub Synchronization & Self-Healing Updates](#automated-github-synchronization--self-healing-updates)
 - [Exclusive SERVER_PORT Authority](#exclusive-server_port-authority)
 - [About The Software](#about-the-software)
@@ -54,9 +54,9 @@
 
 | Metric | Details |
 | :--- | :--- |
-| **Current Stable Version** | **`v1.3.0 (LTS)`** |
-| **Release Date** | December 11, 2026 |
-| **Git Tag** | [`v1.3.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) |
+| **Current Stable Version** | **`v1.4.0 (LTS)`** |
+| **Release Date** | December 30, 2026 |
+| **Git Tag / Branch** | [`v1.4.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.4.0) &bull; [`version/v1.4.0`](https://github.com/abdullahalahsan777-hub/Portfolio/tree/version/v1.4.0) |
 | **Release Status** | **Long-Term Support (LTS) — Production-Ready Final** |
 | **Laravel Compatibility** | Laravel `12.x` / PHP `8.2+` |
 | **Default Branch** | [`main`](https://github.com/abdullahalahsan777-hub/Portfolio/tree/main) |
@@ -64,9 +64,9 @@
 
 ---
 
-## Software Version Control & Releases Matrix (v1.0.0 – v1.3.0)
+## Software Version Control & Releases Matrix (v1.0.0 – v1.4.0)
 
-All releases from **v1.0.0** to **v1.3.0** are stable versions tracked by Git tags on GitHub.
+All releases from **v1.0.0** to **v1.4.0** are stable versions tracked by Git tags and dedicated `version/vX.Y.Z` branches on GitHub.
 
 ### Unified Foundational Architecture (Retained in ALL Versions)
 Across all versions, the foundational modules remain identical, unified, and fully operational:
@@ -83,7 +83,8 @@ Across all versions, the foundational modules remain identical, unified, and ful
 
 | Version | Status | Release Date | Release Focus | Docs & Downloads |
 | :--- | :---: | :---: | :--- | :---: |
-| **[`v1.3.0 (LTS)`](#v130-lts--final-long-term-support-lts-release-december-11-2026)** | **Current LTS** | Dec 11, 2026 | Dual-Mode 7-Theme Studio, Dynamic Hero Sliders, Material Palette & 100% DB Purity | [`Docs`](docs/releases/README_v1.3.0.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.3.0.md) &bull; [`.zip`](public/releases/v1.3.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.3.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) |
+| **[`v1.4.0 (LTS)`](#v140-lts--uploaded-theme-engine-json-read-receipts-help-center--oauth-suite-december-30-2026)** | **Current LTS** | Dec 30, 2026 | Uploaded Theme Engine (ZIP), GitHub OAuth, User-Wise Resume PDF, JSON Notification Read Receipts & Help Center | [`Docs`](docs/releases/README_v1.4.0.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.4.0.md) &bull; [`Branch`](https://github.com/abdullahalahsan777-hub/Portfolio/tree/version/v1.4.0) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.4.0) |
+| **[`v1.3.0 (LTS)`](#v130-lts--final-long-term-support-lts-release-december-11-2026)** | Stable LTS | Dec 11, 2026 | Dual-Mode 7-Theme Studio, Dynamic Hero Sliders, Material Palette & 100% DB Purity | [`Docs`](docs/releases/README_v1.3.0.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.3.0.md) &bull; [`Branch`](https://github.com/abdullahalahsan777-hub/Portfolio/tree/version/v1.3.0) &bull; [`.zip`](public/releases/v1.3.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.3.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) |
 | **[`v1.2.0`](#v120--stable-release-october-2-2026)** | Stable | Oct 02, 2026 | Enterprise Security Hardening, Version Releases Center & Responsive UI | [`Docs`](docs/releases/README_v1.2.0.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.2.0.md) &bull; [`.zip`](public/releases/v1.2.0.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.2.0.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.2.0) |
 | **[`v1.1.9`](#v119--stable-release-september-15-2026)** | Stable | Sep 15, 2026 | Newsletter Subscription Engine, Windowed Pagination & Scroll Auto-Hide | [`Docs`](docs/releases/README_v1.1.9.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.1.9.md) &bull; [`.zip`](public/releases/v1.1.9.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.9.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.9) |
 | **[`v1.1.8`](#v118--stable-release-september-1-2026)** | Stable | Sep 01, 2026 | Unified Backend & Browser Diagnostics Hub with Combined Log Export | [`Docs`](docs/releases/README_v1.1.8.md) &bull; [`Changelog`](docs/releases/CHANGELOG_v1.1.8.md) &bull; [`.zip`](public/releases/v1.1.8.zip) &bull; [`.tar.gz`](https://github.com/abdullahalahsan777-hub/Portfolio/archive/refs/tags/v1.1.8.tar.gz) &bull; [`Tag`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.8) |
@@ -117,7 +118,7 @@ The software is engineered with a **zero-downtime, conflict-free self-healing up
    - Purges stale view templates, route bindings, and application caches (`optimize:clear`).
    - Dispatches in-app notifications to admin users documenting the successful update.
 4. **Universal Update from Any Version**:
-   Whether a deployment is running `v1.0.0`, `v1.1.0`, or `v1.2.0`, clicking **Update to v1.3.0** on any version card immediately synchronizes the installation to the latest stable code.
+   Whether a deployment is running `v1.0.0`, `v1.1.0`, `v1.2.0`, or `v1.3.0`, clicking **Update to v1.4.0** on any version card immediately synchronizes the installation to the latest stable code.
 
 ---
 
@@ -298,7 +299,7 @@ Open `.env` in your text editor and set your local database credentials:
 
 ```env
 APP_NAME="Portfolio Studio"
-APP_VERSION=1.3.0
+APP_VERSION=1.4.0
 APP_ENV=local
 APP_DEBUG=true
 SERVER_PORT=8044
@@ -697,7 +698,16 @@ portfolio/
 
 > Full master ledger: [`CHANGELOG.md`](CHANGELOG.md) &bull; Dedicated version changelogs: [`docs/releases/CHANGELOG_v*.md`](docs/releases/)
 
-### [`v1.3.0 (LTS)`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) — *Final Long-Term Support (LTS) Release* (December 11, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.3.0.md)
+### [`v1.4.0 (LTS)`](https://github.com/abdullahalahsan777-hub/Portfolio/tree/version/v1.4.0) — *Uploaded Theme Engine, JSON Read Receipts, Help Center & OAuth Suite* (December 30, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.4.0.md)
+
+- **Uploaded Theme Engine (ZIP)**: Background queue upload/delete, `uploaded_theme_host.css` style isolation, React SVG icon conversion, dynamic page routes, auto-detected light/dark defaults, and Material Color Swatch integration.
+- **GitHub OAuth & Global `Set Your Password` Modal**: Added GitHub social sign-in alongside Google/Facebook and a reusable `#setPasswordModal` popup in profile and User Management menus.
+- **User-Wise Resume (CV) PDF**: Isolated per-user Resume PDF storage (`public/uploads/resume/user_{id}/`) with authenticated downloads on `/download-cv`.
+- **JSON Notification Read Receipts**: Replaced `is_read` and `read_at` with role-separated JSON tracking (`superadmin`, `admin`, `user`) storing `user_id`, `name`, `role`, `read_at`, and best-effort `mac_address`, plus **Admin Read** / **User Read** summary cards, detailed natural messages, right-side filter drawer, full-page AJAX filtering, and instant optimistic read/unread background updates.
+- **Admin UI Consistency & Help Center**: Right-side filter drawers on **User Management**, **Send Mail**, and **Client Inquiries**; **Third-Party App** summary card & OAuth badges; inline **Sort** & **Searchbox** on **Subscribers**; and new admin-only **Help Center** menu (`/admin/help-center`) below **Notifications** hosting GitHub Updates, Cache Management, and Jobs Queue controls.
+- **Branch-Connected Version Control**: Created `version/v1.0.0` – `version/v1.4.0` branches and linked every release card directly to its GitHub branch.
+
+### [`v1.3.0 (LTS)`](https://github.com/abdullahalahsan777-hub/Portfolio/tree/version/v1.3.0) — *Final Long-Term Support (LTS) Release* (December 11, 2026) — [`Full Changelog`](docs/releases/CHANGELOG_v1.3.0.md)
 
 - **Mobile-First Responsive Polish Across All 7 Themes**:
   - Unified mobile navigation headers and interactive drawers with quick Contact CTA and CV download actions, non-overflowing truncated wordmarks, and viewport-scrollable mobile menus.

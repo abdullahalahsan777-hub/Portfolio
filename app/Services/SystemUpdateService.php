@@ -287,7 +287,7 @@ class SystemUpdateService
     protected function inspectRepository(): array
     {
         $basePath = base_path();
-        $currentVersion = 'v' . ltrim(config('app.version', '1.3.0'), 'v');
+        $currentVersion = 'v' . ltrim(config('app.version', '1.4.0'), 'v');
 
         $status = [
             'checked'              => false,
@@ -493,7 +493,7 @@ class SystemUpdateService
                     }
                 }
 
-                $versionLabel = $this->getStatus()['latest_version'] ?? 'v1.3.0';
+                $versionLabel = $this->getStatus()['latest_version'] ?? 'v1.4.0';
             }
 
             // Step 4: Run database migrations if any were pulled

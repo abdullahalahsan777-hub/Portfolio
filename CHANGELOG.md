@@ -4,9 +4,10 @@ All notable changes to **Portfolio Studio CMS** are documented in this repositor
 
 ## Per-Version Changelog Files
 
-| Version | Status | Release Date | Full Changelog | Release Guide | GitHub Tag |
+| Version | Status | Release Date | Full Changelog | Release Guide | Branch / Tag |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`v1.3.0 (LTS)`** | **Current LTS** | 2026-12-11 | [`CHANGELOG_v1.3.0.md`](docs/releases/CHANGELOG_v1.3.0.md) | [`README_v1.3.0.md`](docs/releases/README_v1.3.0.md) | [`v1.3.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) |
+| **`v1.4.0 (LTS)`** | **Current LTS** | 2026-12-30 | [`CHANGELOG_v1.4.0.md`](docs/releases/CHANGELOG_v1.4.0.md) | [`README_v1.4.0.md`](docs/releases/README_v1.4.0.md) | [`version/v1.4.0`](https://github.com/abdullahalahsan777-hub/Portfolio/tree/version/v1.4.0) &bull; [`v1.4.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.4.0) |
+| **`v1.3.0 (LTS)`** | Stable LTS | 2026-12-11 | [`CHANGELOG_v1.3.0.md`](docs/releases/CHANGELOG_v1.3.0.md) | [`README_v1.3.0.md`](docs/releases/README_v1.3.0.md) | [`version/v1.3.0`](https://github.com/abdullahalahsan777-hub/Portfolio/tree/version/v1.3.0) &bull; [`v1.3.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.3.0) |
 | **`v1.2.0`** | Stable | 2026-10-02 | [`CHANGELOG_v1.2.0.md`](docs/releases/CHANGELOG_v1.2.0.md) | [`README_v1.2.0.md`](docs/releases/README_v1.2.0.md) | [`v1.2.0`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.2.0) |
 | **`v1.1.9`** | Stable | 2026-09-15 | [`CHANGELOG_v1.1.9.md`](docs/releases/CHANGELOG_v1.1.9.md) | [`README_v1.1.9.md`](docs/releases/README_v1.1.9.md) | [`v1.1.9`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.9) |
 | **`v1.1.8`** | Stable | 2026-09-01 | [`CHANGELOG_v1.1.8.md`](docs/releases/CHANGELOG_v1.1.8.md) | [`README_v1.1.8.md`](docs/releases/README_v1.1.8.md) | [`v1.1.8`](https://github.com/abdullahalahsan777-hub/Portfolio/releases/tag/v1.1.8) |
@@ -19,6 +20,7 @@ All notable changes to **Portfolio Studio CMS** are documented in this repositor
 
 ## Release Summaries
 
+- **[`v1.4.0 (LTS)`](docs/releases/CHANGELOG_v1.4.0.md)** *(2026-12-30)* — Uploaded ZIP Theme Engine with `uploaded_theme_host.css` isolation & React SVG icon conversion, GitHub OAuth sign-in, global `Set Your Password` popup modal, user-wise Resume (CV) PDF upload/download, role-separated JSON notification read receipts with MAC & timestamp tracking, right-side filter drawers across Notifications / User Management / Send Mail / Client Inquiries, Third-Party App summary card & OAuth badges, inline Sort & Search on Subscribers, new admin-only Help Center module, and branch-linked Version Control (`version/v1.0.0` – `version/v1.4.0`).
 - **[`v1.3.0 (LTS)`](docs/releases/CHANGELOG_v1.3.0.md)** *(2026-12-11)* — 7 Dual-Mode Light/Dark themes, Material Palette 3 reactivity, Dynamic Hero Sliders CRUD with 3s autoplay, stationary perimeter border-slide hover system, mobile navigation drawers & responsive polish, unified `.theme-filter-btn` pills, Theme-Scoped `AutoSortOrderById` + SortableJS reordering, Flowbite Dark UI, Campaign Composer UX, Summernote dropdown fixes, AI multi-agent configs, and 100% database-driven frontend data.
 - **[`v1.2.0`](docs/releases/CHANGELOG_v1.2.0.md)** *(2026-10-02)* — Root & upload `.htaccess` hardening, `uploadFile()` extension blacklist, `SecurityHeadersMiddleware`, route rate limiting, Software Version Control Center (`/admin/versions`), pinned 100vh admin sidebar, and SQL injection / responsive layout audits.
 - **[`v1.1.9`](docs/releases/CHANGELOG_v1.1.9.md)** *(2026-09-15)* — Public & Admin Newsletter subscription subsystem (`/admin/subscribers`), Dashboard audience health KPI card, mathematical sliding-window pagination, and scroll-to-top auto-hide.
