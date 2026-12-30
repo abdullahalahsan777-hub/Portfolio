@@ -222,7 +222,7 @@ Edit both static subviews and dynamic database-driven sections across all 8 main
 - Customizable downtime headline, explanatory narrative, and estimated restoration duration.
 
 ### 9. Social Authentication (OAuth 2.0)
-- Single-click social login via **Google** and **Facebook** OAuth using Laravel Socialite.
+- Single-click social login via **Google**, **Facebook**, and **GitHub** OAuth using Laravel Socialite.
 - Automatic account provisioning and profile photo synchronization.
 
 ---
@@ -325,7 +325,7 @@ php artisan migrate --seed
 This creates all database tables and seeds:
 - The default **Administrator** user account.
 - Demo portfolio content (projects, skills, services, FAQs, testimonials, pricing plans, and articles).
-- Initial site settings across all 6 themes.
+- Initial site settings across all 7 themes.
 
 ### Step 6: Create Storage Symlink
 
@@ -384,7 +384,7 @@ Upon running `php artisan db:seed`, the system creates the default administrator
 Change the active theme anytime without editing code:
 1. Log in to the Admin Control Panel.
 2. Navigate to **System Settings > Theme Settings** (`/admin/settings/theme`).
-3. Select any of the 6 themes (`developer`, `digital_designer_illustrator`, `graphic_designer`, `uiux_designer`, `app_developer`, `app_software_developer`).
+3. Select any of the 7 themes (`developer`, `digital_designer_illustrator`, `graphic_designer`, `uiux_designer`, `app_developer`, `app_software_developer`, `laravel_developer`).
 4. Select your preferred color mode: **Dark**, **Light**, or **System**.
 5. Click **Apply Theme Changes**.
 
@@ -541,6 +541,20 @@ php artisan queue:work --tries=3 --timeout=90
 - **User-Wise Resume (CV) PDF**: Each user uploads and manages their own PDF under `public/uploads/resume/user_{id}/`; `/download-cv` serves the logged-in user's own resume (falling back to the Superadmin/site PDF for guests).
 - **JSON Notification Read Receipts**: Notifications store independent read entries in a JSON `read` column separated by `superadmin`, `admin`, and `user` (`user_id`, `name`, `role`, `read_at`, and best-effort `mac_address`), with **Admin Read** / **User Read** summary cards, right-side filter drawers, full-page AJAX filtering, and instant read/unread color updates.
 - **Consistent Admin Filter Drawers**: Right-side slide-over filter drawers across **Notifications**, **User Management** (with Third-Party App summary card & OAuth badges), **Send Mail** (with **Email List** count title), and **Client Inquiries** (with toolbar **Per page** capsule), plus inline **Sort** & **Searchbox** on **Subscribers**.
+
+---
+
+### 12. Uploaded Theme Engine (ZIP) with AI Agent & Persona Review
+
+Administrators and Superadmins can upload any standalone HTML theme `.zip` from **System Settings > Theme Settings** (`/admin/settings/theme`). Provide only the **Theme Name** and **ZIP file** — Portfolio Studio analyzes, converts, seeds, reviews, isolates, and activates the theme automatically in the background via the Laravel Jobs Queue (`ProcessUploadedThemeJob` + detached CLI worker):
+
+1. **Archive Extraction & Structure Analysis (Step 1/7)**: Extracts the uploaded ZIP, locates HTML pages (`Home`, `About`, `Blog`, `Blog Detail`, `Contact`, `FAQ`, `Gallery`, `Portfolio`, plus extra pages), detects stylesheets, scripts, plugins, images, and the theme's native color palette / default light or dark mode.
+2. **Scaffolding Views, Assets & Plugins (Step 2/7)**: Creates `resources/views/frontend/themes/{theme_key}/` for Blade templates, copies CSS/JS to `resources/css/frontend/` and `resources/js/frontend/`, places required vendor libraries in `public/assets/plugins/{plugin}/`, strips promotional/previous-owner branding, and registers missing named public routes.
+3. **Inline SVG Icon Conversion & Dynamic Settings Binding (Step 3/7)**: Converts icon font references (`<i>` classes) into clean inline React-style SVGs via `ReactIconSvgConverter`, wires logos/favicons/placeholders from Site Settings, connects Social Media links, keeps navbar backgrounds full-width with dropdown submenu contrast fixes, and formats footer phone/email with `nowrap`.
+4. **Content Extraction & Database Seeding (Step 4/7)**: Parses extracted page content, generates a reusable database seeder file under `database/seeders/`, and runs it to populate database records with zero static frontend data.
+5. **4-Persona AI Agent Design & Code Review (Step 5/7)**: Runs `ThemeAiPersonaReviewer` using the project's canonical `.agents/personas/` (**Lead Full-Stack Architect**, **Modern UI/UX Designer**, **QA & Deploy Engineer**, and **Context Inference Expert**) together with `uploaded_theme_host.css` stylesheet isolation so the uploaded theme keeps its original layout while staying completely separated from the CMS admin styling. Verifies light/dark contrast parity, FAQ/accordion visibility, Material Color Swatch binding, and writes `public/themes/{theme_key}/ai-persona-review.json`.
+6. **Theme Registration, Color Swatch & Activation (Step 6/7)**: Registers the theme's extracted multi-color swatch inside the frontend **Material Color Swatch** drawer, auto-selects the theme's detected light/dark mode, and marks the newly uploaded theme as **Active**.
+7. **Cleanup, Notifications, Download & Safe Delete (Step 7/7)**: Deletes the temporary upload ZIP, dispatches stage-by-stage notifications independently to every Admin and Superadmin, and supports one-click **Download (.zip)** for any theme (default or uploaded). Only uploaded themes can be deleted (`ProcessDeleteThemeJob` removes views, CSS/JS, plugins, and generated assets); themes uploaded by a **Superadmin** can only be deleted by a **Superadmin**.
 
 ---
 
