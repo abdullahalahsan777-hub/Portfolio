@@ -26,10 +26,12 @@
     }
 
     #toast-container {
+        position: fixed !important;
         top: 1.5rem !important;
         right: 1.5rem !important;
         z-index: 9999999 !important;
         pointer-events: auto !important;
+        box-sizing: border-box !important;
     }
 
     @media (max-width: 640px) {
@@ -73,7 +75,8 @@
     /* 2. Glassmorphic Dark Card Base */
     #toast-container > div.toast {
         position: relative !important;
-        opacity: 1 !important;
+        box-sizing: border-box !important;
+        opacity: 0.98;
         width: 420px !important;
         max-width: calc(100vw - 2rem) !important;
         margin: 0 0 12px 0 !important;
@@ -91,6 +94,7 @@
     }
 
     #toast-container > div.toast:hover {
+        opacity: 1 !important;
         transform: translateY(-2px) !important;
         border-color: rgba(255, 255, 255, 0.2) !important;
         box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;

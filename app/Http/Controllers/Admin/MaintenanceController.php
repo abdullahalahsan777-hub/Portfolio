@@ -9,6 +9,7 @@ use App\Mail\ServerUpMail;
 use App\Models\SiteSetting;
 use App\Models\User;
 use App\Services\SystemUpdateService;
+use App\Services\ThemePackageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -23,9 +24,11 @@ use Illuminate\View\View;
 class MaintenanceController extends Controller
 {
     /**
-     * Show Maintenance & System Health Dashboard.
+     * Gather shared system status metrics for Maintenance and Help Center views.
+     *
+     * @return array{systemInfo: array<string, mixed>, isDown: bool, updateStatus: array<string, mixed>}
      */
-    public function index(SystemUpdateService $updateService): View
+    protected function buildSystemStatusData(SystemUpdateService $updateService): array
     {
         $isDown = SiteSetting::get('maintenance_mode', '0') === '1'
             || SiteSetting::get('server_status', 'up') === 'maintenance';
@@ -59,10 +62,6 @@ class MaintenanceController extends Controller
             $dbSize = 'Active (Connected)';
         }
 
-        // Cache files count
-        $frameworkCachePath = storage_path('framework/cache');
-        $cacheSize = File::exists($frameworkCachePath) ? count(File::allFiles($frameworkCachePath)).' items' : '0 items';
-
         // Queue jobs counts
         $pendingJobs = 0;
         $failedJobs = 0;
@@ -93,13 +92,37 @@ class MaintenanceController extends Controller
             'registered_users_count' => User::whereNotNull('email')->count(),
         ];
 
-        $updateStatus = $updateService->getStatus();
+        return [
+            'systemInfo' => $systemInfo,
+            'isDown' => $isDown,
+            'updateStatus' => $updateService->getStatus(),
+        ];
+    }
 
-        $this->data['systemInfo'] = $systemInfo;
-        $this->data['isDown'] = $isDown;
-        $this->data['updateStatus'] = $updateStatus;
+    /**
+     * Show Maintenance & System Health Dashboard.
+     */
+    public function index(SystemUpdateService $updateService): View
+    {
+        $payload = $this->buildSystemStatusData($updateService);
+        $this->data['systemInfo'] = $payload['systemInfo'];
+        $this->data['isDown'] = $payload['isDown'];
+        $this->data['updateStatus'] = $payload['updateStatus'];
 
         return view('admin.maintenance.index', $this->data);
+    }
+
+    /**
+     * Show Help Center (GitHub Updates, Cache & Queue Controls).
+     */
+    public function helpCenter(SystemUpdateService $updateService): View
+    {
+        $payload = $this->buildSystemStatusData($updateService);
+        $this->data['systemInfo'] = $payload['systemInfo'];
+        $this->data['isDown'] = $payload['isDown'];
+        $this->data['updateStatus'] = $payload['updateStatus'];
+
+        return view('admin.help-center.index', $this->data);
     }
 
     /**
@@ -457,6 +480,25 @@ class MaintenanceController extends Controller
             $pendingAfter = DB::table('jobs')->count();
             $processed = max(0, $pendingBefore - $pendingAfter);
 
+            if ($processed > 0) {
+                $actor = Auth::user() ?? Auth::guard('admin')->user();
+                app(ThemePackageService::class)->notifyThemeEvent(
+                    'queue.worker_executed',
+                    "Queue Worker Processed {$processed} Job(s)",
+                    ($actor?->name ?? 'Admin') . " executed the background queue worker: {$processed} job(s) processed, {$pendingAfter} remaining.",
+                    $actor?->id,
+                    [
+                        'action' => 'queue',
+                        'step' => 'worker_executed',
+                        'processed' => $processed,
+                        'remaining' => $pendingAfter,
+                    ],
+                    'settings',
+                    'emerald',
+                    true
+                );
+            }
+
             flash()->success("🚀 Queue Worker executed: {$processed} job(s) processed. Remaining pending: {$pendingAfter}.");
         } catch (\Throwable $e) {
             flash()->danger('Queue worker execution error: ' . $e->getMessage());
@@ -471,7 +513,27 @@ class MaintenanceController extends Controller
     public function retryFailedJobs(Request $request): RedirectResponse
     {
         try {
+            $failedCount = DB::table('failed_jobs')->count();
             Artisan::call('queue:retry', ['id' => ['all']]);
+
+            if ($failedCount > 0) {
+                $actor = Auth::user() ?? Auth::guard('admin')->user();
+                app(ThemePackageService::class)->notifyThemeEvent(
+                    'queue.retried',
+                    "Failed Queue Jobs Retried ({$failedCount})",
+                    ($actor?->name ?? 'Admin') . " re-queued {$failedCount} failed background job(s) for execution.",
+                    $actor?->id,
+                    [
+                        'action' => 'queue',
+                        'step' => 'retried',
+                        'retried_count' => $failedCount,
+                    ],
+                    'settings',
+                    'amber',
+                    true
+                );
+            }
+
             flash()->success('All failed jobs have been pushed back into the queue for re-processing.');
         } catch (\Throwable $e) {
             flash()->danger('Failed to retry jobs: ' . $e->getMessage());
@@ -501,7 +563,27 @@ class MaintenanceController extends Controller
     public function clearQueue(Request $request): RedirectResponse
     {
         try {
+            $pendingCount = DB::table('jobs')->count();
             Artisan::call('queue:clear', ['--force' => true]);
+
+            if ($pendingCount > 0) {
+                $actor = Auth::user() ?? Auth::guard('admin')->user();
+                app(ThemePackageService::class)->notifyThemeEvent(
+                    'queue.cleared',
+                    "Pending Queue Cleared ({$pendingCount} Job(s))",
+                    ($actor?->name ?? 'Admin') . " purged {$pendingCount} pending background queue job(s).",
+                    $actor?->id,
+                    [
+                        'action' => 'queue',
+                        'step' => 'cleared',
+                        'cleared_count' => $pendingCount,
+                    ],
+                    'warning',
+                    'rose',
+                    true
+                );
+            }
+
             flash()->warning('Pending queue cleared. All waiting background jobs have been purged.');
         } catch (\Throwable $e) {
             flash()->danger('Failed to clear queue: ' . $e->getMessage());

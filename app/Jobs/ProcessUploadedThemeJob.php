@@ -36,12 +36,33 @@ class ProcessUploadedThemeJob implements ShouldQueue
      */
     public function handle(ThemePackageService $themeService): void
     {
+        $themeTitle = (string) ($this->meta['theme_title'] ?? ($this->meta['theme_name'] ?? 'Uploaded Theme'));
+        $zipName = (string) ($this->meta['original_zip_name'] ?? basename($this->queuedZipPath));
+
         SiteSetting::upsertThemeUploadJob($this->jobId, [
             'action' => 'upload',
             'status' => 'processing',
-            'stage' => 'Analyzing HTML pages, assets, and generating theme seeder...',
+            'stage' => 'Queue worker started: validating ZIP, unpacking HTML/assets, and converting icons...',
             'started_at' => now()->toDateTimeString(),
         ]);
+
+        $themeService->notifyThemeEvent(
+            'upload.processing',
+            "Theme Queue Worker Started (2/7): {$themeTitle}",
+            "Background queue worker picked up '{$zipName}' and started ZIP unpacking, page analysis, and React SVG conversion.",
+            $this->userId,
+            [
+                'action' => 'upload',
+                'step' => 2,
+                'total_steps' => 7,
+                'job_id' => $this->jobId,
+                'theme_title' => $themeTitle,
+                'zip_filename' => $zipName,
+            ],
+            'settings',
+            'blue',
+            true
+        );
 
         try {
             $installed = $themeService->installFromZipPath(
@@ -54,7 +75,7 @@ class ProcessUploadedThemeJob implements ShouldQueue
             SiteSetting::upsertThemeUploadJob($this->jobId, [
                 'action' => 'upload',
                 'status' => 'completed',
-                'stage' => 'Installed, seeded into database, and temporary ZIP deleted.',
+                'stage' => 'Installed, activated, seeded into the database, quality checks completed, and temporary ZIP removed.',
                 'theme_key' => $installed['theme_key'],
                 'theme_title' => $installed['name'],
                 'seeder_file' => $installed['seeder_file'] ?? null,
@@ -66,13 +87,13 @@ class ProcessUploadedThemeJob implements ShouldQueue
 
             $themeService->notifyThemeEvent(
                 'upload.completed',
-                "Theme Ready (4/4): {$installed['name']}",
-                "Uploaded theme '{$installed['theme_key']}' installed with " . count($installed['plugins'] ?? []) . " plugin(s), {$installed['seeder_file']}, and temporary ZIP deleted.",
+                "Theme Installed & Active (7/7): {$installed['name']}",
+                "Theme \"{$installed['name']}\" (key: {$installed['theme_key']}) has finished installing and is now active on the live site. It includes " . count($installed['plugins'] ?? []) . " bundled plugin(s), database seeder {$installed['seeder_file']}, full layout/contrast checks, and cleanup of the temporary upload archive.",
                 $this->userId,
                 [
                     'action' => 'upload',
-                    'step' => 4,
-                    'total_steps' => 4,
+                    'step' => 7,
+                    'total_steps' => 7,
                     'job_id' => $this->jobId,
                     'theme_key' => $installed['theme_key'],
                     'theme_title' => $installed['name'],
@@ -95,7 +116,6 @@ class ProcessUploadedThemeJob implements ShouldQueue
                 'finished_at' => now()->toDateTimeString(),
             ]);
 
-            $themeTitle = $this->meta['theme_title'] ?? ($this->meta['theme_name'] ?? 'Uploaded Theme');
             $themeService->notifyThemeEvent(
                 'upload.failed',
                 "Theme Upload Failed: {$themeTitle}",
@@ -114,5 +134,46 @@ class ProcessUploadedThemeJob implements ShouldQueue
 
             Log::error("ProcessUploadedThemeJob [{$this->jobId}] failed: {$e->getMessage()}");
         }
+    }
+
+    /**
+     * Handle fatal queue worker timeout or uncaught failure so Admins and Superadmins are still notified.
+     */
+    public function failed(\Throwable $exception): void
+    {
+        if (File::exists($this->queuedZipPath)) {
+            File::delete($this->queuedZipPath);
+        }
+
+        SiteSetting::upsertThemeUploadJob($this->jobId, [
+            'action' => 'upload',
+            'status' => 'failed',
+            'stage' => 'Queue worker terminated unexpectedly.',
+            'error_message' => Str::limit($exception->getMessage(), 500),
+            'finished_at' => now()->toDateTimeString(),
+        ]);
+
+        $themeTitle = (string) ($this->meta['theme_title'] ?? ($this->meta['theme_name'] ?? 'Uploaded Theme'));
+        try {
+            app(ThemePackageService::class)->notifyThemeEvent(
+                'upload.failed',
+                "Theme Queue Worker Crashed: {$themeTitle}",
+                Str::limit($exception->getMessage(), 220),
+                $this->userId,
+                [
+                    'action' => 'upload',
+                    'step' => 'failed',
+                    'job_id' => $this->jobId,
+                    'theme_title' => $themeTitle,
+                ],
+                'warning',
+                'rose',
+                true
+            );
+        } catch (\Throwable $notifyEx) {
+            Log::error("ProcessUploadedThemeJob::failed notification error [{$this->jobId}]: {$notifyEx->getMessage()}");
+        }
+
+        Log::error("ProcessUploadedThemeJob [{$this->jobId}] fatal failure: {$exception->getMessage()}");
     }
 }

@@ -159,56 +159,8 @@
 
 @section('content')
     <div class="space-y-6">
-        <!-- 1. Header & Global Actions -->
-        <div
-            class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl">
-            <div class="space-y-1">
-                <div class="flex items-center gap-3">
-                    <div
-                        class="w-11 h-11 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30 shadow-inner">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-black text-white tracking-tight flex items-center gap-2 flex-wrap">
-                            <span>Send Email</span>
-                        </h1>
-                        <p class="text-xs text-slate-400 font-mono">
-                            Broadcast emails to Subscribers, Users, Admins, or All audiences
-                        </p>
-                    </div>
-                </div>
-            </div>
 
-            <div class="flex items-center gap-2.5 flex-wrap">
-                @if ($unsendCount > 0)
-                    <form action="{{ route('admin.send-email.resendAll') }}" method="POST" class="inline">
-                        @csrf
-                        <button type="submit"
-                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 transition-all cursor-pointer">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                            </svg>
-                            <span>Resend All Unsend ({{ $unsendCount }})</span>
-                        </button>
-                    </form>
-                @endif
-
-                <a href="{{ route('admin.send-email.create') }}"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-600/30 transition-all">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                    </svg>
-                    <span>Send Email</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- 2. Summary Metrics Cards -->
+        <!-- Summary Metrics Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <a href="{{ route('admin.send-email.index', ['status' => 'all'] + request()->except('status', 'page')) }}"
                 class="p-4 rounded-2xl bg-[#09101d] border {{ $statusFilter === 'all' ? 'border-indigo-500/60 shadow-lg shadow-indigo-500/10' : 'border-white/10 hover:border-white/20' }} transition-all flex items-center justify-between">
@@ -272,98 +224,179 @@
             </a>
         </div>
 
-        <!-- 3. Separated Filter Card -->
-        <div class="p-5 sm:p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-white/5">
-                <div class="flex items-center gap-2.5">
+        <!-- Header & Global Actions -->
+        <div
+            class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl">
+            <div class="space-y-1">
+                <div class="flex items-center gap-3">
                     <div
-                        class="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                        class="w-11 h-11 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30 shadow-inner">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-white tracking-tight flex items-center gap-2 flex-wrap">
+                            <span>Send Email</span>
+                        </h1>
+                        <p class="text-xs text-slate-400 font-mono">
+                            Broadcast emails to Subscribers, Users, Admins, or All audiences
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            @php
+                $hasActiveEmailFilters = (bool) ($search !== '' || $statusFilter !== 'all' || $typeFilter !== 'all');
+            @endphp
+
+            <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap shrink-0">
+                <button type="button" id="toggleSendEmailFilterDrawerBtn" onclick="openSendEmailFilterDrawer()"
+                    aria-expanded="false" aria-controls="sendEmailFilterDrawer"
+                    class="flex-1 sm:flex-none whitespace-nowrap justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider {{ $hasActiveEmailFilters ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40' : 'bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border-white/10' }} border shadow-lg transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                    </svg>
+                    <span>Filter</span>
+                    @if ($hasActiveEmailFilters)
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                    @endif
+                </button>
+
+                @if ($unsendCount > 0)
+                    <form action="{{ route('admin.send-email.resendAll') }}" method="POST" class="inline shrink-0">
+                        @csrf
+                        <button type="submit"
+                            class="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/35 transition-all cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            <span>Resend All Unsend ({{ $unsendCount }})</span>
+                        </button>
+                    </form>
+                @endif
+
+                <a href="{{ route('admin.send-email.create') }}"
+                    class="whitespace-nowrap shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-600/30 transition-all">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                    <span>Send Email</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 3. Right-Side Slide-Over Filter Drawer (Opened by Header Filter Button) -->
+        <div id="sendEmailFilterBackdrop" onclick="closeSendEmailFilterDrawer()"
+            class="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200">
+        </div>
+
+        <aside id="sendEmailFilterDrawer" role="dialog" aria-modal="true" aria-labelledby="sendEmailFilterDrawerTitle"
+            class="fixed top-0 right-0 z-[100] h-full w-full max-w-xs bg-[#09101d] border-l border-white/10 shadow-2xl shadow-black/80 flex flex-col translate-x-full transition-transform duration-250 ease-out">
+            <!-- Drawer Header -->
+            <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div
+                        class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                         </svg>
                     </div>
-                    <div>
-                        <h3 class="text-sm font-bold text-white tracking-tight">Filter Emails</h3>
-                        <p class="text-[11px] font-mono text-slate-400">
-                            Search and narrow emails by Email ID, recipient, subject, delivery status, or user type
-                        </p>
+                    <div class="min-w-0">
+                        <h3 id="sendEmailFilterDrawerTitle" class="text-sm font-bold text-white tracking-tight truncate">
+                            Filter Emails</h3>
+                        <p class="text-[11px] font-mono text-slate-400 truncate">Narrow emails by ID, recipient, status, or
+                            type</p>
                     </div>
                 </div>
 
-                @if ($search !== '' || $statusFilter !== 'all' || $typeFilter !== 'all')
+                <button type="button" onclick="closeSendEmailFilterDrawer()" aria-label="Close filter drawer"
+                    class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Drawer Body -->
+            <form id="historyFilterForm" action="{{ route('admin.send-email.index') }}" method="GET"
+                class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+                <!-- Search -->
+                <div class="space-y-1.5">
+                    <label for="emailHistorySearch"
+                        class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                        Search
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="emailHistorySearch" name="search" value="{{ $search }}"
+                            placeholder="Search ID, Email, Subject..."
+                            class="w-full bg-[#0c1424] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all">
+                        <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5 pointer-events-none" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Status -->
+                <div class="space-y-1.5">
+                    <label for="emailHistoryStatus"
+                        class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                        Status
+                    </label>
+                    <select id="emailHistoryStatus" name="status"
+                        class="w-full px-3 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-xs text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+                        <option value="all" {{ $statusFilter === 'all' ? 'selected' : '' }}>All Status</option>
+                        <option value="send" {{ $statusFilter === 'send' ? 'selected' : '' }}>Send</option>
+                        <option value="unsend" {{ $statusFilter === 'unsend' ? 'selected' : '' }}>Unsend</option>
+                        <option value="failed" {{ $statusFilter === 'failed' ? 'selected' : '' }}>Failed</option>
+                    </select>
+                </div>
+
+                <!-- User Type -->
+                <div class="space-y-1.5">
+                    <label for="emailHistoryType"
+                        class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                        User Type
+                    </label>
+                    <select id="emailHistoryType" name="recipient_type"
+                        class="w-full px-3 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-xs text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+                        <option value="all" {{ $typeFilter === 'all' ? 'selected' : '' }}>All Types</option>
+                        <option value="subscriber" {{ $typeFilter === 'subscriber' ? 'selected' : '' }}>Subscriber
+                        </option>
+                        <option value="user" {{ $typeFilter === 'user' ? 'selected' : '' }}>User</option>
+                        <option value="admin" {{ $typeFilter === 'admin' ? 'selected' : '' }}>Admin</option>
+                    </select>
+                </div>
+            </form>
+
+            <!-- Drawer Footer -->
+            <div class="px-6 py-4 border-t border-white/10 bg-[#070d18] flex items-center justify-between gap-3 shrink-0">
+                @if ($hasActiveEmailFilters)
                     <a href="{{ route('admin.send-email.index') }}"
-                        class="text-[11px] font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 transition-all">
+                        class="text-[11px] font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 transition-all">
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                         </svg>
                         <span>Reset Filters</span>
                     </a>
+                @else
+                    <span></span>
                 @endif
+
+                <button type="submit" form="historyFilterForm"
+                    class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
+                    Apply Filters
+                </button>
             </div>
-
-            <form id="historyFilterForm" action="{{ route('admin.send-email.index') }}" method="GET">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-                    <!-- Search -->
-                    <div class="md:col-span-4 space-y-1.5">
-                        <label for="emailHistorySearch"
-                            class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-                            Search
-                        </label>
-                        <div class="relative">
-                            <input type="text" id="emailHistorySearch" name="search" value="{{ $search }}"
-                                placeholder="Search ID, Email, Subject..."
-                                class="w-full bg-[#0c1424] border border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all">
-                            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5 pointer-events-none" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                        </div>
-                    </div>
-
-                    <!-- Status -->
-                    <div class="md:col-span-3 space-y-1.5">
-                        <label for="emailHistoryStatus"
-                            class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-                            Status
-                        </label>
-                        <select id="emailHistoryStatus" name="status" onchange="this.form.submit()"
-                            class="w-full px-3 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-xs text-white">
-                            <option value="all" {{ $statusFilter === 'all' ? 'selected' : '' }}>All Status</option>
-                            <option value="send" {{ $statusFilter === 'send' ? 'selected' : '' }}>Send</option>
-                            <option value="unsend" {{ $statusFilter === 'unsend' ? 'selected' : '' }}>Unsend</option>
-                            <option value="failed" {{ $statusFilter === 'failed' ? 'selected' : '' }}>Failed</option>
-                        </select>
-                    </div>
-
-                    <!-- User Type -->
-                    <div class="md:col-span-3 space-y-1.5">
-                        <label for="emailHistoryType"
-                            class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-                            User Type
-                        </label>
-                        <select id="emailHistoryType" name="recipient_type" onchange="this.form.submit()"
-                            class="w-full px-3 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-xs text-white">
-                            <option value="all" {{ $typeFilter === 'all' ? 'selected' : '' }}>All Types</option>
-                            <option value="subscriber" {{ $typeFilter === 'subscriber' ? 'selected' : '' }}>Subscriber
-                            </option>
-                            <option value="user" {{ $typeFilter === 'user' ? 'selected' : '' }}>User</option>
-                            <option value="admin" {{ $typeFilter === 'admin' ? 'selected' : '' }}>Admin</option>
-                        </select>
-                    </div>
-
-                    <!-- Apply Button -->
-                    <div class="md:col-span-2">
-                        <button type="submit"
-                            class="w-full py-2.5 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition-all cursor-pointer">
-                            Filter
-                        </button>
-                    </div>
-                </div>
-            </form>
-        </div>
+        </aside>
 
         <!-- 4. Sent Email History DataTable Card -->
         <div id="sendEmailDataTableCard"
@@ -528,13 +561,48 @@
 
 @push('scripts')
     <script>
+        function openSendEmailFilterDrawer() {
+            const drawer = document.getElementById('sendEmailFilterDrawer');
+            const backdrop = document.getElementById('sendEmailFilterBackdrop');
+            const btn = document.getElementById('toggleSendEmailFilterDrawerBtn');
+            if (!drawer || !backdrop) return;
+
+            backdrop.classList.remove('opacity-0', 'pointer-events-none');
+            backdrop.classList.add('opacity-100');
+            drawer.classList.remove('translate-x-full');
+            drawer.classList.add('translate-x-0');
+            document.body.classList.add('overflow-hidden');
+            btn?.setAttribute('aria-expanded', 'true');
+            setTimeout(() => document.getElementById('emailHistorySearch')?.focus(), 120);
+        }
+
+        function closeSendEmailFilterDrawer() {
+            const drawer = document.getElementById('sendEmailFilterDrawer');
+            const backdrop = document.getElementById('sendEmailFilterBackdrop');
+            const btn = document.getElementById('toggleSendEmailFilterDrawerBtn');
+            if (!drawer || !backdrop) return;
+
+            backdrop.classList.add('opacity-0', 'pointer-events-none');
+            backdrop.classList.remove('opacity-100');
+            drawer.classList.add('translate-x-full');
+            drawer.classList.remove('translate-x-0');
+            document.body.classList.remove('overflow-hidden');
+            btn?.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeSendEmailFilterDrawer();
+            }
+        });
+
         $(document).ready(function() {
             if (typeof $.fn.DataTable === 'undefined' || !$('#sendEmailDataTable').length) {
                 return;
             }
 
             $('#sendEmailDataTable').DataTable({
-                dom: '<"dt-top-bar"fl>rt<"dt-bottom-bar"ip>',
+                dom: '<"dt-top-bar"<"dt-email-list-title">l>rt<"dt-bottom-bar"ip>',
                 pageLength: {{ $perPage }},
                 lengthMenu: [
                     [10, 15, 25, 50, 100, -1],
@@ -548,8 +616,6 @@
                     targets: 5
                 }],
                 language: {
-                    search: '',
-                    searchPlaceholder: 'Quick filter rows...',
                     lengthMenu: 'Show _MENU_ entries',
                     emptyTable: 'No email dispatches recorded yet. Click Send Email above to compose your first campaign.',
                     info: 'Showing _START_ to _END_ of _TOTAL_ emails',
@@ -559,6 +625,15 @@
                         previous: '&larr; Prev',
                         next: 'Next &rarr;'
                     }
+                },
+                initComplete: function() {
+                    const count = this.api().rows().count();
+                    $('#sendEmailDataTableCard .dt-email-list-title').html(
+                        '<div class="flex items-center gap-2.5">' +
+                        '<h2 class="text-base font-bold text-white tracking-tight">Email List</h2>' +
+                        '<span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">' +
+                        count + '</span></div>'
+                    );
                 }
             });
         });

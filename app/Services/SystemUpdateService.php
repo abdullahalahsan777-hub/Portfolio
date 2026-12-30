@@ -67,7 +67,7 @@ class SystemUpdateService
     protected function fetchRepositoryReleases(): array
     {
         $basePath = base_path();
-        $currentAppVersion = config('app.version', '1.3.0');
+        $currentAppVersion = config('app.version', '1.4.0');
         $cleanCurrentVer = 'v' . ltrim($currentAppVersion, 'v');
 
         // Step 1: Query GitHub remote tags directly via Git (no API rate limiting)
@@ -103,6 +103,23 @@ class SystemUpdateService
 
         // Base release definitions enriched dynamically with live GitHub information
         $knownVersions = [
+            'v1.4.0' => [
+                'is_lts'       => true,
+                'name'         => 'Theme Upload Engine, Per-User JSON Read Receipts, Help Center & OAuth Suite (v1.4.0 LTS)',
+                'release_date' => '2026-12-30',
+                'commit'       => $remoteTagsMap['v1.4.0'] ?? 'HEAD',
+                'summary'      => 'Long-Term Support (LTS) release introducing uploaded ZIP themes with background queue processing, stylesheet isolation, React SVG icon conversion, GitHub OAuth sign-in, user-wise Resume PDF upload/download, global Set Your Password modal, JSON role-separated notification read receipts with MAC & timestamp tracking, right-side filter drawers, and the new Help Center module.',
+                'version_features' => [
+                    'Uploaded Theme Engine (ZIP)' => 'Upload, analyze, seed, download, and delete custom HTML ZIP themes via background queue jobs with uploaded_theme_host.css isolation and React SVG icon conversion.',
+                    'Material Color Swatch & Dual-Mode Parity' => 'Modern multi-color swatch discs, Custom Color Swatch modal, auto-detected light/dark defaults, and full-width header/dropdown fixes.',
+                    'GitHub OAuth & Set Password Modal' => 'Added GitHub OAuth sign-in alongside Google/Facebook and a global Set Your Password popup modal in profile and User Management menus.',
+                    'User-Wise Resume (CV) PDF' => 'Isolated per-user Resume PDF storage under public/uploads/resume/user_{id}/ with authenticated per-user downloads on /download-cv.',
+                    'JSON Notification Read Receipts' => 'Replaced is_read/read_at with role-separated JSON read tracking (superadmin/admin/user with user_id, timestamp, MAC), detailed natural messages, and Admin/User Read summary cards.',
+                    'Instant No-Reload Notifications UX' => 'Right-side filter drawer, full-page AJAX filtering/stat-card syncing, and instant optimistic read/unread background color transitions.',
+                    'Admin Filter Drawers & OAuth User Badges' => 'Right-side filter drawers for User Management, Send Mail, and Client Inquiries; Third-Party App summary card & provider badges; inline Sort/Search for Subscribers.',
+                    'New Help Center Module' => 'Moved GitHub Update Control, Application Cache Management, and Jobs Queue Worker controls into a dedicated admin-only Help Center menu below Notifications.',
+                ],
+            ],
             'v1.3.0' => [
                 'is_lts'       => true,
                 'name'         => 'Dual-Mode Studio, Dynamic Hero Sliders & Material Palette Engine (v1.3.0 LTS)',
@@ -233,9 +250,11 @@ class SystemUpdateService
             $isCurrent = ($ver === $cleanCurrentVer);
             $apiData = $apiReleases[$ver] ?? null;
 
+            $branchName = "version/{$ver}";
             $releases[] = [
                 'version'          => $ver,
                 'raw_version'      => ltrim($ver, 'v'),
+                'is_lts'           => (bool) ($data['is_lts'] ?? false),
                 'name'             => $apiData['name'] ?? $data['name'],
                 'release_date'     => isset($apiData['published_at']) ? substr($apiData['published_at'], 0, 10) : $data['release_date'],
                 'is_current'       => $isCurrent,
@@ -243,6 +262,8 @@ class SystemUpdateService
                 'status_label'     => $isCurrent ? 'Current Active Version' : 'Stable Release',
                 'status_color'     => $isCurrent ? 'emerald' : 'indigo',
                 'commit'           => $remoteTagsMap[$ver] ?? ($data['commit'] ?? 'TAG'),
+                'branch'           => $branchName,
+                'branch_url'       => "{$this->repoUrl}/tree/{$branchName}",
                 'summary'          => $apiData['body'] ?? $data['summary'],
                 'version_features' => $data['version_features'],
                 'readme_file'      => "docs/releases/README_{$ver}.md",

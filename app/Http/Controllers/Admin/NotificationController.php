@@ -5,29 +5,35 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Notification;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class NotificationController extends Controller
 {
     /**
-     * Display a listing of notifications.
+     * Display a listing of notifications for the current viewer.
      */
     public function index(Request $request)
     {
         /** @var User|null $currentUser */
-        $currentUser = Auth::user();
+        $currentUser = Auth::user() ?? Auth::guard('admin')->user();
         $isAdmin = $currentUser instanceof User && $currentUser->isAdmin();
         $query = Notification::with('user')->forUser($currentUser);
 
-        // Filter / Status
         $status = $request->get('status', $request->get('filter', 'all'));
-        $filter = $status; // maintain backward compatibility
+        $filter = $status;
 
         if ($status === 'unread') {
-            $query->unread();
+            $query->unread($currentUser);
         } elseif ($status === 'read') {
-            $query->read();
+            $query->read($currentUser);
+        } elseif ($status === 'admin_read') {
+            $query->where(function ($q) {
+                $q->whereNotNull('read->superadmin')
+                    ->orWhereNotNull('read->admin');
+            });
+        } elseif ($status === 'user_read') {
+            $query->whereNotNull('read->user');
         } elseif ($status === 'inquiries') {
             $query->whereIn('type', ['inquiry', 'reply']);
         } elseif ($status === 'users') {
@@ -42,15 +48,13 @@ class NotificationController extends Controller
             $query->where('type', $status);
         }
 
-        // Search query
         if ($search = $request->get('search')) {
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('message', 'like', "%{$search}%");
+                    ->orWhere('message', 'like', "%{$search}%");
             });
         }
 
-        // User filter for admin
         if ($isAdmin && $request->filled('user_id')) {
             if ($request->get('user_id') === 'system') {
                 $query->whereNull('user_id');
@@ -59,22 +63,46 @@ class NotificationController extends Controller
             }
         }
 
-        // Per page (default 20)
         $perPage = (int) $request->get('per_page', 20);
-        if (!in_array($perPage, [10, 20, 50, 100], true)) {
+        if (! in_array($perPage, [10, 20, 50, 100], true)) {
             $perPage = 20;
         }
 
         $notifications = $query->latest()->paginate($perPage)->withQueryString();
 
-        // Calculate counts for top 4 cards
         $baseQuery = Notification::forUser($currentUser);
         $totalCount = (clone $baseQuery)->count();
-        $unreadCount = (clone $baseQuery)->unread()->count();
-        $readCount = (clone $baseQuery)->read()->count();
+        $unreadCount = (clone $baseQuery)->unread($currentUser)->count();
+        $readCount = (clone $baseQuery)->read($currentUser)->count();
         $todayCount = (clone $baseQuery)->whereDate('created_at', today())->count();
 
-        // All users list for admin filter dropdown
+        $adminReadCount = 0;
+        $superadminReadCount = 0;
+        $adminOnlyReadCount = 0;
+        $userReadCount = 0;
+
+        if ($isAdmin) {
+            foreach ((clone $baseQuery)->whereNotNull('read')->select('read')->cursor() as $row) {
+                $reads = is_array($row->read) ? $row->read : [];
+                $hasSuperadmin = ! empty($reads['superadmin']) && is_array($reads['superadmin']);
+                $hasAdmin = ! empty($reads['admin']) && is_array($reads['admin']);
+                $hasUser = ! empty($reads['user']) && is_array($reads['user']);
+
+                if ($hasSuperadmin) {
+                    $superadminReadCount++;
+                }
+                if ($hasAdmin) {
+                    $adminOnlyReadCount++;
+                }
+                if ($hasSuperadmin || $hasAdmin) {
+                    $adminReadCount++;
+                }
+                if ($hasUser) {
+                    $userReadCount++;
+                }
+            }
+        }
+
         $users = $isAdmin ? User::orderBy('name')->get(['id', 'name', 'email', 'role']) : collect();
 
         return view('admin.notifications.index', compact(
@@ -85,6 +113,10 @@ class NotificationController extends Controller
             'unreadCount',
             'readCount',
             'todayCount',
+            'adminReadCount',
+            'superadminReadCount',
+            'adminOnlyReadCount',
+            'userReadCount',
             'perPage',
             'users'
         ));
@@ -95,14 +127,14 @@ class NotificationController extends Controller
      */
     public function unreadCount()
     {
-        $currentUser = Auth::user();
-        if (! $currentUser) {
+        $currentUser = Auth::user() ?? Auth::guard('admin')->user();
+        if (! $currentUser instanceof User) {
             return response()->json(['unread_count' => 0, 'latest' => []]);
         }
 
         $baseQuery = Notification::forUser($currentUser);
-        $unreadCount = (clone $baseQuery)->unread()->count();
-        $latest = (clone $baseQuery)->with('user')->latest()->take(6)->get()->map(function ($item) {
+        $unreadCount = (clone $baseQuery)->unread($currentUser)->count();
+        $latest = (clone $baseQuery)->with('user')->latest()->take(10)->get()->map(function (Notification $item) use ($currentUser) {
             return [
                 'id' => $item->id,
                 'title' => $item->title,
@@ -110,7 +142,8 @@ class NotificationController extends Controller
                 'type' => $item->type,
                 'icon' => $item->icon,
                 'color' => $item->color,
-                'is_read' => $item->is_read,
+                'is_read' => $item->isReadBy($currentUser),
+                'read_entry' => $item->readEntryFor($currentUser),
                 'action_url' => $item->action_url,
                 'user_name' => $item->user ? $item->user->name : 'System',
                 'user_avatar' => $item->user && $item->user->avatar ? asset($item->user->avatar) : null,
@@ -127,15 +160,14 @@ class NotificationController extends Controller
     }
 
     /**
-     * View notification details and mark as read.
+     * View notification details and record this viewer's read receipt in JSON.
      */
     public function show(Request $request, Notification $notification)
     {
-        $this->authorizeAccess($notification);
+        $currentUser = $this->authorizeAccess($notification);
 
-        // Mark as read automatically on view
-        if (! $notification->is_read) {
-            $notification->markAsRead();
+        if (! $notification->isReadBy($currentUser)) {
+            $notification->markAsRead($currentUser, Notification::detectMacAddress($request->ip()));
         }
 
         if ($request->wantsJson()) {
@@ -148,7 +180,10 @@ class NotificationController extends Controller
                     'type' => $notification->type,
                     'icon' => $notification->icon,
                     'color' => $notification->color,
-                    'is_read' => $notification->is_read,
+                    'is_read' => $notification->isReadBy($currentUser),
+                    'read_at' => $notification->readAtFor($currentUser)?->toIso8601String(),
+                    'read_entry' => $notification->readEntryFor($currentUser),
+                    'read_receipts' => $currentUser->isAdmin() ? $notification->readReceiptsByRole() : null,
                     'action_url' => $notification->action_url,
                     'created_at' => $notification->created_at->format('M d, Y h:i A'),
                     'user_name' => $notification->user ? $notification->user->name : 'System Notification',
@@ -166,54 +201,63 @@ class NotificationController extends Controller
     }
 
     /**
-     * Toggle read / unread status of a single notification.
+     * Toggle read / unread status independently for the current viewer.
      */
     public function toggleRead(Request $request, Notification $notification)
     {
-        $this->authorizeAccess($notification);
+        $currentUser = $this->authorizeAccess($notification);
 
-        if ($notification->is_read) {
-            $notification->markAsUnread();
+        if ($notification->isReadBy($currentUser)) {
+            $notification->markAsUnread($currentUser);
             $status = 'unread';
         } else {
-            $notification->markAsRead();
+            $notification->markAsRead($currentUser, Notification::detectMacAddress($request->ip()));
             $status = 'read';
         }
 
         if ($request->wantsJson()) {
             return response()->json([
                 'success' => true,
-                'is_read' => $notification->is_read,
+                'is_read' => $notification->isReadBy($currentUser),
                 'status' => $status,
-                'message' => "Notification marked as {$status}.",
+                'read_entry' => $notification->readEntryFor($currentUser),
+                'message' => "Notification marked as {$status} for your account.",
             ]);
         }
 
-        flash()->success("Notification marked as {$status}.");
+        flash()->success("Notification marked as {$status} for your account.");
 
         return back();
     }
 
     /**
-     * Mark all notifications as read for current user.
+     * Mark all unread notifications as read independently for the current viewer.
      */
     public function markAllRead(Request $request)
     {
-        $currentUser = Auth::user();
-        $query = Notification::forUser($currentUser)->unread();
-        $query->update([
-            'is_read' => true,
-            'read_at' => now(),
-        ]);
+        /** @var User|null $currentUser */
+        $currentUser = Auth::user() ?? Auth::guard('admin')->user();
+        if (! $currentUser instanceof User) {
+            abort(401);
+        }
+
+        $mac = Notification::detectMacAddress($request->ip());
+        Notification::forUser($currentUser)
+            ->unread($currentUser)
+            ->chunkById(100, function ($items) use ($currentUser, $mac) {
+                foreach ($items as $item) {
+                    $item->markAsRead($currentUser, $mac);
+                }
+            });
 
         if ($request->wantsJson()) {
             return response()->json([
                 'success' => true,
-                'message' => 'All notifications marked as read.',
+                'message' => 'All notifications marked as read for your account.',
             ]);
         }
 
-        flash()->success('All notifications marked as read.');
+        flash()->success('All notifications marked as read for your account.');
 
         return back();
     }
@@ -253,16 +297,30 @@ class NotificationController extends Controller
             return back();
         }
 
-        $currentUser = Auth::user();
+        /** @var User|null $currentUser */
+        $currentUser = Auth::user() ?? Auth::guard('admin')->user();
+        if (! $currentUser instanceof User) {
+            abort(401);
+        }
+
+        $mac = Notification::detectMacAddress($request->ip());
         $query = Notification::forUser($currentUser)->whereIn('id', $ids);
 
         if ($action === 'mark_read') {
-            $query->update(['is_read' => true, 'read_at' => now()]);
-            $msg = 'Selected notifications marked as read.';
+            $query->chunkById(100, function ($items) use ($currentUser, $mac) {
+                foreach ($items as $item) {
+                    $item->markAsRead($currentUser, $mac);
+                }
+            });
+            $msg = 'Selected notifications marked as read for your account.';
             $status = 'success';
         } elseif ($action === 'mark_unread') {
-            $query->update(['is_read' => false, 'read_at' => null]);
-            $msg = 'Selected notifications marked as unread.';
+            $query->chunkById(100, function ($items) use ($currentUser) {
+                foreach ($items as $item) {
+                    $item->markAsUnread($currentUser);
+                }
+            });
+            $msg = 'Selected notifications marked as unread for your account.';
             $status = 'info';
         } elseif ($action === 'delete') {
             $query->delete();
@@ -284,12 +342,17 @@ class NotificationController extends Controller
     }
 
     /**
-     * Clear all read notifications.
+     * Clear all notifications that the current viewer has already read.
      */
     public function clearRead(Request $request)
     {
-        $currentUser = Auth::user();
-        Notification::forUser($currentUser)->read()->delete();
+        /** @var User|null $currentUser */
+        $currentUser = Auth::user() ?? Auth::guard('admin')->user();
+        if (! $currentUser instanceof User) {
+            abort(401);
+        }
+
+        Notification::forUser($currentUser)->read($currentUser)->delete();
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -304,22 +367,25 @@ class NotificationController extends Controller
     }
 
     /**
-     * Authorize access to notification.
+     * Authorize access to a notification and return the authenticated user.
      */
-    private function authorizeAccess(Notification $notification): void
+    private function authorizeAccess(Notification $notification): User
     {
         /** @var User|null $user */
-        $user = Auth::user();
-        if (! $user) {
+        $user = Auth::user() ?? Auth::guard('admin')->user();
+        if (! $user instanceof User) {
             abort(401);
         }
 
-        if ($user instanceof User && $user->isAdmin()) {
-            return; // Admin can view/modify any notification
+        if ($user->isAdmin()) {
+            return $user;
         }
 
-        if ($notification->user_id !== $user->id) {
+        $isBroadcast = data_get($notification->data, 'audience') === 'all';
+        if ((int) $notification->user_id !== (int) $user->id && ! $isBroadcast) {
             abort(403, 'Unauthorized access to this notification.');
         }
+
+        return $user;
     }
 }

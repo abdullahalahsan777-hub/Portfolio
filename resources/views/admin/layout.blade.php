@@ -1,12 +1,12 @@
 @php
     use App\Models\SiteSetting;
     use App\Models\ThemeContent;
-    use Illuminate\Support\Facades\Route;
-    use Illuminate\Support\Facades\URL;
     use App\Models\ContactMessage;
     use App\Models\Subscriber;
-    use Illuminate\Support\Facades\Schema;
     use App\Models\EmailDispatch;
+    use Illuminate\Support\Facades\Route;
+    use Illuminate\Support\Facades\URL;
+    use Illuminate\Support\Facades\Schema;
 @endphp
 
 <!DOCTYPE html>
@@ -28,7 +28,6 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
     <!-- DataTables & Buttons CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
@@ -1103,39 +1102,41 @@
                         SYSTEM
                     </div>
 
-                    <!-- User Management -->
-                    <a href="{{ route('admin.users.index') }}"
-                        class="flex items-center gap-3 px-3 py-2 rounded-xl font-medium {{ request()->routeIs('admin.users.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all">
-                        <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                        <span>User Management</span>
-                    </a>
-
-                    <!-- Send Email -->
-                    @php
-                        $unsendEmailBadgeCount = Schema::hasTable('email_dispatches')
-                            ? EmailDispatch::where('status', 'unsend')->count()
-                            : 0;
-                    @endphp
-                    <a href="{{ route('admin.send-email.index') }}"
-                        class="flex items-center justify-between px-3 py-2 rounded-xl font-medium {{ request()->routeIs('admin.send-email.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all">
-                        <div class="flex items-center gap-3">
-                            <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor">
+                    @if (auth()->check() && auth()->user()->isAdmin())
+                        <!-- User Management (Admin & Superadmin Only) -->
+                        <a href="{{ route('admin.users.index') }}"
+                            class="flex items-center gap-3 px-3 py-2 rounded-xl font-medium {{ request()->routeIs('admin.users.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all">
+                            <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                             </svg>
-                            <span>Send Email</span>
-                        </div>
-                        @if ($unsendEmailBadgeCount > 0)
-                            <span
-                                class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                                {{ $unsendEmailBadgeCount }}
-                            </span>
-                        @endif
-                    </a>
+                            <span>User Management</span>
+                        </a>
+
+                        <!-- Send Email (Admin & Superadmin Only) -->
+                        @php
+                            $unsendEmailBadgeCount = Schema::hasTable('email_dispatches')
+                                ? EmailDispatch::where('status', 'unsend')->count()
+                                : 0;
+                        @endphp
+                        <a href="{{ route('admin.send-email.index') }}"
+                            class="flex items-center justify-between px-3 py-2 rounded-xl font-medium {{ request()->routeIs('admin.send-email.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                <span>Send Email</span>
+                            </div>
+                            @if ($unsendEmailBadgeCount > 0)
+                                <span
+                                    class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                    {{ $unsendEmailBadgeCount }}
+                                </span>
+                            @endif
+                        </a>
+                    @endif
 
                     <!-- Notifications -->
                     <a href="{{ route('admin.notifications.index') }}"
@@ -1155,6 +1156,19 @@
                     </a>
 
                     @if (auth()->check() && auth()->user()->isAdmin())
+                        <!-- Help Center -->
+                        <a href="{{ route('admin.help-center.index') }}"
+                            class="flex items-center justify-between px-3 py-2 rounded-xl font-medium {{ request()->routeIs('admin.help-center.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>Help Center</span>
+                            </div>
+                        </a>
+
                         <!-- Maintenance & Health -->
                         <a href="{{ route('admin.maintenance.index') }}"
                             class="flex items-center justify-between px-3 py-2 rounded-xl font-medium {{ request()->routeIs('admin.maintenance.*') ? 'bg-indigo-600/20 text-indigo-300 border border-indigo-500/30' : 'text-slate-400 hover:text-white hover:bg-white/5' }} transition-all">
@@ -1695,6 +1709,30 @@
                             </svg>
                         </a>
 
+                        @if (auth()->check() && empty(auth()->user()->password))
+                            <!-- Set Your Password (OAuth / passwordless accounts — opens popup modal) -->
+                            <button type="button"
+                                onclick="openSetPasswordModal('{{ route('admin.account.password') }}', 'Set Your Password', 'Add a password to enable email sign-in')"
+                                class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all bg-amber-500/10 border border-amber-500/30 text-amber-200 hover:bg-amber-500/20 hover:text-white text-left cursor-pointer">
+                                <div
+                                    class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <span class="block font-bold">Set Your Password</span>
+                                    <span class="block text-[10px] text-amber-300/80">Add password login</span>
+                                </div>
+                                <svg class="w-3.5 h-3.5 text-amber-300" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        @endif
+
                         <!-- 2. Account Settings Button -->
                         <a href="{{ route('admin.account') }}"
                             class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all {{ request()->routeIs('admin.account*') ? 'bg-purple-600/20 text-purple-300 font-bold border border-purple-500/30' : 'text-slate-200 hover:text-white hover:bg-white/5' }}">
@@ -1839,12 +1877,11 @@
         </footer>
     </div>
 
-    <!-- Global Libraries: jQuery, Select2, AngularJS (1.x), Summernote Lite, Toastr -->
+    <!-- Global Libraries: jQuery, Select2, AngularJS (1.x), Summernote Lite -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.20/summernote-lite.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
     <!-- Global Butter-Smooth Scrolling Engine & Anime.js -->
     @include('partials.smooth-scroll')
 
@@ -2176,7 +2213,24 @@
             $('.note-editor.note-frame').css('z-index', '');
             $group.closest('.note-editor.note-frame').css('z-index', 70);
 
-            $menu.css({
+            var menuEl = $menu[0];
+            var $boundsContainer = $group.closest('.note-editor.note-frame');
+            if (!$boundsContainer.length) $boundsContainer = $group.closest('.note-toolbar');
+
+            // Read all layout measurements in one pass before applying any style writes (prevents forced reflow)
+            var containerRect = $boundsContainer.length ?
+                $boundsContainer[0].getBoundingClientRect() : {
+                    left: 12,
+                    right: window.innerWidth - 12
+                };
+            var groupRect = $group[0].getBoundingClientRect();
+            var menuRect = menuEl.getBoundingClientRect();
+
+            var minLeft = Math.max(containerRect.left + 6, 12);
+            var maxRight = Math.min(containerRect.right - 6, window.innerWidth - 12);
+            var availableWidth = Math.max(200, maxRight - minLeft);
+
+            var nextCss = {
                 'margin-left': '',
                 'left': '0px',
                 'right': 'auto',
@@ -2185,55 +2239,32 @@
                 'margin-top': '6px',
                 'margin-bottom': '',
                 'max-width': ''
-            });
+            };
 
-            var menuEl = $menu[0];
-            var $boundsContainer = $group.closest('.note-editor.note-frame');
-            if (!$boundsContainer.length) $boundsContainer = $group.closest('.note-toolbar');
-
-            var containerRect = $boundsContainer.length ?
-                $boundsContainer[0].getBoundingClientRect() : {
-                    left: 12,
-                    right: window.innerWidth - 12
-                };
-
-            var minLeft = Math.max(containerRect.left + 6, 12);
-            var maxRight = Math.min(containerRect.right - 6, window.innerWidth - 12);
-            var availableWidth = Math.max(200, maxRight - minLeft);
-
-            var menuRect = menuEl.getBoundingClientRect();
+            var effectiveWidth = menuRect.width;
             if (menuRect.width > availableWidth) {
-                $menu.css({
-                    'min-width': '0px',
-                    'max-width': availableWidth + 'px'
-                });
-                menuRect = menuEl.getBoundingClientRect();
+                nextCss['min-width'] = '0px';
+                nextCss['max-width'] = availableWidth + 'px';
+                effectiveWidth = availableWidth;
             }
 
-            var groupRect = $group[0].getBoundingClientRect();
-            if (menuRect.right > maxRight) {
-                var desiredLeft = (maxRight - menuRect.width) - groupRect.left;
-                var clampedLeft = Math.max(desiredLeft, minLeft - groupRect.left);
-                $menu.css({
-                    'left': clampedLeft + 'px',
-                    'right': 'auto'
-                });
-            } else if (menuRect.left < minLeft) {
-                $menu.css({
-                    'left': (minLeft - groupRect.left) + 'px',
-                    'right': 'auto'
-                });
+            var projectedRight = groupRect.left + effectiveWidth;
+            if (projectedRight > maxRight) {
+                var desiredLeft = (maxRight - effectiveWidth) - groupRect.left;
+                nextCss['left'] = Math.max(desiredLeft, minLeft - groupRect.left) + 'px';
+            } else if (groupRect.left < minLeft) {
+                nextCss['left'] = (minLeft - groupRect.left) + 'px';
             }
 
-            menuRect = menuEl.getBoundingClientRect();
-            if (menuRect.bottom > window.innerHeight - 12 && groupRect.top > menuRect.height + 16) {
-                $menu.css({
-                    'top': 'auto',
-                    'bottom': '100%',
-                    'margin-top': '0px',
-                    'margin-bottom': '6px'
-                });
+            var projectedBottom = groupRect.bottom + 6 + menuRect.height;
+            if (projectedBottom > window.innerHeight - 12 && groupRect.top > menuRect.height + 16) {
+                nextCss['top'] = 'auto';
+                nextCss['bottom'] = '100%';
+                nextCss['margin-top'] = '0px';
+                nextCss['margin-bottom'] = '6px';
             }
+
+            $menu.css(nextCss);
         }
 
         $(document)
@@ -2242,21 +2273,24 @@
                 var $group = $(this).closest('.note-btn-group');
                 requestAnimationFrame(function() {
                     alignSummernoteDropdown($group);
-                    setTimeout(function() {
-                        alignSummernoteDropdown($group);
-                    }, 15);
                 });
             });
 
         $(window).on('resize.summernoteAlign', function() {
-            $('.note-btn-group.open').each(function() {
-                alignSummernoteDropdown($(this));
+            requestAnimationFrame(function() {
+                $('.note-btn-group.open').each(function() {
+                    alignSummernoteDropdown($(this));
+                });
             });
         });
 
-        // Auto-initialize on DOM ready
+        // Auto-initialize on next frame so jQuery ready handler stays non-blocking
         $(document).ready(function() {
-            initSummernoteEditors();
+            if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(initSummernoteEditors, { timeout: 120 });
+            } else {
+                requestAnimationFrame(initSummernoteEditors);
+            }
         });
         window.initSummernoteEditors = initSummernoteEditors;
 
@@ -2335,6 +2369,18 @@
             }
         }
 
+        function escapeToastHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, function(ch) {
+                return ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                })[ch] || ch;
+            });
+        }
+
         function renderNotificationItems(items) {
             const listEl = document.getElementById('topbarNotificationList');
             if (!listEl) return;
@@ -2357,7 +2403,7 @@
                 const bgClass = isUnread ? 'bg-indigo-500/10 hover:bg-indigo-500/15' : 'hover:bg-white/[0.03]';
                 const unreadDot = isUnread ? '<span class="w-2 h-2 rounded-full bg-indigo-400 shrink-0"></span>' :
                     '';
-                const clickUrl = item.action_url ? item.view_url : "{{ route('admin.notifications.index') }}";
+                const clickUrl = item.action_url ? escapeToastHtml(item.view_url) : "{{ route('admin.notifications.index') }}";
 
                 html += `
                     <a href="${clickUrl}" class="p-3.5 flex items-start gap-3 transition-colors ${bgClass} block">
@@ -2368,11 +2414,11 @@
                         </div>
                         <div class="flex-1 min-w-0 space-y-0.5">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="font-bold text-white truncate text-xs">${item.title}</span>
+                                <span class="font-bold text-white truncate text-xs">${escapeToastHtml(item.title)}</span>
                                 ${unreadDot}
                             </div>
-                            <p class="text-[11px] text-slate-300 truncate">${item.message}</p>
-                            <span class="text-[10px] text-slate-500 font-mono block">${item.time_ago}</span>
+                            <p class="text-[11px] text-slate-300 truncate">${escapeToastHtml(item.message)}</p>
+                            <span class="text-[10px] text-slate-500 font-mono block">${escapeToastHtml(item.time_ago)}</span>
                         </div>
                     </a>
                 `;
@@ -2457,11 +2503,11 @@
                 </div>
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-bold text-white text-xs">${item.title}</span>
+                        <span class="font-bold text-white text-xs">${escapeToastHtml(item.title)}</span>
                         <span class="text-[9px] font-mono text-indigo-400">JUST NOW</span>
                     </div>
-                    <p class="text-slate-300 text-[11px] mt-0.5 line-clamp-2">${item.message}</p>
-                    ${item.action_url ? `<a href="${item.action_url}" class="inline-block mt-1 text-[11px] text-indigo-400 hover:underline font-semibold">View details &rarr;</a>` : ''}
+                    <p class="text-slate-300 text-[11px] mt-0.5 line-clamp-2">${escapeToastHtml(item.message)}</p>
+                    ${item.action_url ? `<a href="${escapeToastHtml(item.action_url)}" class="inline-block mt-1 text-[11px] text-indigo-400 hover:underline font-semibold">View details &rarr;</a>` : ''}
                 </div>
                 <button type="button" class="text-slate-400 hover:text-white font-bold text-sm leading-none ml-1 cursor-pointer">&times;</button>
             `;
@@ -2505,22 +2551,31 @@
 
                 updateBadgeCounts(count);
 
-                if (previousUnreadCount !== null && count > previousUnreadCount && latest.length > 0) {
+                if (previousUnreadCount !== null && latest.length > 0) {
+                    const lastKnownId = knownLatestNotificationId || 0;
                     const newest = latest[0];
-                    if (newest && newest.id !== knownLatestNotificationId) {
+                    if (newest && newest.id > lastKnownId) {
+                        const newItems = latest
+                            .filter(item => item && item.id > lastKnownId)
+                            .reverse();
                         knownLatestNotificationId = newest.id;
 
-                        // Only show live popup toast for genuine inbound events or theme pipeline events
-                        const isThemeEvent = Boolean(newest.data && newest.data.module === 'theme');
-                        const isSelfOrStatusUpdate = !isThemeEvent && newest.title && (
-                            newest.title.toLowerCase().includes('marked as') ||
-                            newest.title.toLowerCase().includes('deleted') ||
-                            newest.title.toLowerCase().includes('email sent')
-                        );
+                        const toastCandidates = (newItems.length > 0 ? newItems : [newest]).filter(item => {
+                            const isThemeEvent = Boolean(item.data && item.data.module === 'theme');
+                            if (isThemeEvent) {
+                                return true;
+                            }
+                            const t = (item.title || '').toLowerCase();
+                            return !(
+                                t.includes('marked as') ||
+                                t.includes('deleted') ||
+                                t.includes('email sent')
+                            );
+                        });
 
-                        if (!isSelfOrStatusUpdate) {
+                        if (toastCandidates.length > 0) {
                             playNotificationChime();
-                            showLiveToast(newest);
+                            toastCandidates.slice(-4).forEach(item => showLiveToast(item));
                         }
 
                         // If dropdown is open, re-render
@@ -2657,11 +2712,14 @@
     <!-- Global System Software Update & What's New Modal -->
     @include('admin.components.system-update-modal')
 
+    <!-- Global Set Your Password Popup Modal -->
+    @include('admin.components.set-password-modal')
+
     @stack('scripts')
 
     <!-- Live Real-Time Toast Container -->
     <div id="liveNotificationToastContainer"
-        class="fixed top-20 right-8 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-full"></div>
+        class="fixed top-20 right-6 z-[9999998] flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100vw-2rem)]"></div>
     <!-- Lightbox3 Image Preview Plugin -->
     @include('partials.lightbox3')
 </body>

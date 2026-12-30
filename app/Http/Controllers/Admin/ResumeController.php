@@ -163,61 +163,91 @@ class ResumeController extends Controller
             ? round($fileSize / 1048576, 2) . ' MB' 
             : round($fileSize / 1024, 1) . ' KB';
 
-        $relativePath = uploadFile($file, 'uploads/resume', 'cv');
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+        $oldUserPdf = $user->resume_pdf_file;
+
+        $relativePath = uploadFile($file, "uploads/resume/user_{$user->id}", 'cv');
         if (! $relativePath) {
             flash()->danger('Failed to upload PDF resume file.');
 
             return redirect()->back();
         }
 
-        // Copy to public/resume.pdf for direct asset fallback
-        try {
-            copy(public_path($relativePath), public_path('resume.pdf'));
-        } catch (\Throwable $e) {
-            // continue even if copy fails
+        // Remove only this user's previous PDF file
+        if ($oldUserPdf && $oldUserPdf !== $relativePath && file_exists(public_path($oldUserPdf))) {
+            @unlink(public_path($oldUserPdf));
         }
 
-        SiteSetting::set('resume_pdf_file', $relativePath, 'resume');
-        SiteSetting::set('resume_pdf_name', $originalName, 'resume');
-        SiteSetting::set('resume_pdf_size', $formattedSize, 'resume');
-        SiteSetting::set('resume_pdf_updated_at', now()->toDateTimeString(), 'resume');
+        $now = now();
+        $user->update([
+            'resume_pdf_file' => $relativePath,
+            'resume_pdf_name' => $originalName,
+            'resume_pdf_size' => $formattedSize,
+            'resume_pdf_updated_at' => $now,
+        ]);
+
+        // Keep public site fallback synced only for the Superadmin owner
+        if ($user->isSuperAdmin()) {
+            try {
+                copy(public_path($relativePath), public_path('resume.pdf'));
+            } catch (\Throwable $e) {
+                // continue even if copy fails
+            }
+
+            SiteSetting::set('resume_pdf_file', $relativePath, 'resume');
+            SiteSetting::set('resume_pdf_name', $originalName, 'resume');
+            SiteSetting::set('resume_pdf_size', $formattedSize, 'resume');
+            SiteSetting::set('resume_pdf_updated_at', $now->toDateTimeString(), 'resume');
+        }
 
         \App\Models\Notification::record([
-            'user_id' => Auth::id(),
+            'user_id' => $user->id,
             'type' => 'resume',
-            'title' => 'CV / Resume PDF Uploaded',
-            'message' => "Document '{$originalName}' ({$formattedSize}) was uploaded and published for download.",
-            'action_url' => route('admin.resume.index'),
+            'title' => 'Personal CV Uploaded',
+            'message' => "{$user->name} ({$user->email}) uploaded a new resume PDF named \"{$originalName}\" ({$formattedSize}) to their personal profile. This file is now the active CV downloaded when signed in to this account." . ($user->isSuperAdmin() ? ' Because this was uploaded by a Superadmin, it also updates the public guest Download CV file.' : ''),
+            'action_url' => route('admin.account'),
             'icon' => 'folder',
             'color' => 'emerald',
         ]);
 
-        flash()->success('CV / Resume PDF "' . $originalName . '" (' . $formattedSize . ') uploaded successfully!');
+        flash()->success('Your CV / Resume PDF "' . $originalName . '" (' . $formattedSize . ') uploaded successfully!');
 
         return redirect()->back();
     }
 
     /**
-     * Delete or reset uploaded CV / Resume PDF.
+     * Delete or reset the authenticated user's uploaded CV / Resume PDF.
      */
     public function deletePdf(): RedirectResponse
     {
-        $pdfPath = SiteSetting::get('resume_pdf_file');
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+        $pdfPath = $user->resume_pdf_file;
         if ($pdfPath && file_exists(public_path($pdfPath))) {
             @unlink(public_path($pdfPath));
         }
 
-        SiteSetting::set('resume_pdf_file', '', 'resume');
-        SiteSetting::set('resume_pdf_name', '', 'resume');
-        SiteSetting::set('resume_pdf_size', '', 'resume');
-        SiteSetting::set('resume_pdf_updated_at', '', 'resume');
+        $user->update([
+            'resume_pdf_file' => null,
+            'resume_pdf_name' => null,
+            'resume_pdf_size' => null,
+            'resume_pdf_updated_at' => null,
+        ]);
+
+        if ($user->isSuperAdmin()) {
+            SiteSetting::set('resume_pdf_file', '', 'resume');
+            SiteSetting::set('resume_pdf_name', '', 'resume');
+            SiteSetting::set('resume_pdf_size', '', 'resume');
+            SiteSetting::set('resume_pdf_updated_at', '', 'resume');
+        }
 
         \App\Models\Notification::record([
-            'user_id' => Auth::id(),
+            'user_id' => $user->id,
             'type' => 'resume',
-            'title' => 'CV / Resume PDF Removed',
-            'message' => 'The uploaded CV / Resume PDF was deleted from storage.',
-            'action_url' => route('admin.resume.index'),
+            'title' => 'Personal CV Removed',
+            'message' => "{$user->name} ({$user->email}) deleted their uploaded resume PDF from their account. No other user's resume was affected. A new PDF can be uploaded at any time from Account Settings.",
+            'action_url' => route('admin.account'),
             'icon' => 'folder',
             'color' => 'rose',
         ]);

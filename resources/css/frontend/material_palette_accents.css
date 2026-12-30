@@ -1908,3 +1908,89 @@ html.light #hero a.rounded-full.bg-\[\#181233\]:hover svg,
     color: var(--theme-on-primary, #ffffff) !important;
     fill: currentColor !important;
 }
+
+/* ==========================================================================
+   10. UNIVERSAL MATERIAL PALETTE, HOVER & LIGHT/DARK MODE SUPPORT FOR UPLOADED THEMES
+   ========================================================================== */
+body:has(.custom-uploaded-theme),
+body:has(.custom-theme-fallback-page) {
+    --bs-primary: var(--theme-primary, #38bdf8);
+    --bs-link-hover-color: var(--theme-primary, #38bdf8);
+}
+
+.custom-uploaded-theme .btn,
+.custom-uploaded-theme a,
+.custom-uploaded-theme button,
+.custom-uploaded-theme .card,
+.custom-uploaded-theme .custom-theme-surface {
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.custom-uploaded-theme .text-primary,
+.custom-theme-fallback-page .text-primary,
+.custom-uploaded-theme .custom-theme-accent {
+    color: var(--theme-primary, #38bdf8) !important;
+}
+html.light .custom-uploaded-theme .text-primary,
+html.light .custom-theme-fallback-page .text-primary,
+html.light .custom-uploaded-theme .custom-theme-accent,
+[color-scheme="light"] .custom-uploaded-theme .text-primary,
+[color-scheme="light"] .custom-theme-fallback-page .text-primary {
+    color: color-mix(in srgb, var(--theme-primary, #38bdf8) 76%, #0f172a) !important;
+}
+
+.custom-uploaded-theme .bg-primary,
+.custom-uploaded-theme .btn-primary,
+.custom-uploaded-theme .custom-theme-btn,
+.custom-uploaded-theme #backToTop,
+.custom-uploaded-theme .back-to-top {
+    background-color: var(--theme-primary, #38bdf8) !important;
+    border-color: var(--theme-primary, #38bdf8) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+}
+.custom-uploaded-theme .btn-primary:hover,
+.custom-uploaded-theme .custom-theme-btn:hover,
+.custom-uploaded-theme #backToTop:hover,
+.custom-uploaded-theme .back-to-top:hover {
+    background-color: color-mix(in srgb, var(--theme-primary, #38bdf8) 84%, #0f172a) !important;
+    border-color: var(--theme-primary, #38bdf8) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    box-shadow: 0 12px 26px -6px var(--theme-primary-glow, rgba(56, 189, 248, 0.45)) !important;
+}
+
+.custom-uploaded-theme .btn-outline-primary {
+    border-color: var(--theme-primary, #38bdf8) !important;
+    color: var(--theme-primary, #38bdf8) !important;
+}
+html.light .custom-uploaded-theme .btn-outline-primary,
+[color-scheme="light"] .custom-uploaded-theme .btn-outline-primary {
+    color: color-mix(in srgb, var(--theme-primary, #38bdf8) 76%, #0f172a) !important;
+}
+.custom-uploaded-theme .btn-outline-primary:hover {
+    background-color: var(--theme-primary, #38bdf8) !important;
+    border-color: var(--theme-primary, #38bdf8) !important;
+    color: var(--theme-on-primary, #ffffff) !important;
+    box-shadow: 0 10px 24px -6px var(--theme-primary-glow, rgba(56, 189, 248, 0.4)) !important;
+}
+
+.custom-uploaded-theme nav a:hover,
+.custom-uploaded-theme .nav-link:hover,
+.custom-uploaded-theme .nav-link.active,
+.custom-theme-fallback-page nav a:hover,
+.custom-theme-fallback-page nav a.nav-link-active {
+    color: var(--theme-primary, #38bdf8) !important;
+}
+html.light .custom-uploaded-theme nav a:hover,
+html.light .custom-uploaded-theme .nav-link:hover,
+html.light .custom-uploaded-theme .nav-link.active,
+[color-scheme="light"] .custom-uploaded-theme nav a:hover,
+[color-scheme="light"] .custom-uploaded-theme .nav-link:hover {
+    color: color-mix(in srgb, var(--theme-primary, #38bdf8) 76%, #0f172a) !important;
+}
+
+.custom-uploaded-theme .card:hover,
+.custom-theme-fallback-page .custom-theme-surface:hover,
+.custom-uploaded-theme .border.rounded:hover {
+    border-color: color-mix(in srgb, var(--theme-primary, #38bdf8) 55%, transparent) !important;
+    box-shadow: 0 16px 34px -10px var(--theme-primary-glow, rgba(56, 189, 248, 0.28)) !important;
+}

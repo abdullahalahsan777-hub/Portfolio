@@ -114,6 +114,18 @@
       "title": "Post-Deploy Test Suite & Verification Checklist",
       "path": ".agents/skills/post-deploy-verification.md",
       "globs": ["tests/**/*.php", "phpunit.xml"]
+    },
+    {
+      "id": "uploaded-theme-architecture",
+      "title": "Uploaded Theme Architecture, Style Isolation & 4-Persona Workflow",
+      "path": ".agents/skills/uploaded-theme-architecture.md",
+      "globs": [
+        "app/Services/ThemePackageService.php",
+        "app/Services/ThemeAiPersonaReviewer.php",
+        "resources/css/uploaded_theme_host.css",
+        "resources/views/frontend/layouts/frontend.blade.php",
+        "public/themes/**"
+      ]
     }
   ],
   "personas": [

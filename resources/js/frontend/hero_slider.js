@@ -29,13 +29,14 @@ export function initHeroSliders() {
             currentIndex = ((newIndex % total) + total) % total;
 
             slides.forEach((slide, idx) => {
+                slide.classList.remove('hero-slide-active');
                 if (idx === currentIndex) {
-                    slide.classList.remove('hero-slide-active');
-                    // Trigger reflow so directional CSS keyframes restart freshly on slide change
-                    void slide.offsetWidth;
-                    slide.classList.add('hero-slide-active');
-                } else {
-                    slide.classList.remove('hero-slide-active');
+                    // Restart directional CSS keyframes on next frame without forcing synchronous reflow
+                    requestAnimationFrame(() => {
+                        if (currentIndex === idx) {
+                            slide.classList.add('hero-slide-active');
+                        }
+                    });
                 }
             });
 

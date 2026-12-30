@@ -29,6 +29,17 @@ use ZipArchive;
 
 class ThemePackageService
 {
+    private ReactIconSvgConverter $iconConverter;
+    private ThemeAiPersonaReviewer $personaReviewer;
+
+    public function __construct(
+        ?ReactIconSvgConverter $iconConverter = null,
+        ?ThemeAiPersonaReviewer $personaReviewer = null
+    ) {
+        $this->iconConverter = $iconConverter ?? new ReactIconSvgConverter();
+        $this->personaReviewer = $personaReviewer ?? new ThemeAiPersonaReviewer();
+    }
+
     /**
      * Core built-in plugins in public/assets/plugins/ that uploaded themes must never overwrite or delete.
      */
@@ -116,27 +127,36 @@ class ThemePackageService
             'created_at' => now()->toDateTimeString(),
         ]);
 
+        ProcessUploadedThemeJob::dispatch($jobId, $queuedZipPath, $meta, $userId);
+
+        $cliWorkerLaunched = $this->launchBackgroundQueueWorker();
+        $queueDriver = (string) config('queue.default', 'sync');
+
+        $jobRecord = SiteSetting::upsertThemeUploadJob($jobId, [
+            'queue_driver' => $queueDriver,
+            'cli_worker_launched' => $cliWorkerLaunched,
+        ]);
+
         $this->notifyThemeEvent(
             'upload.queued',
-            "Theme Upload Queued (1/4): {$displayTitle}",
-            "{$uploaderName} ({$uploaderRole}) uploaded '{$originalName}' ({$normalizedKey}) for background CLI installation.",
+            "Theme Upload Queued (1/7): {$displayTitle}",
+            "{$uploaderName} ({$uploaderRole}) uploaded '{$originalName}' ({$normalizedKey}) to queue '{$queueDriver}'" . ($cliWorkerLaunched ? ' with background CLI worker launched.' : ' (sync/worker execution pending).'),
             $userId,
             [
                 'action' => 'upload',
                 'step' => 1,
-                'total_steps' => 4,
+                'total_steps' => 7,
                 'job_id' => $jobId,
                 'theme_key' => $normalizedKey,
                 'theme_title' => $displayTitle,
+                'zip_filename' => $originalName,
+                'queue_driver' => $queueDriver,
+                'cli_worker_launched' => $cliWorkerLaunched,
             ],
             'settings',
             'sky',
             true
         );
-
-        ProcessUploadedThemeJob::dispatch($jobId, $queuedZipPath, $meta, $userId);
-
-        $this->launchBackgroundQueueWorker();
 
         return $jobRecord;
     }
@@ -212,16 +232,26 @@ class ThemePackageService
             $analyzedMeta = $this->analyzeThemeAppearance($sourceRoot, $title, $manifest);
             $accentInput = trim((string) ($meta['accent_color'] ?? ''));
             $accent = $accentInput !== '' ? $this->normalizeHexColor($accentInput) : $analyzedMeta['accent'];
+            if ($accentInput !== '') {
+                $analyzedMeta['accent'] = $accent;
+                $analyzedMeta['on_accent'] = $this->calculateYiq($accent) >= 128 ? '#0f172a' : '#ffffff';
+                $analyzedMeta['swatches'] = array_values(array_unique([$analyzedMeta['bg_color'], $accent, $analyzedMeta['text_color']]));
+            }
             $descInput = trim((string) ($meta['description'] ?? ''));
             $description = $descInput !== '' ? $descInput : $analyzedMeta['description'];
             $swatches = $analyzedMeta['swatches'];
 
             $actorUserId = isset($meta['uploaded_by']) && is_numeric($meta['uploaded_by']) ? (int) $meta['uploaded_by'] : null;
 
-            $result = $this->scaffoldThemeFromDirectory($sourceRoot, $themeKey, $title, $accent, $description, $manifest);
+            $result = $this->scaffoldThemeFromDirectory($sourceRoot, $themeKey, $title, $accent, $description, $manifest, $analyzedMeta);
 
             // Analyze all extracted pages, gather documents, create PHP Seeder file, and seed into database
             $documents = $this->analyzeThemeDocuments($sourceRoot, $themeKey, $title, $description, $result['assets'] ?? []);
+            $this->pushThemeContent($documents['theme_contents'], $themeKey, 'general', 'colors', 'theme_bg_color', $analyzedMeta['bg_color']);
+            $this->pushThemeContent($documents['theme_contents'], $themeKey, 'general', 'colors', 'theme_surface_color', $analyzedMeta['surface_color']);
+            $this->pushThemeContent($documents['theme_contents'], $themeKey, 'general', 'colors', 'theme_text_color', $analyzedMeta['text_color']);
+            $this->pushThemeContent($documents['theme_contents'], $themeKey, 'general', 'colors', 'theme_accent_color', $accent);
+
             if ($descInput === '' && $description === $analyzedMeta['fallback_description']) {
                 $richIntro = trim((string) ($documents['theme_contents']['hero_subtitle'] ?? ($documents['theme_contents']['about_description'] ?? '')));
                 if ($richIntro !== '') {
@@ -231,23 +261,32 @@ class ThemePackageService
 
             if ($jobId) {
                 SiteSetting::upsertThemeUploadJob($jobId, [
-                    'stage' => 'Extracted views, CSS, JS, and theme plugins. Generating database Seeder...',
+                    'stage' => 'Verified page text & background colors, extracted views/CSS/JS/plugins. Seeding DB...',
                 ]);
             }
 
             $this->notifyThemeEvent(
                 'upload.extracted',
-                "Theme Files & Plugins Extracted (2/4): {$title}",
-                "Scaffolded " . count($result['pages'] ?? []) . " view(s), " . count($result['css_files'] ?? []) . " CSS, " . count($result['js_files'] ?? []) . " JS, and " . count($result['plugins'] ?? []) . " plugin(s) into public/assets/plugins.",
+                "Theme Files, Icons & Colors Checked (3/7): {$title}",
+                "Scaffolded " . count($result['pages'] ?? []) . " view(s), " . count($result['plugins'] ?? []) . " plugin(s), converted React SVG icons. Colors verified: bg {$analyzedMeta['bg_color']}, text {$analyzedMeta['text_color']}, accent {$accent}.",
                 $actorUserId,
                 [
                     'action' => 'upload',
-                    'step' => 2,
-                    'total_steps' => 4,
+                    'step' => 3,
+                    'total_steps' => 7,
                     'job_id' => $jobId,
                     'theme_key' => $themeKey,
                     'theme_title' => $title,
+                    'pages_count' => count($result['pages'] ?? []),
                     'plugins' => $result['plugins'] ?? [],
+                    'color_config' => [
+                        'bg_color' => $analyzedMeta['bg_color'],
+                        'surface_color' => $analyzedMeta['surface_color'],
+                        'text_color' => $analyzedMeta['text_color'],
+                        'accent' => $accent,
+                        'is_dark' => $analyzedMeta['is_dark'],
+                        'contrast_adjusted' => $analyzedMeta['contrast_adjusted'],
+                    ],
                 ],
                 'settings',
                 'indigo',
@@ -255,30 +294,71 @@ class ThemePackageService
             );
 
             $seederInfo = $this->generateAndRunThemeSeeder($themeKey, $title, $documents);
+            $seededTotal = (int) array_sum($seederInfo['counts'] ?? []);
 
             if ($jobId) {
                 SiteSetting::upsertThemeUploadJob($jobId, [
-                    'stage' => 'Generated seeder and seeded database records. Finalizing registration...',
+                    'stage' => 'Generated seeder and seeded database records. Running 4-persona AI design & code review...',
                 ]);
             }
 
             $this->notifyThemeEvent(
                 'upload.seeded',
-                "Theme Analyzed & Seeded (3/4): {$title}",
-                "Generated {$seederInfo['seeder_file']} and seeded " . array_sum($seederInfo['counts'] ?? []) . " database record(s) for '{$themeKey}'.",
+                "Theme Analyzed & Database Seeded (4/7): {$title}",
+                "Generated {$seederInfo['seeder_file']} and seeded {$seededTotal} database record(s) for '{$themeKey}'.",
                 $actorUserId,
                 [
                     'action' => 'upload',
-                    'step' => 3,
-                    'total_steps' => 4,
+                    'step' => 4,
+                    'total_steps' => 7,
                     'job_id' => $jobId,
                     'theme_key' => $themeKey,
                     'theme_title' => $title,
                     'seeder_file' => $seederInfo['seeder_file'],
                     'seeded_summary' => $seederInfo['counts'] ?? [],
+                    'seeded_total' => $seededTotal,
                 ],
                 'settings',
                 'purple',
+                true
+            );
+
+            $aiReview = $this->personaReviewer->reviewAndRefine(
+                $themeKey,
+                $title,
+                $analyzedMeta + ['accent' => $accent],
+                $result,
+                $seederInfo
+            );
+            $personaTitles = array_values(array_filter(array_map(
+                static fn (mixed $p): string => is_array($p) ? (string) ($p['title'] ?? $p['id'] ?? '') : (string) $p,
+                $aiReview['personas_applied'] ?? []
+            )));
+
+            if ($jobId) {
+                SiteSetting::upsertThemeUploadJob($jobId, [
+                    'stage' => 'Completed design, contrast, and stylesheet isolation checks via uploaded_theme_host.css. Registering theme...',
+                ]);
+            }
+
+            $this->notifyThemeEvent(
+                'upload.ai_reviewed',
+                "Design & Contrast Check Complete (5/7): {$title}",
+                "Theme \"{$title}\" (key: {$themeKey}) passed layout, contrast, and stylesheet isolation checks using uploaded_theme_host.css across " . count($personaTitles) . " review areas (" . implode(', ', $personaTitles) . ").",
+                $actorUserId,
+                [
+                    'action' => 'upload',
+                    'step' => 5,
+                    'total_steps' => 7,
+                    'job_id' => $jobId,
+                    'theme_key' => $themeKey,
+                    'theme_title' => $title,
+                    'ai_personas' => $personaTitles,
+                    'style_isolation' => $aiReview['style_isolation'] ?? 'uploaded_theme_host.css',
+                    'ai_review_report' => "public/themes/{$themeKey}/ai-persona-review.json",
+                ],
+                'settings',
+                'cyan',
                 true
             );
 
@@ -286,13 +366,14 @@ class ThemePackageService
             $uploaderIsSuperAdmin = (bool) ($meta['uploaded_by_superadmin'] ?? ($uploader instanceof User && $uploader->isSuperAdmin()));
             $uploaderRole = (string) ($meta['uploaded_by_role'] ?? ($uploader instanceof User ? ($uploaderIsSuperAdmin ? 'superadmin' : ($uploader->role ?? 'user')) : 'user'));
             $uploaderName = (string) ($meta['uploaded_by_name'] ?? ($uploader?->name ?? 'System'));
+            $detectedMode = ! empty($analyzedMeta['is_dark']) ? 'dark' : 'light';
 
             SiteSetting::registerCustomTheme($themeKey, [
                 'name' => $title,
                 'short' => Str::limit($title, 18, ''),
                 'color' => $accent,
                 'accent' => $accent,
-                'active_bg' => '#0f172a',
+                'active_bg' => $analyzedMeta['active_bg'],
                 'desc_class' => 'text-slate-400',
                 'label_class' => 'text-sky-300',
                 'badge' => 'bg-sky-500/20 text-sky-300 border-sky-500/30',
@@ -300,6 +381,20 @@ class ThemePackageService
                 'description' => e($description),
                 'swatches' => $swatches,
                 'palette_name' => $analyzedMeta['palette_name'],
+                'default_mode' => $detectedMode,
+                'color_config' => [
+                    'bg_color' => $analyzedMeta['bg_color'],
+                    'surface_color' => $analyzedMeta['surface_color'],
+                    'text_color' => $analyzedMeta['text_color'],
+                    'muted_text_color' => $analyzedMeta['muted_text_color'],
+                    'border_color' => $analyzedMeta['border_color'],
+                    'input_bg' => $analyzedMeta['input_bg'],
+                    'accent' => $accent,
+                    'on_accent' => $analyzedMeta['on_accent'],
+                    'is_dark' => $analyzedMeta['is_dark'],
+                    'default_mode' => $detectedMode,
+                    'contrast_adjusted' => $analyzedMeta['contrast_adjusted'],
+                ],
                 'icon' => 'sparkles',
                 'is_custom' => true,
                 'uploaded_by' => $actorUserId,
@@ -316,16 +411,48 @@ class ThemePackageService
                 'seeder_file' => $seederInfo['seeder_file'],
                 'seeder_class' => $seederInfo['seeder_class'],
                 'seeded_summary' => $seederInfo['counts'],
+                'ai_review' => $aiReview,
                 'uploaded_at' => now()->toDateTimeString(),
             ]);
+
+            SiteSetting::set('active_theme', $themeKey, 'theme');
+            SiteSetting::set('theme_mode', $detectedMode, 'theme');
+            if (function_exists('session') && app()->bound('session') && session()->isStarted()) {
+                if (session()->has('user_theme')) {
+                    session(['user_theme' => $themeKey]);
+                }
+                session(['user_theme_mode' => $detectedMode]);
+            }
+
+            $this->notifyThemeEvent(
+                'upload.registered',
+                "Theme Registered & Activated (6/7): {$title}",
+                "Registered '{$themeKey}' in Theme Settings, auto-detected {$detectedMode} mode, and activated it automatically ({$uploaderRole}: {$uploaderName}).",
+                $actorUserId,
+                [
+                    'action' => 'upload',
+                    'step' => 6,
+                    'total_steps' => 7,
+                    'job_id' => $jobId,
+                    'theme_key' => $themeKey,
+                    'theme_title' => $title,
+                    'active_theme' => $themeKey,
+                    'theme_mode' => $detectedMode,
+                ],
+                'settings',
+                'emerald',
+                true
+            );
 
             return $result + [
                 'theme_key' => $themeKey,
                 'name' => $title,
                 'accent' => $accent,
+                'default_mode' => $detectedMode,
                 'seeder_file' => $seederInfo['seeder_file'],
                 'seeder_class' => $seederInfo['seeder_class'],
                 'seeded_summary' => $seederInfo['counts'],
+                'ai_review' => $aiReview,
             ];
         } finally {
             if ($deleteSourceZip && File::exists($zipPath)) {
@@ -431,10 +558,15 @@ class ThemePackageService
                 }
             }
 
-            // Include generated database seeder if present for this theme
+            // Include generated database seeder and AI review report if present
             $seederRel = $meta['seeder_file'] ?? null;
             if (is_string($seederRel) && File::exists(base_path($seederRel))) {
                 $zip->addFile(base_path($seederRel), 'seeders/' . basename($seederRel));
+            }
+
+            $aiReviewPath = public_path("themes/{$themeKey}/ai-persona-review.json");
+            if (File::exists($aiReviewPath)) {
+                $zip->addFile($aiReviewPath, 'ai-persona-review.json');
             }
 
             $manifestPayload = json_encode([
@@ -442,6 +574,7 @@ class ThemePackageService
                 'name' => $meta['name'] ?? $themeKey,
                 'short' => $meta['short'] ?? $themeKey,
                 'accent' => $meta['color'] ?? '#00e5ff',
+                'color_config' => $meta['color_config'] ?? [],
                 'description' => strip_tags((string) ($meta['description'] ?? '')),
                 'is_custom' => ! SiteSetting::isDefaultTheme($themeKey),
                 'views' => $viewFiles,
@@ -451,6 +584,7 @@ class ThemePackageService
                 'plugins' => $pluginNames,
                 'plugin_files' => $exportedPluginFiles,
                 'seeder_file' => $seederRel,
+                'ai_review' => $meta['ai_review'] ?? null,
                 'exported_at' => now()->toIso8601String(),
             ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 
@@ -503,7 +637,8 @@ class ThemePackageService
     }
 
     /**
-     * Notify Superadmins and Admins on every theme lifecycle stage.
+     * Notify every Superadmin and Admin (with independent per-recipient notification records
+     * so each has isolated read state, unread badge counts, and live broadcasts), plus the actor.
      *
      * @param array<string, mixed> $extraData
      */
@@ -518,15 +653,27 @@ class ThemePackageService
         bool $sync = false
     ): void {
         $actor = $actorUserId ? User::find($actorUserId) : null;
-        $recipientAdminIds = User::query()
+        $adminRecipients = User::query()
             ->where(function ($q) {
                 $q->whereIn('role', ['superadmin', 'admin'])
                     ->orWhere('id', 1);
             })
+            ->get(['id', 'name', 'role']);
+
+        $recipientAdminIds = $adminRecipients
             ->pluck('id')
             ->map(fn ($id) => (int) $id)
+            ->unique()
             ->values()
             ->all();
+
+        $recipients = [];
+        foreach ($adminRecipients as $adminUser) {
+            $recipients[(int) $adminUser->id] = $adminUser->isSuperAdmin() ? 'superadmin' : ($adminUser->role ?? 'admin');
+        }
+        if ($actor instanceof User && ! isset($recipients[(int) $actor->id])) {
+            $recipients[(int) $actor->id] = $actor->role ?? 'user';
+        }
 
         $actionUrl = null;
         try {
@@ -535,29 +682,57 @@ class ThemePackageService
             $actionUrl = '/admin/settings/theme';
         }
 
-        $payload = [
-            'user_id' => $actorUserId,
-            'type' => 'settings',
-            'title' => $title,
-            'message' => $message,
-            'action_url' => $actionUrl,
-            'icon' => $icon,
-            'color' => $color,
-            'data' => array_merge($extraData, [
-                'module' => 'theme',
-                'event' => $event,
-                'actor_id' => $actorUserId,
-                'actor_name' => $actor?->name ?? 'System',
-                'actor_role' => $actor instanceof User ? ($actor->isSuperAdmin() ? 'superadmin' : ($actor->role ?? 'user')) : 'system',
-                'notify_roles' => ['superadmin', 'admin'],
-                'notified_admin_ids' => $recipientAdminIds,
-            ]),
-        ];
+        $baseData = array_merge($extraData, [
+            'module' => 'theme',
+            'event' => $event,
+            'actor_id' => $actorUserId,
+            'actor_name' => $actor?->name ?? 'System',
+            'actor_role' => $actor instanceof User ? ($actor->isSuperAdmin() ? 'superadmin' : ($actor->role ?? 'user')) : 'system',
+            'notify_roles' => ['superadmin', 'admin'],
+            'notified_admin_ids' => $recipientAdminIds,
+        ]);
 
-        if ($sync) {
-            Notification::recordSync($payload);
-        } else {
-            Notification::record($payload);
+        if (empty($recipients)) {
+            $fallbackPayload = [
+                'user_id' => $actorUserId,
+                'type' => 'settings',
+                'title' => $title,
+                'message' => $message,
+                'action_url' => $actionUrl,
+                'icon' => $icon,
+                'color' => $color,
+                'data' => $baseData,
+            ];
+
+            if ($sync) {
+                Notification::recordSync($fallbackPayload);
+            } else {
+                Notification::record($fallbackPayload);
+            }
+
+            return;
+        }
+
+        foreach ($recipients as $recipientId => $recipientRole) {
+            $payload = [
+                'user_id' => $recipientId,
+                'type' => 'settings',
+                'title' => $title,
+                'message' => $message,
+                'action_url' => $actionUrl,
+                'icon' => $icon,
+                'color' => $color,
+                'data' => array_merge($baseData, [
+                    'target_user_id' => $recipientId,
+                    'target_user_role' => $recipientRole,
+                ]),
+            ];
+
+            if ($sync) {
+                Notification::recordSync($payload);
+            } else {
+                Notification::record($payload);
+            }
         }
     }
 
@@ -613,13 +788,13 @@ class ThemePackageService
 
         $this->notifyThemeEvent(
             'delete.queued',
-            "Theme Removal Queued (1/4): {$themeTitle}",
+            "Theme Removal Queued (1/5): {$themeTitle}",
             "{$actorName} ({$actorRole}) queued background deletion for uploaded theme '{$themeKey}'.",
             $userId,
             [
                 'action' => 'delete',
                 'step' => 1,
-                'total_steps' => 4,
+                'total_steps' => 5,
                 'job_id' => $jobId,
                 'theme_key' => $themeKey,
                 'theme_title' => $themeTitle,
@@ -735,13 +910,13 @@ class ThemePackageService
 
         $this->notifyThemeEvent(
             'delete.files_removed',
-            "Theme Files & Plugins Removed (2/4): {$themeTitle}",
+            "Theme Files & Plugins Removed (3/5): {$themeTitle}",
             "Removed views, CSS/JS, public assets, seeder, and " . count($deletedPlugins) . " plugin folder(s) for '{$themeKey}'.",
             $actorUserId,
             [
                 'action' => 'delete',
-                'step' => 2,
-                'total_steps' => 4,
+                'step' => 3,
+                'total_steps' => 5,
                 'job_id' => $jobId,
                 'theme_key' => $themeKey,
                 'theme_title' => $themeTitle,
@@ -787,13 +962,13 @@ class ThemePackageService
 
         $this->notifyThemeEvent(
             'delete.database_cleaned',
-            "Theme Database Cleaned (3/4): {$themeTitle}",
+            "Theme Database Cleaned (4/5): {$themeTitle}",
             "Deleted {$deletedDbRows} seeded database record(s) and unregistered '{$themeKey}' from Theme Settings.",
             $actorUserId,
             [
                 'action' => 'delete',
-                'step' => 3,
-                'total_steps' => 4,
+                'step' => 4,
+                'total_steps' => 5,
                 'job_id' => $jobId,
                 'theme_key' => $themeKey,
                 'theme_title' => $themeTitle,
@@ -815,10 +990,10 @@ class ThemePackageService
     /**
      * Spawn a non-blocking detached CLI background queue worker when using async queue drivers.
      */
-    private function launchBackgroundQueueWorker(): void
+    private function launchBackgroundQueueWorker(): bool
     {
         if (config('queue.default') === 'sync' || app()->runningUnitTests()) {
-            return;
+            return false;
         }
 
         $phpBin = PHP_BINARY;
@@ -833,10 +1008,13 @@ class ThemePackageService
             $handle = @popen('start "" /B ' . $cmd . ' > NUL 2>&1', 'r');
             if (is_resource($handle)) {
                 pclose($handle);
+                return true;
             }
-        } else {
-            @exec($cmd . ' > /dev/null 2>&1 &');
+            return false;
         }
+
+        @exec($cmd . ' > /dev/null 2>&1 &');
+        return true;
     }
 
     /**
@@ -902,7 +1080,10 @@ class ThemePackageService
             if ($pageSlug === 'home') {
                 $ctaText = $this->firstNodeText($xpath, '//main//a | //section//a');
                 $ctaHref = $this->firstNodeAttr($xpath, '//main//a | //section//a', 'href') ?: '#contact';
-                $footerCopy = $this->firstNodeText($xpath, '//footer//p | //footer');
+                $footerCopy = $this->firstNodeText(
+                    $xpath,
+                    '//footer//*[contains(.,"©")] | //footer//p | //footer | //*[contains(translate(@class,"COPYRIGHT","copyright"),"copyright")]//p | //*[contains(translate(@class,"COPYRIGHT","copyright"),"copyright")]'
+                );
 
                 $this->pushThemeContent($documents['theme_contents'], $themeKey, 'home', 'hero', 'site_title', $docTitle ?: $title);
                 $this->pushThemeContent($documents['theme_contents'], $themeKey, 'home', 'hero', 'site_logo_text', $title);
@@ -916,9 +1097,8 @@ class ThemePackageService
                 if ($firstImg) {
                     $this->pushThemeContent($documents['theme_contents'], $themeKey, 'home', 'hero', 'hero_image', $firstImg, 'image');
                 }
-                if ($footerCopy) {
-                    $this->pushThemeContent($documents['theme_contents'], $themeKey, 'general', 'footer', 'copyright_text', Str::limit($footerCopy, 200));
-                }
+                $resolvedCopyright = $footerCopy !== '' ? Str::limit($footerCopy, 200) : ('© ' . date('Y') . ' ' . $title . '. All Rights Reserved.');
+                $this->pushThemeContent($documents['theme_contents'], $themeKey, 'general', 'footer', 'copyright_text', $resolvedCopyright);
 
                 $documents['sliders'][] = [
                     'theme' => $themeKey,
@@ -1437,9 +1617,11 @@ PHP;
     }
 
     /**
-     * Analyze extracted files and build views, CSS, JS, and public assets cleanly.
+     * Analyze extracted files and build views, CSS, JS, color tokens, and public assets cleanly.
      *
-     * @return array{css_files:array<int,string>,js_files:array<int,string>,pages:array<int,string>,assets:array<int,string>}
+     * @param array<string, mixed> $manifest
+     * @param array<string, mixed> $colorConfig
+     * @return array<string, mixed>
      */
     private function scaffoldThemeFromDirectory(
         string $sourceRoot,
@@ -1447,7 +1629,8 @@ PHP;
         string $title,
         string $accent,
         string $description,
-        array $manifest
+        array $manifest,
+        array $colorConfig = []
     ): array {
         $viewBase = resource_path("views/frontend/themes/{$themeKey}");
         $cssSourceDir = resource_path("css/frontend/{$themeKey}");
@@ -1527,7 +1710,11 @@ PHP;
             if ($ext === 'css') {
                 $cleanCssRel = $this->stripLeadingDirectoryPrefix($rel, ['css/frontend/', 'css/']);
                 $rawCss = File::get($file->getRealPath());
+                $isFrameworkCss = preg_match('/(?:bootstrap|normalize|reset|animate|tailwind)/i', $cleanCssRel) === 1;
                 $rewrittenCss = $this->rewriteCssUrls($rawCss, $themeKey);
+                if (! $isFrameworkCss) {
+                    $rewrittenCss = $this->rewriteCssForDynamicMaterialPalette($rewrittenCss, $accent);
+                }
 
                 $destSource = $cssSourceDir . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $cleanCssRel);
                 $destPublic = $publicCssDir . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $cleanCssRel);
@@ -1564,10 +1751,28 @@ PHP;
             }
         }
 
-        $baseThemeCss = $this->buildThemeEntryCss($themeKey, $accent);
+        $baseThemeCss = $this->buildThemeEntryCss($themeKey, $accent, $colorConfig);
         File::put(resource_path("css/frontend/{$themeKey}.css"), $baseThemeCss);
         File::put("{$publicCssDir}/{$themeKey}_theme_base.css", $baseThemeCss);
         array_unshift($cssFiles, "themes/{$themeKey}/css/{$themeKey}_theme_base.css");
+
+        if (! empty($colorConfig)) {
+            File::put(
+                public_path("themes/{$themeKey}/colors.json"),
+                (string) json_encode([
+                    'bg_color' => $colorConfig['bg_color'] ?? '#09101d',
+                    'surface_color' => $colorConfig['surface_color'] ?? '#111827',
+                    'text_color' => $colorConfig['text_color'] ?? '#f8fafc',
+                    'muted_text_color' => $colorConfig['muted_text_color'] ?? '#94a3b8',
+                    'border_color' => $colorConfig['border_color'] ?? 'rgba(255,255,255,0.14)',
+                    'input_bg' => $colorConfig['input_bg'] ?? 'rgba(0,0,0,0.35)',
+                    'accent' => $accent,
+                    'on_accent' => $colorConfig['on_accent'] ?? '#ffffff',
+                    'is_dark' => (bool) ($colorConfig['is_dark'] ?? true),
+                    'contrast_adjusted' => (bool) ($colorConfig['contrast_adjusted'] ?? false),
+                ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
+            );
+        }
 
         $baseThemeJs = "// Custom theme runtime bootstrap for {$themeKey}\nwindow.__PORTFOLIO_THEME__ = '{$themeKey}';\n";
         File::put(resource_path("js/frontend/{$themeKey}.js"), $baseThemeJs);
@@ -1576,20 +1781,28 @@ PHP;
             $jsFiles[] = "themes/{$themeKey}/js/{$themeKey}.js";
         }
 
+        // Write lightweight safe runtime guard so missing optional plugins never halt theme scripts or leave spinners visible
+        $runtimeGuardJs = $this->buildRuntimeGuardJs($themeKey);
+        File::put("{$publicJsDir}/00_runtime_guard.js", $runtimeGuardJs);
+        array_unshift($jsFiles, "themes/{$themeKey}/js/00_runtime_guard.js");
+
         $createdPages = [];
         $cdnScripts = [];
         $inlineHeadCss = '';
         if (! empty($bladeFiles)) {
             $createdPages = $this->importBladeTemplates($bladeFiles, $viewBase, $themeKey, $manifest);
         } elseif (! empty($htmlFiles)) {
-            [$createdPages, $cdnLinks, $cdnScripts, $inlineHeadCss] = $this->importHtmlTemplates($htmlFiles, $viewBase, $themeKey, $title, $cssFiles);
+            [$createdPages, $cdnLinks, $cdnScripts, $inlineHeadCss] = $this->importHtmlTemplates($htmlFiles, $viewBase, $themeKey, $title, $cssFiles, $colorConfig);
         } else {
             throw new RuntimeException('No HTML or Blade template files were found inside the uploaded ZIP archive.');
         }
 
         if ($inlineHeadCss !== '') {
             $headCssName = "{$themeKey}_inline_head.css";
-            $rewrittenHeadCss = $this->rewriteCssUrls($inlineHeadCss, $themeKey);
+            $rewrittenHeadCss = $this->rewriteCssForDynamicMaterialPalette(
+                $this->rewriteCssUrls($inlineHeadCss, $themeKey),
+                $accent
+            );
             File::put($cssSourceDir . DIRECTORY_SEPARATOR . $headCssName, $rewrittenHeadCss);
             File::put($publicCssDir . DIRECTORY_SEPARATOR . $headCssName, $rewrittenHeadCss);
             $cssFiles[] = "themes/{$themeKey}/css/{$headCssName}";
@@ -1651,6 +1864,10 @@ PHP;
             }
 
             $content = $this->sanitizeBladeMarkup(File::get($absPath));
+            $content = $this->sanitizePromoAdsAndOwnerBranding($content, $themeKey, (string) ($manifest['name'] ?? $themeKey));
+            $content = $this->rewriteHtmlAssetAndRouteLinks($content, $themeKey);
+            $content = $this->autoConfigureSettingsAndSocialLinks($content, $themeKey, (string) ($manifest['name'] ?? $themeKey));
+            $content = $this->iconConverter->convertHtmlIconsToReactSvg($content);
             if ($sourceThemeKey && $sourceThemeKey !== $themeKey) {
                 $content = str_replace(
                     ["frontend.themes.{$sourceThemeKey}", "images/themes/{$sourceThemeKey}", "themes/{$sourceThemeKey}"],
@@ -1671,9 +1888,10 @@ PHP;
     /**
      * @param array<string,string> $htmlFiles
      * @param array<int,string> $localCssFiles
+     * @param array<string, mixed> $colorConfig
      * @return array{0:array<int,string>,1:array<int,string>,2:array<int,string>,3:string}
      */
-    private function importHtmlTemplates(array $htmlFiles, string $viewBase, string $themeKey, string $title, array $localCssFiles = []): array
+    private function importHtmlTemplates(array $htmlFiles, string $viewBase, string $themeKey, string $title, array $localCssFiles = [], array $colorConfig = []): array
     {
         $imported = [];
         $cdnLinks = [];
@@ -1703,19 +1921,31 @@ PHP;
 
             $targetView = $this->mapHtmlFilenameToTargetView($relPath);
 
+            $bodyClass = '';
             $bodyHtml = $rawHtml;
-            if (preg_match('/<body\b[^>]*>(.*?)<\/body>/is', $rawHtml, $bodyMatch)) {
-                $bodyHtml = $bodyMatch[1];
+            if (preg_match('/<body\b([^>]*)>(.*?)<\/body>/is', $rawHtml, $bodyMatch)) {
+                if (preg_match('/\bclass\s*=\s*(["\'])(.*?)\1/is', $bodyMatch[1], $clsMatch)) {
+                    $bodyClass = trim($clsMatch[2]);
+                }
+                $bodyHtml = $bodyMatch[2];
             }
 
             $bodyHtml = $this->stripRawPhpTags($bodyHtml);
+            // Remove duplicate fullscreen template spinners/preloaders; frontend layout renders its own preloader
+            $bodyHtml = preg_replace('/<!--\s*Spinner\s*Start\s*-->.*?<!--\s*Spinner\s*End\s*-->/is', '', $bodyHtml) ?? $bodyHtml;
+            $bodyHtml = preg_replace('/<div\b[^>]*\bid\s*=\s*["\'](?:spinner|preloader)["\'][^>]*>.*?<\/div>/is', '', $bodyHtml) ?? $bodyHtml;
+
             // Strip local CSS/JS and duplicate jQuery CDNs; all scripts/styles are loaded deterministically in frontend layout
             $bodyHtml = preg_replace('#<script\b[^>]*\bsrc=["\'](?:https?:)?//[^"\']*jquery(?:\.min|\.slim(?:\.min)?)?\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script>#is', '', $bodyHtml) ?? $bodyHtml;
             $bodyHtml = preg_replace('#<script\b[^>]*\bsrc=["\'](?!(?:https?:)?//|https?://)[^"\']+\.m?js(?:\?[^"\']*)?["\'][^>]*>\s*</script>#is', '', $bodyHtml) ?? $bodyHtml;
             $bodyHtml = preg_replace('#<script\b[^>]*\bsrc=["\'](?:https?:)?//[^"\']+["\'][^>]*>\s*</script>#is', '', $bodyHtml) ?? $bodyHtml;
             $bodyHtml = preg_replace('#<link\b[^>]*\brel=["\']stylesheet["\'][^>]*\bhref=["\'][^"\']+["\'][^>]*>#is', '', $bodyHtml) ?? $bodyHtml;
             $bodyHtml = preg_replace('#<link\b[^>]*\bhref=["\'][^"\']+["\'][^>]*\brel=["\']stylesheet["\'][^>]*>#is', '', $bodyHtml) ?? $bodyHtml;
+            $bodyHtml = $this->sanitizePromoAdsAndOwnerBranding($bodyHtml, $themeKey, $title);
             $bodyHtml = $this->rewriteHtmlAssetAndRouteLinks($bodyHtml, $themeKey);
+            $bodyHtml = $this->autoConfigureSettingsAndSocialLinks($bodyHtml, $themeKey, $title);
+            $bodyHtml = $this->checkPageMarkupTextAndBgColors($bodyHtml, $colorConfig);
+            $bodyHtml = $this->iconConverter->convertHtmlIconsToReactSvg($bodyHtml);
 
             if ($targetView === 'index.blade.php') {
                 if (! $headerExtracted) {
@@ -1730,15 +1960,19 @@ PHP;
 
                     if ($headerMatch !== null) {
                         $partialHeader = $this->rewriteHeaderAnchorLinksForAllRoutes($headerMatch);
+                        $partialHeader = $this->ensureImportantHeaderMenus($partialHeader);
                         File::put("{$viewBase}/partials/header.blade.php", trim($partialHeader) . "\n");
                         $bodyHtml = str_replace($headerMatch, "@include('frontend.themes.{$themeKey}.partials.header')", $bodyHtml);
                         $headerExtracted = true;
                     }
                 }
-                if (! $footerExtracted && preg_match('/(<footer\b[^>]*>.*?<\/footer>)/is', $bodyHtml, $fMatch)) {
-                    File::put("{$viewBase}/partials/footer.blade.php", trim($fMatch[1]) . "\n");
-                    $bodyHtml = str_replace($fMatch[1], "@include('frontend.themes.{$themeKey}.partials.footer')", $bodyHtml);
-                    $footerExtracted = true;
+                if (! $footerExtracted) {
+                    $footerMatch = $this->extractFooterFragment($bodyHtml);
+                    if ($footerMatch !== null) {
+                        File::put("{$viewBase}/partials/footer.blade.php", trim($footerMatch) . "\n");
+                        $bodyHtml = str_replace($footerMatch, "@include('frontend.themes.{$themeKey}.partials.footer')", $bodyHtml);
+                        $footerExtracted = true;
+                    }
                 }
             } else {
                 if ($headerExtracted) {
@@ -1748,12 +1982,15 @@ PHP;
                         $bodyHtml = str_replace($nInner[0], "@include('frontend.themes.{$themeKey}.partials.header')", $bodyHtml);
                     }
                 }
-                if ($footerExtracted && preg_match('/<footer\b[^>]*>.*?<\/footer>/is', $bodyHtml, $fInner)) {
-                    $bodyHtml = str_replace($fInner[0], "@include('frontend.themes.{$themeKey}.partials.footer')", $bodyHtml);
+                if ($footerExtracted) {
+                    $innerFooterMatch = $this->extractFooterFragment($bodyHtml);
+                    if ($innerFooterMatch !== null) {
+                        $bodyHtml = str_replace($innerFooterMatch, "@include('frontend.themes.{$themeKey}.partials.footer')", $bodyHtml);
+                    }
                 }
             }
 
-            $wrappedBlade = $this->wrapWithFrontendLayout($bodyHtml, $themeKey, ! str_contains($bodyHtml, 'partials.header'), ! str_contains($bodyHtml, 'partials.footer'));
+            $wrappedBlade = $this->wrapWithFrontendLayout($bodyHtml, $themeKey, ! str_contains($bodyHtml, 'partials.header'), ! str_contains($bodyHtml, 'partials.footer'), $bodyClass);
             $destPath = $viewBase . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $targetView);
             File::ensureDirectoryExists(dirname($destPath));
             File::put($destPath, $wrappedBlade);
@@ -1850,12 +2087,102 @@ PHP;
         }
     }
 
-    private function wrapWithFrontendLayout(string $bodyHtml, string $themeKey, bool $prependHeader, bool $appendFooter): string
+    /**
+     * Extract footer markup from either native <footer> tags, HTML comment blocks (<!-- Footer Start --> ... <!-- copyright End -->),
+     * or container <div class="...footer..."> blocks (optionally followed by a <div class="...copyright..."> block).
+     */
+    private function extractFooterFragment(string $html): ?string
+    {
+        if (preg_match('/<footer\b[^>]*>.*?<\/footer>/is', $html, $m)) {
+            $fragment = $m[0];
+            $pos = strpos($html, $fragment);
+            if ($pos !== false) {
+                $after = substr($html, $pos + strlen($fragment));
+                if (preg_match('/^\s*(?:<!--\s*copyright\s*start\s*-->\s*)?(<div\b[^>]*class=["\'][^"\']*\bcopyright\b[^"\']*["\'][^>]*>)/is', $after, $cm)) {
+                    $copyBlock = $this->extractBalancedDivAfter($after, $cm[1]);
+                    if ($copyBlock !== null) {
+                        $fragment .= "\n" . $copyBlock;
+                    }
+                }
+            }
+
+            return $fragment;
+        }
+
+        if (preg_match('/<!--\s*Footer\s*Start\s*-->.*?<!--\s*(?:copyright\s*End|Footer\s*End)\s*-->/is', $html, $commentMatch)) {
+            $block = $commentMatch[0];
+            // Extend through trailing copyright comment block if present immediately after Footer End
+            $pos = strpos($html, $block);
+            if ($pos !== false && ! stripos($block, 'copyright End')) {
+                $after = substr($html, $pos + strlen($block));
+                if (preg_match('/^\s*<!--\s*copyright\s*Start\s*-->.*?<!--\s*copyright\s*End\s*-->/is', $after, $extraCopy)) {
+                    return $block . $extraCopy[0];
+                }
+            }
+
+            return $block;
+        }
+
+        if (preg_match('/<div\b[^>]*class=["\'][^"\']*\b(?:site-footer|footer-area|footer-section|footer)\b[^"\']*["\'][^>]*>/i', $html, $divStart)) {
+            $pos = strpos($html, $divStart[0]);
+            if ($pos !== false) {
+                $slice = substr($html, $pos);
+                $footerDiv = $this->extractBalancedDivAtStart($slice);
+                if ($footerDiv !== null) {
+                    $after = substr($slice, strlen($footerDiv));
+                    if (preg_match('/^\s*(?:<!--\s*copyright\s*start\s*-->\s*)?(<div\b[^>]*class=["\'][^"\']*\bcopyright\b[^"\']*["\'][^>]*>)/is', $after, $cm)) {
+                        $copyBlock = $this->extractBalancedDivAfter($after, $cm[1]);
+                        if ($copyBlock !== null) {
+                            $footerDiv .= "\n" . $copyBlock;
+                        }
+                    }
+
+                    return $footerDiv;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private function extractBalancedDivAfter(string $haystack, string $openTag): ?string
+    {
+        $pos = strpos($haystack, $openTag);
+        if ($pos === false) {
+            return null;
+        }
+
+        return $this->extractBalancedDivAtStart(substr($haystack, $pos));
+    }
+
+    private function extractBalancedDivAtStart(string $slice): ?string
+    {
+        if (! preg_match_all('/<\/?div\b[^>]*>/i', $slice, $tags, PREG_OFFSET_CAPTURE)) {
+            return null;
+        }
+
+        $depth = 0;
+        foreach ($tags[0] as [$tagHtml, $offset]) {
+            if (str_starts_with(strtolower($tagHtml), '</div')) {
+                $depth--;
+                if ($depth === 0) {
+                    return substr($slice, 0, $offset + strlen($tagHtml));
+                }
+            } else {
+                $depth++;
+            }
+        }
+
+        return null;
+    }
+
+    private function wrapWithFrontendLayout(string $bodyHtml, string $themeKey, bool $prependHeader, bool $appendFooter, string $bodyClass = ''): string
     {
         $headerInclude = $prependHeader ? "@include('frontend.themes.{$themeKey}.partials.header')\n" : '';
         $footerInclude = $appendFooter ? "\n@include('frontend.themes.{$themeKey}.partials.footer')" : '';
+        $extraClass = $bodyClass !== '' ? ' ' . e($bodyClass) : '';
 
-        return "@extends('frontend.layouts.frontend')\n\n@section('content')\n<div class=\"custom-uploaded-theme min-h-screen\">\n{$headerInclude}{$bodyHtml}{$footerInclude}\n</div>\n@endsection\n";
+        return "@extends('frontend.layouts.frontend')\n\n@section('content')\n<div class=\"custom-uploaded-theme min-h-screen{$extraClass}\">\n{$headerInclude}{$bodyHtml}{$footerInclude}\n</div>\n@endsection\n";
     }
 
     /**
@@ -1907,7 +2234,7 @@ PHP;
                 $url = 'https:' . $url;
             }
             // Skip duplicate jQuery loads so frontend.blade.php's jQuery 3.7.1 & plugin bindings remain intact
-            if (preg_match('/jquery(?:\.min|\.slim(?:\.min)?)?\.js(?:\?|$)/i', $url)) {
+            if (preg_match('/jquery(?:-[0-9.]+)?(?:\.min|\.slim(?:\.min)?)?\.js(?:\?|$)/i', $url)) {
                 continue;
             }
             $scripts[] = $url;
@@ -2026,15 +2353,42 @@ PHP;
             'index' => "{{ route('home') }}",
             'home' => "{{ route('home') }}",
             'about' => "{{ route('about') }}",
+            'about-us' => "{{ route('about') }}",
+            'service' => "{{ route('services') }}",
+            'services' => "{{ route('services') }}",
+            'our-services' => "{{ route('services') }}",
             'portfolio' => "{{ route('portfolio') }}",
             'works' => "{{ route('portfolio') }}",
+            'project' => "{{ route('portfolio') }}",
             'projects' => "{{ route('portfolio') }}",
             'gallery' => "{{ route('gallery') }}",
             'blog' => "{{ route('blog') }}",
+            'news' => "{{ route('blog') }}",
+            'articles' => "{{ route('blog') }}",
             'blog-detail' => "{{ url('/blog') }}",
             'blog_detail' => "{{ url('/blog') }}",
+            'single' => "{{ url('/blog') }}",
             'faq' => "{{ route('faq') }}",
+            'faqs' => "{{ route('faq') }}",
+            'help' => "{{ route('faq') }}",
             'contact' => "{{ route('contact') }}",
+            'contact-us' => "{{ route('contact') }}",
+            'privacy' => "{{ route('privacy') }}",
+            'privacy-policy' => "{{ route('privacy') }}",
+            'terms' => "{{ route('terms') }}",
+            'terms-condition' => "{{ route('terms') }}",
+            'terms-and-conditions' => "{{ route('terms') }}",
+            'cookies' => "{{ route('cookies') }}",
+            'cookie-policy' => "{{ route('cookies') }}",
+            'career' => "{{ route('careers') }}",
+            'careers' => "{{ route('careers') }}",
+            'pricing' => "{{ url('/page/pricing') }}",
+            'resume' => "{{ url('/page/resume') }}",
+            'cv' => "{{ url('/page/resume') }}",
+            'skills' => "{{ url('/page/skills') }}",
+            'team' => "{{ url('/page/team') }}",
+            'testimonial' => "{{ url('/page/testimonials') }}",
+            'testimonials' => "{{ url('/page/testimonials') }}",
         ];
 
         $html = preg_replace_callback('/\b((?:xlink:)?href)=(["\'])([^"\']+)\2/i', function (array $m) use ($routeMap, $themeKey) {
@@ -2149,6 +2503,57 @@ PHP;
             return 'style=' . $quote . $style . $quote;
         }, $html) ?? $html;
 
+        // Auto-configure bare placeholder links (<a href="#">About Us</a>, etc.) to matching application routes
+        $textRouteMap = [
+            'home' => "{{ route('home') }}",
+            'about' => "{{ route('about') }}",
+            'about us' => "{{ route('about') }}",
+            'service' => "{{ route('services') }}",
+            'services' => "{{ route('services') }}",
+            'our services' => "{{ route('services') }}",
+            'portfolio' => "{{ route('portfolio') }}",
+            'project' => "{{ route('portfolio') }}",
+            'projects' => "{{ route('portfolio') }}",
+            'works' => "{{ route('portfolio') }}",
+            'gallery' => "{{ route('gallery') }}",
+            'project gallery' => "{{ route('gallery') }}",
+            'blog' => "{{ route('blog') }}",
+            'news' => "{{ route('blog') }}",
+            'faq' => "{{ route('faq') }}",
+            'faqs' => "{{ route('faq') }}",
+            'help' => "{{ route('faq') }}",
+            'contact' => "{{ route('contact') }}",
+            'contact us' => "{{ route('contact') }}",
+            'privacy' => "{{ route('privacy') }}",
+            'privacy policy' => "{{ route('privacy') }}",
+            'terms' => "{{ route('terms') }}",
+            'terms & condition' => "{{ route('terms') }}",
+            'terms & conditions' => "{{ route('terms') }}",
+            'terms and conditions' => "{{ route('terms') }}",
+            'cookies' => "{{ route('cookies') }}",
+            'cookie policy' => "{{ route('cookies') }}",
+            'career' => "{{ route('careers') }}",
+            'careers' => "{{ route('careers') }}",
+            'pricing' => "{{ url('/page/pricing') }}",
+            'resume' => "{{ url('/page/resume') }}",
+            'skills' => "{{ url('/page/skills') }}",
+            'team' => "{{ url('/page/team') }}",
+            'testimonial' => "{{ url('/page/testimonials') }}",
+            'testimonials' => "{{ url('/page/testimonials') }}",
+        ];
+
+        $html = preg_replace_callback('/<a\b([^>]*?)\bhref=(["\'])(?:#|javascript:void\(0\)|)\2([^>]*)>(.*?)<\/a>/is', function (array $m) use ($textRouteMap) {
+            $full = $m[0];
+            if (stripos($full, 'data-bs-') !== false || stripos($full, 'data-toggle') !== false || stripos($full, 'btn-social') !== false) {
+                return $full;
+            }
+            $label = strtolower(trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($m[4]), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? ''));
+            if ($label !== '' && isset($textRouteMap[$label])) {
+                return '<a' . $m[1] . 'href=' . $m[2] . $textRouteMap[$label] . $m[2] . $m[3] . '>' . $m[4] . '</a>';
+            }
+            return $full;
+        }, $html) ?? $html;
+
         return $html;
     }
 
@@ -2165,21 +2570,923 @@ PHP;
         }, $headerHtml) ?? $headerHtml;
     }
 
-    private function buildThemeEntryCss(string $themeKey, string $accent): string
+    /**
+     * Ensure all primary portfolio navigation items exist inside the header menu,
+     * while secondary/legal/support pages live in the footer.
+     */
+    private function ensureImportantHeaderMenus(string $headerHtml): string
     {
+        $importantMenus = [
+            ['label' => 'Home', 'route' => "route('home')", 'match' => 'home'],
+            ['label' => 'About', 'route' => "route('about')", 'match' => 'about'],
+            ['label' => 'Services', 'route' => "route('services')", 'match' => 'services'],
+            ['label' => 'Portfolio', 'route' => "route('portfolio')", 'match' => 'portfolio'],
+            ['label' => 'Blog', 'route' => "route('blog')", 'match' => 'blog'],
+            ['label' => 'Contact', 'route' => "route('contact')", 'match' => 'contact'],
+        ];
+
+        $missingLinks = [];
+        foreach ($importantMenus as $menu) {
+            $alreadyPresent = stripos($headerHtml, $menu['route']) !== false
+                || (bool) preg_match('/>[\s]*' . preg_quote($menu['label'], '/') . '[\s]*</i', $headerHtml);
+            if (! $alreadyPresent) {
+                $missingLinks[] = $menu;
+            }
+        }
+
+        if (empty($missingLinks)) {
+            return $headerHtml;
+        }
+
+        // Insert into the true top-level Bootstrap .navbar-nav container (balanced div match avoids injecting inside .dropdown-menu)
+        if (preg_match('/<div\b[^>]*class\s*=\s*["\'][^"\']*\bnavbar-nav\b[^"\']*["\'][^>]*>/i', $headerHtml, $openMatch, PREG_OFFSET_CAPTURE)) {
+            $openTag = $openMatch[0][0];
+            $startPos = (int) $openMatch[0][1];
+            $balancedNav = $this->extractBalancedDivAtStart(substr($headerHtml, $startPos));
+
+            if ($balancedNav !== null) {
+                $inner = substr($balancedNav, strlen($openTag), -strlen('</div>'));
+                $inject = '';
+                foreach ($missingLinks as $menu) {
+                    $inject .= "\n                <a href=\"{{ {$menu['route']} }}\" class=\"nav-item nav-link {{ request()->routeIs('{$menu['match']}') ? 'active' : '' }}\">{$menu['label']}</a>";
+                }
+
+                $updatedInner = $inner . $inject . "\n            ";
+                $updatedNav = $openTag . $updatedInner . '</div>';
+
+                return substr_replace($headerHtml, $updatedNav, $startPos, strlen($balancedNav));
+            }
+        }
+
+        // Insert into <ul> inside <nav> when list-based navigation is used
+        if (preg_match('/(<ul\b[^>]*>)(.*?)(<\/ul>)/is', $headerHtml, $ulMatch)) {
+            $inject = '';
+            foreach ($missingLinks as $menu) {
+                $inject .= "\n                <li class=\"nav-item\"><a href=\"{{ {$menu['route']} }}\" class=\"nav-link {{ request()->routeIs('{$menu['match']}') ? 'active' : '' }}\">{$menu['label']}</a></li>";
+            }
+            return str_replace($ulMatch[0], $ulMatch[1] . $ulMatch[2] . $inject . "\n            " . $ulMatch[3], $headerHtml);
+        }
+
+        return $headerHtml;
+    }
+
+    /**
+     * Remove previous template owner branding, ads, promo buttons (e.g. "Buy Pro Version"),
+     * external marketplace credits, and hardcoded template attribution links.
+     */
+    private function sanitizePromoAdsAndOwnerBranding(string $html, string $themeKey, string $title): string
+    {
+        $promoTextRegex = '/\b(buy\s+pro(?:\s+version)?|pro\s+version|get\s+pro|upgrade\s+to\s+pro|purchase\s+pro|buy\s+now|buy\s+theme|purchase\s+theme|download\s+template|download\s+free|free\s+download|get\s+template|get\s+this\s+template|view\s+all\s+templates)\b/i';
+        $ownerDomainRegex = '/(htmlcodex\.com|themewagon\.com|colorlib\.com|templatemo\.com|quomodotheme\.com|bootstrapmade\.com|freehtml5\.co|startbootstrap\.com|creative-tim\.com|themeforest\.net|envato\.com)/i';
+
+        // Strip trailing attribution / designer credit phrases FIRST ("Designed By HTML Codex", "Distributed By ThemeWagon", etc.)
+        $html = preg_replace('/\s*(?:\|\s*|-\s*|\.\s*)?(?:designed|developed|distributed|created|crafted|made|template|powered)\s+by\s*(?:<a\b[^>]*>.*?<\/a>|html\s*codex|themewagon|colorlib|templatemo|quomodotheme|bootstrapmade|start\s*bootstrap|creative\s*tim|freehtml5|envato|themeforest)[^<]*/is', '', $html) ?? $html;
+
+        // Remove promo/purchase buttons & anchors (e.g., "Buy Pro Version", "Download Template")
+        $html = preg_replace_callback('/<(a|button)\b([^>]*)>(.*?)<\/\1>/is', function (array $m) use ($promoTextRegex, $ownerDomainRegex) {
+            $attrs = $m[2];
+            $inner = $m[3];
+            $visibleText = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($inner), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+
+            if ($visibleText !== '' && preg_match($promoTextRegex, $visibleText)) {
+                return '';
+            }
+            if (preg_match($ownerDomainRegex, $attrs) && ! preg_match('/class\s*=\s*["\'][^"\']*copyright/i', $attrs)) {
+                return '';
+            }
+
+            return $m[0];
+        }, $html) ?? $html;
+
+        // Strip any orphaned trailing "Designed By" / "Distributed By" labels left behind after link removal
+        $html = preg_replace('/\s*(?:\|\s*|-\s*)?(?:designed|developed|distributed|created|crafted|made|template|powered)\s+by\s*(?=(?:<\/(?:p|span|div|small)>|\s*$))/is', '', $html) ?? $html;
+
+        // Remove standalone credit keywords remaining inside copyright/footer lines
+        $html = preg_replace('/\b(?:html\s*codex|themewagon|quomodotheme|bootstrapmade|colorlib|templatemo)\b/i', '', $html) ?? $html;
+
+        // Normalize copyright placeholder owner & year to dynamic site name & current year
+        $siteNameBlade = "{{ \$settings['site_name'] ?? \$settings['site_title'] ?? config('app.name', 'Portfolio Studio') }}";
+        $html = preg_replace(
+            '/(?:&copy;|©)\s*(?:\d{4}\s*[-–]?\s*)?(?:<a\b[^>]*>)?\s*(?:your\s+site\s+name|your\s+company(?:\s+name)?|company\s+name|site\s+name|brand\s+name|seocom|glint)\s*(?:<\/a>)?/iu',
+            '&copy; {{ date(\'Y\') }} ' . $siteNameBlade,
+            $html
+        ) ?? $html;
+
+        // Clean leftover empty separators inside copyright lines (e.g. "All Right Reserved. .")
+        $html = preg_replace('/(All\s+Rights?\s+Reserved)\s*\.?\s*\.+/i', '$1.', $html) ?? $html;
+
+        return $html;
+    }
+
+    /**
+     * Auto-bind uploaded theme brand names, contact details (location, phone, email),
+     * and social media icon links directly to dynamic Admin Settings values.
+     */
+    private function autoConfigureSettingsAndSocialLinks(string $html, string $themeKey, string $title): string
+    {
+        $brandBlade = "{{ \$settings['site_logo_text'] ?? \$settings['site_name'] ?? \$settings['site_title'] ?? config('app.name', 'Portfolio Studio') }}";
+        $locationBlade = "{{ \$settings['contact_location'] ?? \$settings['location'] ?? '' }}";
+        $phoneBlade = "{{ \$settings['contact_phone'] ?? \$settings['phone_one'] ?? '' }}";
+        $emailBlade = "{{ \$settings['contact_email'] ?? \$settings['email'] ?? '' }}";
+
+        // 1. Auto-configure navbar brand with Settings logo / mini logo / word logo / text lockup
+        $detectedBrandText = '';
+        $html = preg_replace_callback('/(<a\b[^>]*class\s*=\s*["\'][^"\']*\bnavbar-brand\b[^"\']*["\'][^>]*>)(.*?)(<\/a>)/is', function (array $m) use (&$detectedBrandText) {
+            $open = $m[1];
+            $inner = $m[2];
+            $close = $m[3];
+
+            $plain = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($inner), ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?? '');
+            if ($plain !== '' && strlen($plain) <= 40 && ! str_contains($plain, '{{')) {
+                $detectedBrandText = $plain;
+            }
+
+            if (preg_match('/\bhref=(["\'])[^"\']*\1/i', $open)) {
+                $open = preg_replace('/\bhref=(["\'])[^"\']*\1/i', 'href="{{ route(\'home\') }}"', $open) ?? $open;
+            }
+
+            if (! str_contains($inner, 'frontend.partials.brand-logo')) {
+                return $open . "@include('frontend.partials.brand-logo', ['variant' => 'header'])" . $close;
+            }
+
+            return $open . $inner . $close;
+        }, $html) ?? $html;
+
+        // 2. Replace matching template brand name inside footer heading (e.g. <h2>SEOcom</h2> / <h2>SEO Com</h2>) with Settings logo lockup
+        $brandCandidates = array_values(array_filter(array_unique([
+            $detectedBrandText,
+            trim($title),
+            'SEOcom',
+            'SEO Com',
+            'Your Site Name',
+        ]), static fn (string $v): bool => strlen($v) >= 3 && ! str_contains($v, '{{')));
+
+        if (! empty($brandCandidates)) {
+            $html = preg_replace_callback('/(<footer\b[^>]*>.*?<\/footer>|<div\b[^>]*class\s*=\s*["\'][^"\']*\bfooter\b[^"\']*["\'][^>]*>.*?<\/div>\s*<\/div>)/is', function (array $fm) use ($brandCandidates) {
+                $footerBlock = $fm[0];
+                foreach ($brandCandidates as $candidate) {
+                    // Match with flexible optional whitespace between words (e.g. "SEOcom" and "SEO Com")
+                    $flexPattern = implode('\s*', array_map(
+                        static fn (string $ch): string => preg_quote($ch, '/'),
+                        str_split(preg_replace('/\s+/', '', $candidate) ?? $candidate)
+                    ));
+                    $footerBlock = preg_replace(
+                        '/(<(?:h[1-4]|span|a)\b[^>]*>)\s*' . $flexPattern . '\s*(<\/(?:h[1-4]|span|a)>)/i',
+                        '$1' . "@include('frontend.partials.brand-logo', ['variant' => 'footer'])" . '$2',
+                        $footerBlock
+                    ) ?? $footerBlock;
+                }
+                return $footerBlock;
+            }, $html) ?? $html;
+        }
+
+        // 3. Auto-configure placeholder contact details (address, phone, email) from Settings
+        $html = preg_replace(
+            '/\b123\s+Street,\s*New\s+York,\s*USA\b/i',
+            $locationBlade,
+            $html
+        ) ?? $html;
+        $html = preg_replace(
+            '/\b123\s+Main\s+Street[^<]*/i',
+            $locationBlade,
+            $html
+        ) ?? $html;
+        $html = preg_replace(
+            '/\+?012\s*345\s*67890|\+1\s*\(?234\)?\s*567[\s-]*890\d*/i',
+            $phoneBlade,
+            $html
+        ) ?? $html;
+        $html = preg_replace(
+            '/\b(?:info|contact|mail|hello|support)@example\.com\b/i',
+            $emailBlade,
+            $html
+        ) ?? $html;
+
+        // Bind mailto:/tel: hrefs cleanly to Settings
+        $html = preg_replace('/\bhref=(["\'])mailto:[^"\']*\1/i', 'href="mailto:{{ $settings[\'contact_email\'] ?? $settings[\'email\'] ?? \'\' }}"', $html) ?? $html;
+        $html = preg_replace('/\bhref=(["\'])tel:[^"\']*\1/i', 'href="tel:{{ preg_replace(\'/[^+\\d]/\', \'\', $settings[\'contact_phone\'] ?? $settings[\'phone_one\'] ?? \'\') }}"', $html) ?? $html;
+
+        // 4. Auto-configure all Social Media links from Settings (Social Media tab)
+        $socialMap = [
+            'twitter' => 'social_twitter',
+            'x-twitter' => 'social_twitter',
+            'facebook' => 'social_facebook',
+            'youtube' => 'social_youtube',
+            'instagram' => 'social_instagram',
+            'linkedin' => 'social_linkedin',
+            'github' => 'social_github',
+            'pinterest' => 'social_pinterest',
+            'tiktok' => 'social_tiktok',
+            'dribbble' => 'social_dribbble',
+            'behance' => 'social_behance',
+        ];
+
+        $html = preg_replace_callback('/<a\b([^>]*)>(.*?)<\/a>/is', function (array $m) use ($socialMap) {
+            $attrs = $m[1];
+            $inner = $m[2];
+
+            // Skip already-bound Blade social conditionals
+            if (str_contains($attrs, 'social_')) {
+                return $m[0];
+            }
+
+            // Inspect only empty/placeholder/external social links with icon-only or social class markup
+            $hasSocialClass = (bool) preg_match('/\b(?:btn-social|social-link|social-icon)\b/i', $attrs);
+            $hasIcon = (bool) preg_match('/<(?:i|svg)\b/i', $inner);
+            $plainText = trim(strip_tags($inner));
+            if (! $hasSocialClass && (! $hasIcon || $plainText !== '')) {
+                return $m[0];
+            }
+
+            $haystack = strtolower($attrs . ' ' . $inner);
+            $matchedKey = null;
+            foreach ($socialMap as $token => $settingKey) {
+                if (preg_match('/(?:fa-|bi-|icon-|aria-label=["\'][^"\']*|title=["\'][^"\']*|href=["\']https?:\/\/(?:www\.)?)' . preg_quote($token, '/') . '/i', $haystack)) {
+                    $matchedKey = $settingKey;
+                    break;
+                }
+            }
+
+            // Fallback check for bare X/Twitter icon SVG paths or class names
+            if ($matchedKey === null && $hasSocialClass && str_contains($haystack, 'twitter')) {
+                $matchedKey = 'social_twitter';
+            }
+
+            if ($matchedKey === null) {
+                return $m[0];
+            }
+
+            if (preg_match('/\bhref=(["\'])[^"\']*\1/i', $attrs)) {
+                $attrs = preg_replace('/\bhref=(["\'])[^"\']*\1/i', 'href="{{ $settings[\'' . $matchedKey . '\'] }}"', $attrs) ?? $attrs;
+            } else {
+                $attrs .= ' href="{{ $settings[\'' . $matchedKey . '\'] }}"';
+            }
+
+            if (! preg_match('/\btarget\s*=/i', $attrs)) {
+                $attrs .= ' target="_blank"';
+            }
+            if (! preg_match('/\brel\s*=/i', $attrs)) {
+                $attrs .= ' rel="noopener noreferrer"';
+            }
+
+            return "\n@if(!empty(\$settings['{$matchedKey}']))\n<a{$attrs}>{$inner}</a>\n@endif\n";
+        }, $html) ?? $html;
+
+        return $html;
+    }
+
+    /**
+     * Remap extracted theme CSS accent variables & hardcoded accent values to live Material Palette tokens.
+     */
+    private function rewriteCssForDynamicMaterialPalette(string $css, string $accent): string
+    {
+        $cleanAccent = ltrim($this->expandShortHex($accent), '#');
+        if (strlen($cleanAccent) !== 6) {
+            return $css;
+        }
+
+        $r = hexdec(substr($cleanAccent, 0, 2));
+        $g = hexdec(substr($cleanAccent, 2, 2));
+        $b = hexdec(substr($cleanAccent, 4, 2));
+
+        // Bind theme CSS custom properties cleanly to --theme-primary
+        $css = preg_replace(
+            '/(--(?:bs-primary|primary|primary-color|theme-primary|accent|accent-color|brand|brand-color|main-color)\s*:\s*)(#[0-9a-f]{3,6})(\s*[;!])/i',
+            '$1var(--theme-primary, $2)$3',
+            $css
+        ) ?? $css;
+
+        // Remap direct hex references of the detected theme accent color to var(--theme-primary)
+        $accentPattern = '/(?<!var\(--theme-primary,\s)(#[0-9a-f]{6}|#[0-9a-f]{3})(?![0-9a-f])/i';
+        $css = preg_replace_callback($accentPattern, function (array $m) use ($cleanAccent) {
+            $expanded = ltrim($this->expandShortHex($m[1]), '#');
+            if ($expanded === $cleanAccent) {
+                return "var(--theme-primary, #{$cleanAccent})";
+            }
+            return $m[0];
+        }, $css) ?? $css;
+
+        // Remap matching rgba(R, G, B, alpha) glow/tint declarations to rgba(var(--theme-primary-rgb), alpha)
+        $rgbRegex = '/rgba\(\s*' . $r . '\s*,\s*' . $g . '\s*,\s*' . $b . '\s*,\s*([^)]+)\)/i';
+        $css = preg_replace($rgbRegex, 'rgba(var(--theme-primary-rgb), $1)', $css) ?? $css;
+
+        return $css;
+    }
+
+    /**
+     * @param array<string, mixed> $colorConfig
+     */
+    private function buildThemeEntryCss(string $themeKey, string $accent, array $colorConfig = []): string
+    {
+        $bgColor = (string) ($colorConfig['bg_color'] ?? '#09101d');
+        $surfaceColor = (string) ($colorConfig['surface_color'] ?? '#111827');
+        $textColor = (string) ($colorConfig['text_color'] ?? '#f8fafc');
+        $mutedColor = (string) ($colorConfig['muted_text_color'] ?? '#94a3b8');
+        $borderColor = (string) ($colorConfig['border_color'] ?? 'rgba(255, 255, 255, 0.14)');
+        $inputBg = (string) ($colorConfig['input_bg'] ?? 'rgba(0, 0, 0, 0.35)');
+        $onAccent = (string) ($colorConfig['on_accent'] ?? '#ffffff');
+        $isDarkOrigin = (bool) ($colorConfig['is_dark'] ?? ($this->calculateYiq($bgColor) < 128));
+
+        // Dual-mode Light & Dark tokens preserving uploaded palette when matched and adapting cleanly when toggled
+        $lightBg = $isDarkOrigin ? '#f8fafc' : $bgColor;
+        $lightSurface = $isDarkOrigin ? '#ffffff' : $surfaceColor;
+        $lightText = $isDarkOrigin ? '#0f172a' : $textColor;
+        $lightMuted = '#475569';
+        $lightBorder = 'rgba(15, 23, 42, 0.12)';
+        $lightInputBg = '#ffffff';
+
+        $darkBg = $isDarkOrigin ? $bgColor : '#080c14';
+        $darkSurface = $isDarkOrigin ? $surfaceColor : '#0f172a';
+        $darkText = $isDarkOrigin ? $textColor : '#f8fafc';
+        $darkMuted = '#94a3b8';
+        $darkBorder = 'rgba(255, 255, 255, 0.12)';
+        $darkInputBg = 'rgba(2, 6, 23, 0.65)';
+
+        $darkModeOverrideCss = $isDarkOrigin ? "/* Origin mode is DARK — preserving uploaded theme's original dark design */" : <<<CSS
+/* Dark Mode Surface, Card, Typography & Navbar Overrides (applied when toggled away from LIGHT origin) */
+html.dark .theme-{$themeKey} .custom-uploaded-theme,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme,
+.theme-{$themeKey}.dark-mode .custom-uploaded-theme {
+    background-color: var(--uploaded-bg) !important;
+    color: var(--uploaded-text) !important;
+}
+
+html.dark .theme-{$themeKey} .custom-uploaded-theme .bg-white,
+html.dark .theme-{$themeKey} .custom-uploaded-theme .bg-light,
+html.dark .theme-{$themeKey} .custom-uploaded-theme .hero,
+html.dark .theme-{$themeKey} .custom-uploaded-theme .card,
+html.dark .theme-{$themeKey} .custom-uploaded-theme .floating-card,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .bg-white,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .bg-light,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .hero,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .card,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .floating-card,
+.theme-{$themeKey}.dark-mode .custom-uploaded-theme .bg-white,
+.theme-{$themeKey}.dark-mode .custom-uploaded-theme .bg-light,
+.theme-{$themeKey}.dark-mode .custom-uploaded-theme .card {
+    background-color: var(--uploaded-surface) !important;
+    border-color: var(--uploaded-border) !important;
+    color: var(--uploaded-text) !important;
+}
+
+html.dark .theme-{$themeKey} .custom-uploaded-theme .text-dark,
+html.dark .theme-{$themeKey} .custom-uploaded-theme .text-black,
+html.dark .theme-{$themeKey} .custom-uploaded-theme h1,
+html.dark .theme-{$themeKey} .custom-uploaded-theme h2,
+html.dark .theme-{$themeKey} .custom-uploaded-theme h3,
+html.dark .theme-{$themeKey} .custom-uploaded-theme h4,
+html.dark .theme-{$themeKey} .custom-uploaded-theme h5,
+html.dark .theme-{$themeKey} .custom-uploaded-theme h6,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .text-dark,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme h1,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme h2,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme h3,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme h4,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme h5,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme h6 {
+    color: var(--uploaded-text) !important;
+}
+
+html.dark .theme-{$themeKey} .custom-uploaded-theme .text-muted,
+html.dark .theme-{$themeKey} .custom-uploaded-theme .text-secondary,
+html.dark .theme-{$themeKey} .custom-uploaded-theme p,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .text-muted,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme p {
+    color: var(--uploaded-muted) !important;
+}
+
+html.dark .theme-{$themeKey} nav.navbar,
+html.dark .theme-{$themeKey} #mainNav,
+html.dark .theme-{$themeKey} header,
+[color-scheme="dark"] .theme-{$themeKey} nav.navbar,
+[color-scheme="dark"] .theme-{$themeKey} #mainNav,
+[color-scheme="dark"] .theme-{$themeKey} header,
+.theme-{$themeKey}.dark-mode nav.navbar,
+.theme-{$themeKey}.dark-mode #mainNav {
+    background-color: rgba(10, 15, 29, 0.92) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(14px);
+}
+
+html.dark .theme-{$themeKey} nav.navbar .nav-link,
+html.dark .theme-{$themeKey} nav.navbar .navbar-brand,
+html.dark .theme-{$themeKey} header nav a,
+[color-scheme="dark"] .theme-{$themeKey} nav.navbar .nav-link,
+[color-scheme="dark"] .theme-{$themeKey} nav.navbar .navbar-brand {
+    color: #e2e8f0 !important;
+}
+
+html.dark .theme-{$themeKey} input,
+html.dark .theme-{$themeKey} textarea,
+html.dark .theme-{$themeKey} select,
+html.dark .theme-{$themeKey} .form-control,
+[color-scheme="dark"] .theme-{$themeKey} input,
+[color-scheme="dark"] .theme-{$themeKey} textarea,
+[color-scheme="dark"] .theme-{$themeKey} .form-control {
+    background-color: var(--uploaded-input-bg) !important;
+    border-color: var(--uploaded-border) !important;
+    color: var(--uploaded-text) !important;
+}
+CSS;
+
+        $lightModeOverrideCss = ! $isDarkOrigin ? "/* Origin mode is LIGHT — preserving uploaded theme's original light design */" : <<<CSS
+/* Light Mode Surface, Card, Typography & Navbar Overrides (applied when toggled away from DARK origin) */
+html.light .theme-{$themeKey} .custom-uploaded-theme,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme,
+.theme-{$themeKey}.light-mode .custom-uploaded-theme {
+    background-color: var(--uploaded-bg) !important;
+    color: var(--uploaded-text) !important;
+}
+
+html.light .theme-{$themeKey} .custom-uploaded-theme .bg-dark,
+html.light .theme-{$themeKey} .custom-uploaded-theme .bg-black,
+html.light .theme-{$themeKey} .custom-uploaded-theme .card,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme .bg-dark,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme .bg-black,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme .card,
+.theme-{$themeKey}.light-mode .custom-uploaded-theme .bg-dark,
+.theme-{$themeKey}.light-mode .custom-uploaded-theme .card {
+    background-color: var(--uploaded-surface) !important;
+    border-color: var(--uploaded-border) !important;
+    color: var(--uploaded-text) !important;
+}
+
+html.light .theme-{$themeKey} .custom-uploaded-theme .bg-dark *:not(.btn):not(.btn *):not(.badge):not([class*="primary"]):not(.custom-theme-btn),
+html.light .theme-{$themeKey} .custom-uploaded-theme .bg-black *:not(.btn):not(.btn *):not(.badge):not([class*="primary"]),
+html.light .theme-{$themeKey} .custom-uploaded-theme footer *,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme .bg-dark *:not(.btn):not(.btn *):not(.badge):not([class*="primary"]),
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme footer * {
+    color: var(--uploaded-text);
+}
+
+html.light .theme-{$themeKey} .custom-uploaded-theme h1,
+html.light .theme-{$themeKey} .custom-uploaded-theme h2,
+html.light .theme-{$themeKey} .custom-uploaded-theme h3,
+html.light .theme-{$themeKey} .custom-uploaded-theme h4,
+html.light .theme-{$themeKey} .custom-uploaded-theme h5,
+html.light .theme-{$themeKey} .custom-uploaded-theme h6,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme h1,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme h2,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme h3,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme h4,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme h5,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme h6 {
+    color: var(--uploaded-text) !important;
+}
+
+html.light .theme-{$themeKey} nav.navbar,
+html.light .theme-{$themeKey} #mainNav,
+html.light .theme-{$themeKey} header,
+[color-scheme="light"] .theme-{$themeKey} nav.navbar,
+[color-scheme="light"] .theme-{$themeKey} #mainNav,
+[color-scheme="light"] .theme-{$themeKey} header,
+.theme-{$themeKey}.light-mode nav.navbar,
+.theme-{$themeKey}.light-mode #mainNav {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    backdrop-filter: blur(14px);
+}
+
+html.light .theme-{$themeKey} nav.navbar .nav-link,
+html.light .theme-{$themeKey} nav.navbar .navbar-brand,
+html.light .theme-{$themeKey} header nav a,
+[color-scheme="light"] .theme-{$themeKey} nav.navbar .nav-link,
+[color-scheme="light"] .theme-{$themeKey} nav.navbar .navbar-brand {
+    color: #1e293b !important;
+}
+CSS;
+
         return <<<CSS
-/* Uploaded Portfolio Theme: {$themeKey} */
+/* Uploaded Portfolio Theme: {$themeKey} — Original Design Preserved + Material Color Swatch & Dual-Mode */
 .theme-{$themeKey} {
     --theme-accent: var(--theme-primary, {$accent});
+    --bs-primary: var(--theme-primary, {$accent});
+    --primary: var(--theme-primary, {$accent});
+    --accent: var(--theme-primary, {$accent});
+    --uploaded-bg: {$bgColor};
+    --uploaded-surface: {$surfaceColor};
+    --uploaded-text: {$textColor};
+    --uploaded-muted: {$mutedColor};
+    --uploaded-border: {$borderColor};
+    --uploaded-input-bg: {$inputBg};
+    --uploaded-on-accent: {$onAccent};
+    --uploaded-accent-ink: var(--theme-primary, {$accent});
+    background-color: var(--uploaded-bg);
+    color: var(--uploaded-text);
 }
 
-.theme-{$themeKey} .custom-theme-accent {
-    color: var(--theme-primary, {$accent});
+/* Explicit Light Mode Tokens (harmonized dynamically with Material Palette) */
+html.light .theme-{$themeKey},
+[color-scheme="light"] .theme-{$themeKey},
+.theme-{$themeKey}.light-mode {
+    --uploaded-bg: color-mix(in srgb, {$lightBg} 96%, var(--theme-primary, {$accent}) 4%);
+    --uploaded-surface: color-mix(in srgb, {$lightSurface} 97%, var(--theme-primary, {$accent}) 3%);
+    --uploaded-text: color-mix(in srgb, {$lightText} 94%, var(--theme-primary, {$accent}) 6%);
+    --uploaded-muted: #475569;
+    --uploaded-border: color-mix(in srgb, var(--theme-primary, {$accent}) 16%, rgba(15, 23, 42, 0.12));
+    --uploaded-input-bg: {$lightInputBg};
+    --uploaded-accent-ink: color-mix(in srgb, var(--theme-primary, {$accent}) 76%, #0f172a);
+    --bs-body-bg: var(--uploaded-bg);
+    --bs-body-color: var(--uploaded-text);
+    --bs-card-bg: var(--uploaded-surface);
+    --bs-card-color: var(--uploaded-text);
+    --bs-border-color: var(--uploaded-border);
+    --bs-heading-color: var(--uploaded-text);
+    --bs-link-hover-color: var(--uploaded-accent-ink);
 }
 
-/* Prevent Tailwind v4 .collapse { visibility: collapse; } from hiding Bootstrap / custom navbars */
+/* Explicit Dark Mode Tokens (harmonized dynamically with Material Palette) */
+html.dark .theme-{$themeKey},
+[color-scheme="dark"] .theme-{$themeKey},
+.theme-{$themeKey}.dark-mode {
+    --uploaded-bg: color-mix(in srgb, {$darkBg} 94%, var(--theme-primary, {$accent}) 6%);
+    --uploaded-surface: color-mix(in srgb, {$darkSurface} 92%, var(--theme-primary, {$accent}) 8%);
+    --uploaded-text: color-mix(in srgb, {$darkText} 96%, var(--theme-primary, {$accent}) 4%);
+    --uploaded-muted: #94a3b8;
+    --uploaded-border: color-mix(in srgb, var(--theme-primary, {$accent}) 22%, rgba(255, 255, 255, 0.12));
+    --uploaded-input-bg: {$darkInputBg};
+    --uploaded-accent-ink: var(--theme-primary, {$accent});
+    --bs-body-bg: var(--uploaded-bg);
+    --bs-body-color: var(--uploaded-text);
+    --bs-card-bg: var(--uploaded-surface);
+    --bs-card-color: var(--uploaded-text);
+    --bs-border-color: var(--uploaded-border);
+    --bs-heading-color: var(--uploaded-text);
+    --bs-link-hover-color: var(--theme-primary, {$accent});
+}
+
+.theme-{$themeKey},
+.theme-{$themeKey} .custom-uploaded-theme,
+.theme-{$themeKey} .custom-theme-fallback-page {
+    background-color: var(--uploaded-bg);
+    color: var(--uploaded-text);
+}
+
+.theme-{$themeKey} .custom-theme-surface {
+    background-color: var(--uploaded-surface);
+    border-color: var(--uploaded-border);
+    color: var(--uploaded-text);
+}
+
+.theme-{$themeKey} .custom-theme-muted {
+    color: var(--uploaded-muted);
+}
+
+.theme-{$themeKey} .custom-theme-input {
+    background-color: var(--uploaded-input-bg);
+    border-color: var(--uploaded-border);
+    color: var(--uploaded-text);
+}
+
+{$darkModeOverrideCss}
+
+{$lightModeOverrideCss}
+
+/* Always Full-Width Menu & Header Background (eliminates boxed side strips) */
+.theme-{$themeKey} header,
+.theme-{$themeKey} nav.navbar,
+.theme-{$themeKey} #mainNav,
+.theme-{$themeKey} .navbar {
+    width: 100% !important;
+    max-width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.theme-{$themeKey} .container-xxl:has(> nav.navbar),
+.theme-{$themeKey} .container-xl:has(> nav.navbar),
+.theme-{$themeKey} .container-lg:has(> nav.navbar),
+.theme-{$themeKey} .container:has(> nav.navbar),
+.theme-{$themeKey} .container-xxl:has(> header),
+.theme-{$themeKey} .container-xl:has(> header),
+.theme-{$themeKey} .container:has(> header),
+.theme-{$themeKey} .hero-header > .container-xxl:first-child,
+.theme-{$themeKey} .custom-uploaded-theme > .container-xxl:has(nav.navbar) {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    background-color: transparent !important;
+}
+
+.theme-{$themeKey} nav.navbar {
+    padding-left: clamp(1rem, 4vw, 3rem) !important;
+    padding-right: clamp(1rem, 4vw, 3rem) !important;
+}
+
+/* Keep Footer Mobile & Email on One Single Line (Nowrap) */
+.theme-{$themeKey} footer p:has([data-react-icon="phone"]),
+.theme-{$themeKey} footer p:has([data-react-icon="envelope"]),
+.theme-{$themeKey} footer p:has([class*="fa-phone"]),
+.theme-{$themeKey} footer p:has([class*="fa-envelope"]),
+.theme-{$themeKey} .footer p:has([data-react-icon="phone"]),
+.theme-{$themeKey} .footer p:has([data-react-icon="envelope"]),
+.theme-{$themeKey} .footer p:has([class*="fa-phone"]),
+.theme-{$themeKey} .footer p:has([class*="fa-envelope"]),
+.theme-{$themeKey} footer a[href^="tel:"],
+.theme-{$themeKey} footer a[href^="mailto:"],
+.theme-{$themeKey} .footer a[href^="tel:"],
+.theme-{$themeKey} .footer a[href^="mailto:"] {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    white-space: nowrap !important;
+    flex-wrap: nowrap !important;
+}
+
+.theme-{$themeKey} footer p:has([data-react-icon="phone"]) svg,
+.theme-{$themeKey} footer p:has([data-react-icon="envelope"]) svg,
+.theme-{$themeKey} .footer p:has([data-react-icon="phone"]) svg,
+.theme-{$themeKey} .footer p:has([data-react-icon="envelope"]) svg {
+    flex-shrink: 0 !important;
+}
+
+/* Balanced Footer, Copyright & Social Icon Surfaces Across Light and Dark Mode */
+html.dark .theme-{$themeKey} .custom-uploaded-theme footer,
+html.dark .theme-{$themeKey} .custom-uploaded-theme .footer,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme footer,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .footer,
+.theme-{$themeKey}.dark-mode .custom-uploaded-theme footer,
+.theme-{$themeKey}.dark-mode .custom-uploaded-theme .footer {
+    background-color: var(--uploaded-surface) !important;
+    border-top: 1px solid var(--uploaded-border) !important;
+    color: var(--uploaded-text) !important;
+}
+
+html.dark .theme-{$themeKey} .custom-uploaded-theme .footer a,
+html.dark .theme-{$themeKey} .custom-uploaded-theme footer a,
+html.dark .theme-{$themeKey} .custom-uploaded-theme .copyright,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .footer a,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme footer a,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .copyright {
+    color: var(--uploaded-muted) !important;
+}
+
+html.light .theme-{$themeKey} .custom-uploaded-theme footer,
+html.light .theme-{$themeKey} .custom-uploaded-theme .footer,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme footer,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme .footer,
+.theme-{$themeKey}.light-mode .custom-uploaded-theme footer,
+.theme-{$themeKey}.light-mode .custom-uploaded-theme .footer {
+    background-color: var(--uploaded-surface) !important;
+    border-top: 1px solid var(--uploaded-border) !important;
+    color: var(--uploaded-text) !important;
+}
+
+html.light .theme-{$themeKey} .custom-uploaded-theme .footer a,
+html.light .theme-{$themeKey} .custom-uploaded-theme footer a,
+html.light .theme-{$themeKey} .custom-uploaded-theme .copyright,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme .footer a,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme footer a,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme .copyright {
+    color: var(--uploaded-muted) !important;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .copyright {
+    border-top: 1px solid var(--uploaded-border) !important;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .btn-social {
+    background-color: var(--theme-primary, {$accent}) !important;
+    border-color: var(--theme-primary, {$accent}) !important;
+    color: var(--theme-on-primary, var(--uploaded-on-accent, {$onAccent})) !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .btn-social:hover {
+    background-color: color-mix(in srgb, var(--theme-primary, {$accent}) 82%, #0f172a) !important;
+    box-shadow: 0 8px 20px -6px var(--theme-primary-glow, rgba(56, 189, 248, 0.45)) !important;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu {
+    min-width: 13.5rem !important;
+    padding: 0.5rem !important;
+    margin-top: 0.5rem !important;
+    border-radius: 0.85rem !important;
+    background-color: var(--uploaded-surface) !important;
+    border: 1px solid var(--uploaded-border) !important;
+    color: var(--uploaded-text) !important;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.25) !important;
+    z-index: 1080 !important;
+    overflow: hidden !important;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu .dropdown-item,
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu > a,
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu .nav-link,
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu .nav-link.active {
+    display: block !important;
+    width: 100% !important;
+    padding: 0.55rem 0.95rem !important;
+    margin: 0 !important;
+    border-radius: 0.55rem !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    color: var(--uploaded-text) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: background-color 0.18s ease, color 0.18s ease !important;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu .dropdown-item:hover,
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu > a:hover,
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu .nav-link:hover,
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu .dropdown-item.active,
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu > a.active,
+.theme-{$themeKey} .custom-uploaded-theme .dropdown-menu .nav-link.active {
+    background-color: rgba(var(--theme-primary-rgb), 0.14) !important;
+    color: var(--uploaded-accent-ink, var(--theme-primary, {$accent})) !important;
+    font-weight: 600 !important;
+}
+
+/* Balanced FAQs & Accordions Across Dark and Light Mode (Material Palette Synced) */
+.theme-{$themeKey} .custom-uploaded-theme .accordion-item,
+.theme-{$themeKey} .custom-uploaded-theme details.faq-item,
+.theme-{$themeKey} .custom-uploaded-theme details,
+.theme-{$themeKey} .custom-uploaded-theme .faq-item,
+.theme-{$themeKey} .custom-uploaded-theme .faq-card {
+    background-color: var(--uploaded-surface) !important;
+    border: 1px solid var(--uploaded-border) !important;
+    color: var(--uploaded-text) !important;
+    border-radius: 1rem !important;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .accordion-item:has(.accordion-button:not(.collapsed)),
+.theme-{$themeKey} .custom-uploaded-theme details[open],
+.theme-{$themeKey} .custom-uploaded-theme .faq-item.active,
+.theme-{$themeKey} .custom-uploaded-theme .faq-card.active {
+    border-color: color-mix(in srgb, var(--theme-primary, {$accent}) 55%, var(--uploaded-border)) !important;
+    box-shadow: 0 12px 28px -12px var(--theme-primary-glow, rgba(56, 189, 248, 0.28)) !important;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .accordion-button,
+.theme-{$themeKey} .custom-uploaded-theme .accordion-button.collapsed,
+.theme-{$themeKey} .custom-uploaded-theme summary,
+.theme-{$themeKey} .custom-uploaded-theme .faq-question,
+.theme-{$themeKey} .custom-uploaded-theme .faq-header {
+    background-color: var(--uploaded-surface) !important;
+    color: var(--uploaded-text) !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-weight: 700;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .accordion-button:not(.collapsed),
+.theme-{$themeKey} .custom-uploaded-theme details[open] > summary,
+.theme-{$themeKey} .custom-uploaded-theme .faq-item.active .faq-question,
+.theme-{$themeKey} .custom-uploaded-theme .faq-card.active .faq-header {
+    background-color: color-mix(in srgb, var(--uploaded-surface) 88%, var(--theme-primary, {$accent}) 12%) !important;
+    color: var(--uploaded-text) !important;
+    border-bottom: 1px solid var(--uploaded-border) !important;
+    box-shadow: none !important;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .accordion-button:hover,
+.theme-{$themeKey} .custom-uploaded-theme summary:hover,
+.theme-{$themeKey} .custom-uploaded-theme .faq-question:hover {
+    background-color: color-mix(in srgb, var(--uploaded-surface) 92%, var(--theme-primary, {$accent}) 8%) !important;
+    color: var(--uploaded-text) !important;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .accordion-button svg,
+.theme-{$themeKey} .custom-uploaded-theme .accordion-button i,
+.theme-{$themeKey} .custom-uploaded-theme summary svg,
+.theme-{$themeKey} .custom-uploaded-theme .faq-question svg,
+.theme-{$themeKey} .custom-uploaded-theme .faq-toggle {
+    color: var(--uploaded-accent-ink, var(--theme-primary, {$accent})) !important;
+    flex-shrink: 0;
+}
+
+html.dark .theme-{$themeKey} .custom-uploaded-theme .accordion-button::after,
+[color-scheme="dark"] .theme-{$themeKey} .custom-uploaded-theme .accordion-button::after {
+    filter: brightness(0) invert(1) opacity(0.85);
+}
+
+html.light .theme-{$themeKey} .custom-uploaded-theme .accordion-button::after,
+[color-scheme="light"] .theme-{$themeKey} .custom-uploaded-theme .accordion-button::after {
+    filter: none;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .accordion-collapse,
+.theme-{$themeKey} .custom-uploaded-theme .accordion-collapse.collapse,
+.theme-{$themeKey} .custom-uploaded-theme .accordion-collapse.collapse.show,
+.theme-{$themeKey} .custom-uploaded-theme .accordion-collapse.collapsing,
+.theme-{$themeKey} .custom-uploaded-theme .collapse.show,
+.theme-{$themeKey} .custom-uploaded-theme .accordion-body,
+.theme-{$themeKey} .custom-uploaded-theme .faq-answer,
+.theme-{$themeKey} .custom-uploaded-theme .faq-body,
+.theme-{$themeKey} .custom-uploaded-theme details[open] > *:not(summary) {
+    visibility: visible !important;
+    opacity: 1 !important;
+    background-color: var(--uploaded-surface) !important;
+    color: color-mix(in srgb, var(--uploaded-text) 88%, var(--uploaded-muted)) !important;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .accordion-body *,
+.theme-{$themeKey} .custom-uploaded-theme .faq-answer *,
+.theme-{$themeKey} .custom-uploaded-theme .faq-body *,
+.theme-{$themeKey} .custom-uploaded-theme details[open] > p {
+    visibility: visible !important;
+    color: inherit !important;
+}
+
+.theme-{$themeKey} .custom-uploaded-theme .accordion-body strong,
+.theme-{$themeKey} .custom-uploaded-theme .faq-answer strong,
+.theme-{$themeKey} .custom-uploaded-theme .faq-body strong {
+    color: var(--uploaded-text) !important;
+}
+
+/* Material Palette Accent Text, Menu Links, Buttons & Hover Effects */
+.theme-{$themeKey} .text-primary,
+.theme-{$themeKey} .custom-theme-accent,
+.theme-{$themeKey} .navbar-brand i,
+.theme-{$themeKey} .navbar-brand svg {
+    color: var(--uploaded-accent-ink, var(--theme-primary, {$accent})) !important;
+}
+
+.theme-{$themeKey} .bg-primary,
+.theme-{$themeKey} .border-primary {
+    border-color: var(--theme-primary, {$accent}) !important;
+}
+
+.theme-{$themeKey} .bg-primary,
+.theme-{$themeKey} .btn-primary,
+.theme-{$themeKey} .custom-theme-btn,
+.theme-{$themeKey} #backToTop,
+.theme-{$themeKey} .back-to-top {
+    background-color: var(--theme-primary, {$accent}) !important;
+    border-color: var(--theme-primary, {$accent}) !important;
+    color: var(--theme-on-primary, var(--uploaded-on-accent, {$onAccent})) !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-{$themeKey} .btn-primary:hover,
+.theme-{$themeKey} .custom-theme-btn:hover,
+.theme-{$themeKey} #backToTop:hover,
+.theme-{$themeKey} .back-to-top:hover {
+    background-color: color-mix(in srgb, var(--theme-primary, {$accent}) 84%, #0f172a) !important;
+    border-color: var(--theme-primary, {$accent}) !important;
+    color: var(--theme-on-primary, var(--uploaded-on-accent, {$onAccent})) !important;
+    box-shadow: 0 12px 26px -6px var(--theme-primary-glow, rgba(56, 189, 248, 0.45)) !important;
+}
+
+.theme-{$themeKey} .btn-outline-primary {
+    border-color: var(--theme-primary, {$accent}) !important;
+    color: var(--uploaded-accent-ink, var(--theme-primary, {$accent})) !important;
+    background-color: transparent !important;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-{$themeKey} .btn-outline-primary:hover {
+    background-color: var(--theme-primary, {$accent}) !important;
+    border-color: var(--theme-primary, {$accent}) !important;
+    color: var(--theme-on-primary, var(--uploaded-on-accent, {$onAccent})) !important;
+    box-shadow: 0 10px 24px -6px var(--theme-primary-glow, rgba(56, 189, 248, 0.4)) !important;
+}
+
+.theme-{$themeKey} nav a:hover,
+.theme-{$themeKey} .navbar-nav .nav-link:hover,
+.theme-{$themeKey} .navbar-nav .nav-link.active,
+.theme-{$themeKey} header nav a.nav-link-active,
+.theme-{$themeKey} a:not(.btn):not(.btn-primary):not(.btn-outline-primary):not(.custom-theme-btn):hover {
+    color: var(--uploaded-accent-ink, var(--theme-primary, {$accent})) !important;
+}
+
+.theme-{$themeKey} .card,
+.theme-{$themeKey} .custom-theme-surface,
+.theme-{$themeKey} .custom-uploaded-theme .border.rounded {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.theme-{$themeKey} .card:hover,
+.theme-{$themeKey} .custom-theme-surface:hover,
+.theme-{$themeKey} .custom-uploaded-theme .border.rounded:hover {
+    border-color: color-mix(in srgb, var(--theme-primary, {$accent}) 55%, transparent) !important;
+    box-shadow: 0 16px 34px -10px var(--theme-primary-glow, rgba(56, 189, 248, 0.28)) !important;
+}
+
+/* Prevent Tailwind v4 .collapse { visibility: collapse; } from hiding Bootstrap / custom navbars & accordions */
 .theme-{$themeKey} .navbar-collapse,
 .theme-{$themeKey} .navbar-collapse.collapse,
+.theme-{$themeKey} .accordion-collapse,
+.theme-{$themeKey} .accordion-collapse.collapse,
+.theme-{$themeKey} .accordion-collapse.collapse.show,
+.theme-{$themeKey} .collapse.show,
 .theme-{$themeKey} nav.navbar,
 .theme-{$themeKey} nav.navbar .navbar-nav,
 .theme-{$themeKey} header nav,
@@ -2187,16 +3494,24 @@ PHP;
     visibility: visible !important;
 }
 
-.theme-{$themeKey} .custom-theme-btn {
-    background-color: var(--theme-primary, {$accent});
-    color: var(--theme-on-primary, #ffffff);
-    border: 1.5px solid var(--theme-primary, {$accent});
-    transition: all 0.25s ease;
+/* Prevent Tailwind v4 preflight svg { display: block; } from breaking inline React-Icon SVGs */
+.theme-{$themeKey} .custom-uploaded-theme svg.react-icon-svg,
+.theme-{$themeKey} svg.react-icon-svg {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
 }
 
-.theme-{$themeKey} .custom-theme-btn:hover {
-    opacity: 0.92;
-    box-shadow: 0 12px 26px -6px var(--theme-primary-glow, rgba(56, 189, 248, 0.45));
+/* Guarantee static template spinners never lock the page and fallback pages clear fixed headers */
+.theme-{$themeKey} #spinner:not(.keep),
+.theme-{$themeKey} #preloader:not(.keep) {
+    display: none !important;
+}
+
+.theme-{$themeKey} .custom-theme-fallback-page {
+    padding-top: 5.5rem;
 }
 CSS;
     }
@@ -2220,9 +3535,9 @@ CSS;
     ];
 @endphp
 
-<header id="mainHeader" class="sticky top-0 z-40 border-b border-black/10 dark:border-white/10 bg-white/95 dark:bg-[#09101d]/95 backdrop-blur-md">
+<header id="mainHeader" class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: var(--uploaded-surface, #0f172a); border-color: var(--uploaded-border, rgba(255,255,255,0.12)); color: var(--uploaded-text, #f8fafc);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white min-w-0">
+        <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-extrabold text-base sm:text-lg tracking-tight min-w-0" style="color: var(--uploaded-text, #f8fafc);">
             <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black shrink-0" style="background: var(--theme-primary); color: var(--theme-on-primary);">
                 {{ strtoupper(substr($brandName, 0, 1)) }}
             </span>
@@ -2231,7 +3546,7 @@ CSS;
 
         <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider">
             @foreach($navLinks as $link)
-                <a href="{{ $link['url'] }}" class="transition-colors {{ $link['active'] ? 'nav-link-active text-[var(--theme-primary)] font-bold' : 'text-slate-600 dark:text-slate-300 hover:text-[var(--theme-primary)]' }}">
+                <a href="{{ $link['url'] }}" class="transition-colors {{ $link['active'] ? 'nav-link-active text-[var(--theme-primary)] font-bold' : 'hover:text-[var(--theme-primary)]' }}" style="{{ $link['active'] ? '' : 'color: var(--uploaded-muted, #94a3b8);' }}">
                     {{ $link['label'] }}
                 </a>
             @endforeach
@@ -2242,25 +3557,25 @@ CSS;
                 <span>Contact</span>
                 <span>&rarr;</span>
             </a>
-            <button id="customThemeMobileToggle" type="button" class="lg:hidden w-9 h-9 rounded-xl border border-black/10 dark:border-white/15 flex items-center justify-center text-slate-800 dark:text-white cursor-pointer" title="Toggle Menu">
+            <button id="customThemeMobileToggle" type="button" class="lg:hidden w-9 h-9 rounded-xl border flex items-center justify-center cursor-pointer" style="border-color: var(--uploaded-border, rgba(255,255,255,0.15)); color: var(--uploaded-text, #f8fafc);" title="Toggle Menu">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
         </div>
     </div>
 
-    <div id="customThemeMobileMenu" class="hidden lg:hidden px-4 pt-3 pb-4 border-t border-black/10 dark:border-white/10 space-y-1.5">
+    <div id="customThemeMobileMenu" class="hidden lg:hidden px-4 pt-3 pb-4 border-t space-y-1.5" style="border-color: var(--uploaded-border, rgba(255,255,255,0.12)); background-color: var(--uploaded-surface, #0f172a);">
         <div class="mobile-menu-actions sm:hidden">
             <a href="{{ route('contact') }}" class="mobile-menu-cta rounded-xl"><span>Contact</span><span>&rarr;</span></a>
             <a href="{{ route('cv.download') }}" download class="mobile-menu-cv rounded-xl"><span>Download CV</span><span>&#8595;</span></a>
         </div>
         @foreach($navLinks as $link)
-            <a href="{{ $link['url'] }}" class="block px-3.5 py-2 rounded-xl text-xs font-semibold {{ $link['active'] ? 'bg-[var(--theme-primary)]/15 text-[var(--theme-primary)] font-bold' : 'text-slate-700 dark:text-slate-300' }}">
+            <a href="{{ $link['url'] }}" class="block px-3.5 py-2 rounded-xl text-xs font-semibold {{ $link['active'] ? 'bg-[var(--theme-primary)]/15 text-[var(--theme-primary)] font-bold' : '' }}" style="{{ $link['active'] ? '' : 'color: var(--uploaded-text, #f8fafc);' }}">
                 {{ $link['label'] }}
             </a>
         @endforeach
         @auth
             @if(auth()->user()->isAdmin())
-                <div class="pt-3 border-t border-black/10 dark:border-white/10 mt-2">
+                <div class="pt-3 border-t mt-2" style="border-color: var(--uploaded-border, rgba(255,255,255,0.12));">
                     <a href="{{ route('admin.dashboard') }}" class="mobile-menu-admin rounded-xl">
                         <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--theme-primary);"></span>
                         <span>Admin Panel</span>
@@ -2294,8 +3609,8 @@ BLADE;
     private function defaultFooterPartial(string $themeKey, string $title): string
     {
         return <<<BLADE
-<footer class="border-t border-black/10 dark:border-white/10 bg-slate-50 dark:bg-[#070b14] text-slate-600 dark:text-slate-400 py-10 mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+<footer class="custom-theme-fallback-footer border-t py-10 mt-16" style="background-color: var(--uploaded-surface, #0f172a); border-color: var(--uploaded-border, rgba(255,255,255,0.12)); color: var(--uploaded-muted, #94a3b8);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pr-16 sm:pr-24 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
         <p class="font-medium">{{ \$settings['copyright_text'] ?? ('© ' . date('Y') . ' ' . (\$settings['site_name'] ?? '{$title}') . '. All Rights Reserved.') }}</p>
         <div class="flex flex-wrap items-center gap-4">
             <a href="{{ route('home') }}" class="hover:text-[var(--theme-primary)] transition-colors">Home</a>
@@ -2322,18 +3637,18 @@ BLADE;
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-5">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold border border-[var(--theme-primary)]/40 text-[var(--theme-primary)]">{{ $settings['hero_tag'] ?? 'PORTFOLIO STUDIO' }}</span>
-            <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight" style="color: var(--uploaded-text);">
                 {{ $settings['hero_title_line1'] ?? ($settings['site_name'] ?? 'Creative Studio') }}
                 <span class="block custom-theme-accent">{{ $settings['hero_title_line2'] ?? 'Digital Craftsmanship' }}</span>
             </h1>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">{{ $settings['about_description'] ?? ($settings['hero_subtitle'] ?? '') }}</p>
+            <p class="text-sm sm:text-base custom-theme-muted max-w-2xl leading-relaxed">{{ $settings['about_description'] ?? ($settings['hero_subtitle'] ?? '') }}</p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
                 <a href="{{ route('contact') }}" class="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider custom-theme-btn">{{ $settings['hero_cta_text'] ?? 'Start a Project' }} &rarr;</a>
-                <a href="{{ route('portfolio') }}" class="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider border border-black/15 dark:border-white/20 text-slate-800 dark:text-white hover:border-[var(--theme-primary)]">{{ $settings['hero_cta2_text'] ?? 'View Portfolio' }}</a>
+                <a href="{{ route('portfolio') }}" class="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider border hover:border-[var(--theme-primary)]" style="border-color: var(--uploaded-border); color: var(--uploaded-text);">{{ $settings['hero_cta2_text'] ?? 'View Portfolio' }}</a>
             </div>
         </div>
         <div class="lg:col-span-5">
-            <div class="rounded-3xl overflow-hidden border border-black/10 dark:border-white/10 bg-slate-100 dark:bg-white/5 aspect-[4/3] shadow-xl">
+            <div class="rounded-3xl overflow-hidden border custom-theme-surface aspect-[4/3] shadow-xl">
                 @if(!empty($settings['hero_image']))
                     <img src="{{ str_starts_with($settings['hero_image'], 'http') ? $settings['hero_image'] : asset($settings['hero_image']) }}" alt="{{ $settings['site_name'] ?? 'Portfolio' }}" class="w-full h-full object-cover">
                 @endif
@@ -2341,18 +3656,18 @@ BLADE;
         </div>
     </div>
 </section>
-<section class="py-16 border-t border-black/10 dark:border-white/10">
+<section class="py-16 border-t" style="border-color: var(--uploaded-border);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between gap-4 mb-8">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{{ $settings['portfolio_title'] ?? 'Featured Works' }}</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold" style="color: var(--uploaded-text);">{{ $settings['portfolio_title'] ?? 'Featured Works' }}</h2>
             <a href="{{ route('portfolio') }}" class="text-xs font-mono font-bold custom-theme-accent hover:underline">All Projects &rarr;</a>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach($projects->take(6) as $proj)
-                <div class="rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5 space-y-3 shadow-sm">
+                <div class="rounded-2xl overflow-hidden border custom-theme-surface p-5 space-y-3 shadow-sm">
                     <span class="text-[10px] font-mono font-bold uppercase custom-theme-accent">{{ $proj->category ?? 'Project' }}</span>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ $proj->title }}</h3>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-3">{{ $proj->description ?? $proj->subtitle }}</p>
+                    <h3 class="text-lg font-bold" style="color: var(--uploaded-text);">{{ $proj->title }}</h3>
+                    <p class="text-xs custom-theme-muted line-clamp-3">{{ $proj->description ?? $proj->subtitle }}</p>
                 </div>
             @endforeach
         </div>
@@ -2364,25 +3679,25 @@ HTML,
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div class="space-y-3">
             <span class="text-xs font-mono font-bold uppercase tracking-widest custom-theme-accent">// {{ $settings['about_tag'] ?? 'ABOUT ME' }}</span>
-            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white">{{ $settings['about_heading'] ?? ($settings['site_name'] ?? 'About & Experience') }}</h1>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">{{ $settings['about_description'] ?? '' }}</p>
+            <h1 class="text-3xl sm:text-5xl font-black" style="color: var(--uploaded-text);">{{ $settings['about_heading'] ?? ($settings['site_name'] ?? 'About & Experience') }}</h1>
+            <p class="text-sm sm:text-base custom-theme-muted max-w-3xl leading-relaxed">{{ $settings['about_description'] ?? '' }}</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="p-6 rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.03] space-y-4">
-                <h2 class="text-lg font-bold text-slate-900 dark:text-white">Work Experience</h2>
+            <div class="p-6 rounded-2xl border custom-theme-surface space-y-4">
+                <h2 class="text-lg font-bold" style="color: var(--uploaded-text);">Work Experience</h2>
                 @foreach($resumeExperience as $exp)
                     <div class="border-l-2 pl-4 border-[var(--theme-primary)] space-y-1">
                         <div class="text-xs font-mono custom-theme-accent">{{ $exp->period ?? '' }}</div>
-                        <div class="text-sm font-bold text-slate-900 dark:text-white">{{ $exp->title }}</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400">{{ $exp->subtitle ?? $exp->organization ?? '' }}</div>
+                        <div class="text-sm font-bold" style="color: var(--uploaded-text);">{{ $exp->title }}</div>
+                        <div class="text-xs custom-theme-muted">{{ $exp->subtitle ?? $exp->organization ?? '' }}</div>
                     </div>
                 @endforeach
             </div>
-            <div class="p-6 rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.03] space-y-4">
-                <h2 class="text-lg font-bold text-slate-900 dark:text-white">Core Skills</h2>
+            <div class="p-6 rounded-2xl border custom-theme-surface space-y-4">
+                <h2 class="text-lg font-bold" style="color: var(--uploaded-text);">Core Skills</h2>
                 <div class="flex flex-wrap gap-2">
                     @foreach($skills as $skill)
-                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-black/10 dark:border-white/10 text-slate-800 dark:text-slate-200">{{ $skill->name }}</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold border" style="border-color: var(--uploaded-border); color: var(--uploaded-text);">{{ $skill->name }}</span>
                     @endforeach
                 </div>
             </div>
@@ -2395,23 +3710,23 @@ HTML,
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div>
             <span class="text-xs font-mono font-bold uppercase tracking-widest custom-theme-accent">// SELECTED WORKS</span>
-            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white mt-2">{{ $settings['portfolio_title'] ?? 'Portfolio Projects' }}</h1>
+            <h1 class="text-3xl sm:text-5xl font-black mt-2" style="color: var(--uploaded-text);">{{ $settings['portfolio_title'] ?? 'Portfolio Projects' }}</h1>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse($projects as $proj)
                 @php $pImg = $proj->image_url ?? ($proj->image ?? ''); @endphp
-                <div class="rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.03] flex flex-col justify-between">
+                <div class="rounded-2xl overflow-hidden border custom-theme-surface flex flex-col justify-between">
                     @if(!empty($pImg))
                         <img src="{{ str_starts_with($pImg, 'http') ? $pImg : asset($pImg) }}" alt="{{ $proj->title }}" class="w-full h-48 object-cover">
                     @endif
                     <div class="p-5 space-y-2">
                         <span class="text-[10px] font-mono font-bold uppercase custom-theme-accent">{{ $proj->category ?? 'Project' }}</span>
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ $proj->title }}</h3>
-                        <p class="text-xs text-slate-600 dark:text-slate-400">{{ $proj->description ?? $proj->subtitle }}</p>
+                        <h3 class="text-lg font-bold" style="color: var(--uploaded-text);">{{ $proj->title }}</h3>
+                        <p class="text-xs custom-theme-muted">{{ $proj->description ?? $proj->subtitle }}</p>
                     </div>
                 </div>
             @empty
-                <div class="col-span-full py-12 text-center text-sm text-slate-500">No projects published yet.</div>
+                <div class="col-span-full py-12 text-center text-sm custom-theme-muted">No projects published yet.</div>
             @endforelse
         </div>
     </div>
@@ -2422,7 +3737,7 @@ HTML,
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
             <span class="text-xs font-mono font-bold uppercase tracking-widest custom-theme-accent">// VISUAL ARCHIVE</span>
-            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white mt-2">Gallery Showcase</h1>
+            <h1 class="text-3xl sm:text-5xl font-black mt-2" style="color: var(--uploaded-text);">Gallery Showcase</h1>
             <div class="flex flex-wrap items-center gap-2.5 pt-6">
                 <button type="button" onclick="filterCustomGallery('all')" data-cat="all" class="theme-filter-btn is-active px-4 py-2 rounded-xl text-xs font-mono uppercase cursor-pointer">All ({{ $galleries->count() }})</button>
                 @foreach($categories as $category)
@@ -2432,12 +3747,12 @@ HTML,
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             @forelse($galleries as $item)
-                <a href="{{ $item->image_url }}" data-category="{{ $item->category }}" class="custom-gallery-item rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.03] block" data-lightbox="custom-gallery" data-title="{{ $item->title }}">
+                <a href="{{ $item->image_url }}" data-category="{{ $item->category }}" class="custom-gallery-item rounded-2xl overflow-hidden border custom-theme-surface block" data-lightbox="custom-gallery" data-title="{{ $item->title }}">
                     <img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-52 object-cover">
-                    <div class="p-3.5 text-sm font-bold text-slate-900 dark:text-white">{{ $item->title }}</div>
+                    <div class="p-3.5 text-sm font-bold" style="color: var(--uploaded-text);">{{ $item->title }}</div>
                 </a>
             @empty
-                <div class="col-span-full py-12 text-center text-sm text-slate-500">No gallery items available.</div>
+                <div class="col-span-full py-12 text-center text-sm custom-theme-muted">No gallery items available.</div>
             @endforelse
         </div>
     </div>
@@ -2456,20 +3771,20 @@ HTML,
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div>
             <span class="text-xs font-mono font-bold uppercase tracking-widest custom-theme-accent">// ARTICLES & INSIGHTS</span>
-            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white mt-2">{{ $settings['blog_title'] ?? 'Latest Articles' }}</h1>
+            <h1 class="text-3xl sm:text-5xl font-black mt-2" style="color: var(--uploaded-text);">{{ $settings['blog_title'] ?? 'Latest Articles' }}</h1>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse($blogPosts as $post)
-                <a href="{{ route('blog.detail', $post->slug) }}" class="rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.03] p-5 space-y-3 block hover:border-[var(--theme-primary)] transition-colors">
+                <a href="{{ route('blog.detail', $post->slug) }}" class="rounded-2xl overflow-hidden border custom-theme-surface p-5 space-y-3 block hover:border-[var(--theme-primary)] transition-colors">
                     @if(!empty($post->image))
                         <img src="{{ str_starts_with($post->image, 'http') ? $post->image : asset($post->image) }}" alt="{{ $post->title }}" class="w-full h-44 object-cover rounded-xl">
                     @endif
                     <span class="text-[10px] font-mono font-bold uppercase custom-theme-accent">{{ $post->category ?? 'Article' }}</span>
-                    <h2 class="text-lg font-bold text-slate-900 dark:text-white">{{ $post->title }}</h2>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-3">{{ $post->excerpt }}</p>
+                    <h2 class="text-lg font-bold" style="color: var(--uploaded-text);">{{ $post->title }}</h2>
+                    <p class="text-xs custom-theme-muted line-clamp-3">{{ $post->excerpt }}</p>
                 </a>
             @empty
-                <div class="col-span-full py-12 text-center text-sm text-slate-500">No articles published yet.</div>
+                <div class="col-span-full py-12 text-center text-sm custom-theme-muted">No articles published yet.</div>
             @endforelse
         </div>
     </div>
@@ -2481,13 +3796,13 @@ HTML,
         <a href="{{ route('blog') }}" class="text-xs font-mono font-bold custom-theme-accent hover:underline">&larr; Back to Blog</a>
         <div class="space-y-3">
             <span class="text-xs font-mono font-bold uppercase custom-theme-accent">{{ $post->category ?? 'Article' }}</span>
-            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white leading-tight">{{ $post->title }}</h1>
-            <p class="text-xs font-mono text-slate-500">{{ $post->published_at ?? $post->date ?? '' }} &bull; By {{ $post->author ?? 'Author' }}</p>
+            <h1 class="text-3xl sm:text-5xl font-black leading-tight" style="color: var(--uploaded-text);">{{ $post->title }}</h1>
+            <p class="text-xs font-mono custom-theme-muted">{{ $post->published_at ?? $post->date ?? '' }} &bull; By {{ $post->author ?? 'Author' }}</p>
         </div>
         @if(!empty($post->image))
             <img src="{{ str_starts_with($post->image, 'http') ? $post->image : asset($post->image) }}" alt="{{ $post->title }}" class="w-full rounded-2xl max-h-[460px] object-cover">
         @endif
-        <div class="prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300">{!! $post->content ?? $post->excerpt !!}</div>
+        <div class="prose max-w-none leading-relaxed" style="color: var(--uploaded-text);">{!! $post->content ?? $post->excerpt !!}</div>
     </div>
 </section>
 HTML,
@@ -2496,19 +3811,29 @@ HTML,
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
             <span class="text-xs font-mono font-bold uppercase tracking-widest custom-theme-accent">// FREQUENTLY ASKED QUESTIONS</span>
-            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white mt-2">Help &amp; FAQ</h1>
+            <h1 class="text-3xl sm:text-5xl font-black mt-2" style="color: var(--uploaded-text);">Help &amp; FAQ</h1>
         </div>
         <div class="space-y-4">
-            @forelse($faqs as $faq)
-                <details class="p-5 rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.03] group">
-                    <summary class="font-bold text-sm text-slate-900 dark:text-white cursor-pointer flex items-center justify-between gap-4">
+            @forelse($faqs as $idx => $faq)
+                <details class="faq-item rounded-2xl border overflow-hidden group transition-colors"
+                    style="background-color: var(--uploaded-surface); border-color: var(--uploaded-border); color: var(--uploaded-text);"
+                    {{ $idx === 0 ? 'open' : '' }}>
+                    <summary class="faq-question px-6 py-4 font-bold text-sm sm:text-base cursor-pointer flex items-center justify-between gap-4 list-none"
+                        style="color: var(--uploaded-text);">
                         <span>{{ $faq->question }}</span>
-                        <span class="custom-theme-accent font-mono">+</span>
+                        <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+                            style="color: var(--uploaded-accent-ink, var(--theme-primary));"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
                     </summary>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">{{ $faq->answer }}</p>
+                    <div class="faq-answer px-6 py-4 text-xs sm:text-sm leading-relaxed border-t"
+                        style="background-color: var(--uploaded-surface); border-color: var(--uploaded-border); color: var(--uploaded-muted);">
+                        {{ $faq->answer }}
+                    </div>
                 </details>
             @empty
-                <div class="py-12 text-center text-sm text-slate-500">No FAQs available.</div>
+                <div class="py-12 text-center text-sm custom-theme-muted">No FAQs available.</div>
             @endforelse
         </div>
     </div>
@@ -2519,18 +3844,18 @@ HTML,
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
             <span class="text-xs font-mono font-bold uppercase tracking-widest custom-theme-accent">// REACH OUT</span>
-            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white mt-2">{{ $settings['contact_title'] ?? 'Contact Me' }}</h1>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">{{ $settings['contact_subtitle'] ?? '' }}</p>
+            <h1 class="text-3xl sm:text-5xl font-black mt-2" style="color: var(--uploaded-text);">{{ $settings['contact_title'] ?? 'Contact Me' }}</h1>
+            <p class="text-sm custom-theme-muted mt-2">{{ $settings['contact_subtitle'] ?? '' }}</p>
         </div>
         <div id="contactFeedback" class="hidden"></div>
-        <form id="contactForm" action="{{ route('contact.submit') }}" method="POST" class="p-6 sm:p-8 rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/[0.03] space-y-5 shadow-lg">
+        <form id="contactForm" action="{{ route('contact.submit') }}" method="POST" class="p-6 sm:p-8 rounded-3xl border custom-theme-surface space-y-5 shadow-lg">
             @csrf
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <input type="text" name="name" required placeholder="Your Full Name *" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-black/40 text-sm">
-                <input type="email" name="email" required placeholder="Your Email Address *" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-black/40 text-sm">
+                <input type="text" name="name" required placeholder="Your Full Name *" class="w-full px-4 py-3 rounded-xl border custom-theme-input text-sm focus:outline-none">
+                <input type="email" name="email" required placeholder="Your Email Address *" class="w-full px-4 py-3 rounded-xl border custom-theme-input text-sm focus:outline-none">
             </div>
-            <input type="text" name="subject" placeholder="Subject" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-black/40 text-sm">
-            <textarea name="message" required rows="5" placeholder="Your Message *" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-black/40 text-sm"></textarea>
+            <input type="text" name="subject" placeholder="Subject" class="w-full px-4 py-3 rounded-xl border custom-theme-input text-sm focus:outline-none">
+            <textarea name="message" required rows="5" placeholder="Your Message *" class="w-full px-4 py-3 rounded-xl border custom-theme-input text-sm focus:outline-none"></textarea>
             <button type="submit" class="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider custom-theme-btn cursor-pointer">Send Message &rarr;</button>
         </form>
     </div>
@@ -2541,7 +3866,39 @@ HTML,
 
         $body = str_replace('__TITLE__', e($title), $body);
 
-        return "@extends('frontend.layouts.frontend')\n\n@section('content')\n<div class=\"min-h-screen bg-white dark:bg-[#09101d] text-slate-900 dark:text-white\">\n{$headerInclude}\n{$body}\n{$footerInclude}\n</div>\n@endsection\n";
+        return "@extends('frontend.layouts.frontend')\n\n@section('content')\n<div class=\"custom-theme-fallback-page min-h-screen\" style=\"background-color: var(--uploaded-bg, #09101d); color: var(--uploaded-text, #f8fafc);\">\n{$headerInclude}\n{$body}\n{$footerInclude}\n</div>\n@endsection\n";
+    }
+
+    private function buildRuntimeGuardJs(string $themeKey): string
+    {
+        return <<<JS
+/* Safe Runtime Guard for {$themeKey} */
+(function () {
+    if (typeof window.WOW === 'undefined') {
+        window.WOW = function () {
+            return { init: function () {} };
+        };
+    }
+    if (window.jQuery && !window.jQuery.fn.counterUp) {
+        window.jQuery.fn.counterUp = function () { return this; };
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        var spinner = document.getElementById('spinner');
+        if (spinner) {
+            spinner.classList.remove('show');
+            spinner.style.display = 'none';
+        }
+    });
+    // Swap broken or missing images cleanly to the configured Settings placeholder image
+    document.addEventListener('error', function (event) {
+        var target = event && event.target;
+        if (target && target.tagName === 'IMG' && window.__SITE_PLACEHOLDER__ && target.dataset.placeholderApplied !== '1') {
+            target.dataset.placeholderApplied = '1';
+            target.src = window.__SITE_PLACEHOLDER__;
+        }
+    }, true);
+})();
+JS;
     }
 
     /**
@@ -2677,13 +4034,32 @@ HTML,
     }
 
     /**
-     * Auto-analyze accent color, swatches, palette label, and description from extracted HTML & CSS.
+     * Auto-analyze accent color, background color, surface, text color (YIQ contrast verified),
+     * swatches, palette label, and description across all HTML & CSS files in the theme archive.
      *
      * @param array<string, mixed> $manifest
-     * @return array{accent:string,description:string,fallback_description:string,swatches:array<int,string>,palette_name:string}
+     * @return array{
+     *     accent:string,
+     *     on_accent:string,
+     *     bg_color:string,
+     *     surface_color:string,
+     *     text_color:string,
+     *     muted_text_color:string,
+     *     border_color:string,
+     *     input_bg:string,
+     *     active_bg:string,
+     *     is_dark:bool,
+     *     contrast_adjusted:bool,
+     *     description:string,
+     *     fallback_description:string,
+     *     swatches:array<int,string>,
+     *     palette_name:string
+     * }
      */
     private function analyzeThemeAppearance(string $sourceRoot, string $title, array $manifest): array
     {
+        $savedColors = is_array($manifest['color_config'] ?? null) ? $manifest['color_config'] : [];
+
         $accent = '';
         if (! empty($manifest['accent']) && is_string($manifest['accent'])) {
             $accent = $this->normalizeHexColor($manifest['accent']);
@@ -2713,6 +4089,10 @@ HTML,
             }
         }
 
+        $bodyClasses = '';
+        $inlineBodyBg = '';
+        $inlineBodyText = '';
+
         foreach ($htmlFiles as $rel => $path) {
             $html = File::get($path);
             if ($accent === '' && preg_match('/<meta\b[^>]*name=["\']theme-color["\'][^>]*content=["\'](#[0-9a-f]{3,6})["\']/i', $html, $m)) {
@@ -2724,23 +4104,37 @@ HTML,
                     $metaDescription = Str::limit($candidateDesc, 190);
                 }
             }
+            if ($bodyClasses === '' && preg_match('/<body\b([^>]*)>/is', $html, $bTag)) {
+                if (preg_match('/\bclass\s*=\s*(["\'])(.*?)\1/is', $bTag[1], $cMatch)) {
+                    $bodyClasses = strtolower(trim($cMatch[2]));
+                }
+                if (preg_match('/\bstyle\s*=\s*(["\'])(.*?)\1/is', $bTag[1], $sMatch)) {
+                    if (preg_match('/background(?:-color)?\s*:\s*(#[0-9a-f]{3,6})\b/i', $sMatch[2], $ib)) {
+                        $inlineBodyBg = $this->expandShortHex($ib[1]);
+                    }
+                    if (preg_match('/(?:^|;)\s*color\s*:\s*(#[0-9a-f]{3,6})\b/i', $sMatch[2], $it)) {
+                        $inlineBodyText = $this->expandShortHex($it[1]);
+                    }
+                }
+            }
             $headStyle = $this->extractHeadInlineStyles($html);
             if ($headStyle !== '') {
                 $themeCssPool[] = $headStyle;
             }
         }
 
-        $primaryCssBlob = implode("\n", $themeCssPool) . "\n" . implode("\n", $fallbackCssPool);
+        $themeCssBlob = implode("\n", $themeCssPool);
+        $primaryCssBlob = $themeCssBlob . "\n" . implode("\n", $fallbackCssPool);
 
         if ($accent === '') {
-            if (preg_match('/--(?:theme-primary|bs-primary|primary-color|primary|accent-color|accent|brand-color|brand|main-color|color-primary)\s*:\s*(#[0-9a-f]{3,6})\b/i', implode("\n", $themeCssPool), $m)) {
+            if (preg_match('/--(?:theme-primary|bs-primary|primary-color|primary|accent-color|accent|brand-color|brand|main-color|color-primary)\s*:\s*(#[0-9a-f]{3,6})\b/i', $themeCssBlob, $m)) {
                 $accent = $this->normalizeHexColor($this->expandShortHex($m[1]));
             } elseif (preg_match('/--(?:bs-primary|primary|accent)\s*:\s*(#[0-9a-f]{3,6})\b/i', $primaryCssBlob, $m)) {
                 $accent = $this->normalizeHexColor($this->expandShortHex($m[1]));
             }
         }
 
-        if ($accent === '' && preg_match_all('/#([0-9a-f]{6})\b/i', implode("\n", $themeCssPool), $hexMatches)) {
+        if ($accent === '' && preg_match_all('/#([0-9a-f]{6})\b/i', $themeCssBlob, $hexMatches)) {
             $counts = [];
             foreach ($hexMatches[1] as $rawHex) {
                 $hex = '#' . strtolower($rawHex);
@@ -2758,26 +4152,175 @@ HTML,
             $accent = '#38bdf8';
         }
 
-        $bgSwatch = '#09101d';
-        if (preg_match('/(?:background(?:-color)?|--(?:bs-body-bg|dark|bg|surface))\s*:\s*(#[0-9a-f]{3,6})\b/i', implode("\n", $themeCssPool), $bgMatch)) {
-            $bgSwatch = $this->expandShortHex(strtolower($bgMatch[1]));
+        // Detect theme canvas background color (manifest -> body CSS -> :root vars -> body class -> default)
+        $bgColor = '';
+        if (! empty($savedColors['bg_color']) && preg_match('/^#[0-9a-f]{6}$/i', (string) $savedColors['bg_color'])) {
+            $bgColor = strtolower((string) $savedColors['bg_color']);
+        } elseif ($inlineBodyBg !== '') {
+            $bgColor = $inlineBodyBg;
+        } elseif (preg_match('/(?:^|[}\s])body\s*\{[^}]*background(?:-color)?\s*:\s*(#[0-9a-f]{3,6})\b/is', $themeCssBlob, $bCssBg)) {
+            $bgColor = $this->expandShortHex($bCssBg[1]);
+        } elseif (preg_match('/--(?:body-bg|bs-body-bg|theme-bg|bg-color|background|bg)\s*:\s*(#[0-9a-f]{3,6})\b/i', $themeCssBlob, $bgVar)) {
+            $bgColor = $this->expandShortHex($bgVar[1]);
+        } elseif (preg_match('/\b(?:bg-light|bg-white|theme-light|light-mode)\b/', $bodyClasses)) {
+            $bgColor = '#f8fafc';
+        } elseif (preg_match('/\b(?:bg-dark|bg-black|theme-dark|dark-mode)\b/', $bodyClasses)) {
+            $bgColor = '#09101d';
+        } else {
+            $bgColor = '#09101d';
         }
 
-        $secondarySwatch = '#ffffff';
-        if (preg_match('/--(?:secondary|accent-secondary|bs-secondary)\s*:\s*(#[0-9a-f]{3,6})\b/i', implode("\n", $themeCssPool), $secMatch)) {
-            $secondarySwatch = $this->expandShortHex(strtolower($secMatch[1]));
+        $isDark = $this->calculateYiq($bgColor) < 128;
+
+        // Detect theme foreground text color & verify WCAG/YIQ contrast against background
+        $candidateText = '';
+        if (! empty($savedColors['text_color']) && preg_match('/^#[0-9a-f]{6}$/i', (string) $savedColors['text_color'])) {
+            $candidateText = strtolower((string) $savedColors['text_color']);
+        } elseif ($inlineBodyText !== '') {
+            $candidateText = $inlineBodyText;
+        } elseif (preg_match('/(?:^|[}\s])body\s*\{[^}]*(?:^|;|\s)color\s*:\s*(#[0-9a-f]{3,6})\b/is', $themeCssBlob, $bCssTxt)) {
+            $candidateText = $this->expandShortHex($bCssTxt[1]);
+        } elseif (preg_match('/--(?:body-color|bs-body-color|text-color|foreground|text)\s*:\s*(#[0-9a-f]{3,6})\b/i', $themeCssBlob, $txtVar)) {
+            $candidateText = $this->expandShortHex($txtVar[1]);
+        } else {
+            $candidateText = $isDark ? '#f8fafc' : '#0f172a';
         }
+
+        [$textColor, $contrastAdjusted] = $this->ensureReadableTextHex($bgColor, $candidateText);
+
+        // Extract card surface color or compute harmonious tinted surface
+        $surfaceColor = '';
+        if (preg_match('/--(?:surface|card-bg|bs-card-bg|panel-bg)\s*:\s*(#[0-9a-f]{3,6})\b/i', $themeCssBlob, $surfVar)) {
+            $candidateSurface = $this->expandShortHex($surfVar[1]);
+            if (abs($this->calculateYiq($candidateSurface) - $this->calculateYiq($textColor)) >= 85) {
+                $surfaceColor = $candidateSurface;
+            }
+        }
+        if ($surfaceColor === '') {
+            $surfaceColor = $this->adjustSurfaceHex($bgColor, $isDark);
+        }
+
+        $mutedTextColor = $isDark ? '#94a3b8' : '#475569';
+        $borderColor = $isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(15, 23, 42, 0.14)';
+        $inputBg = $isDark ? 'rgba(0, 0, 0, 0.35)' : 'rgba(255, 255, 255, 0.92)';
+        $onAccent = $this->calculateYiq($accent) >= 128 ? '#0f172a' : '#ffffff';
+        $activeBg = $isDark ? $bgColor : '#0f172a';
 
         $fallbackDescription = "Auto-analyzed HTML theme package ({$title}).";
         $finalDescription = $metaDescription !== '' ? $metaDescription : $fallbackDescription;
 
         return [
             'accent' => $accent,
+            'on_accent' => $onAccent,
+            'bg_color' => $bgColor,
+            'surface_color' => $surfaceColor,
+            'text_color' => $textColor,
+            'muted_text_color' => $mutedTextColor,
+            'border_color' => $borderColor,
+            'input_bg' => $inputBg,
+            'active_bg' => $activeBg,
+            'is_dark' => $isDark,
+            'contrast_adjusted' => $contrastAdjusted,
             'description' => $finalDescription,
             'fallback_description' => $fallbackDescription,
-            'swatches' => array_values(array_unique([$bgSwatch, $accent, $secondarySwatch])),
-            'palette_name' => 'Auto-Analyzed Palette',
+            'swatches' => array_values(array_unique([$bgColor, $accent, $textColor])),
+            'palette_name' => $isDark ? 'Auto-Analyzed Dark Palette' : 'Auto-Analyzed Light Palette',
         ];
+    }
+
+    /**
+     * Check inline style background/text color contrast across uploaded HTML pages and auto-correct
+     * unreadable inline combinations (e.g. light text on white card or dark text on dark section).
+     *
+     * @param array<string, mixed> $colorConfig
+     */
+    private function checkPageMarkupTextAndBgColors(string $html, array $colorConfig): string
+    {
+        $themeText = (string) ($colorConfig['text_color'] ?? '#f8fafc');
+
+        return preg_replace_callback('/\bstyle\s*=\s*(["\'])(.*?)\1/is', function (array $m) use ($themeText) {
+            $quote = $m[1];
+            $style = $m[2];
+
+            if (! preg_match('/background(?:-color)?\s*:\s*(#[0-9a-f]{3,6})\b/i', $style, $bgMatch)) {
+                return $m[0];
+            }
+
+            $bgHex = $this->expandShortHex($bgMatch[1]);
+            if (preg_match('/(?:^|;)\s*color\s*:\s*(#[0-9a-f]{3,6})\b/i', $style, $txtMatch)) {
+                $origText = $this->expandShortHex($txtMatch[1]);
+                [$safeText, $adjusted] = $this->ensureReadableTextHex($bgHex, $origText);
+                if (! $adjusted) {
+                    return $m[0];
+                }
+
+                $fixedStyle = preg_replace('/((?:^|;)\s*color\s*:\s*)(#[0-9a-f]{3,6})\b/i', '$1' . $safeText, $style, 1) ?? $style;
+                return 'style=' . $quote . $fixedStyle . $quote;
+            }
+
+            // Inline style sets an explicit background hex without specifying text color: check against page text color
+            [$safeText, $adjusted] = $this->ensureReadableTextHex($bgHex, $themeText);
+            if (! $adjusted) {
+                return $m[0];
+            }
+
+            $trimmedStyle = rtrim(trim($style), ';');
+            $updatedStyle = ($trimmedStyle !== '' ? $trimmedStyle . '; ' : '') . "color: {$safeText};";
+
+            return 'style=' . $quote . $updatedStyle . $quote;
+        }, $html) ?? $html;
+    }
+
+    private function calculateYiq(string $hex): float
+    {
+        $normalized = ltrim($this->expandShortHex($hex), '#');
+        if (strlen($normalized) !== 6 || ! preg_match('/^[0-9a-f]{6}$/i', $normalized)) {
+            return 128.0;
+        }
+
+        $r = hexdec(substr($normalized, 0, 2));
+        $g = hexdec(substr($normalized, 2, 2));
+        $b = hexdec(substr($normalized, 4, 2));
+
+        return (($r * 299) + ($g * 587) + ($b * 114)) / 1000.0;
+    }
+
+    /**
+     * @return array{0:string,1:bool}
+     */
+    private function ensureReadableTextHex(string $bgHex, string $candidateTextHex): array
+    {
+        $bgYiq = $this->calculateYiq($bgHex);
+        $textYiq = $this->calculateYiq($candidateTextHex);
+
+        if (abs($bgYiq - $textYiq) >= 95.0) {
+            return [strtolower($this->expandShortHex($candidateTextHex)), false];
+        }
+
+        return [$bgYiq < 128.0 ? '#f8fafc' : '#0f172a', true];
+    }
+
+    private function adjustSurfaceHex(string $bgHex, bool $isDark): string
+    {
+        $normalized = ltrim($this->expandShortHex($bgHex), '#');
+        if (strlen($normalized) !== 6) {
+            return $isDark ? '#111827' : '#ffffff';
+        }
+
+        $r = hexdec(substr($normalized, 0, 2));
+        $g = hexdec(substr($normalized, 2, 2));
+        $b = hexdec(substr($normalized, 4, 2));
+
+        $delta = $isDark ? 14 : -8;
+        $nr = max(0, min(255, $r + $delta));
+        $ng = max(0, min(255, $g + $delta));
+        $nb = max(0, min(255, $b + $delta));
+
+        if (! $isDark && ($r + $g + $b) / 3 >= 248) {
+            return '#ffffff';
+        }
+
+        return sprintf('#%02x%02x%02x', $nr, $ng, $nb);
     }
 
     private function expandShortHex(string $hex): string

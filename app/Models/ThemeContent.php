@@ -77,7 +77,15 @@ class ThemeContent extends Model
     public static function defaultsForTheme(string $theme): array
     {
         $all = static::allThemeDefaults();
-        return $all[$theme] ?? ($all['developer'] ?? []);
+        if (isset($all[$theme])) {
+            return $all[$theme];
+        }
+
+        if (SiteSetting::isDefaultTheme($theme)) {
+            return $all['developer'] ?? [];
+        }
+
+        return [];
     }
 
     /**
@@ -125,7 +133,7 @@ class ThemeContent extends Model
                 'portfolio_title'        => 'LATEST WORKING PROJECT',
                 'portfolio_subtitle'     => 'Selected client applications and high-traffic cloud systems.',
                 'resume_title'           => 'EXPERIENCE AND SKILL',
-                'resume_subtitle'        => 'Works Seamlessly Computer across distributed cloud systems.',
+                'resume_subtitle'        => 'Hands-on engineering experience across distributed web and cloud systems.',
                 'skills_title'           => 'EXPERIENCE AND SKILL',
                 'skills_subtitle'        => 'Circular progress metrics across specialized software engineering domains.',
                 'testimonials_title'     => 'HAPPY CLIENTS TO SAYS',

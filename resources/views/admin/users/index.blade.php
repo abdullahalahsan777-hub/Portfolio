@@ -1,8 +1,8 @@
 @extends('admin.layout')
 
 @section('title', 'User Management')
-@section('page_title', 'Users & Permissions')
-@section('page_subtitle', 'System Accounts')
+@section('page_title', 'Users Management')
+@section('page_subtitle', 'System Users and Administator Accounts')
 
 @push('styles')
     <style>
@@ -11,6 +11,7 @@
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
+
         #paginationContainer::-webkit-scrollbar {
             display: none;
         }
@@ -27,7 +28,89 @@
 
 @section('content')
     <div class="space-y-6">
-        <!-- 1. Header with Global Actions -->
+        <!-- Top Summary Metrics Cards (4 in a Row, wider 4th card for Third-Party App label) -->
+        <div id="usersStatsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.45fr] gap-4">
+            <!-- Card 1: Total Users -->
+            <a href="{{ route('admin.users.index', ['role' => 'all'] + request()->except('role', 'page')) }}"
+                onclick="return filterUsersByRoleCard(event, 'all')"
+                class="p-4 rounded-2xl bg-[#09101d] border {{ $role === 'all' || !$role ? 'border-indigo-500/60 shadow-lg shadow-indigo-500/10 bg-gradient-to-br from-[#09101d] to-indigo-950/20' : 'border-white/10 hover:border-white/20' }} transition-all group flex items-center justify-between">
+                <div class="space-y-1">
+                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Total Accounts</span>
+                    <div class="text-2xl font-black font-mono text-white">{{ $totalUsers }}</div>
+                    <span class="text-[10px] font-mono text-slate-500">All registered users</span>
+                </div>
+                <div
+                    class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-inner">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+            </a>
+
+            <!-- Card 2: Administrators -->
+            <a href="{{ route('admin.users.index', ['role' => 'admin'] + request()->except('role', 'page')) }}"
+                onclick="return filterUsersByRoleCard(event, 'admin')"
+                class="p-4 rounded-2xl bg-[#09101d] border {{ $role === 'admin' ? 'border-amber-500/60 shadow-lg shadow-amber-500/10 bg-gradient-to-br from-[#09101d] to-amber-950/20' : 'border-white/10 hover:border-white/20' }} transition-all group flex items-center justify-between">
+                <div class="space-y-1">
+                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Administrators</span>
+                    <div class="text-2xl font-black font-mono text-amber-400">{{ $adminCount }}</div>
+                    <span class="text-[10px] font-mono text-slate-500">Full system access</span>
+                </div>
+                <div
+                    class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-inner">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+            </a>
+
+            <!-- Card 3: Standard Users -->
+            <a href="{{ route('admin.users.index', ['role' => 'user'] + request()->except('role', 'page')) }}"
+                onclick="return filterUsersByRoleCard(event, 'user')"
+                class="p-4 rounded-2xl bg-[#09101d] border {{ $role === 'user' ? 'border-cyan-500/60 shadow-lg shadow-cyan-500/10 bg-gradient-to-br from-[#09101d] to-cyan-950/20' : 'border-white/10 hover:border-white/20' }} transition-all group flex items-center justify-between">
+                <div class="space-y-1">
+                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Standard Users</span>
+                    <div class="text-2xl font-black font-mono text-cyan-400">{{ $regularCount }}</div>
+                    <span class="text-[10px] font-mono text-slate-500">Client portal accounts</span>
+                </div>
+                <div
+                    class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-inner">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </div>
+            </a>
+
+            <!-- Card 4: Register By Third-Party-App(Google,Facebook,Github) -->
+            <a href="{{ route('admin.users.index', ['role' => 'user'] + request()->except('role', 'page')) }}"
+                onclick="return filterUsersByRoleCard(event, 'user')"
+                class="p-4 rounded-2xl bg-[#09101d] border border-white/10 hover:border-emerald-500/40 transition-all group flex items-center justify-between gap-2">
+                <div class="space-y-1 min-w-0">
+                    <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider block leading-tight">Register
+                        By Third-Party-App</span>
+                    <div class="text-2xl font-black font-mono text-emerald-400">{{ $thirdPartyCount }}</div>
+                    <span class="text-[10px] font-mono text-slate-500 block truncate">
+                        Google: <span class="text-slate-300 font-semibold">{{ $googleCount }}</span>
+                        &bull;
+                        Facebook: <span class="text-slate-300 font-semibold">{{ $facebookCount }}</span>
+                        &bull;
+                        Github: <span class="text-slate-300 font-semibold">{{ $githubCount }}</span>
+                    </span>
+                </div>
+                <div
+                    class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-inner">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                    </svg>
+                </div>
+            </a>
+        </div>
+
+        <!-- Header with Global Actions -->
         <div
             class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl">
             <div class="space-y-1">
@@ -54,18 +137,37 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2.5 flex-wrap w-full sm:w-auto">
+            @php
+                $hasActiveFilters =
+                    (bool) (request('search') ||
+                        (request('role') && request('role') !== 'all') ||
+                        (request('sort') && request('sort') !== 'latest'));
+            @endphp
+
+            <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap w-full sm:w-auto shrink-0">
+                <button type="button" id="toggleUsersFilterDrawerBtn" onclick="openUsersFilterDrawer()"
+                    aria-expanded="false" aria-controls="usersFilterDrawer"
+                    class="flex-1 sm:flex-none whitespace-nowrap justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider {{ $hasActiveFilters ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40' : 'bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border-white/10' }} border shadow-lg transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                    </svg>
+                    <span>Filter</span>
+                    <span id="filterActiveDot"
+                        class="{{ $hasActiveFilters ? '' : 'hidden' }} w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                </button>
+
                 <!-- Export Dropdown -->
-                <div class="relative w-full sm:w-auto" id="usersExportDropdownWrapper">
-                    <button type="button"
-                        id="usersExportDropdownBtn"
-                        onclick="toggleUsersExportDropdown(event)"
-                        class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 shadow-lg transition-all cursor-pointer">
+                <div class="relative flex-1 sm:flex-none" id="usersExportDropdownWrapper">
+                    <button type="button" id="usersExportDropdownBtn" onclick="toggleUsersExportDropdown(event)"
+                        class="w-full sm:w-auto whitespace-nowrap justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 shadow-lg transition-all cursor-pointer">
                         <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                         </svg>
                         <span>Export</span>
-                        <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" id="usersExportChevron" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" id="usersExportChevron"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
@@ -73,16 +175,18 @@
                     <!-- Dropdown Menu -->
                     <div id="usersExportDropdownMenu"
                         class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-[#09101d] border border-white/10 shadow-2xl p-2 z-50 backdrop-blur-xl space-y-1">
-                        <div class="px-3 py-1.5 text-[10px] font-mono uppercase font-bold text-slate-400 border-b border-white/5 mb-1 flex items-center justify-between">
+                        <div
+                            class="px-3 py-1.5 text-[10px] font-mono uppercase font-bold text-slate-400 border-b border-white/5 mb-1 flex items-center justify-between">
                             <span>Export Formats</span>
                             <span class="text-indigo-400">DataTable JS</span>
                         </div>
-                        
+
                         <!-- 1. Excel (.xlsx) -->
                         <button type="button" onclick="exportUsers('excel')"
                             class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-slate-200 hover:text-white hover:bg-emerald-500/10 hover:border-emerald-500/20 border border-transparent transition-all group cursor-pointer">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[10px] font-black border border-emerald-500/30 group-hover:scale-105 transition-transform">
+                                <span
+                                    class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-[10px] font-black border border-emerald-500/30 group-hover:scale-105 transition-transform">
                                     XLS
                                 </span>
                                 <span>Excel Document</span>
@@ -94,7 +198,8 @@
                         <button type="button" onclick="exportUsers('word')"
                             class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-slate-200 hover:text-white hover:bg-blue-500/10 hover:border-blue-500/20 border border-transparent transition-all group cursor-pointer">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-[10px] font-black border border-blue-500/30 group-hover:scale-105 transition-transform">
+                                <span
+                                    class="w-6 h-6 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-[10px] font-black border border-blue-500/30 group-hover:scale-105 transition-transform">
                                     DOC
                                 </span>
                                 <span>Word Document</span>
@@ -106,7 +211,8 @@
                         <button type="button" onclick="exportUsers('csv')"
                             class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-slate-200 hover:text-white hover:bg-cyan-500/10 hover:border-cyan-500/20 border border-transparent transition-all group cursor-pointer">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-black border border-cyan-500/30 group-hover:scale-105 transition-transform">
+                                <span
+                                    class="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-[10px] font-black border border-cyan-500/30 group-hover:scale-105 transition-transform">
                                     CSV
                                 </span>
                                 <span>CSV Spreadsheet</span>
@@ -118,7 +224,8 @@
                         <button type="button" onclick="exportUsers('pdf')"
                             class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-slate-200 hover:text-white hover:bg-rose-500/10 hover:border-rose-500/20 border border-transparent transition-all group cursor-pointer">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center text-[10px] font-black border border-rose-500/30 group-hover:scale-105 transition-transform">
+                                <span
+                                    class="w-6 h-6 rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center text-[10px] font-black border border-rose-500/30 group-hover:scale-105 transition-transform">
                                     PDF
                                 </span>
                                 <span>PDF Document</span>
@@ -130,7 +237,8 @@
                         <button type="button" onclick="exportUsers('image')"
                             class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono text-slate-200 hover:text-white hover:bg-purple-500/10 hover:border-purple-500/20 border border-transparent transition-all group cursor-pointer">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-6 h-6 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-[10px] font-black border border-purple-500/30 group-hover:scale-105 transition-transform">
+                                <span
+                                    class="w-6 h-6 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-[10px] font-black border border-purple-500/30 group-hover:scale-105 transition-transform">
                                     PNG
                                 </span>
                                 <span>High-Res Image</span>
@@ -141,7 +249,7 @@
                 </div>
 
                 <button type="button" onclick="openUserCreateModal()"
-                    class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
+                    class="w-full sm:w-auto whitespace-nowrap shrink-0 justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
@@ -150,175 +258,121 @@
             </div>
         </div>
 
-        <!-- 2. Top Summary Metrics Cards (4 in a Row) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Card 1: Total Users -->
-            <a href="{{ route('admin.users.index', ['role' => 'all'] + request()->except('role', 'page')) }}"
-                class="p-4 rounded-2xl bg-[#09101d] border {{ $role === 'all' || !$role ? 'border-indigo-500/60 shadow-lg shadow-indigo-500/10 bg-gradient-to-br from-[#09101d] to-indigo-950/20' : 'border-white/10 hover:border-white/20' }} transition-all group flex items-center justify-between">
-                <div class="space-y-1">
-                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Total Accounts</span>
-                    <div class="text-2xl font-black font-mono text-white">{{ $totalUsers }}</div>
-                    <span class="text-[10px] font-mono text-slate-500">All registered users</span>
-                </div>
-                <div
-                    class="w-11 h-11 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-inner">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                </div>
-            </a>
-
-            <!-- Card 2: Administrators -->
-            <a href="{{ route('admin.users.index', ['role' => 'admin'] + request()->except('role', 'page')) }}"
-                class="p-4 rounded-2xl bg-[#09101d] border {{ $role === 'admin' ? 'border-amber-500/60 shadow-lg shadow-amber-500/10 bg-gradient-to-br from-[#09101d] to-amber-950/20' : 'border-white/10 hover:border-white/20' }} transition-all group flex items-center justify-between">
-                <div class="space-y-1">
-                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Administrators</span>
-                    <div class="text-2xl font-black font-mono text-amber-400">{{ $adminCount }}</div>
-                    <span class="text-[10px] font-mono text-slate-500">Full system access</span>
-                </div>
-                <div
-                    class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-inner">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                </div>
-            </a>
-
-            <!-- Card 3: Standard Users -->
-            <a href="{{ route('admin.users.index', ['role' => 'user'] + request()->except('role', 'page')) }}"
-                class="p-4 rounded-2xl bg-[#09101d] border {{ $role === 'user' ? 'border-cyan-500/60 shadow-lg shadow-cyan-500/10 bg-gradient-to-br from-[#09101d] to-cyan-950/20' : 'border-white/10 hover:border-white/20' }} transition-all group flex items-center justify-between">
-                <div class="space-y-1">
-                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Standard Users</span>
-                    <div class="text-2xl font-black font-mono text-cyan-400">{{ $regularCount }}</div>
-                    <span class="text-[10px] font-mono text-slate-500">Client portal accounts</span>
-                </div>
-                <div
-                    class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-inner">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                </div>
-            </a>
-
-            <!-- Card 4: Recent Users (Last 30 Days) -->
-            <a href="{{ route('admin.users.index', ['role' => 'recent'] + request()->except('role', 'page')) }}"
-                class="p-4 rounded-2xl bg-[#09101d] border {{ $role === 'recent' ? 'border-emerald-500/60 shadow-lg shadow-emerald-500/10 bg-gradient-to-br from-[#09101d] to-emerald-950/20' : 'border-white/10 hover:border-white/20' }} transition-all group flex items-center justify-between">
-                <div class="space-y-1">
-                    <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider block">Recent Accounts</span>
-                    <div class="text-2xl font-black font-mono text-emerald-400">{{ $recentCount }}</div>
-                    <span class="text-[10px] font-mono text-slate-500">Joined last 30 days</span>
-                </div>
-                <div
-                    class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-inner">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                </div>
-            </a>
+        <!-- 3. Right-Side Slide-Over Filter Drawer (Opened by Header Filter Button) -->
+        <div id="usersFilterBackdrop" onclick="closeUsersFilterDrawer()"
+            class="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200">
         </div>
 
-        <!-- 3. Separated Filter Card (Top of Datalist Card) -->
-        <div class="p-5 sm:p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-white/5">
-                <div class="flex items-center gap-2.5">
+        <aside id="usersFilterDrawer" role="dialog" aria-modal="true" aria-labelledby="usersFilterDrawerTitle"
+            class="fixed top-0 right-0 z-[100] h-full w-full max-w-xs bg-[#09101d] border-l border-white/10 shadow-2xl shadow-black/80 flex flex-col translate-x-full transition-transform duration-250 ease-out">
+            <!-- Drawer Header -->
+            <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
                     <div
-                        class="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                        class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                         </svg>
                     </div>
-                    <div>
-                        <h3 class="text-sm font-bold text-white tracking-tight">Filter Users</h3>
-                        <p class="text-[11px] font-mono text-slate-400">Search and narrow accounts by keyword, role, or
-                            registration date</p>
+                    <div class="min-w-0">
+                        <h3 id="usersFilterDrawerTitle" class="text-sm font-bold text-white tracking-tight truncate">
+                            Filter Users</h3>
+                        <p class="text-[11px] font-mono text-slate-400 truncate">Narrow accounts by keyword, role, or sort
+                            order</p>
                     </div>
                 </div>
 
+                <button type="button" onclick="closeUsersFilterDrawer()" aria-label="Close filter drawer"
+                    class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Drawer Body -->
+            <form id="filterForm" action="{{ route('admin.users.index') }}" method="GET"
+                onsubmit="event.preventDefault(); triggerFilterUpdate(); closeUsersFilterDrawer();"
+                class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+                <!-- 1st: Searchbox -->
+                <div class="space-y-1.5">
+                    <label for="userSearchInput"
+                        class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                        Searchbox
+                    </label>
+                    <div class="relative">
+                        <input type="text" id="userSearchInput" name="search" value="{{ request('search') }}"
+                            placeholder="Search name, email, phone, location..." autocomplete="off"
+                            class="w-full bg-[#0c1424] border border-white/10 rounded-xl pl-9 pr-8 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-sans">
+                        <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3 pointer-events-none" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <button type="button" id="clearSearchBtn" onclick="clearSearch()" title="Clear search"
+                            class="{{ request('search') ? '' : 'hidden' }} absolute right-2.5 top-2.5 text-slate-500 hover:text-white text-base w-5 h-5 flex items-center justify-center cursor-pointer transition-colors">
+                            &times;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2nd: Role -->
+                <div class="space-y-1.5">
+                    <label for="roleFilter" class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                        Role
+                    </label>
+                    <div class="relative">
+                        <select id="roleFilter" name="role" onchange="triggerFilterUpdate()"
+                            class="w-full bg-[#0c1424] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-sans cursor-pointer transition-all">
+                            <option value="all" {{ $role === 'all' || !$role ? 'selected' : '' }}>All Roles
+                                ({{ $totalUsers }})</option>
+                            <option value="admin" {{ $role === 'admin' ? 'selected' : '' }}>Administrator
+                                ({{ $adminCount }})</option>
+                            <option value="user" {{ $role === 'user' ? 'selected' : '' }}>Standard User
+                                ({{ $regularCount }})</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 3rd: Sort Order -->
+                <div class="space-y-1.5">
+                    <label for="sortFilter" class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                        Sort Order
+                    </label>
+                    <div class="relative">
+                        <select id="sortFilter" name="sort" onchange="triggerFilterUpdate()"
+                            class="w-full bg-[#0c1424] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-sans cursor-pointer transition-all">
+                            <option value="latest" {{ $sort === 'latest' || !$sort ? 'selected' : '' }}>Newest
+                                Registered First</option>
+                            <option value="oldest" {{ $sort === 'oldest' ? 'selected' : '' }}>Oldest Registered First
+                            </option>
+                            <option value="name_asc" {{ $sort === 'name_asc' ? 'selected' : '' }}>Name (A to Z)
+                            </option>
+                            <option value="name_desc" {{ $sort === 'name_desc' ? 'selected' : '' }}>Name (Z to A)
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Drawer Footer -->
+            <div class="px-6 py-4 border-t border-white/10 bg-[#070d18] flex items-center justify-between gap-3 shrink-0">
                 <button type="button" id="resetFiltersBtn" onclick="resetAllFilters()" title="Reset all filters"
-                    class="{{ request('search') || (request('role') && request('role') !== 'all') || (request('sort') && request('sort') !== 'latest') ? '' : 'hidden' }} text-[11px] font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 transition-all cursor-pointer">
+                    class="{{ $hasActiveFilters ? '' : 'hidden' }} text-[11px] font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 transition-all cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
                     <span>Reset Filters</span>
                 </button>
+
+                <button type="button" onclick="triggerFilterUpdate(); closeUsersFilterDrawer();"
+                    class="ml-auto px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
+                    Done
+                </button>
             </div>
-
-            <form id="filterForm" action="{{ route('admin.users.index') }}" method="GET"
-                onsubmit="event.preventDefault(); triggerFilterUpdate();">
-                <!-- Three filters in a row: 1st Searchbox, 2nd Role, 3rd Sort By -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <!-- 1st: Searchbox -->
-                    <div class="space-y-1.5">
-                        <label for="userSearchInput"
-                            class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-                            Searchbox
-                        </label>
-                        <div class="relative">
-                            <input type="text" id="userSearchInput" name="search" value="{{ request('search') }}"
-                                placeholder="Search name, email, phone, location..." autocomplete="off"
-                                class="w-full bg-[#0c1424] border border-white/10 rounded-xl pl-9 pr-8 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-sans">
-                            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3 pointer-events-none" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                            <button type="button" id="clearSearchBtn" onclick="clearSearch()" title="Clear search"
-                                class="{{ request('search') ? '' : 'hidden' }} absolute right-2.5 top-2.5 text-slate-500 hover:text-white text-base w-5 h-5 flex items-center justify-center cursor-pointer transition-colors">
-                                &times;
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 2nd: Role -->
-                    <div class="space-y-1.5">
-                        <label for="roleFilter"
-                            class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-                            Role
-                        </label>
-                        <div class="relative">
-                            <select id="roleFilter" name="role" onchange="triggerFilterUpdate()"
-                                class="w-full bg-[#0c1424] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-sans cursor-pointer transition-all">
-                                <option value="all" {{ $role === 'all' || !$role ? 'selected' : '' }}>All Roles
-                                    ({{ $totalUsers }})</option>
-                                <option value="admin" {{ $role === 'admin' ? 'selected' : '' }}>Administrator
-                                    ({{ $adminCount }})</option>
-                                <option value="user" {{ $role === 'user' ? 'selected' : '' }}>Standard User
-                                    ({{ $regularCount }})</option>
-                                <option value="recent" {{ $role === 'recent' ? 'selected' : '' }}>Joined Last 30 Days
-                                    ({{ $recentCount }})</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- 3rd: Sort By -->
-                    <div class="space-y-1.5">
-                        <label for="sortFilter"
-                            class="block text-[11px] font-mono text-slate-400 uppercase tracking-wider">
-                            Sort Order
-                        </label>
-                        <div class="relative">
-                            <select id="sortFilter" name="sort" onchange="triggerFilterUpdate()"
-                                class="w-full bg-[#0c1424] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-sans cursor-pointer transition-all">
-                                <option value="latest" {{ $sort === 'latest' || !$sort ? 'selected' : '' }}>Newest
-                                    Registered First</option>
-                                <option value="oldest" {{ $sort === 'oldest' ? 'selected' : '' }}>Oldest Registered First
-                                </option>
-                                <option value="name_asc" {{ $sort === 'name_asc' ? 'selected' : '' }}>Name (A to Z)
-                                </option>
-                                <option value="name_desc" {{ $sort === 'name_desc' ? 'selected' : '' }}>Name (Z to A)
-                                </option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            </form>
-        </div>
+        </aside>
 
         <!-- 4. Datalist Card (Card-Row List Layout matching Notifications) -->
         <div id="datalistCard" class="p-5 sm:p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl space-y-4">
@@ -381,7 +435,8 @@
             </div>
 
             <!-- Card-Row List Container -->
-            <div id="usersListContainer" data-datalist-preloader="Loading users..." class="space-y-3 rounded-2xl transition-opacity duration-200">
+            <div id="usersListContainer" data-datalist-preloader="Loading users..."
+                class="space-y-3 rounded-2xl transition-opacity duration-200">
                 @forelse ($users as $user)
                     @php
                         $userPayload = [
@@ -393,8 +448,12 @@
                             'location' => $user->location ?? '',
                             'bio' => $user->bio ?? '',
                             'avatar_url' => !empty($user->avatar)
-                                ? (str_starts_with($user->avatar, 'http') ? $user->avatar : asset($user->avatar))
-                                : 'https://ui-avatars.com/api/?name=' . urlencode($user->name) . '&background=6366f1&color=fff&size=128',
+                                ? (str_starts_with($user->avatar, 'http')
+                                    ? $user->avatar
+                                    : asset($user->avatar))
+                                : 'https://ui-avatars.com/api/?name=' .
+                                    urlencode($user->name) .
+                                    '&background=6366f1&color=fff&size=128',
                         ];
                     @endphp
                     <div id="user-card-{{ $user->id }}"
@@ -453,6 +512,41 @@
                                                     clip-rule="evenodd" />
                                             </svg>
                                             <span>User</span>
+                                        </span>
+                                    @endif
+
+                                    <!-- Third-Party OAuth Provider Badge -->
+                                    @php
+                                        $oauthProvider = strtolower((string) ($user->provider ?? ''));
+                                    @endphp
+                                    @if ($oauthProvider === 'google')
+                                        <span title="Registered via Google"
+                                            class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-rose-500/10 border border-rose-500/25 text-rose-200 inline-flex items-center gap-1">
+                                            <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M21.8 10.2h-9.8v3.8h5.6c-.2 1.3-1.5 3.8-5.6 3.8-3.4 0-6.1-2.8-6.1-6.2s2.7-6.2 6.1-6.2c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 2.7 14.7 1.8 12 1.8 6.4 1.8 1.8 6.4 1.8 12s4.6 10.2 10.2 10.2c5.9 0 9.8-4.1 9.8-9.9 0-.7-.1-1.4-.2-2.1z"/>
+                                            </svg>
+                                            <span>Google</span>
+                                        </span>
+                                    @elseif ($oauthProvider === 'facebook')
+                                        <span title="Registered via Facebook"
+                                            class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-blue-500/10 border border-blue-500/25 text-blue-200 inline-flex items-center gap-1">
+                                            <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2z"/>
+                                            </svg>
+                                            <span>Facebook</span>
+                                        </span>
+                                    @elseif ($oauthProvider === 'github')
+                                        <span title="Registered via GitHub"
+                                            class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-500/15 border border-slate-400/30 text-slate-100 inline-flex items-center gap-1">
+                                            <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0112 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0022 12.23C22 6.58 17.52 2 12 2z"/>
+                                            </svg>
+                                            <span>GitHub</span>
+                                        </span>
+                                    @elseif ($oauthProvider !== '')
+                                        <span title="Registered via {{ ucfirst($oauthProvider) }}"
+                                            class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 border border-emerald-500/25 text-emerald-200 inline-flex items-center gap-1">
+                                            <span>{{ ucfirst($oauthProvider) }}</span>
                                         </span>
                                     @endif
                                 </div>
@@ -527,6 +621,20 @@
                                         </svg>
                                         <span>Edit User</span>
                                     </button>
+
+                                    @if (empty($user->password))
+                                        <!-- Set Your Password (OAuth / passwordless user — opens popup modal) -->
+                                        <button type="button"
+                                            onclick='openSetPasswordModal(@json(route('admin.users.setPassword', $user)), @json('Set Password for ' . $user->name), @json($user->email))'
+                                            class="w-[calc(100%-8px)] group flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-amber-300 hover:text-amber-100 hover:bg-amber-500/15 rounded-xl mx-1 transition-colors text-left cursor-pointer">
+                                            <svg class="w-4 h-4 text-amber-400 group-hover:text-amber-200 transition-colors shrink-0"
+                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                                            </svg>
+                                            <span>Set Your Password</span>
+                                        </button>
+                                    @endif
 
                                     <!-- Toggle Role -->
                                     @if ($user->id !== auth()->id())
@@ -611,14 +719,19 @@
                 <!-- Unified Stats Capsule -->
                 <div id="showingCountContainer" class="flex items-center justify-center">
                     @if ($users->total() > 0)
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0c1424] border border-white/10 text-xs font-mono text-slate-300 shadow-inner whitespace-nowrap">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0c1424] border border-white/10 text-xs font-mono text-slate-300 shadow-inner whitespace-nowrap">
                             <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
-                            <span>Showing <strong class="text-white font-semibold">{{ $users->firstItem() ?? 0 }}–{{ $users->lastItem() ?? 0 }}</strong> of <strong class="text-white font-semibold">{{ $users->total() }}</strong></span>
+                            <span>Showing <strong
+                                    class="text-white font-semibold">{{ $users->firstItem() ?? 0 }}–{{ $users->lastItem() ?? 0 }}</strong>
+                                of <strong class="text-white font-semibold">{{ $users->total() }}</strong></span>
                             <span class="text-slate-600">•</span>
-                            <span>Page <strong class="text-white font-semibold">{{ $users->currentPage() }}</strong> of <strong class="text-white font-semibold">{{ $users->lastPage() }}</strong></span>
+                            <span>Page <strong class="text-white font-semibold">{{ $users->currentPage() }}</strong> of
+                                <strong class="text-white font-semibold">{{ $users->lastPage() }}</strong></span>
                         </div>
                     @else
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0c1424] border border-white/10 text-xs font-mono text-slate-400 whitespace-nowrap">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0c1424] border border-white/10 text-xs font-mono text-slate-400 whitespace-nowrap">
                             <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
                             <span>Showing <strong>0</strong> items</span>
                         </div>
@@ -633,56 +746,89 @@
         </div>
 
         <!-- Dedicated DataTables Export Container (Off-Screen for DataTable JS & html2canvas) -->
-        <div id="usersExportContainer" style="position: absolute; left: -99999px; top: 0; width: 1200px; z-index: -100; pointer-events: none;">
-            <div id="usersExportVisualCard" style="background-color: #09101d; padding: 32px; border-radius: 24px; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(255,255,255,0.1); padding-bottom: 16px; margin-bottom: 24px;">
+        <div id="usersExportContainer"
+            style="position: absolute; left: -99999px; top: 0; width: 1200px; z-index: -100; pointer-events: none;">
+            <div id="usersExportVisualCard"
+                style="background-color: #09101d; padding: 32px; border-radius: 24px; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(255,255,255,0.1); padding-bottom: 16px; margin-bottom: 24px;">
                     <div>
-                        <h1 style="font-size: 22px; font-weight: 800; margin: 0; color: #ffffff; letter-spacing: -0.5px;">User Accounts &amp; Directory</h1>
-                        <p style="font-size: 12px; color: #94a3b8; margin: 4px 0 0 0; font-family: monospace;">Exported via Portfolio Studio DataTable JS &bull; {{ date('Y-m-d H:i:s') }}</p>
+                        <h1 style="font-size: 22px; font-weight: 800; margin: 0; color: #ffffff; letter-spacing: -0.5px;">
+                            User Accounts &amp; Directory</h1>
+                        <p style="font-size: 12px; color: #94a3b8; margin: 4px 0 0 0; font-family: monospace;">Exported via
+                            Portfolio Studio DataTable JS &bull; {{ date('Y-m-d H:i:s') }}</p>
                     </div>
                     <div style="text-align: right;">
-                        <span style="display: inline-block; padding: 6px 14px; border-radius: 9999px; background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(99, 102, 241, 0.4); color: #a5b4fc; font-weight: 700; font-size: 12px; font-family: monospace;">
+                        <span
+                            style="display: inline-block; padding: 6px 14px; border-radius: 9999px; background: rgba(99, 102, 241, 0.2); border: 1px solid rgba(99, 102, 241, 0.4); color: #a5b4fc; font-weight: 700; font-size: 12px; font-family: monospace;">
                             Total: {{ count($allUsers ?? $users) }}
                         </span>
                     </div>
                 </div>
 
-                <table id="usersExportTable" class="display nowrap" style="width: 100%; border-collapse: collapse; text-align: left;">
+                <table id="usersExportTable" class="display nowrap"
+                    style="width: 100%; border-collapse: collapse; text-align: left;">
                     <thead>
                         <tr style="background-color: #0f172a; border-bottom: 2px solid rgba(99, 102, 241, 0.4);">
-                            <th style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">#</th>
-                            <th style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">Name</th>
-                            <th style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">Email</th>
-                            <th style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">Role</th>
-                            <th style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">Phone</th>
-                            <th style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">Location</th>
-                            <th style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">Email Verified</th>
-                            <th style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">Registered Date</th>
+                            <th
+                                style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                #</th>
+                            <th
+                                style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                Name</th>
+                            <th
+                                style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                Email</th>
+                            <th
+                                style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                Role</th>
+                            <th
+                                style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                Phone</th>
+                            <th
+                                style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                Location</th>
+                            <th
+                                style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                Email Verified</th>
+                            <th
+                                style="padding: 12px 10px; font-size: 11px; text-transform: uppercase; font-family: monospace; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                                Registered Date</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse (($allUsers ?? $users) as $u)
                             <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-                                <td style="padding: 10px; font-size: 12px; font-family: monospace; color: #64748b;">{{ $loop->iteration }}</td>
-                                <td style="padding: 10px; font-size: 13px; font-weight: 600; color: #f1f5f9;">{{ $u->name }}</td>
-                                <td style="padding: 10px; font-size: 13px; font-family: monospace; color: #38bdf8;">{{ $u->email }}</td>
+                                <td style="padding: 10px; font-size: 12px; font-family: monospace; color: #64748b;">
+                                    {{ $loop->iteration }}</td>
+                                <td style="padding: 10px; font-size: 13px; font-weight: 600; color: #f1f5f9;">
+                                    {{ $u->name }}</td>
+                                <td style="padding: 10px; font-size: 13px; font-family: monospace; color: #38bdf8;">
+                                    {{ $u->email }}</td>
                                 <td style="padding: 10px; font-size: 12px;">
-                                    <span style="color: {{ $u->role === 'admin' ? '#818cf8' : '#38bdf8' }}; font-weight: 700; text-transform: uppercase; font-size: 10px; font-family: monospace;">
+                                    <span
+                                        style="color: {{ $u->role === 'admin' ? '#818cf8' : '#38bdf8' }}; font-weight: 700; text-transform: uppercase; font-size: 10px; font-family: monospace;">
                                         {{ $u->role ?? 'user' }}
                                     </span>
                                 </td>
-                                <td style="padding: 10px; font-size: 12px; font-family: monospace; color: #cbd5e1;">{{ $u->phone ?: 'N/A' }}</td>
-                                <td style="padding: 10px; font-size: 12px; font-family: monospace; color: #94a3b8;">{{ $u->location ?: 'N/A' }}</td>
+                                <td style="padding: 10px; font-size: 12px; font-family: monospace; color: #cbd5e1;">
+                                    {{ $u->phone ?: 'N/A' }}</td>
+                                <td style="padding: 10px; font-size: 12px; font-family: monospace; color: #94a3b8;">
+                                    {{ $u->location ?: 'N/A' }}</td>
                                 <td style="padding: 10px; font-size: 12px;">
-                                    <span style="color: {{ $u->email_verified_at ? '#34d399' : '#f87171' }}; font-weight: 700; font-size: 10px; font-family: monospace;">
+                                    <span
+                                        style="color: {{ $u->email_verified_at ? '#34d399' : '#f87171' }}; font-weight: 700; font-size: 10px; font-family: monospace;">
                                         {{ $u->email_verified_at ? 'Verified' : 'Unverified' }}
                                     </span>
                                 </td>
-                                <td style="padding: 10px; font-size: 12px; font-family: monospace; color: #94a3b8;">{{ $u->created_at ? $u->created_at->format('M d, Y h:i A') : 'N/A' }}</td>
+                                <td style="padding: 10px; font-size: 12px; font-family: monospace; color: #94a3b8;">
+                                    {{ $u->created_at ? $u->created_at->format('M d, Y h:i A') : 'N/A' }}</td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" style="padding: 20px; text-align: center; color: #94a3b8; font-size: 13px;">No users found</td>
+                                <td colspan="8"
+                                    style="padding: 20px; text-align: center; color: #94a3b8; font-size: 13px;">No users
+                                    found</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -698,27 +844,24 @@
             'admin' => ['label' => 'Administrator (Full Admin Access)', 'color' => '#6366f1'],
         ];
         if ($actorIsSuperAdmin) {
-            $modalRoleOptions['superadmin'] = ['label' => 'Super Administrator (Highest Privilege)', 'color' => '#f43f5e'];
+            $modalRoleOptions['superadmin'] = [
+                'label' => 'Super Administrator (Highest Privilege)',
+                'color' => '#f43f5e',
+            ];
         }
         $modalRoleColorsMap = collect($modalRoleOptions)->mapWithKeys(fn($item, $k) => [$k => $item['color']]);
     @endphp
 
     <!-- Unified Alpine.js + Select2 Create / Edit User Popup Modal -->
     <div id="userModal" x-data="userModalController()" x-cloak x-show="open"
-        @open-user-create.window="openCreate($event.detail || {})"
-        @open-user-edit.window="openEdit($event.detail || {})"
-        @keydown.escape.window="if (open) closeModal()"
-        @click.self="closeModal()"
-        role="dialog" aria-modal="true" aria-labelledby="userModalTitle"
-        x-transition:enter="transition ease-out duration-200"
-        x-transition:enter-start="opacity-0"
-        x-transition:enter-end="opacity-100"
-        x-transition:leave="transition ease-in duration-150"
-        x-transition:leave-start="opacity-100"
+        @open-user-create.window="openCreate($event.detail || {})" @open-user-edit.window="openEdit($event.detail || {})"
+        @keydown.escape.window="if (open) closeModal()" @click.self="closeModal()" role="dialog" aria-modal="true"
+        aria-labelledby="userModalTitle" x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
-        <div id="userModalDialog" x-show="open"
-            x-transition:enter="transition ease-out duration-200"
+        <div id="userModalDialog" x-show="open" x-transition:enter="transition ease-out duration-200"
             x-transition:enter-start="opacity-0 scale-95 translate-y-2"
             x-transition:enter-end="opacity-100 scale-100 translate-y-0"
             x-transition:leave="transition ease-in duration-150"
@@ -726,24 +869,32 @@
             x-transition:leave-end="opacity-0 scale-95 translate-y-2"
             class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#09101d] border border-white/10 shadow-[0_24px_70px_rgba(0,0,0,0.85)]">
 
-            <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent"></div>
+            <div
+                class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent">
+            </div>
 
             <!-- Modal Header -->
-            <div class="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-4 bg-[#09101d]/95 backdrop-blur-xl border-b border-white/10">
+            <div
+                class="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-4 bg-[#09101d]/95 backdrop-blur-xl border-b border-white/10">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0">
-                        <svg x-show="mode === 'create'" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0">
+                        <svg x-show="mode === 'create'" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                         </svg>
-                        <svg x-show="mode === 'edit'" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg x-show="mode === 'edit'" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <h2 id="userModalTitle" x-text="modalTitle" class="text-base sm:text-lg font-extrabold text-white truncate"></h2>
-                        <p id="userModalSubtitle" x-text="modalSubtitle" class="text-[11px] font-mono text-slate-400 truncate"></p>
+                        <h2 id="userModalTitle" x-text="modalTitle"
+                            class="text-base sm:text-lg font-extrabold text-white truncate"></h2>
+                        <p id="userModalSubtitle" x-text="modalSubtitle"
+                            class="text-[11px] font-mono text-slate-400 truncate"></p>
                     </div>
                 </div>
 
@@ -756,14 +907,16 @@
             </div>
 
             <!-- Modal Body & Form -->
-            <form id="userModalForm" :action="formAction" method="POST" enctype="multipart/form-data" class="p-6 space-y-4">
+            <form id="userModalForm" :action="formAction" method="POST" enctype="multipart/form-data"
+                class="p-6 space-y-4">
                 @csrf
                 <input type="hidden" name="_method" :value="formMethod">
                 <input type="hidden" name="_user_modal_mode" :value="mode">
                 <input type="hidden" name="_user_edit_id" :value="editId">
 
                 @if ($errors->any())
-                    <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 space-y-1">
+                    <div
+                        class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 space-y-1">
                         <div class="font-bold">Validation Error</div>
                         <ul class="list-disc list-inside text-[11px] font-mono text-rose-300/90 space-y-0.5">
                             @foreach ($errors->all() as $error)
@@ -774,7 +927,8 @@
                 @endif
 
                 <!-- Avatar Uploader & Preview -->
-                <div class="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-2xl bg-[#060b13] border border-white/10">
+                <div
+                    class="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-2xl bg-[#060b13] border border-white/10">
                     <img :src="avatarPreviewUrl" :alt="name || 'User Avatar'"
                         class="w-16 h-16 rounded-2xl object-cover border-2 border-indigo-500/30 shadow-lg bg-slate-900 shrink-0">
                     <div class="flex-1 w-full space-y-1.5">
@@ -794,8 +948,8 @@
                         <label for="userModalName" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
                             Full Name *
                         </label>
-                        <input type="text" id="userModalName" name="name" x-model="name" x-ref="nameInput" required maxlength="120"
-                            placeholder="John Doe"
+                        <input type="text" id="userModalName" name="name" x-model="name" x-ref="nameInput"
+                            required maxlength="120" placeholder="John Doe"
                             class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
                     </div>
 
@@ -804,8 +958,8 @@
                         <label for="userModalEmail" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
                             Email Address *
                         </label>
-                        <input type="email" id="userModalEmail" name="email" x-model="email" required maxlength="150"
-                            placeholder="john@domain.com"
+                        <input type="email" id="userModalEmail" name="email" x-model="email" required
+                            maxlength="150" placeholder="john@domain.com"
                             class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm font-mono placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
                     </div>
 
@@ -821,7 +975,8 @@
 
                     <!-- Location -->
                     <div>
-                        <label for="userModalLocation" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                        <label for="userModalLocation"
+                            class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
                             Location / City
                         </label>
                         <input type="text" id="userModalLocation" name="location" x-model="location" maxlength="150"
@@ -844,12 +999,15 @@
                         <template x-if="isSelfEdit">
                             <div>
                                 <input type="hidden" name="role" :value="role">
-                                <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-between">
+                                <div
+                                    class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25 flex items-center justify-between">
                                     <div class="flex items-center gap-2.5">
                                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                                        <span class="text-xs font-bold text-white uppercase font-mono" x-text="role + ' (Active Session)'"></span>
+                                        <span class="text-xs font-bold text-white uppercase font-mono"
+                                            x-text="role + ' (Active Session)'"></span>
                                     </div>
-                                    <span class="text-[10px] font-mono text-indigo-300">Current session cannot be demoted</span>
+                                    <span class="text-[10px] font-mono text-indigo-300">Current session cannot be
+                                        demoted</span>
                                 </div>
                             </div>
                         </template>
@@ -859,7 +1017,8 @@
                                 class="no-select2 w-full px-4 py-2.5 rounded-xl bg-[#0d1627] border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-500 transition-colors"
                                 data-placeholder="Select user role...">
                                 @foreach ($modalRoleOptions as $rKey => $rData)
-                                    <option value="{{ $rKey }}" data-color="{{ $rData['color'] }}">{{ $rData['label'] }}</option>
+                                    <option value="{{ $rKey }}" data-color="{{ $rData['color'] }}">
+                                        {{ $rData['label'] }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -867,7 +1026,8 @@
 
                     <!-- Password & Confirm Password (Required on Create / Optional Reset on Edit) -->
                     <div>
-                        <label for="userModalPassword" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                        <label for="userModalPassword"
+                            class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
                             <span x-text="mode === 'create' ? 'Password *' : 'New Password (Optional)'"></span>
                         </label>
                         <input type="password" id="userModalPassword" name="password" x-model="password"
@@ -877,11 +1037,13 @@
                     </div>
 
                     <div>
-                        <label for="userModalPasswordConfirmation" class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
+                        <label for="userModalPasswordConfirmation"
+                            class="block text-xs font-mono text-slate-300 font-semibold mb-1.5">
                             <span x-text="mode === 'create' ? 'Confirm Password *' : 'Confirm New Password'"></span>
                         </label>
                         <input type="password" id="userModalPasswordConfirmation" name="password_confirmation"
-                            x-model="passwordConfirmation" :required="mode === 'create'" minlength="6" autocomplete="new-password"
+                            x-model="passwordConfirmation" :required="mode === 'create'" minlength="6"
+                            autocomplete="new-password"
                             :placeholder="mode === 'create' ? 'Re-enter password' : 'Re-enter new password'"
                             class="w-full px-4 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40 transition-all">
                     </div>
@@ -898,7 +1060,8 @@
                 </div>
 
                 <!-- Modal Footer Actions -->
-                <div class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-white/10">
+                <div
+                    class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-end gap-3 border-t border-white/10">
                     <button type="button" @click="closeModal()"
                         class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer">
                         Cancel
@@ -955,6 +1118,52 @@
             triggerFilterUpdate();
         }
 
+        // ----------------------------------------------------
+        // Header Right-Side Filter Drawer Controls
+        // ----------------------------------------------------
+        function openUsersFilterDrawer() {
+            const drawer = document.getElementById('usersFilterDrawer');
+            const backdrop = document.getElementById('usersFilterBackdrop');
+            const btn = document.getElementById('toggleUsersFilterDrawerBtn');
+            if (!drawer || !backdrop) return;
+
+            backdrop.classList.remove('opacity-0', 'pointer-events-none');
+            backdrop.classList.add('opacity-100');
+            drawer.classList.remove('translate-x-full');
+            drawer.classList.add('translate-x-0');
+            document.body.classList.add('overflow-hidden');
+            btn?.setAttribute('aria-expanded', 'true');
+            setTimeout(() => document.getElementById('userSearchInput')?.focus(), 120);
+        }
+
+        function closeUsersFilterDrawer() {
+            const drawer = document.getElementById('usersFilterDrawer');
+            const backdrop = document.getElementById('usersFilterBackdrop');
+            const btn = document.getElementById('toggleUsersFilterDrawerBtn');
+            if (!drawer || !backdrop) return;
+
+            backdrop.classList.add('opacity-0', 'pointer-events-none');
+            backdrop.classList.remove('opacity-100');
+            drawer.classList.add('translate-x-full');
+            drawer.classList.remove('translate-x-0');
+            document.body.classList.remove('overflow-hidden');
+            btn?.setAttribute('aria-expanded', 'false');
+        }
+
+        function filterUsersByRoleCard(event, roleValue) {
+            if (event) event.preventDefault();
+            const roleSelect = document.getElementById('roleFilter');
+            if (roleSelect) roleSelect.value = roleValue;
+            triggerFilterUpdate(1);
+            return false;
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeUsersFilterDrawer();
+            }
+        });
+
         function triggerFilterUpdate(page = 1) {
             const search = document.getElementById('userSearchInput') ? document.getElementById('userSearchInput').value
                 .trim() : '';
@@ -975,15 +1184,24 @@
                 path: newUrl
             }, '', newUrl);
 
-            // Toggle Reset Filters button
+            // Toggle Reset Filters button & header active dot / button highlight
+            const hasFilters = Boolean(search || (role && role !== 'all') || (sort && sort !== 'latest'));
             const resetBtn = document.getElementById('resetFiltersBtn');
             if (resetBtn) {
-                const hasFilters = Boolean(search || (role && role !== 'all') || (sort && sort !== 'latest'));
-                if (hasFilters) {
-                    resetBtn.classList.remove('hidden');
-                } else {
-                    resetBtn.classList.add('hidden');
-                }
+                resetBtn.classList.toggle('hidden', !hasFilters);
+            }
+            const activeDot = document.getElementById('filterActiveDot');
+            if (activeDot) {
+                activeDot.classList.toggle('hidden', !hasFilters);
+            }
+            const drawerBtn = document.getElementById('toggleUsersFilterDrawerBtn');
+            if (drawerBtn) {
+                drawerBtn.classList.toggle('bg-cyan-500/20', hasFilters);
+                drawerBtn.classList.toggle('text-cyan-200', hasFilters);
+                drawerBtn.classList.toggle('border-cyan-500/40', hasFilters);
+                drawerBtn.classList.toggle('bg-white/5', !hasFilters);
+                drawerBtn.classList.toggle('text-slate-200', !hasFilters);
+                drawerBtn.classList.toggle('border-white/10', !hasFilters);
             }
 
             // Scoped datalist preloader
@@ -1005,6 +1223,13 @@
                 .then(html => {
                     const parser = new DOMParser();
                     const doc = parser.parseFromString(html, 'text/html');
+
+                    // Swap top summary cards (active highlight + live counts)
+                    const newStats = doc.getElementById('usersStatsGrid');
+                    const statsGrid = document.getElementById('usersStatsGrid');
+                    if (newStats && statsGrid) {
+                        statsGrid.innerHTML = newStats.innerHTML;
+                    }
 
                     // Swap list container while keeping preloader smooth
                     const newList = doc.getElementById('usersListContainer');
@@ -1091,8 +1316,7 @@
                 paging: false,
                 searching: false,
                 info: false,
-                buttons: [
-                    {
+                buttons: [{
                         extend: 'excelHtml5',
                         title: 'User_Accounts_' + new Date().toISOString().slice(0, 10),
                         exportOptions: {
@@ -1120,7 +1344,9 @@
                             doc.styles.tableHeader.color = '#ffffff';
                             doc.styles.tableHeader.alignment = 'left';
                             if (doc.content[1] && doc.content[1].table) {
-                                doc.content[1].table.widths = ['4%', '16%', '22%', '10%', '14%', '14%', '10%', '10%'];
+                                doc.content[1].table.widths = ['4%', '16%', '22%', '10%', '14%', '14%',
+                                    '10%', '10%'
+                                ];
                             }
                         }
                     }
@@ -1173,19 +1399,25 @@
                 if (window.toastr) toastr.info('Exporting users via DataTable Excel (XLSX)...');
                 if (usersDataTable) {
                     usersDataTable.button('.buttons-excel').trigger();
-                    setTimeout(() => { if (window.toastr) toastr.success('Excel export ready!'); }, 800);
+                    setTimeout(() => {
+                        if (window.toastr) toastr.success('Excel export ready!');
+                    }, 800);
                 }
             } else if (format === 'csv') {
                 if (window.toastr) toastr.info('Exporting users via DataTable CSV...');
                 if (usersDataTable) {
                     usersDataTable.button('.buttons-csv').trigger();
-                    setTimeout(() => { if (window.toastr) toastr.success('CSV export ready!'); }, 800);
+                    setTimeout(() => {
+                        if (window.toastr) toastr.success('CSV export ready!');
+                    }, 800);
                 }
             } else if (format === 'pdf') {
                 if (window.toastr) toastr.info('Generating PDF document via DataTable PDF...');
                 if (usersDataTable) {
                     usersDataTable.button('.buttons-pdf').trigger();
-                    setTimeout(() => { if (window.toastr) toastr.success('PDF document generated!'); }, 1000);
+                    setTimeout(() => {
+                        if (window.toastr) toastr.success('PDF document generated!');
+                    }, 1000);
                 }
             } else if (format === 'word') {
                 if (window.toastr) toastr.info('Generating Word (.doc) document...');
@@ -1251,7 +1483,9 @@
                 </html>
             `;
 
-            const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+            const blob = new Blob(['\ufeff' + html], {
+                type: 'application/msword'
+            });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -1331,18 +1565,18 @@
             const authUserId = {{ auth()->id() ?? 0 }};
             const roleColorsMap = @json($modalRoleColorsMap);
             @php
-                $usersModalLookup = ($allUsers ?? $users)->keyBy('id')->map(fn($u) => [
-                    'id' => $u->id,
-                    'name' => $u->name,
-                    'email' => $u->email,
-                    'role' => $u->role ?: 'user',
-                    'phone' => $u->phone ?? '',
-                    'location' => $u->location ?? '',
-                    'bio' => $u->bio ?? '',
-                    'avatar_url' => !empty($u->avatar)
-                        ? (str_starts_with($u->avatar, 'http') ? $u->avatar : asset($u->avatar))
-                        : 'https://ui-avatars.com/api/?name=' . urlencode($u->name) . '&background=6366f1&color=fff&size=128',
-                ]);
+                $usersModalLookup = ($allUsers ?? $users)->keyBy('id')->map(
+                    fn($u) => [
+                        'id' => $u->id,
+                        'name' => $u->name,
+                        'email' => $u->email,
+                        'role' => $u->role ?: 'user',
+                        'phone' => $u->phone ?? '',
+                        'location' => $u->location ?? '',
+                        'bio' => $u->bio ?? '',
+                        'avatar_url' => !empty($u->avatar) ? (str_starts_with($u->avatar, 'http') ? $u->avatar : asset($u->avatar)) : 'https://ui-avatars.com/api/?name=' . urlencode($u->name) . '&background=6366f1&color=fff&size=128',
+                    ],
+                );
                 $oldModalMode = old('_user_modal_mode', 'create');
                 $oldEditId = old('_user_edit_id');
                 $oldName = old('name', '');
@@ -1384,22 +1618,22 @@
                         return this.customAvatarPreview || buildDefaultAvatar(this.name);
                     },
                     get modalTitle() {
-                        return this.mode === 'edit'
-                            ? ('Edit User: ' + (this.name || ''))
-                            : 'Create New User Account';
+                        return this.mode === 'edit' ?
+                            ('Edit User: ' + (this.name || '')) :
+                            'Create New User Account';
                     },
                     get modalSubtitle() {
-                        return this.mode === 'edit'
-                            ? 'Update user profile details, access role, and credentials'
-                            : 'Register a new administrator or client portal account';
+                        return this.mode === 'edit' ?
+                            'Update user profile details, access role, and credentials' :
+                            'Register a new administrator or client portal account';
                     },
                     get submitLabel() {
                         return this.mode === 'edit' ? 'Save Changes' : 'Create User';
                     },
                     get formAction() {
-                        return (this.mode === 'edit' && this.editId)
-                            ? updateUrlTemplate.replace('__ID__', this.editId)
-                            : storeUrl;
+                        return (this.mode === 'edit' && this.editId) ?
+                            updateUrlTemplate.replace('__ID__', this.editId) :
+                            storeUrl;
                     },
                     get formMethod() {
                         return this.mode === 'edit' ? 'PUT' : 'POST';
@@ -1428,7 +1662,8 @@
                             const color = roleColorsMap[state.id] || '#06b6d4';
                             return jQuery(
                                 '<span class="inline-flex items-center gap-2">' +
-                                '<span style="width:8px;height:8px;border-radius:9999px;display:inline-block;background-color:' + color + ';flex-shrink:0;"></span>' +
+                                '<span style="width:8px;height:8px;border-radius:9999px;display:inline-block;background-color:' +
+                                color + ';flex-shrink:0;"></span>' +
                                 '<span>' + jQuery('<div>').text(state.text).html() + '</span>' +
                                 '</span>'
                             );
@@ -1512,7 +1747,8 @@
                     closeModal() {
                         this.open = false;
                         document.body.classList.remove('overflow-hidden');
-                        if (typeof jQuery !== 'undefined' && jQuery('#userModalRole').hasClass('select2-hidden-accessible')) {
+                        if (typeof jQuery !== 'undefined' && jQuery('#userModalRole').hasClass(
+                                'select2-hidden-accessible')) {
                             jQuery('#userModalRole').select2('close');
                         }
                     },
@@ -1524,11 +1760,15 @@
             };
 
             window.openUserCreateModal = function(prefill) {
-                window.dispatchEvent(new CustomEvent('open-user-create', { detail: prefill || {} }));
+                window.dispatchEvent(new CustomEvent('open-user-create', {
+                    detail: prefill || {}
+                }));
             };
 
             window.openUserEditModal = function(user) {
-                window.dispatchEvent(new CustomEvent('open-user-edit', { detail: user || {} }));
+                window.dispatchEvent(new CustomEvent('open-user-edit', {
+                    detail: user || {}
+                }));
             };
 
             document.addEventListener('DOMContentLoaded', function() {

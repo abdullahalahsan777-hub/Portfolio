@@ -30,6 +30,9 @@
                         const data = await res.json();
                         const hadActive = this.hasActiveJobs();
                         this.uploadJobs = data.jobs || [];
+                        if (typeof window.checkLiveNotifications === 'function') {
+                            window.checkLiveNotifications();
+                        }
                         if (hadActive && !this.hasActiveJobs()) {
                             clearInterval(this.pollTimer);
                             this.pollTimer = null;
@@ -270,6 +273,8 @@
                                 'pages' => $cMeta['pages'] ?? [],
                                 'plugins' => $cMeta['plugins'] ?? [],
                                 'seeder_file' => $cMeta['seeder_file'] ?? null,
+                                'ai_review' => $cMeta['ai_review'] ?? null,
+                                'default_mode' => $cMeta['default_mode'] ?? (! empty($cMeta['color_config']['is_dark']) ? 'dark' : 'light'),
                                 'uploaded_by_name' => $cMeta['uploaded_by_name'] ?? null,
                                 'uploaded_by_role' => $cMeta['uploaded_by_role'] ?? 'user',
                                 'is_superadmin_protected' => (bool) ($cMeta['uploaded_by_superadmin'] ?? (($cMeta['uploaded_by_role'] ?? null) === 'superadmin')),
@@ -341,6 +346,22 @@
                                     @if (! empty($theme['plugins']))
                                         <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-violet-500/10 border border-violet-500/25 text-violet-300" title="{{ implode(', ', $theme['plugins']) }}">
                                             {{ count($theme['plugins']) }} {{ count($theme['plugins']) === 1 ? 'Plugin' : 'Plugins' }}
+                                        </span>
+                                    @endif
+                                    @if ($isCustomTheme && ! empty($theme['ai_review']['personas_applied']))
+                                        @php
+                                            $personaNames = collect($theme['ai_review']['personas_applied'])
+                                                ->map(fn ($p) => is_array($p) ? ($p['title'] ?? $p['id'] ?? '') : (string) $p)
+                                                ->filter()
+                                                ->implode(', ');
+                                        @endphp
+                                        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/25 text-cyan-300" title="AI Personas Applied: {{ $personaNames }}">
+                                            {{ count($theme['ai_review']['personas_applied']) }} AI Personas
+                                        </span>
+                                    @endif
+                                    @if ($isCustomTheme && ! empty($theme['default_mode']))
+                                        <span class="text-[9px] font-mono px-1.5 py-0.5 rounded {{ $theme['default_mode'] === 'light' ? 'bg-amber-500/10 border-amber-500/25 text-amber-300' : 'bg-slate-500/15 border-slate-400/25 text-slate-300' }} border uppercase" title="Auto-detected origin mode">
+                                            {{ $theme['default_mode'] }} Mode
                                         </span>
                                     @endif
                                     @if ($isCustomTheme && ! empty($theme['uploaded_by_name']))

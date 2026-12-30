@@ -176,45 +176,7 @@
 @section('content')
     <div class="space-y-6">
 
-        <!-- 1. Header with Global Actions -->
-        <div
-            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl">
-            <div class="space-y-1">
-                <div class="flex items-center gap-3">
-                    <div
-                        class="w-10 h-10 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30 shadow-inner">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-black text-white tracking-tight flex items-center gap-2">
-                            <span>Client Inquiries &amp; Communications Hub</span>
-                            <span
-                                class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                                {{ $counts['all'] }} {{ Str::plural('Mail', $counts['all']) }}
-                            </span>
-                        </h1>
-                        <p class="text-xs text-slate-400 font-mono">
-                            Direct visitor inquiries, drafted replies, sent correspondence, and background queued messages
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2.5 flex-wrap">
-                <button type="button" onclick="openNewComposer()"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                    </svg>
-                    <span>Compose Mail</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- 2. Top Summary Metrics Cards (4 in a Row - Matching User Management Design) -->
+        <!-- Top Summary Metrics Cards (4 in a Row - Matching User Management Design) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Card 1: Total Inquiries -->
             <a href="{{ route('admin.messages.index', ['type' => 'all'] + request()->except('type', 'page')) }}"
@@ -304,6 +266,63 @@
             </a>
         </div>
 
+        <!-- Header with Global Actions -->
+        <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl">
+            <div class="space-y-1">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30 shadow-inner">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                            <span>Client Inquiries &amp; Communications Hub</span>
+                            <span
+                                class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                                {{ $counts['all'] }} {{ Str::plural('Mail', $counts['all']) }}
+                            </span>
+                        </h1>
+                        <p class="text-xs text-slate-400 font-mono">
+                            Direct visitor inquiries, drafted replies, sent correspondence, and background queued messages
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            @php
+                $hasActiveMsgFilters = (bool) (request('search') ||
+                    (request('status') && request('status') !== 'all') ||
+                    (request('sort') && request('sort') !== 'latest'));
+            @endphp
+
+            <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap shrink-0">
+                <button type="button" id="toggleMessagesFilterDrawerBtn" onclick="openMessagesFilterDrawer()"
+                    aria-expanded="false" aria-controls="messagesFilterDrawer"
+                    class="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono font-bold text-xs uppercase tracking-wider {{ $hasActiveMsgFilters ? 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40' : 'bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white border-white/10' }} border shadow-lg transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                    </svg>
+                    <span>Filter</span>
+                    @if ($hasActiveMsgFilters)
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                    @endif
+                </button>
+
+                <button type="button" onclick="openNewComposer()"
+                    class="whitespace-nowrap shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Compose Mail</span>
+                </button>
+            </div>
+        </div>
+
         <!-- 3. Dual-Pane Layout: Left Main Table Area + Right Mailbox Sidebar -->
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
 
@@ -312,52 +331,48 @@
                             ===================================================================== -->
             <div class="lg:col-span-3 space-y-6">
 
-                <!-- Filter Box (Matching User Management) -->
-                <div class="p-5 sm:p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl space-y-4">
-                    <div class="flex items-center justify-between pb-3 border-b border-white/5">
-                        <div class="flex items-center gap-2.5">
+                <!-- Right-Side Slide-Over Filter Drawer (Opened by Header Filter Button) -->
+                <div id="messagesFilterBackdrop" onclick="closeMessagesFilterDrawer()"
+                    class="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+                <aside id="messagesFilterDrawer" role="dialog" aria-modal="true" aria-labelledby="messagesFilterDrawerTitle"
+                    class="fixed top-0 right-0 z-[100] h-full w-full max-w-xs bg-[#09101d] border-l border-white/10 shadow-2xl shadow-black/80 flex flex-col translate-x-full transition-transform duration-250 ease-out">
+                    <!-- Drawer Header -->
+                    <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
+                        <div class="flex items-center gap-3 min-w-0">
                             <div
-                                class="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                                class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
                                 </svg>
                             </div>
-                            <div>
-                                <h3 class="text-sm font-bold text-white tracking-tight">Filter Messages</h3>
-                                <p class="text-[11px] font-mono text-slate-400">Search by client name, email, subject,
-                                    keyword, or status</p>
+                            <div class="min-w-0">
+                                <h3 id="messagesFilterDrawerTitle" class="text-sm font-bold text-white tracking-tight truncate">Filter Messages</h3>
+                                <p class="text-[11px] font-mono text-slate-400 truncate">Search by name, email, subject, or status</p>
                             </div>
                         </div>
 
-                        @if (request('search') ||
-                                (request('status') && request('status') !== 'all') ||
-                                (request('sort') && request('sort') !== 'latest') ||
-                                (request('per_page') && request('per_page') != 10))
-                            <a href="{{ route('admin.messages.index', ['type' => $currentType]) }}"
-                                class="text-[11px] font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 transition-all cursor-pointer"
-                                title="Reset all active search filters">
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                                </svg>
-                                <span>Reset Filters</span>
-                            </a>
-                        @endif
+                        <button type="button" onclick="closeMessagesFilterDrawer()" aria-label="Close filter drawer"
+                            class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
                     </div>
 
+                    <!-- Drawer Body -->
                     <form id="filterForm" action="{{ route('admin.messages.index') }}" method="GET"
-                        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5 text-xs">
+                        class="flex-1 overflow-y-auto px-6 py-5 space-y-5 text-xs">
                         <input type="hidden" name="type" value="{{ $currentType }}">
 
                         <!-- Search Input -->
-                        <div class="sm:col-span-2 relative">
-                            <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Search
-                                Keywords</label>
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400">Search Keywords</label>
                             <div class="relative">
-                                <input type="text" name="search" value="{{ $search }}"
+                                <input type="text" id="messagesSearchInput" name="search" value="{{ $search }}"
                                     placeholder="Search name, email, subject, body..."
-                                    class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-indigo-500 transition-colors">
+                                    class="w-full pl-9 pr-8 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors">
                                 <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3 pointer-events-none"
                                     fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -371,31 +386,39 @@
                         </div>
 
                         <!-- Status Filter -->
-                        <div>
-                            <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Read
-                                Status</label>
-                            <select name="status" onchange="this.form.submit()"
-                                class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-xs focus:outline-none focus:border-indigo-500 transition-colors cursor-pointer">
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400">Read Status</label>
+                            <select name="status"
+                                class="w-full px-3 py-2.5 rounded-xl bg-[#0c1424] border border-white/10 text-white text-xs focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors cursor-pointer">
                                 <option value="all" {{ $status === 'all' ? 'selected' : '' }}>All Statuses</option>
                                 <option value="unread" {{ $status === 'unread' ? 'selected' : '' }}>Unread / New</option>
                                 <option value="read" {{ $status === 'read' ? 'selected' : '' }}>Read</option>
                             </select>
                         </div>
-
-                        <!-- Per Page (Default 10 items) -->
-                        <div>
-                            <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">Per
-                                Page</label>
-                            <select name="per_page" onchange="this.form.submit()"
-                                class="w-full px-3 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white text-xs focus:outline-none focus:border-indigo-500 transition-colors cursor-pointer">
-                                <option value="10" {{ $perPage == 10 ? 'selected' : '' }}>10 Per Page</option>
-                                <option value="25" {{ $perPage == 25 ? 'selected' : '' }}>25 Per Page</option>
-                                <option value="50" {{ $perPage == 50 ? 'selected' : '' }}>50 Per Page</option>
-                                <option value="100" {{ $perPage == 100 ? 'selected' : '' }}>100 Per Page</option>
-                            </select>
-                        </div>
                     </form>
-                </div>
+
+                    <!-- Drawer Footer -->
+                    <div class="px-6 py-4 border-t border-white/10 bg-[#070d18] flex items-center justify-between gap-3 shrink-0">
+                        @if ($hasActiveMsgFilters)
+                            <a href="{{ route('admin.messages.index', ['type' => $currentType]) }}"
+                                class="text-[11px] font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 transition-all cursor-pointer"
+                                title="Reset all active search filters">
+                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                                <span>Reset Filters</span>
+                            </a>
+                        @else
+                            <span></span>
+                        @endif
+
+                        <button type="submit" form="filterForm"
+                            class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 transition-all cursor-pointer">
+                            Apply Filters
+                        </button>
+                    </div>
+                </aside>
 
                 <!-- Messages Table Card (Gmail-Style Dark Mode Inbox) -->
                 <div class="p-4 sm:p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl space-y-3">
@@ -532,15 +555,44 @@
                             </div>
                         </div>
 
-                        <!-- Right Folder Title & Trash Emptying -->
+                        <!-- Right: Per Page Capsule & Trash Emptying -->
                         <div class="flex items-center gap-3">
-                            <span class="text-xs font-mono text-slate-400">
-                                @if ($messages->total() > 0)
-                                    {{ $messages->firstItem() }}-{{ $messages->lastItem() }} of {{ $messages->total() }}
-                                @else
-                                    0 of 0
+                            <form method="GET" action="{{ route('admin.messages.index') }}" class="inline-flex items-center">
+                                <input type="hidden" name="type" value="{{ $currentType }}">
+                                @if (!empty($search))
+                                    <input type="hidden" name="search" value="{{ $search }}">
                                 @endif
-                            </span>
+                                @if ($status && $status !== 'all')
+                                    <input type="hidden" name="status" value="{{ $status }}">
+                                @endif
+                                <div
+                                    class="group inline-flex items-center bg-[#0c1424] hover:bg-[#0f182c] border border-white/10 hover:border-white/20 focus-within:border-indigo-500/80 focus-within:ring-2 focus-within:ring-indigo-500/20 rounded-xl px-2.5 py-1.5 shadow-sm transition-all">
+                                    <label for="messagesPerPageSelect"
+                                        class="flex items-center gap-1.5 text-xs font-medium text-slate-400 group-hover:text-slate-300 select-none cursor-pointer whitespace-nowrap pr-2">
+                                        <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 6h16M4 10h16M4 14h10" />
+                                        </svg>
+                                        <span>Per page</span>
+                                    </label>
+                                    <div class="h-3.5 w-px bg-white/10"></div>
+                                    <div class="relative flex items-center pl-1.5">
+                                        <select id="messagesPerPageSelect" name="per_page" onchange="this.form.submit()"
+                                            class="no-select2 appearance-none bg-transparent hover:bg-white/5 focus:bg-white/10 text-xs font-semibold text-white cursor-pointer pr-6 pl-2 py-0.5 rounded-lg border border-transparent focus:border-indigo-500/40 focus:outline-none transition-all">
+                                            <option value="10" class="bg-[#0c1424] text-slate-200" {{ $perPage == 10 ? 'selected' : '' }}>10 / page</option>
+                                            <option value="25" class="bg-[#0c1424] text-slate-200" {{ $perPage == 25 ? 'selected' : '' }}>25 / page</option>
+                                            <option value="50" class="bg-[#0c1424] text-slate-200" {{ $perPage == 50 ? 'selected' : '' }}>50 / page</option>
+                                            <option value="100" class="bg-[#0c1424] text-slate-200" {{ $perPage == 100 ? 'selected' : '' }}>100 / page</option>
+                                        </select>
+                                        <svg class="w-3 h-3 text-slate-400 group-hover:text-indigo-400 pointer-events-none absolute right-1.5 transition-colors"
+                                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </form>
 
                             @if ($currentType === 'trash' && $messages->total() > 0)
                                 <form action="{{ route('admin.messages.emptyTrash') }}" method="POST"
@@ -1111,16 +1163,6 @@
                                                              RIGHT SIDEBAR: Mailbox Folders Menu & Quick Composer Trigger
                                                              ===================================================================== -->
             <div class="lg:col-span-1 space-y-5">
-
-                <!-- Primary Compose Button Card -->
-                <button type="button" onclick="openNewComposer()"
-                    class="w-full py-3.5 px-5 rounded-2xl font-black text-xs uppercase tracking-wider bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 hover:from-indigo-500 hover:to-indigo-400 text-white shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
-                    <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
-                    </svg>
-                    <span> Compose New Mail</span>
-                </button>
-
                 <!-- Mailbox Navigation Sidebar Menu -->
                 <div class="p-5 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl space-y-2">
                     <div
@@ -2270,6 +2312,40 @@
                             console.error('Attachment delete failed:', err);
                         }
                     }
+                    function openMessagesFilterDrawer() {
+                        const drawer = document.getElementById('messagesFilterDrawer');
+                        const backdrop = document.getElementById('messagesFilterBackdrop');
+                        const btn = document.getElementById('toggleMessagesFilterDrawerBtn');
+                        if (!drawer || !backdrop) return;
+
+                        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+                        backdrop.classList.add('opacity-100');
+                        drawer.classList.remove('translate-x-full');
+                        drawer.classList.add('translate-x-0');
+                        document.body.classList.add('overflow-hidden');
+                        btn?.setAttribute('aria-expanded', 'true');
+                        setTimeout(() => document.getElementById('messagesSearchInput')?.focus(), 120);
+                    }
+
+                    function closeMessagesFilterDrawer() {
+                        const drawer = document.getElementById('messagesFilterDrawer');
+                        const backdrop = document.getElementById('messagesFilterBackdrop');
+                        const btn = document.getElementById('toggleMessagesFilterDrawerBtn');
+                        if (!drawer || !backdrop) return;
+
+                        backdrop.classList.add('opacity-0', 'pointer-events-none');
+                        backdrop.classList.remove('opacity-100');
+                        drawer.classList.add('translate-x-full');
+                        drawer.classList.remove('translate-x-0');
+                        document.body.classList.remove('overflow-hidden');
+                        btn?.setAttribute('aria-expanded', 'false');
+                    }
+
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'Escape') {
+                            closeMessagesFilterDrawer();
+                        }
+                    });
                 </script>
             @endpush
         @endsection

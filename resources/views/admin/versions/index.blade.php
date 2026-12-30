@@ -6,45 +6,40 @@
 
 @section('content')
     <div class="space-y-6">
-
         <!-- 1. Header with Repository Overview -->
-        <div
-            class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-12 p-6 rounded-3xl bg-[#09101d] border border-white/10 shadow-xl">
-            <div class="col-span-1 md:col-span-3 lg:col-span-9 space-y-1.5">
-                <div class="flex items-center gap-3">
-                    <div
-                        class="w-10 h-10 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30 shadow-inner">
-                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-black text-white tracking-tight flex items-center gap-2 flex-wrap">
-                            <span>Version Control &amp; Software Releases</span>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="lg:col-span-2 flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30 shadow-inner">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black text-white tracking-tight flex items-center gap-2 flex-wrap">
+                        <span>Version Control &amp; Software Releases</span>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            {{ $currentVersion['version'] }} LTS (Current)
+                        </span>
+                        @if (!empty($updateStatus['update_available']))
                             <span
-                                class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                {{ $currentVersion['version'] }} LTS (Current)
+                                class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5 animate-pulse">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                Update Available: {{ $updateStatus['commits_behind'] ?? 1 }} new push
                             </span>
-                            @if (!empty($updateStatus['update_available']))
-                                <span
-                                    class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5 animate-pulse">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                                    Update Available: {{ $updateStatus['commits_behind'] ?? 1 }} new push
-                                </span>
-                            @endif
-                        </h1>
-                        <p class="text-xs text-slate-400 font-mono">
-                            GitHub Tagged Releases, Version-Wise Feature Distribution &amp; Direct Downloads
-                        </p>
-                    </div>
+                        @endif
+                    </h1>
+                    <p class="text-xs text-slate-400 font-mono">
+                        GitHub Tagged Releases, Version-Wise Feature Distribution &amp; Direct Downloads
+                    </p>
                 </div>
             </div>
 
             <!-- Global Actions -->
-            <div
-                class="col-span-1 md:col-span-1 lg:col-span-3 flex flex-col flex-wrap sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center justify-end gap-3">
                 @if (!empty($updateStatus['update_available']))
                     <button type="button" onclick="openSystemUpdateModal()"
                         class="system-update-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black shadow-lg shadow-amber-500/30 transition-all cursor-pointer">
@@ -260,61 +255,80 @@
                 </span>
             </div>
 
-            <div id="versionsReleaseList" data-datalist-preloader="Loading software releases..." class="space-y-5 rounded-3xl">
+            <div id="versionsReleaseList" data-datalist-preloader="Loading software releases..."
+                class="space-y-5 rounded-3xl">
                 @foreach ($versions as $release)
                     <div
                         class="rounded-3xl bg-[#09101d] border {{ $release['is_current'] ? 'border-indigo-500/60 shadow-2xl shadow-indigo-500/10' : 'border-white/10' }} p-6 space-y-5 transition-all group">
 
                         <!-- Upgrade Notification Banner in Every Version Card -->
                         @if (!$release['is_current'])
-                            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div
+                                class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div class="flex items-center gap-2.5">
-                                    <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+                                    <div
+                                        class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M13 10V3L4 14h7v7l9-11h-7z" />
                                         </svg>
                                     </div>
                                     <div>
                                         <p class="text-xs font-bold text-amber-200">
-                                            A newer stable release is available: <span class="font-mono underline">{{ $currentVersion['version'] }}</span>
+                                            A newer stable release is available: <span
+                                                class="font-mono underline">{{ $currentVersion['version'] }}</span>
                                         </p>
                                         <p class="text-[11px] text-amber-300/80">
-                                            You can automatically update your software anytime to {{ $currentVersion['version'] }} with the built-in self-healing sync engine.
+                                            You can automatically update your software anytime to
+                                            {{ $currentVersion['version'] }} with the built-in self-healing sync engine.
                                         </p>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
                                     <button type="button" onclick="openSystemUpdateModal()"
                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black shadow-md shadow-amber-500/30 transition-all cursor-pointer">
-                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                                         </svg>
                                         <span>Update to Latest ({{ $currentVersion['version'] }})</span>
                                     </button>
                                 </div>
                             </div>
                         @else
-                            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div
+                                class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div class="flex items-center gap-2.5">
-                                    <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                                    <div
+                                        class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M5 13l4 4L19 7" />
                                         </svg>
                                     </div>
                                     <div>
                                         <p class="text-xs font-bold text-emerald-200">
-                                            Active Production Release: <span class="font-mono">{{ $release['version'] }} @if(!empty($release['is_lts']) || $release['version'] === 'v1.3.0') (LTS) @endif</span> (Long-Term Support)
+                                            Active Production Release: <span class="font-mono">{{ $release['version'] }}
+                                                @if (!empty($release['is_lts']) || $release['version'] === 'v1.3.0')
+                                                    (LTS)
+                                                @endif
+                                            </span>
+                                            (Long-Term Support)
                                         </p>
                                         <p class="text-[11px] text-emerald-300/80">
-                                            Your software is running on the latest official release. You can re-sync with GitHub anytime.
+                                            Your software is running on the latest official release. You can re-sync with
+                                            GitHub anytime.
                                         </p>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
                                     <button type="button" onclick="openSystemUpdateModal()"
                                         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition-all cursor-pointer">
-                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                                         </svg>
                                         <span>Force Re-Sync ({{ $release['version'] }})</span>
                                     </button>
@@ -329,7 +343,19 @@
                                 <div class="flex items-center gap-3 flex-wrap">
                                     <span
                                         class="text-xl font-black font-mono text-white tracking-tight flex items-center gap-2">
-                                        <span>{{ $release['version'] }} @if(!empty($release['is_lts']) || $release['version'] === 'v1.3.0') <span class="text-xs px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold">LTS</span> @endif</span>
+                                        @php
+                                            $releaseBranch = $release['branch'] ?? ('version/' . $release['version']);
+                                            $releaseBranchUrl = $release['branch_url'] ?? ($repoUrl . '/tree/' . $releaseBranch);
+                                        @endphp
+                                        <a href="{{ $releaseBranchUrl }}" target="_blank" rel="noopener noreferrer"
+                                            title="Open branch {{ $releaseBranch }} code on GitHub"
+                                            class="hover:text-cyan-300 transition-colors underline-offset-4 hover:underline">
+                                            {{ $release['version'] }}
+                                        </a>
+                                        @if (!empty($release['is_lts']) || in_array($release['version'], ['v1.3.0', 'v1.4.0'], true))
+                                            <span
+                                                class="text-xs px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold">LTS</span>
+                                        @endif
                                         @if ($release['is_current'])
                                             <span
                                                 class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
@@ -367,6 +393,12 @@
                                         <span>Commit: <code
                                                 class="px-1.5 py-0.5 rounded bg-white/5 text-indigo-300">{{ $release['commit'] }}</code></span>
                                     </span>
+                                    <span class="text-slate-600">&bull;</span>
+                                    <a href="{{ $releaseBranchUrl }}" target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/25 transition-colors">
+                                        <span>Branch: {{ $releaseBranch }}</span>
+                                        <span aria-hidden="true">↗</span>
+                                    </a>
                                 </div>
                             </div>
 
@@ -374,41 +406,46 @@
                             <div class="flex items-center gap-2 flex-wrap">
                                 @if (!$release['is_current'])
                                     <!-- Direct Update to Latest Version from any Release Card -->
-                                    <button type="button"
-                                        onclick="openSystemUpdateModal()"
+                                    <button type="button" onclick="openSystemUpdateModal()"
                                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black shadow-lg shadow-amber-500/25 transition-all cursor-pointer">
-                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M13 10V3L4 14h7v7l9-11h-7z" />
                                         </svg>
                                         <span>Update to {{ $currentVersion['version'] }}</span>
                                     </button>
 
                                     <!-- Switch to this specific version -->
-                                    <button type="button"
-                                        onclick="openVersionUpdateModal(@js($release))"
+                                    <button type="button" onclick="openVersionUpdateModal(@js($release))"
                                         class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-all cursor-pointer">
-                                        <svg class="w-3.5 h-3.5 shrink-0 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                        <svg class="w-3.5 h-3.5 shrink-0 text-indigo-400" fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                                         </svg>
                                         <span>Switch to {{ $release['version'] }}</span>
                                     </button>
                                 @else
                                     <!-- Re-Sync Active Version -->
-                                    <button type="button"
-                                        onclick="openVersionUpdateModal(@js($release))"
+                                    <button type="button" onclick="openVersionUpdateModal(@js($release))"
                                         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-black shadow-lg shadow-emerald-500/25 ring-1 ring-emerald-400/40 transition-all cursor-pointer">
-                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                                         </svg>
                                         <span>Re-Sync Active ({{ $release['version'] }})</span>
                                     </button>
                                 @endif
 
                                 <!-- Dedicated Version README -->
-                                <a href="{{ route('admin.versions.readme', ['version' => $release['version']]) }}" target="_blank" rel="noopener noreferrer"
+                                <a href="{{ route('admin.versions.readme', ['version' => $release['version']]) }}"
+                                    target="_blank" rel="noopener noreferrer"
                                     class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-indigo-600/20 text-slate-200 hover:text-white border border-white/10 hover:border-indigo-500/40 transition-all shadow-sm"
                                     title="Read dedicated documentation for {{ $release['version'] }}">
-                                    <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" viewBox="0 0 24 24"
+                                        stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                             d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                     </svg>
